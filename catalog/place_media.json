@@ -1,0 +1,324 @@
+{
+  "city": {
+    "static_path": "travel/changsha.webp",
+    "alt": "长沙湘江夜景",
+    "title": "Night view of Xiang River in Changsha 2025031304.jpg",
+    "author": "Huangdan2060",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Night_view_of_Xiang_River_in_Changsha_2025031304.jpg",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "note": ""
+  },
+  "places": {
+    "CS-REAL-01": {
+      "static_path": "travel/places/cs-real-01.webp",
+      "alt": "长沙世界之窗园区与看台俯瞰",
+      "title": "世界之窗 看台 1.jpg",
+      "author": "維基小霸王",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%95%8C%E4%B9%8B%E7%AA%97_%E7%9C%8B%E5%8F%B0_1.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-02": {
+      "static_path": "travel/places/cs-real-02.webp",
+      "alt": "长沙海底世界入口",
+      "title": "长沙海底世界 - panoramio.jpg",
+      "author": "lzcytao",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C_-_panoramio.jpg",
+      "license_name": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "note": ""
+    },
+    "CS-REAL-03": {
+      "static_path": "travel/places/cs-real-03.webp",
+      "alt": "长沙天心阁景区大门",
+      "title": "Gate of Tianxin Pavilion, Changsha.jpg",
+      "author": "JULIANISME",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gate_of_Tianxin_Pavilion,_Changsha.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-04": {
+      "static_path": "travel/places/cs-real-04.webp",
+      "alt": "湖南博物院建筑",
+      "title": "New building of Hunan Museum in July 2018, picture8.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:New_building_of_Hunan_Museum_in_July_2018,_picture8.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": ""
+    },
+    "CS-REAL-05": {
+      "static_path": "travel/places/cs-real-05.webp",
+      "alt": "长沙望城雷锋纪念馆与湖南党史陈列馆建筑",
+      "title": "Buildings of Lei Feng Memorial and Party History Museum of the CPC Hunan Provincial Committee, picture1.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buildings_of_Lei_Feng_Memorial_and_Party_History_Museum_of_the_CPC_Hunan_Provincial_Committee,_picture1.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-06": {
+      "static_path": "travel/places/cs-real-06.webp",
+      "alt": "浏阳道吾山山顶水库",
+      "title": "Daowushan in liuyang.jpg",
+      "author": "Allervous",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Daowushan_in_liuyang.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "大围山国家森林公园采用同市山地风貌参考"
+    },
+    "CS-REAL-07": {
+      "static_path": "travel/places/cs-real-07.webp",
+      "alt": "杨开慧纪念馆景区内的杨开慧烈士陵园",
+      "title": "杨开慧烈士陵园.jpg",
+      "author": "easthero",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E5%BC%80%E6%85%A7%E7%83%88%E5%A3%AB%E9%99%B5%E5%9B%AD.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-08": {
+      "static_path": "travel/places/cs-real-08.webp",
+      "alt": "靖港古镇水景",
+      "title": "Jinggang Ancient Town, Wangcheng District of Changsha, Hunan, China1.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jinggang_Ancient_Town,_Wangcheng_District_of_Changsha,_Hunan,_China1.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-09": {
+      "static_path": "travel/places/cs-real-09.webp",
+      "alt": "浏阳苍坊胡耀邦故居",
+      "title": "Hu Yaobang's Former Residence 033.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hu_Yaobang%27s_Former_Residence_033.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-10": {
+      "static_path": "travel/places/cs-real-10.webp",
+      "alt": "长沙生态动物园",
+      "title": "Changsha Ecological Zoo1.jpg",
+      "author": "Abu Sayeed",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changsha_Ecological_Zoo1.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-11": {
+      "static_path": "travel/places/cs-real-11.webp",
+      "alt": "湖南省森林植物园樱花湖畔的樱花",
+      "title": "Cherry Lake, Hunan Forest Botanical Garden, 28 March 2021F.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cherry_Lake,_Hunan_Forest_Botanical_Garden,_28_March_2021F.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": ""
+    },
+    "CS-REAL-12": {
+      "static_path": "travel/places/cs-real-12.webp",
+      "alt": "长沙县松雅湖暮色",
+      "title": "Songya Lake at dusk, 26 June 2018, Picture1.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Songya_Lake_at_dusk,_26_June_2018,_Picture1.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "石燕湖生态旅游景区采用同县湖景参考"
+    },
+    "CS-REAL-13": {
+      "static_path": "travel/places/cs-real-13.webp",
+      "alt": "宁乡灰汤紫龙湾温泉度假村前的人工湖",
+      "title": "A man-made lake in front of Zilongwan Hot Spring Resort in Huitang Town of Ningxiang County, Hunan, picture2.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_man-made_lake_in_front_of_Zilongwan_Hot_Spring_Resort_in_Huitang_Town_of_Ningxiang_County,_Hunan,_picture2.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-14": {
+      "static_path": "travel/places/cs-real-14.webp",
+      "alt": "沩山密印寺山门",
+      "title": "Frontal View of the shanmen of Miyin Temple, 12 February 2018, 01.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Frontal_View_of_the_shanmen_of_Miyin_Temple,_12_February_2018,_01.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-15": {
+      "static_path": "travel/places/cs-real-15.webp",
+      "alt": "洋湖湿地公园洋湖一角",
+      "title": "A corner of Lake Yang in Yanghu Wetland Park.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_corner_of_Lake_Yang_in_Yanghu_Wetland_Park.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-16": {
+      "static_path": "travel/places/cs-real-16.webp",
+      "alt": "宁乡青山桥镇田野",
+      "title": "Field scenery of Qingshanqiao Town, Ningxiang, Hunan, China 2022060502.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Field_scenery_of_Qingshanqiao_Town,_Ningxiang,_Hunan,_China_2022060502.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": "关山旅游区采用同市乡村风貌参考"
+    },
+    "CS-REAL-17": {
+      "static_path": "travel/places/cs-real-17.webp",
+      "alt": "长沙黑麋峰山景",
+      "title": "Heimi Peak, Changsha, Hunan, Picture3.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Heimi_Peak,_Changsha,_Hunan,_Picture3.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-18": {
+      "static_path": "travel/places/cs-real-18.webp",
+      "alt": "望城区黑麋峰水库",
+      "title": "Heimi Peak Reservoir, Changsha, Hunan, Picture1.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Heimi_Peak_Reservoir,_Changsha,_Hunan,_Picture1.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "千龙湖生态旅游区采用同区水景参考"
+    },
+    "CS-REAL-19": {
+      "static_path": "travel/places/cs-real-19.webp",
+      "alt": "浏阳文家市秋收起义会师旧址",
+      "title": "Site of Joining Forces in Wenjiashi of Autumn Harvest Uprising 003.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Site_of_Joining_Forces_in_Wenjiashi_of_Autumn_Harvest_Uprising_003.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-20": {
+      "static_path": "travel/places/cs-real-20.webp",
+      "alt": "唐代长沙铜官窑瓷碗（长沙博物馆藏）",
+      "title": "Porcelain bowl, Tang dynasty, Changsha Museum 20250413013.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Porcelain_bowl,_Tang_dynasty,_Changsha_Museum_20250413013.jpg",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "note": "铜官窑古镇采用同主题长沙铜官窑文物横向实拍参考"
+    },
+    "CS-REAL-21": {
+      "static_path": "travel/places/cs-real-21.webp",
+      "alt": "长沙博物馆建筑远景",
+      "title": "Far view of Changsha Museum, picture2.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Far_view_of_Changsha_Museum,_picture2.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-22": {
+      "static_path": "travel/places/cs-real-22.webp",
+      "alt": "湖南省地质博物馆",
+      "title": "Hunan Museum of Geology5.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hunan_Museum_of_Geology5.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-23": {
+      "static_path": "travel/places/cs-real-23.webp",
+      "alt": "隆平水稻博物馆",
+      "title": "隆平水稻博物馆.jpg",
+      "author": "Lhzss8",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%9A%86%E5%B9%B3%E6%B0%B4%E7%A8%BB%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-24": {
+      "static_path": "travel/places/cs-real-24.webp",
+      "alt": "岳麓书院大门",
+      "title": "Entrance of Yuelu Academy 20131120.jpg",
+      "author": "颐园新居",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Entrance_of_Yuelu_Academy_20131120.jpg",
+      "license_name": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "note": ""
+    },
+    "CS-REAL-25": {
+      "static_path": "travel/places/cs-real-25.webp",
+      "alt": "长沙简牍博物馆建筑",
+      "title": "Changsha Jiandu Museum.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changsha_Jiandu_Museum.jpg",
+      "license_name": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": ""
+    },
+    "CS-REAL-26": {
+      "static_path": "travel/places/cs-real-26.webp",
+      "alt": "长沙岳麓区湖南湘江新区城市馆外景",
+      "title": "Hunan Xiangjiang New Area City Gallery 2023040102.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hunan_Xiangjiang_New_Area_City_Gallery_2023040102.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": "湖南美术馆暂无高分辨率公开图，采用同区公共文化展馆外景参考"
+    },
+    "CS-REAL-27": {
+      "static_path": "travel/places/cs-real-27.webp",
+      "alt": "李自健美术馆建筑",
+      "title": "Li Zijian Art Museum 20230401Z.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Li_Zijian_Art_Museum_20230401Z.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": ""
+    },
+    "CS-REAL-28": {
+      "static_path": "travel/places/cs-real-28.webp",
+      "alt": "谢子龙影像艺术馆建筑",
+      "title": "Xie Zilong Photography Museum 2023040108.jpg",
+      "author": "Huangdan2060",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Xie_Zilong_Photography_Museum_2023040108.jpg",
+      "license_name": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "note": ""
+    },
+    "CS-REAL-29": {
+      "static_path": "travel/places/cs-real-29.webp",
+      "alt": "湘江上的橘子洲",
+      "title": "橘子洲 1.jpg",
+      "author": "維基小霸王",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%A9%98%E5%AD%90%E6%B4%B2_1.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-30": {
+      "static_path": "travel/places/cs-real-30.webp",
+      "alt": "岳麓山秋季爱晚亭",
+      "title": "爱晚亭（秋-侧面）.jpg",
+      "author": "Junchong",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E7%88%B1%E6%99%9A%E4%BA%AD%EF%BC%88%E7%A7%8B-%E4%BE%A7%E9%9D%A2%EF%BC%89.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    },
+    "CS-REAL-32": {
+      "static_path": "travel/places/cs-real-32.webp",
+      "alt": "湖南烈士公园年嘉湖",
+      "title": "烈士公园 年嘉湖 1.jpg",
+      "author": "維基小霸王",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E7%83%88%E5%A3%AB%E5%85%AC%E5%9B%AD_%E5%B9%B4%E5%98%89%E6%B9%96_1.jpg",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "fixture": true,
+  "fixture_note": "明确标记的合成夹具：只用于验证「手工录入精确有向路段」的校验与幂等，不是真实交通矩阵，也不得作为 GA/tripcalc 的交通依据。",
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26",
+    "date_basis": "夹具编写日期，非实测日期"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "provider_data": false,
+  "storage_permission_reference": "",
+  "version_no": 2,
+  "unit_note": "耗时整数秒；方向独立，每条路段单独登记，不自动生成反向。",
+  "legs": [
+    { "from": "SYN-A", "to": "SYN-C", "seconds": 720, "source_date": "2026-10-26" },
+    { "from": "SYN-C", "to": "SYN-A", "seconds": 780, "source_date": "2026-10-26" },
+    { "from": "SYN-B", "to": "SYN-D", "seconds": 900, "source_date": "2026-10-26" }
+  ]
+}

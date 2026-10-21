@@ -1,0 +1,252 @@
+{
+  "dataset_id": "SYN-DS-T0",
+  "dataset_version": "1.0.0",
+  "synthetic": true,
+  "data_source": "project-self-built-test-data",
+  "source_statement": "本项目自建的合成测试数据。节点名称、票价、开放时段、游览时长与交通耗时均为人工构造，不来自任何地图服务、景区官方或第三方资料。",
+  "usage_boundary": "仅用于本地合成边界测试与统一核算器开发；不得作为真实资料验收依据，不得对外表述为长沙或任何真实地点的资料，不得用于答辩中冒充真实采集数据。",
+  "created_at": "2026-10-24",
+  "unit_rules": {
+    "money": "integer-cent（整数分，最小单位 1 分；1 元 = 100 分）",
+    "duration": "integer-second（整数秒）",
+    "time_of_day": "seconds-of-day（当日 00:00:00 起的整数秒）",
+    "interval_convention": "half-open [start, end)（首含尾不含；采用 P01 工程方案，活动区间相接不算重叠）"
+  },
+  "field_semantics": {
+    "ticket_price_status": {
+      "known": "金额已给定，ticket_price_cents 必须是 >= 0 的整数分；0 表示确认免费，是确定事实",
+      "unknown": "金额未知，ticket_price_cents 必须为 null；不得按 0 参与核算",
+      "not_applicable": "该节点没有门票概念（如预设起点），ticket_price_cents 必须为 null"
+    },
+    "visit_duration_status": {
+      "known": "时长已给定，visit_duration_seconds 必须是 > 0 的整数秒",
+      "unknown": "时长未知，visit_duration_seconds 必须为 null；不得按 0 参与核算",
+      "not_applicable": "该节点没有游览时长概念（如预设起点），visit_duration_seconds 必须为 null"
+    },
+    "open_window_status": {
+      "known": "开放窗口已给定",
+      "not_applicable": "该节点没有开放窗口概念（如预设起点）"
+    },
+    "rest_allowed": "true 表示该节点是资料明确允许安排固定休息的节点（对应 Q18：仅预设起点或明确标记的景点节点）",
+    "requires_reservation": "true 表示该景点要求预约；用户确认预约后才具备入园条件（对应 Q17）"
+  },
+  "nodes": [
+    {
+      "node_id": "SYN-O0",
+      "name": "合成起点·零号",
+      "kind": "origin",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": [],
+      "ticket_price_status": "not_applicable",
+      "ticket_price_cents": null,
+      "visit_duration_status": "not_applicable",
+      "visit_duration_seconds": null,
+      "open_window_status": "not_applicable",
+      "open_window": null,
+      "requires_reservation": false,
+      "reservation_note": null,
+      "rest_allowed": true,
+      "synthetic_grid": { "x": 0, "y": 0, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "预设起点。行程由此出发并当天返回此处；允许休息节点之一。"
+    },
+    {
+      "node_id": "SYN-A",
+      "name": "合成甲景点",
+      "kind": "attraction",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": ["历史", "博物馆"],
+      "ticket_price_status": "known",
+      "ticket_price_cents": 3000,
+      "visit_duration_status": "known",
+      "visit_duration_seconds": 7200,
+      "open_window_status": "known",
+      "open_window": {
+        "open_start_sod": 30600,
+        "open_end_sod": 63000,
+        "display": "08:30-17:30",
+        "closed_weekdays": []
+      },
+      "requires_reservation": false,
+      "reservation_note": null,
+      "rest_allowed": true,
+      "synthetic_grid": { "x": 3, "y": 1, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "标准票价 30.00 元；完整游览 120 分钟；允许休息节点，用于 A02 休息不可拆游览场景。"
+    },
+    {
+      "node_id": "SYN-B",
+      "name": "合成乙景点",
+      "kind": "attraction",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": ["自然", "园林"],
+      "ticket_price_status": "known",
+      "ticket_price_cents": 0,
+      "visit_duration_status": "known",
+      "visit_duration_seconds": 5400,
+      "open_window_status": "known",
+      "open_window": {
+        "open_start_sod": 32400,
+        "open_end_sod": 64800,
+        "display": "09:00-18:00",
+        "closed_weekdays": []
+      },
+      "requires_reservation": false,
+      "reservation_note": null,
+      "rest_allowed": true,
+      "synthetic_grid": { "x": 5, "y": 2, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "标准票价 0 分：已确认免费，属确定事实，不等于金额未知。完整游览 90 分钟；允许休息节点。"
+    },
+    {
+      "node_id": "SYN-C",
+      "name": "合成丙景点",
+      "kind": "attraction",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": ["自然", "湖景"],
+      "ticket_price_status": "known",
+      "ticket_price_cents": 4500,
+      "visit_duration_status": "known",
+      "visit_duration_seconds": 10800,
+      "open_window_status": "known",
+      "open_window": {
+        "open_start_sod": 28800,
+        "open_end_sod": 61200,
+        "display": "08:00-17:00",
+        "closed_weekdays": []
+      },
+      "requires_reservation": false,
+      "reservation_note": null,
+      "rest_allowed": false,
+      "synthetic_grid": { "x": 1, "y": 6, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "标准票价 45.00 元；完整游览 180 分钟；不允许休息节点，用于验证休息只能在允许节点安排。"
+    },
+    {
+      "node_id": "SYN-D",
+      "name": "合成丁景点",
+      "kind": "attraction",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": ["艺术", "街区"],
+      "ticket_price_status": "known",
+      "ticket_price_cents": 2000,
+      "visit_duration_status": "known",
+      "visit_duration_seconds": 3600,
+      "open_window_status": "known",
+      "open_window": {
+        "open_start_sod": 34200,
+        "open_end_sod": 59400,
+        "display": "09:30-16:30",
+        "closed_weekdays": []
+      },
+      "requires_reservation": true,
+      "reservation_note": "合成规则：需提前预约；用户确认已预约后才具备入园条件，系统不代为预约。",
+      "rest_allowed": false,
+      "synthetic_grid": { "x": 7, "y": 4, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "标准票价 20.00 元；完整游览 60 分钟；要求预约，用于 A07 预约未确认场景；不允许休息节点。"
+    },
+    {
+      "node_id": "SYN-E",
+      "name": "合成戊景点",
+      "kind": "attraction",
+      "synthetic": true,
+      "data_source": "project-self-built-test-data",
+      "data_version": "SYN-DS-T0/1.0.0",
+      "enabled": true,
+      "tags": ["亲子", "自然"],
+      "ticket_price_status": "known",
+      "ticket_price_cents": 5000,
+      "visit_duration_status": "known",
+      "visit_duration_seconds": 9000,
+      "open_window_status": "known",
+      "open_window": {
+        "open_start_sod": 28800,
+        "open_end_sod": 57600,
+        "display": "08:00-16:00",
+        "closed_weekdays": []
+      },
+      "requires_reservation": false,
+      "reservation_note": null,
+      "rest_allowed": true,
+      "synthetic_grid": { "x": 9, "y": 8, "coord_system": "synthetic-grid（非地理坐标，仅占位）" },
+      "notes": "标准票价 50.00 元；完整游览 150 分钟；开放结束最早（16:00），用于开放窗口冲突场景。"
+    }
+  ],
+  "transport": [
+    { "from_node_id": "SYN-O0", "to_node_id": "SYN-A", "duration_seconds": 900,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-O0", "to_node_id": "SYN-B", "duration_seconds": 1200, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-O0", "to_node_id": "SYN-C", "duration_seconds": 1500, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-O0", "to_node_id": "SYN-D", "duration_seconds": 1800, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-O0", "to_node_id": "SYN-E", "duration_seconds": 2100, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+
+    { "from_node_id": "SYN-A", "to_node_id": "SYN-O0", "duration_seconds": 960,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-A", "to_node_id": "SYN-B", "duration_seconds": 600,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-A", "to_node_id": "SYN-C", "duration_seconds": 780,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-A", "to_node_id": "SYN-D", "duration_seconds": 1080, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-A", "to_node_id": "SYN-E", "duration_seconds": 1320, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+
+    { "from_node_id": "SYN-B", "to_node_id": "SYN-O0", "duration_seconds": 1140, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-B", "to_node_id": "SYN-A", "duration_seconds": 600,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-B", "to_node_id": "SYN-C", "duration_seconds": 540,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-B", "to_node_id": "SYN-D", "duration_seconds": 900,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-B", "to_node_id": "SYN-E", "duration_seconds": 1140, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+
+    { "from_node_id": "SYN-C", "to_node_id": "SYN-O0", "duration_seconds": 1560, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-C", "to_node_id": "SYN-A", "duration_seconds": 840,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-C", "to_node_id": "SYN-B", "duration_seconds": 600,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-C", "to_node_id": "SYN-D", "duration_seconds": 660,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-C", "to_node_id": "SYN-E", "duration_seconds": 900,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+
+    { "from_node_id": "SYN-D", "to_node_id": "SYN-O0", "duration_seconds": 1800, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-D", "to_node_id": "SYN-A", "duration_seconds": 1020, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-D", "to_node_id": "SYN-B", "duration_seconds": 960,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-D", "to_node_id": "SYN-C", "duration_seconds": 720,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-D", "to_node_id": "SYN-E", "duration_seconds": 600,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+
+    { "from_node_id": "SYN-E", "to_node_id": "SYN-O0", "duration_seconds": 1980, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-E", "to_node_id": "SYN-A", "duration_seconds": 1380, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-E", "to_node_id": "SYN-B", "duration_seconds": 1080, "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-E", "to_node_id": "SYN-C", "duration_seconds": 960,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" },
+    { "from_node_id": "SYN-E", "to_node_id": "SYN-D", "duration_seconds": 660,  "mode": "drive", "synthetic": true, "data_source": "project-self-built-test-data", "data_version": "SYN-DS-T0/1.0.0" }
+  ],
+  "boundary_fixtures": [
+    {
+      "fixture_id": "FIX-MISSING-REVERSE-TRANSPORT",
+      "description": "缺少反向路段：在基础数据上移除唯一一条有向路段 SYN-C -> SYN-A（840 秒），其余不变。",
+      "operation": "remove_transport",
+      "from_node_id": "SYN-C",
+      "to_node_id": "SYN-A",
+      "expected_after_apply": {
+        "transport_count": 29,
+        "removed_edge_absent": true,
+        "opposite_edge_still_present": { "from_node_id": "SYN-A", "to_node_id": "SYN-C", "duration_seconds": 780 },
+        "expectation": "任何需要从 SYN-C 前往 SYN-A 的路线属于关键资料缺失，核算结论必须是无法完整核算；不得用 0 秒或直线距离代替。"
+      }
+    },
+    {
+      "fixture_id": "FIX-UNKNOWN-TICKET-PRICE",
+      "description": "未知票价：在基础数据上把 SYN-D 的票价状态改为 unknown、金额置 null，其余不变。",
+      "operation": "override_node_field",
+      "node_id": "SYN-D",
+      "override": { "ticket_price_status": "unknown", "ticket_price_cents": null },
+      "expected_after_apply": {
+        "unknown_node": "SYN-D",
+        "unknown_node_price": null,
+        "genuine_zero_node": "SYN-B",
+        "genuine_zero_price": 0,
+        "expectation": "确认免费的 0 分与未知金额必须可区分：SYN-B 按 0 分计入门票合计；SYN-D 因金额未知不得按 0 计入，涉及它的门票合计与预算检查结论为资料缺失。"
+      }
+    }
+  ]
+}
