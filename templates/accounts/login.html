@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if admin_login %}管理员登录{% else %}用户登录{% endif %} · 短途旅游路线规划系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5">
+    <div class="panel account-form-card">
+      <h1>{% if admin_login %}管理员登录{% else %}用户登录{% endif %}</h1>
+      <nav class="account-login-modes d-flex flex-wrap gap-2 mb-4" aria-label="登录入口">
+        <a class="btn btn-sm btn-outline-primary{% if not admin_login %} active{% endif %}" href="{% url 'accounts:login' %}"{% if not admin_login %} aria-current="page"{% endif %}>用户登录</a>
+        <a class="btn btn-sm btn-outline-primary{% if admin_login %} active{% endif %}" href="{% url 'accounts:admin_login' %}"{% if admin_login %} aria-current="page"{% endif %}>管理员登录</a>
+      </nav>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.username.id_for_label }}">用户名</label>
+          <input class="form-control" type="text" name="username" id="{{ form.username.id_for_label }}" autocomplete="username" value="{{ form.username.value|default_if_none:'' }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.password.id_for_label }}">密码</label>
+          <input class="form-control" type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary" type="submit">登录</button>
+      </form>
+      {% if not admin_login %}
+      <p class="mt-3 mb-0">还没有账号？<a href="{% url 'accounts:register' %}">去注册</a></p>
+      <p class="mt-2 mb-0 small text-muted">
+        <a href="{% url 'guide' %}">使用帮助</a>
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
