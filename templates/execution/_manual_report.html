@@ -1,0 +1,217 @@
+{% load ui %}
+<form method="post" action="{% url 'execution:report' trip.pk %}" class="sc-stack sc-report-form" data-sc-report-form data-busy-form data-busy-title="正在保存进度…">
+  {% csrf_token %}
+  <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+  <input type="hidden" name="request_key" value="{{ request_key }}">
+  <input type="hidden" name="supplemental_report" value="1">
+
+  {# 卡片 ①：景点游览与门票 #}
+  <section class="sc-card" aria-labelledby="sc-visit-title">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title" id="sc-visit-title">记录景点游览与门票</h2>
+        <p class="sc-desc">点选一个景点，确认当前游览状态或实际支付的门票费用</p>
+      </div>
+      <span class="sc-badge is-ok">常用</span>
+    </div>
+    <div class="sc-body">
+      <div class="sc-field-group">
+        <p class="sc-field-label" id="sc-place-group-label">本次行程景点</p>
+        <div class="sc-chips" role="radiogroup" aria-labelledby="sc-place-group-label">
+          <label class="sc-chip">
+            <input type="radio" name="place_code" value="" {% if not form_values.place_code %}checked{% endif %}>
+            <span>暂不指定景点</span>
+          </label>
+          {% for place in report_route_places %}
+            <label class="sc-chip">
+              <input type="radio" name="place_code" value="{{ place.code }}" {% if form_values.place_code == place.code %}checked{% endif %}>
+              <span>{{ place.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% if not report_route_places %}
+          <p class="sc-field-hint">当前路线还没有已排景点，可以从下方其他开放景点中补记。</p>
+        {% endif %}
+        {% if report_other_places %}
+          <details class="sc-subdisclosure" {% if form_values.place_code %}{% for place in report_other_places %}{% if form_values.place_code == place.code %}open{% endif %}{% endfor %}{% endif %}>
+            <summary>选择本次行程以外的其他景点（{{ report_other_places|length }} 处）</summary>
+            <div class="sc-chips">
+              {% for place in report_other_places %}
+                <label class="sc-chip">
+                  <input type="radio" name="place_code" value="{{ place.code }}" {% if form_values.place_code == place.code %}checked{% endif %}>
+                  <span>{{ place.name }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+      </div>
+
+      <div class="sc-field-group">
+        <p class="sc-field-label" id="sc-stage-label">游览状态</p>
+        <div class="sc-seg" role="radiogroup" aria-labelledby="sc-stage-label">
+          <label class="sc-seg-item">
+            <input type="radio" name="result" value="" {% if not form_values.result and not form_values.estimated_leave %}checked{% endif %}>
+            <span>暂不填写</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="result" value="completed" {% if form_values.result == "completed" %}checked{% endif %}>
+            <span>已逛完</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="result" value="" id="stage-visiting" data-stage="visiting" {% if form_values.estimated_leave and not form_values.result %}checked{% endif %}>
+            <span>正在逛</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="result" value="left_early" {% if form_values.result == "left_early" %}checked{% endif %}>
+            <span>提前离开</span>
+          </label>
+        </div>
+        <p class="sc-field-hint">只有「已逛完」会标记为完成游览；「正在逛」可补充预计离开时间。</p>
+      </div>
+
+      <div class="sc-field-group" data-sc-reveal="visiting">
+        <label class="sc-field-label" for="estimated-leave">预计何时离开这个景点</label>
+        <input class="form-control" id="estimated-leave" type="time" name="estimated_leave" value="{{ form_values.estimated_leave }}">
+        <p class="sc-field-hint">用于估算后续安排，不会写成已实际离开。</p>
+      </div>
+
+      <div class="sc-field-group">
+        <p class="sc-field-label" id="sc-pay-label">门票支出</p>
+        <div class="sc-seg" role="radiogroup" aria-labelledby="sc-pay-label" data-sc-js-only>
+          <label class="sc-seg-item">
+            <input type="radio" name="_ui_pay_mode" data-sc-pay-mode="none" {% if not form_values.payment_unknown and not form_values.payment_yuan %}checked{% endif %}>
+            <span>暂不登记</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="_ui_pay_mode" data-sc-pay-mode="free" {% if not form_values.payment_unknown and form_values.payment_yuan == "0" or not form_values.payment_unknown and form_values.payment_yuan == "0.00" %}checked{% endif %}>
+            <span>免费 0 元</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="_ui_pay_mode" data-sc-pay-mode="paid" {% if not form_values.payment_unknown and form_values.payment_yuan and form_values.payment_yuan != "0" and form_values.payment_yuan != "0.00" %}checked{% endif %}>
+            <span>实付金额</span>
+          </label>
+          <label class="sc-seg-item">
+            <input type="radio" name="_ui_pay_mode" data-sc-pay-mode="unknown" {% if form_values.payment_unknown %}checked{% endif %}>
+            <span>暂不确定</span>
+          </label>
+        </div>
+        <div class="sc-grid-2 mt-1" data-sc-reveal="paid">
+          <div>
+            <label class="form-label" for="payment">实际支付金额（元）</label>
+            <input class="form-control" id="payment" type="text" inputmode="decimal" name="payment_yuan" data-sc-pay-yuan placeholder="例如 30.00" value="{{ form_values.payment_yuan }}">
+          </div>
+        </div>
+        <div class="form-check mt-2" data-sc-payment-fallback>
+          <input class="form-check-input" type="checkbox" name="payment_unknown" value="1" id="payment-unknown" data-sc-pay-unknown {% if form_values.payment_unknown %}checked{% endif %}>
+          <label class="form-check-label" for="payment-unknown">金额暂不确定</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# 卡片 ②：更新当前位置与时刻 #}
+  <section class="sc-card" data-sc-toggle-card data-sc-location-card {% if form_error %}{% if form_values.current or form_values.current_location_code or form_values.arrive or form_values.visit_start or form_values.leave %}data-sc-open="1"{% endif %}{% endif %} aria-labelledby="sc-loc-title">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title" id="sc-loc-title">更新当前位置与时刻</h2>
+        <p class="sc-desc">需要补记具体几点到、几点离开，或更新现在所处的位置时打开</p>
+      </div>
+      <label class="sc-switch">
+        <input class="sc-switch-input" type="checkbox" id="sc-toggle-location" data-sc-toggle-input aria-controls="sc-location-body" {% if form_error %}{% if form_values.current or form_values.current_location_code or form_values.arrive or form_values.visit_start or form_values.leave %}checked{% endif %}{% endif %}>
+        <span class="sc-switch-track" aria-hidden="true"><span class="sc-switch-thumb"></span></span>
+        <span>开启</span>
+      </label>
+    </div>
+    <div class="sc-body" id="sc-location-body">
+      <div class="sc-grid-2">
+        <div>
+          <label class="form-label" for="current">当前时刻</label>
+          <input class="form-control" id="current" type="time" name="current" value="{{ form_values.current }}">
+        </div>
+        <div>
+          <label class="form-label" for="current-location">当前位置</label>
+          <select class="form-select" id="current-location" name="current_location_code">
+            <option value="">暂不变更位置</option>
+            {% if condition or report_route_places %}
+              <optgroup label="本次行程节点">
+                {% if condition %}<option value="{{ condition.origin.code }}" {% if form_values.current_location_code == condition.origin.code %}selected{% endif %}>{{ condition.origin.name }}（起点）</option>{% endif %}
+                {% for place in report_route_places %}<option value="{{ place.code }}" {% if form_values.current_location_code == place.code %}selected{% endif %}>{{ place.name }}</option>{% endfor %}
+              </optgroup>
+            {% endif %}
+            {% if report_other_places %}
+              <optgroup label="其他开放景点">
+                {% for place in report_other_places %}<option value="{{ place.code }}" {% if form_values.current_location_code == place.code %}selected{% endif %}>{{ place.name }}</option>{% endfor %}
+              </optgroup>
+            {% endif %}
+          </select>
+        </div>
+      </div>
+      <div class="sc-grid-3">
+        <div>
+          <label class="form-label" for="arrive">实际到达</label>
+          <input class="form-control" id="arrive" type="time" name="arrive" value="{{ form_values.arrive }}">
+        </div>
+        <div>
+          <label class="form-label" for="visit-start">开始游览</label>
+          <input class="form-control" id="visit-start" type="time" name="visit_start" value="{{ form_values.visit_start }}">
+        </div>
+        <div>
+          <label class="form-label" for="leave">实际离开</label>
+          <input class="form-control" id="leave" type="time" name="leave" value="{{ form_values.leave }}">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# 卡片 ③：补记休息 #}
+  <section class="sc-card" data-sc-toggle-card data-sc-rest-card {% if form_error %}{% if form_values.rest_start or form_values.rest_end or form_values.rest_kind or form_values.rest_note %}data-sc-open="1"{% endif %}{% endif %} aria-labelledby="sc-rest-title">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title" id="sc-rest-title">补记休息</h2>
+        <p class="sc-desc">记录刚才已经完成的休息，或确认错过了原定休息</p>
+      </div>
+      <label class="sc-switch">
+        <input class="sc-switch-input" type="checkbox" id="sc-toggle-rest" data-sc-toggle-input aria-controls="sc-rest-body" {% if form_error %}{% if form_values.rest_start or form_values.rest_end or form_values.rest_kind or form_values.rest_note %}checked{% endif %}{% endif %}>
+        <span class="sc-switch-track" aria-hidden="true"><span class="sc-switch-thumb"></span></span>
+        <span>开启</span>
+      </label>
+    </div>
+    <div class="sc-body" id="sc-rest-body">
+      <div class="sc-field-group">
+        <p class="sc-field-label" id="sc-rest-kind-label">休息情况</p>
+        <div class="sc-seg" role="radiogroup" aria-labelledby="sc-rest-kind-label">
+          <label class="sc-seg-item">
+            <input type="radio" name="rest_kind" value="" {% if not form_values.rest_kind %}checked{% endif %}>
+            <span>暂不记录</span>
+          </label>
+          {% for value, label in rest_kinds %}
+            <label class="sc-seg-item">
+              <input type="radio" name="rest_kind" value="{{ value }}" {% if form_values.rest_kind == value %}checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="sc-grid-2">
+        <div>
+          <label class="form-label" for="rest-start">休息开始</label>
+          <input class="form-control" id="rest-start" type="time" name="rest_start" value="{{ form_values.rest_start }}">
+        </div>
+        <div>
+          <label class="form-label" for="rest-end">休息结束</label>
+          <input class="form-control" id="rest-end" type="time" name="rest_end" value="{{ form_values.rest_end }}">
+        </div>
+      </div>
+      <div>
+        <label class="form-label" for="rest-note">备注（可选）</label>
+        <input class="form-control" id="rest-note" type="text" name="rest_note" placeholder="例如：在游客中心附近午休" value="{{ form_values.rest_note }}">
+      </div>
+    </div>
+  </section>
+
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" type="submit" {% if trip.status != "in_progress" %}disabled{% endif %}>保存实际进度</button>
+    <a class="btn btn-outline-secondary" href="{% url 'execution:detail' trip.pk %}">返回当天路线</a>
+  </div>
+</form>

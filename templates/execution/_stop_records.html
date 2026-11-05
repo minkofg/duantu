@@ -1,0 +1,61 @@
+{% load ui %}
+{% if stop.payment %}
+  <p class="small mt-2 mb-0">已付门票 {% if stop.payment.amount_known %}{{ stop.payment.amount_cents|cents }}{% else %}金额暂不确定{% endif %}</p>
+{% else %}
+  <details class="sc-subdisclosure mt-2" {% if form_error and form_values.record_payment and form_values.place_code == stop.code %}open{% endif %}>
+    <summary>记录门票</summary>
+    <form method="post" action="{% url 'execution:report' trip.pk %}" class="compact-report sc-stack mt-2" data-sc-stop-payment data-busy-form>
+      {% csrf_token %}
+      <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+      <input type="hidden" name="request_key" value="{{ request_key }}-payment-{{ stop.code }}">
+      <input type="hidden" name="place_code" value="{{ stop.code }}">
+      <input type="hidden" name="record_payment" value="1">
+      <div class="sc-seg" role="radiogroup" aria-label="门票费用方式" data-sc-js-only>
+        <label class="sc-seg-item">
+          <input type="radio" name="_stop_pay_mode_{{ stop.code }}" data-sc-stop-pay-mode="free" {% if form_values.place_code == stop.code and form_values.payment_yuan == "0" or form_values.place_code == stop.code and form_values.payment_yuan == "0.00" %}checked{% endif %}>
+          <span>免费 0 元</span>
+        </label>
+        <label class="sc-seg-item">
+          <input type="radio" name="_stop_pay_mode_{{ stop.code }}" data-sc-stop-pay-mode="paid" {% if form_values.place_code != stop.code or not form_values.payment_unknown and form_values.payment_yuan != "0" and form_values.payment_yuan != "0.00" %}checked{% endif %}>
+          <span>实付金额</span>
+        </label>
+        <label class="sc-seg-item">
+          <input type="radio" name="_stop_pay_mode_{{ stop.code }}" data-sc-stop-pay-mode="unknown" {% if form_values.place_code == stop.code and form_values.payment_unknown %}checked{% endif %}>
+          <span>暂不确定</span>
+        </label>
+      </div>
+      <label class="sc-field-group">
+        <span class="form-label mb-0">已付门票（元）</span>
+        <input class="form-control" type="number" name="payment_yuan" min="0" step="0.01" {% if form_values.place_code == stop.code %}value="{{ form_values.payment_yuan }}"{% endif %}>
+      </label>
+      <label class="form-check small">
+        <input class="form-check-input" type="checkbox" name="payment_unknown" value="1" data-unknown-payment {% if form_values.place_code == stop.code and form_values.payment_unknown %}checked{% endif %}>
+        <span class="form-check-label">金额未知（暂不确定实付多少）</span>
+      </label>
+      <button class="btn btn-primary btn-sm" type="submit">保存门票</button>
+    </form>
+  </details>
+{% endif %}
+{% if trip.current_activity_place_id == stop.place.pk %}
+  <details class="sc-subdisclosure mt-2" {% if form_error and form_values.place_code == stop.code and form_values.estimated_leave or form_error and form_values.place_code == stop.code and form_values.compact_report and not form_values.rest_kind %}open{% endif %}>
+    <summary>调整预计离开</summary>
+    <form method="post" action="{% url 'execution:report' trip.pk %}" class="compact-report sc-stack mt-2" data-busy-form>
+      {% csrf_token %}
+      <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+      <input type="hidden" name="request_key" value="{{ request_key }}-estimate">
+      <input type="hidden" name="place_code" value="{{ stop.code }}">
+      <input type="hidden" name="compact_report" value="1">
+      <details class="action-time sc-subdisclosure" {% if form_values.current %}open{% endif %}>
+        <summary>修改当前时间（可选，不填则使用合理默认时刻）</summary>
+        <div class="mt-2">
+          <input class="form-control" type="time" name="current" step="1" value="{{ form_values.current }}" aria-label="当前时间">
+        </div>
+      </details>
+      <label class="sc-field-group">
+        <span class="form-label mb-0">预计离开</span>
+        <input class="form-control" type="time" name="estimated_leave" value="{% if form_values.place_code == stop.code and form_values.estimated_leave %}{{ form_values.estimated_leave }}{% elif trip.estimated_leave_sod != None %}{{ trip.estimated_leave_sod|hhmm }}{% endif %}" required>
+      </label>
+      <button class="btn btn-primary btn-sm" type="submit">保存预计时间</button>
+    </form>
+  </details>
+{% endif %}
