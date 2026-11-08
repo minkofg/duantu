@@ -1,0 +1,152 @@
+<section class="comment-feed-section public-route-comments" id="public-route-comments" data-comment-feed aria-labelledby="public-route-comments-title">
+  <header class="comment-feed-head">
+    <div class="comment-feed-heading">
+      <h2 id="public-route-comments-title">路线评论</h2>
+    </div>
+    <span class="comment-feed-count{% if public_comment_count > 0 %} is-populated{% endif %}">
+      {% if public_comment_count > 0 %}共 {{ public_comment_count }} 条评论{% else %}暂无评论{% endif %}
+    </span>
+  </header>
+
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'sharing:add_comment' route.pk %}" class="comment-feed-form" data-review-composer>
+      {% csrf_token %}
+      <input type="hidden" name="request_key" value="{{ comment_request_key }}">
+      <div class="comment-feed-form-head">
+        <label class="comment-feed-form-label" for="public-comment-body">发表评论</label>
+        <span class="comment-feed-form-guide">1–{{ comment_max_length }} 字</span>
+      </div>
+      <textarea
+        class="form-control"
+        id="public-comment-body"
+        name="body"
+        rows="3"
+        maxlength="{{ comment_max_length }}"
+        placeholder="例如：按这个顺序上午逛岳麓山很顺路，建议提前预约省博物院…"
+        data-review-textarea
+      ></textarea>
+      <div class="comment-feed-form-foot">
+        <span class="comment-feed-char-count" data-review-counter>0 / {{ comment_max_length }}</span>
+        <button class="btn btn-primary btn-sm comment-feed-submit" type="submit">发表评论</button>
+      </div>
+      {% if comment_needs_nickname_hint %}
+        <p class="comment-feed-nickname-hint">
+          当前将以“旅行者”展示，<a href="{% url 'accounts:profile' %}">可前往个人资料设置昵称</a>
+        </p>
+      {% endif %}
+    </form>
+  {% else %}
+    <div class="comment-feed-login-prompt">
+      <span>登录后可发表评论。</span>
+      <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}%23public-route-comments">去登录</a>
+    </div>
+  {% endif %}
+
+  <div class="comment-feed-list">
+    {% for comment in comment_rows %}
+      <article class="comment-feed-card{% if comment.is_hidden %} is-hidden{% endif %}">
+        <header class="comment-feed-card-head">
+          <div class="comment-feed-author-block">
+            <span class="comment-feed-avatar" aria-hidden="true">{{ comment.author_initial }}</span>
+            <div class="comment-feed-author-line">
+              <strong class="comment-feed-author">{{ comment.author_nickname }}</strong>
+              <span class="comment-feed-sep" aria-hidden="true">·</span>
+              <time class="comment-feed-time">{{ comment.created_at|date:"Y-m-d H:i" }}</time>
+              {% if comment.is_author %}<span class="comment-feed-badge is-mine">我的</span>{% endif %}
+              {% if comment.is_edited %}<span class="comment-feed-badge is-edited">已编辑</span>{% endif %}
+              {% if comment.is_hidden %}<span class="comment-feed-badge is-hidden">已被管理员隐藏</span>{% endif %}
+            </div>
+          </div>
+          {% if comment.can_manage %}
+            <div class="comment-feed-head-actions" data-review-head-actions hidden>
+              <button
+                type="button"
+                class="comment-feed-text-action"
+                data-review-toggle="edit"
+                aria-expanded="false"
+                aria-controls="comment-edit-panel-{{ comment.id }}"
+              >编辑</button>
+              <button
+                type="button"
+                class="comment-feed-text-action is-danger"
+                data-review-toggle="delete"
+                aria-expanded="false"
+                aria-controls="comment-delete-panel-{{ comment.id }}"
+              >删除</button>
+            </div>
+          {% endif %}
+        </header>
+
+        <p class="comment-feed-body">{{ comment.body }}</p>
+
+        {% if comment.is_hidden %}
+          <div class="comment-feed-hidden-reason" role="note">
+            <strong>处理理由：</strong>{{ comment.hidden_reason|default:"由管理员隐藏，仅本人可见。" }}
+          </div>
+        {% endif %}
+
+        {% if comment.can_manage %}
+          <div class="comment-feed-manage-panels">
+            <details class="comment-feed-disclosure comment-feed-edit" id="comment-edit-panel-{{ comment.id }}">
+              <summary class="comment-feed-fallback-trigger">编辑</summary>
+              <form method="post" action="{% url 'sharing:edit_comment' comment.id %}" class="comment-feed-edit-form" data-review-composer>
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ comment.revision }}">
+                <input type="hidden" name="request_key" value="{{ comment_request_key }}-edit-{{ comment.id }}">
+                <input type="hidden" name="source" value="public_detail">
+                <input type="hidden" name="page" value="{{ comment_page_obj.number }}">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}#public-route-comments">
+                <label class="visually-hidden" for="edit-comment-{{ comment.id }}">编辑评论内容</label>
+                <textarea class="form-control form-control-sm" id="edit-comment-{{ comment.id }}" name="body" rows="3" maxlength="{{ comment_max_length }}" data-review-textarea>{{ comment.body }}</textarea>
+                <div class="comment-feed-edit-foot">
+                  <span class="comment-feed-char-count" data-review-counter>{{ comment.body|length }} / {{ comment_max_length }}</span>
+                  <div class="comment-feed-edit-btns">
+                    <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="edit">取消</button>
+                    <button class="btn btn-sm btn-primary" type="submit">保存修改</button>
+                  </div>
+                </div>
+              </form>
+            </details>
+
+            <details class="comment-feed-disclosure comment-feed-delete" id="comment-delete-panel-{{ comment.id }}">
+              <summary class="comment-feed-fallback-trigger is-danger">删除</summary>
+              <form method="post" action="{% url 'sharing:delete_comment' comment.id %}" class="comment-feed-delete-confirm">
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ comment.revision }}">
+                <input type="hidden" name="request_key" value="{{ comment_request_key }}-del-{{ comment.id }}">
+                <input type="hidden" name="source" value="public_detail">
+                <input type="hidden" name="page" value="{{ comment_page_obj.number }}">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}#public-route-comments">
+                <span class="comment-feed-delete-prompt">确认删除这条评论吗？删除后将不再公开展示。</span>
+                <div class="comment-feed-delete-btns">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="delete">取消</button>
+                  <button class="btn btn-sm btn-danger" type="submit">确认删除</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="comment-feed-empty">
+        <span class="comment-feed-empty-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="message" %}</span>
+        <p class="comment-feed-empty-title">还没有公开评论。</p>
+        <p class="comment-feed-empty-desc">欢迎分享这条路线的游玩节奏或实用提醒，供更多旅行者参考。</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if comment_page_obj and comment_page_obj.paginator.num_pages > 1 %}
+    <nav class="comment-feed-pagination" aria-label="路线评论分页">
+      <span>第 {{ comment_page_obj.number }} / {{ comment_page_obj.paginator.num_pages }} 页</span>
+      <div class="comment-feed-pagination-links">
+        {% if comment_page_obj.has_previous %}
+          <a class="btn btn-sm btn-outline-secondary" href="?{% if comment_base_query %}{{ comment_base_query }}&amp;{% endif %}page={{ comment_page_obj.previous_page_number }}#public-route-comments">上一页</a>
+        {% endif %}
+        {% if comment_page_obj.has_next %}
+          <a class="btn btn-sm btn-outline-primary" href="?{% if comment_base_query %}{{ comment_base_query }}&amp;{% endif %}page={{ comment_page_obj.next_page_number }}#public-route-comments">下一页</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</section>

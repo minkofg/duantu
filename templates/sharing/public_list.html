@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}路线广场{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'travel/route-plaza.css' %}">{% endblock %}
+{% block content %}
+<header class="travel-page-heading plaza-heading">
+  <div>
+    <h1>路线广场</h1>
+  </div>
+  {% if user.is_authenticated %}<a class="btn btn-outline-primary" href="{% url 'sharing:my_routes' %}">我的发布</a>{% endif %}
+</header>
+
+{% for group in route_groups %}
+  <section class="plaza-group" aria-labelledby="route-group-{{ forloop.counter }}">
+    <h2 id="route-group-{{ forloop.counter }}">{{ group.title }}</h2>
+    <div class="plaza-grid">
+      {% for item in group.routes %}
+        <article class="plaza-route">
+          <h3>{{ item.title }}</h3>
+          {% if not group.is_sample and item.author_nickname %}<p class="plaza-author">{{ item.author_nickname }}</p>{% endif %}
+          {% if item.stop_names %}
+            <ol class="plaza-stops" aria-label="景点顺序">
+              {% for name in item.stop_names %}<li><span>{{ name }}</span></li>{% endfor %}
+            </ol>
+          {% endif %}
+          <ul class="plaza-facts" aria-label="路线概览">
+            <li>{% include "sharing/_route_icon.html" with icon="pin" %}{{ item.stop_count }} 处</li>
+            <li>{% include "sharing/_route_icon.html" with icon="ticket" %}门票 {{ item.standard_ticket_cents|cents }}</li>
+            {% if item.depart and item.deadline %}<li>{% include "sharing/_route_icon.html" with icon="clock" %}{{ item.depart }}–{{ item.deadline }}</li>{% endif %}
+          </ul>
+          {% if item.summary %}<p class="plaza-summary">{{ item.summary }}</p>{% endif %}
+          <a class="plaza-link" href="{% url 'sharing:public_detail' item.id %}">查看路线{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+        </article>
+      {% empty %}
+        <div class="travel-empty">
+          {% include "sharing/_route_icon.html" with icon="stack" %}
+          <p>还没有旅行者分享路线。</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}

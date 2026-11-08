@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}我的发布{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">我的发布</h1>
+    <div class="small text-muted">可在<a href="{% url 'planning:trip_list' %}">我的行程</a>打开路线，选择「分享路线」。</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:my_comments' %}">我的评论</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:public_list' %}">公开路线</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table table-compact mb-0">
+      <thead><tr><th>标题</th><th>状态</th><th>景点数</th><th>更新时间</th><th></th></tr></thead>
+      <tbody>
+        {% for item in routes %}
+          <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.stop_count }}</td>
+            <td>{{ item.updated_at|date:"Y-m-d H:i" }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'sharing:manage_route' item.id %}">管理</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">还没有发布过路线。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

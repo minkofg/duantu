@@ -1,0 +1,21 @@
+<div class="public-map-preview" data-public-map-preview>
+  <svg class="public-map-drawing" viewBox="0 0 1000 470" preserveAspectRatio="none" aria-hidden="true">
+    {% if public_map_preview.layers.parks %}<path d="{{ public_map_preview.layers.parks }}" class="public-atlas-parks"/>{% endif %}
+    {% if public_map_preview.layers.water %}<path d="{{ public_map_preview.layers.water }}" class="public-atlas-water"/>{% endif %}
+    {% if public_map_preview.layers.river %}<path d="{{ public_map_preview.layers.river }}" class="public-atlas-river"/>{% endif %}
+    <path d="{{ public_map_preview.roads }}" class="public-map-roads" vector-effect="non-scaling-stroke"/>
+    {% if public_map_preview.layers.major %}<path d="{{ public_map_preview.layers.major }}" class="public-atlas-major" vector-effect="non-scaling-stroke"/>{% endif %}
+    {% for segment in public_map_preview.route_paths %}
+      <polyline points="{{ segment.points }}" class="offline-route-outline" vector-effect="non-scaling-stroke"/>
+    {% endfor %}
+    {% for segment in public_map_preview.route_paths %}
+      <polyline points="{{ segment.points }}" class="offline-route-line{% if segment.returning %} is-return{% endif %}" vector-effect="non-scaling-stroke"/>
+    {% endfor %}
+  </svg>
+  {% for pin in public_map_preview.pins %}
+    <button type="button" class="public-map-pin" data-public-pin="{{ pin.code }}" data-pin-name="{{ pin.name }}"{% if pin.offset %} data-pin-offset="{% if pin.offset < 0 %}left{% else %}right{% endif %}"{% endif %} aria-pressed="false" aria-label="{{ pin.number }} {{ pin.name }}" style="--pin-x:{{ pin.x|stringformat:'.2f' }}%;--pin-y:{{ pin.y|stringformat:'.2f' }}%;--pin-offset:{{ pin.offset }}px;--pin-leader:{{ pin.leader }}px">
+      <span class="public-map-pin-number" aria-hidden="true">{{ pin.number }}</span><span class="public-map-pin-label" aria-hidden="true">{{ pin.name }}</span>
+    </button>
+  {% endfor %}
+  {% if public_map_preview.roads %}<a class="public-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{% endif %}
+</div>
