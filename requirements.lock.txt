@@ -1,0 +1,18 @@
+# T0 实际安装依赖锁定（含传递依赖与 wheel sha256）
+#
+# 生成环境：Windows 11 家庭版 (10.0.26300) / CPython 3.13.15 64-bit / pip 26.2.1
+# 生成方式：.venv 内 `python -m pip freeze`，wheel 校验值由 `python -m pip hash` 对
+#           `pip download --no-deps` 取得的官方 wheel 计算。
+# 校验命令：
+#   .venv\Scripts\python.exe -m pip install --require-hashes --dry-run --ignore-installed -r requirements.lock.txt
+#
+# 说明：本文件锁定 T0 已实际安装的完整闭包；T1 及以后新增依赖需重新生成并在回执中记录。
+
+asgiref==3.13.0 \
+    --hash=sha256:f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d
+Django==5.2.18 \
+    --hash=sha256:92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c
+sqlparse==0.6.0 \
+    --hash=sha256:b861c0288ce2fa56209a9a6412d2e066ac664b3873b89c26c9d8415e8e32996f
+tzdata==2026.5 \
+    --hash=sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac

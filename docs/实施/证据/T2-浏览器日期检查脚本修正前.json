@@ -1,0 +1,31 @@
+{
+  "runId": 1792910645185,
+  "database": "browser_review_1792910645185.sqlite3",
+  "steps": [
+    {
+      "name": "注册并登录"
+    },
+    {
+      "name": "五景点候选及甲景点必去"
+    },
+    {
+      "name": "确认卡取消未写入条件"
+    },
+    {
+      "name": "一段休息回填且只改预算可再次确认",
+      "rests": [
+        "12:00:00",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "user": "t2_final_1792910645185",
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/1/",
+  "passed": false,
+  "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+}

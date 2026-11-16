@@ -1,0 +1,26 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "tools/check_search_cases.py"]
+案例1 初始选点与排序
+  枚举范围：5 个景点的全部子集与排列（326 条路线）
+  独立手算参考：SYN-A,SYN-B 兴趣=2 景点=2 交通=2640 结束=50340
+  统一核算交叉核对：{"formally_passed": true, "interest_score": 2, "planned_count": 2, "drive_seconds": 2640, "finish_sod": 50340, "conflicts": []}
+  GA 实际：{"status": "succeeded", "stop_reason": "generations_exhausted", "counts": {"submissions": 1560, "calculations": 63, "cache_hits": 1497, "elite_reused": 80, "elite_evaluated": 0, "final_verifications": 1, "errors": 0}, "best_order": ["SYN-A", "SYN-B"], "final": {"order": ["SYN-A", "SYN-B"], "rank": 0, "fully_calculable": true, "formally_passed": true, "interest_score": 2, "planned_count": 2, "drive_seconds": 2640, "hard_violation_count": 0, "overrun_seconds": null, "overrun_cents": null, "error": "", "adapter_conflicts": []}, "duration_ms": 35}
+  结论：命中参考目标
+案例2 时间窗与固定休息
+  独立手算参考：SYN-A,SYN-B 兴趣=2 景点=2 交通=2640 结束=53940
+  统一核算交叉核对：{"formally_passed": true, "interest_score": 2, "planned_count": 2, "drive_seconds": 2640, "finish_sod": 53940, "conflicts": []}
+  GA 实际：{"status": "succeeded", "stop_reason": "generations_exhausted", "counts": {"submissions": 1560, "calculations": 70, "cache_hits": 1490, "elite_reused": 80, "elite_evaluated": 0, "final_verifications": 1, "errors": 0}, "best_order": ["SYN-A", "SYN-B"], "final": {"order": ["SYN-A", "SYN-B"], "rank": 0, "fully_calculable": true, "formally_passed": true, "interest_score": 2, "planned_count": 2, "drive_seconds": 2640, "hard_violation_count": 0, "overrun_seconds": null, "overrun_cents": null, "error": "", "adapter_conflicts": []}, "duration_ms": 33}
+  结论：命中参考目标
+案例3 剩余事实与当前活动
+  独立手算参考：SYN-D 兴趣=1 景点=1 交通=2880 结束=56880
+  统一核算交叉核对：{"formally_passed": true, "interest_score": 1, "planned_count": 2, "drive_seconds": 2880, "finish_sod": 56880, "conflicts": []}
+  GA 实际：{"status": "succeeded", "stop_reason": "generations_exhausted", "counts": {"submissions": 1560, "calculations": 10, "cache_hits": 1550, "elite_reused": 80, "elite_evaluated": 0, "final_verifications": 1, "errors": 0}, "best_order": ["SYN-D"], "final": {"order": ["SYN-D"], "rank": 0, "fully_calculable": true, "formally_passed": true, "interest_score": 1, "planned_count": 2, "drive_seconds": 2880, "hard_violation_count": 0, "overrun_seconds": null, "overrun_cents": null, "error": "", "adapter_conflicts": []}, "duration_ms": 24}
+  结论：命中参考目标
+案例4 不可行与仅返程边界
+  独立手算参考：无可行（枚举结果：['未枚举到可行方案']）
+  GA 实际：{"status": "no_feasible", "stop_reason": "generations_exhausted", "counts": {"submissions": 1560, "calculations": 56, "cache_hits": 1504, "elite_reused": 80, "elite_evaluated": 0, "final_verifications": 0, "errors": 0}, "best_order": [], "final": null, "duration_ms": 30}
+  结论：一致：预算内未发现可行方案，且未伪造通过
+  仅返程参考：空路线 结束=59580 交通=1980
+  仅返程 GA：{"status": "succeeded", "stop_reason": "generations_exhausted", "counts": {"submissions": 1521, "calculations": 1, "cache_hits": 1520, "elite_reused": 79, "elite_evaluated": 0, "final_verifications": 1, "errors": 0}, "best_order": [], "final": {"order": [], "rank": 0, "fully_calculable": true, "formally_passed": true, "interest_score": 0, "planned_count": 0, "drive_seconds": 1980, "hard_violation_count": 0, "overrun_seconds": null, "overrun_cents": null, "error": "", "adapter_conflicts": []}, "duration_ms": 16}
+  结论：一致：空路线即仅返程，正式通过
+
+汇总：0 个案例未命中

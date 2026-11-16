@@ -1,0 +1,21 @@
+﻿{
+  "checks_passed": true,
+  "unique_plan_keys": 200,
+  "normal_passed": 160,
+  "fault_failed": 40,
+  "quality_equal": 80,
+  "usage": {
+    "prompt_tokens": 28764,
+    "cached_tokens": 0,
+    "completion_tokens": 1163,
+    "total_tokens": 29927
+  },
+  "cost_micros": 66832,
+  "source_files_written": false,
+  "GA_runs": 0,
+  "network_calls": 0,
+  "calculable_label_difference": {
+    "original_summary": 3,
+    "first_evaluation_fully_calculable": 7
+  }
+}

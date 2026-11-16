@@ -1,0 +1,283 @@
+{
+  "template_version": "formal-experiment-template-v1",
+  "status": "TEMPLATE_ONLY_NOT_REGISTERED_NOT_FROZEN",
+  "status_note": "这是**空模板**：结果字段全部为 null。它不是已注册实验，也不是已冻结实验；正式数据与任务绑定完成前不得填入成绩。",
+  "generated_at": "2026-10-28",
+  "plan_document": "docs/实施/T6-准备阶段/正式实验方案-v1.md",
+  "notice": "合成演练中的核算通过不等于正式论文实验完成；本模板不含任何演练成绩。",
+
+  "design_rules_confirmed": {
+    "planned_logical_runs": 200,
+    "task_classes": 10,
+    "groups": 2,
+    "seeds_per_task": 10,
+    "group_a": "random_init_ga",
+    "group_b": "external_candidate_seeded_ga",
+    "group_b_candidate_source_in_formal": "model_candidates",
+    "group_b_candidate_source_in_rehearsal": "fixture/manual (NOT model)",
+    "strata": {
+      "initial_normal": "初始·正常",
+      "remaining_normal": "剩余·正常",
+      "fault_diagnostic": "故障注入（独立标记，不用于真实路网推荐效果主张）"
+    },
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "report_both_layers_and_total": true,
+    "model_call_policy_per_task": {
+      "first_attempt": "首份候选",
+      "max_feedback_retries": 2,
+      "stop_when_passed": true,
+      "seeds_reuse_same_candidate_batch": true,
+      "no_stability_inference": true
+    },
+    "shared_between_groups": [
+      "其余初始个体",
+      "评价预算",
+      "进化随机流",
+      "任务条件（日期/起返/预算/兴趣/预约/休息/固定顺序/执行截面）"
+    ],
+    "algorithm_version": "ga-1.1.0",
+    "algorithm_params": {
+      "population": 80,
+      "elites": 2,
+      "tournament_size": 3,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.2,
+      "max_generations": 60,
+      "max_submissions": 4000,
+      "wall_clock_limit_seconds": 5.0
+    },
+    "seeds": [20261025, 20261026, 20261027, 20261028, 20261029, 20261030, 20261031, 20261101, 20261102, 20261103],
+    "tuning_with_rehearsal_results_forbidden": true,
+    "quality_order": [
+      {"key": "interest_score", "direction": "max", "note": "兴趣分取最大"},
+      {"key": "planned_count", "direction": "max", "note": "计划景点数取最大"},
+      {"key": "drive_seconds", "direction": "min", "note": "交通耗时取最小"}
+    ],
+    "quality_order_note": "词典序比较且方向固定：兴趣分**最大** → 计划景点数**最大** → 交通耗时**最小**；禁止替换为加权总分。",
+    "quality_scope": "只对双边都正式通过的配对比较质量，并同时报配对分母",
+    "keep_everything": ["执行异常", "模型失败/退化", "时间上限触发", "中断"],
+    "denominator_rule": "按预定逻辑 run（任务|组别|种子）去重，每个逻辑 run 只计一次；规模 200/160/40 与 10/8/2 任务层级已确定，不依赖结果",
+    "rerun_rule": "重试只按预先规则处理异常/中断，并另存尝试；正常失败或超时（终态）不得看结果后挑最好重跑",
+    "no_solution_wording": "不得从有限预算搜索宣称全局无解；正常报告写「预算内未发现可行解」并列出具体核算冲突；仅在有独立穷举证明时才说明证明范围",
+    "wall_clock_note": "时间上限先触发时不承诺逐代计数可精确复现",
+    "timing_separated": ["model_generation", "candidate_calculation", "search", "replay", "first_end_to_end"],
+    "model_cost_rule": "10 种子复用同一批候选：不把模型费用乘 10；不把估算加总冒充实测",
+    "cost_ledger_split": {
+      "tokens": "按服务返回的 usage 原样记录",
+      "local_reserved": "本地账本保守占用（预扣），不当作已发生费用",
+      "estimated_by_frozen_price": "按冻结价格表估算，必须标「估算」",
+      "verifiable_actual_charge": "可在供应商侧核对的真实扣费，单独列并注明核对来源与时间"
+    },
+    "ai_budget_note": "约 10 元是整个系统 AI 的既有总预算，不是本轮新增；本轮不发生任何模型调用，也不需要重新批准既有预算。",
+    "ai_budget_stop_rule": "预算触顶只停止新增模型请求：纯 GA 照常运行，模型组按无 AI 退化继续并记录原因；全部计划 run 分母保持不变；未来按账本真实剩余额度设硬上限并停止新增请求；不预承诺价格、不承诺一定够用。",
+    "two_step_freeze": {
+      "step_1_before_model_request": {
+        "label": "调用前冻结（我方请求侧）",
+        "items": ["数据与来源", "任务定义", "10 个种子", "算法参数", "提示模板版本", "请求里的模型标识", "生成参数（温度/上限等）", "评价规则与阈值", "分母与分层口径"]
+      },
+      "step_2_after_call_returns": {
+        "label": "调用返回后追加（服务返回侧，只追加不覆盖）",
+        "items": ["服务实际返回的模型标识", "usage（tokens）", "原始响应", "候选批次摘要", "冻结摘要引用"]
+      },
+      "rule": "提示模板/请求模型标识/生成参数在**调用前**冻结；服务返回的模型标识与 usage/原始响应在**调用后**追加。两侧都记、不得混写（不能把请求的模型标识当成实际服务的模型标识）。两组 GA 共享任务/数据/参数与配对随机流；只有 B 组把该批候选用于初始化，A 组不注入外部候选（可保留批次关联供配对审计）。看过候选或结果后不得再改任务/阈值/分母。"
+    },
+    "pairing_share_rule": {
+      "shared_between_groups": ["任务定义与条件", "数据与资料版本快照", "算法参数", "评价预算", "配对随机流（初始化流与演化流）"],
+      "not_shared": "该批外部候选：A 组不注入（保持纯随机初始化），B 组用于初始化（固定位置替换）",
+      "group_a_may_keep_batch_link": true,
+      "group_a_batch_link_note": "A 组可保留 candidate_batch 关联供配对审计与来源回溯，但不改变其搜索行为"
+    },
+    "formal_entry_status": "REFUSES_TO_RUN（正式入口当前明确拒绝执行）",
+    "formal_pipeline_status": "NOT_IMPLEMENTED（正式适配与评估流程仍需实现和验收）",
+    "statistics_note": "样本少：以描述统计与每任务配对结果为主；本轮不强设显著性检验，不宣称优越。",
+    "t06_branch_rule": "主对照只绑定「已确认预约」一个分支；「未确认预约」作为已有边界用例引用，若要跑只作附加诊断并单独报分母。",
+    "t08_conditions_preserved": "仅返程：至少一个已完成景点、无当前活动、无未完成必去、累计预算通过；已访问景点不进顺序。"
+  },
+
+  "frozen_fields_pending": {
+    "target_dataset": {
+      "dataset_id": null,
+      "path": null,
+      "sha256": null,
+      "planning_ready": false,
+      "frozen_at": null
+    },
+    "source_digest": {
+      "routesearch_sha256": null,
+      "tripcalc_sha256": null,
+      "combined_source_digest": null,
+      "frozen_at": null
+    },
+    "tasks": [
+      {"task_id": "T01", "class": "initial_normal", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T02", "class": "interest_must_visit", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T03", "class": "tight_budget", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T04", "class": "tight_time", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T05", "class": "fixed_rest", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T06", "class": "reservation", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T07", "class": "remaining_normal", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T08", "class": "return_only", "fault_injected": false, "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T09", "class": "missing_transport", "fault_injected": true, "fault_kind": "artificial_removal", "fault_note": "人工注入，不得冒充原始真实资料缺失", "input_snapshot": null, "frozen_at": null},
+      {"task_id": "T10", "class": "unknown_ticket_price", "fault_injected": true, "fault_kind": "artificial_unknown", "fault_note": "人工注入，不得冒充原始真实资料缺失", "input_snapshot": null, "frozen_at": null}
+    ],
+    "model_reference": {
+      "frozen_before_call": {
+        "prompt_template_version": null,
+        "requested_model_id": null,
+        "generation_params": null,
+        "frozen_at": null,
+        "note": "调用前冻结（我方请求侧）"
+      },
+      "appended_after_call": {
+        "served_model_id": null,
+        "usage": null,
+        "raw_response_ref": null,
+        "recorded_at": null,
+        "note": "调用返回后追加（服务返回侧）；调用前不可能存在，不得用请求侧字段代替"
+      }
+    },
+    "environment": {
+      "python_version": null,
+      "platform": null,
+      "django_version": null,
+      "recorded_at": null
+    }
+  },
+
+  "units": {
+    "time_of_day": "当日秒（整数，00:00 起算），展示用 HH:MM",
+    "duration": "整数秒；用户单位「分钟」只在展示层换算",
+    "money": "整数分（cents）；展示层换算为元（1 元 = 100 分）",
+    "counts": "整数次数（评价提交/实际核算/缓存命中/最终复核/异常）",
+    "model_tokens": "整数 token（prompt/completion/total）",
+    "model_cost": "整数微元（1 元 = 1_000_000 微元）",
+    "latency": "整数毫秒",
+    "unknown_policy": "未知一律为 null；**不得用 0 冒充实测值或未知值**"
+  },
+
+  "run_record_schema": {
+    "note": "这里是**字段名与单位说明（描述元数据）**，不是结果；`results` 区块里的每一个叶子值都必须是 null，直到真正跑出正式成绩。不得用文字描述冒充实际测量。",
+    "fields": {
+      "run_key": "任务|组别|种子",
+      "attempt": "整数（第几次尝试；只有异常/中断按预先规则重试，且另存，不覆盖）",
+      "group": "random | external_candidate",
+      "task_id": "T01..T10",
+      "seed": "整数",
+      "fault_injected": "true | false（人工故障注入独立标记）",
+      "frozen_digest": "冻结内容摘要",
+      "input_snapshot_key": "输入指纹",
+      "pairing_digest": "配对依据摘要（抹掉候选后的输入 + 种子 + 参数）",
+      "candidate_source": "候选来源（模型候选 / 无；A 组为无）",
+      "candidate_batch_ref": "候选批次引用（A 组仅作配对审计关联，不注入）",
+      "candidate_raw_ref": "原始候选引用（调用返回后追加；不得与修复后种子混同）",
+      "candidate_repaired_seed_ref": "修复后种子引用（派生，单独记）",
+      "candidate_ga_result_order": "GA 结果顺序（与候选本身分开记）",
+      "status": "succeeded | no_feasible | failed",
+      "stop_reason": "停止原因（含 wall_clock 触发）",
+      "formally_passed": "true | false",
+      "fully_calculable": "true | false",
+      "quality_interest_score": "整数，方向=最大（词典序第 1 键）",
+      "quality_planned_count": "整数，方向=最大（词典序第 2 键）",
+      "quality_drive_seconds": "整数秒，方向=最小（词典序第 3 键）",
+      "counts": "整数计数字典",
+      "timing.*": "整数毫秒；模型生成 / 候选核算 / 搜索 / 重放 / 实际首次端到端分别记",
+      "model_usage.calls": "整数（真实调用次数）",
+      "model_usage.*_tokens": "整数 token（按服务返回的 usage 原样记）",
+      "model_usage.cost_micros_reserved": "整数微元（本地账本保守占用，不是已发生费用）",
+      "model_usage.cost_micros_estimated": "整数微元（按冻结价格估算，须标「估算」）",
+      "model_usage.cost_micros_actual_verifiable": "整数微元（可在供应商侧核对的真实扣费）",
+      "model_usage.cost_verification_note": "核对来源与时间（未知留 null，不填 0）"
+    }
+  },
+
+  "results": {
+    "batch_id": null,
+    "runs": [],
+    "run_record_fields": {
+      "run_key": null,
+      "attempt": null,
+      "group": null,
+      "task_id": null,
+      "seed": null,
+      "fault_injected": null,
+      "frozen_digest": null,
+      "input_snapshot_key": null,
+      "pairing_digest": null,
+      "candidate_source": null,
+      "candidate_batch_ref": null,
+      "candidate_raw_ref": null,
+      "candidate_repaired_seed_ref": null,
+      "candidate_ga_result_order": null,
+      "status": null,
+      "stop_reason": null,
+      "formally_passed": null,
+      "fully_calculable": null,
+      "quality_interest_score": null,
+      "quality_planned_count": null,
+      "quality_drive_seconds": null,
+      "counts": null,
+      "timing": {
+        "model_generation_ms": null,
+        "candidate_calculation_ms": null,
+        "search_ms": null,
+        "replay_ms": null,
+        "first_end_to_end_ms": null
+      },
+      "model_usage": {
+        "calls": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cost_micros_reserved": null,
+        "cost_micros_estimated": null,
+        "cost_micros_actual_verifiable": null,
+        "cost_verification_note": null
+      }
+    },
+    "summary": {
+      "planned_logical_runs": null,
+      "recorded_logical_runs": null,
+      "by_status": null,
+      "by_stratum": null,
+      "by_task": null,
+      "pairing": {
+        "pairs": null,
+        "both_passed": null,
+        "one_side_passed": null,
+        "both_failed": null
+      },
+      "ai_evaluation": {
+        "first_candidate_legal": null,
+        "first_candidate_calculable": null,
+        "first_candidate_formally_passed": null,
+        "final_passed_after_feedback": null,
+        "raw_failure_categories": null,
+        "repaired_count": null,
+        "rejected_count": null,
+        "task_level_denominator": null,
+        "attempt_level_denominator": null,
+        "real_tokens": null,
+        "reserved_cost_micros": null,
+        "estimated_cost_micros": null,
+        "actual_verifiable_cost_micros": null
+      },
+      "statistics": {
+        "significance_test": null,
+        "superiority_claim": null
+      }
+    }
+  },
+
+  "empty_value_semantics": {
+    "null": "尚未测量 / 尚未冻结 / 不适用（三者在正式记录里必须用别的字段区分，不得靠 0 或空串混淆）",
+    "results_block_rule": "`results` 区块里每一个叶子值都必须是 null，直到真正跑出正式成绩；字段名与单位说明放在 `run_record_schema`，不要混进 `results`。",
+    "design_constants_location": "计划规模 200、种子、参数等**设计常量**放在 `design_rules_confirmed`，不放在 `results`。",
+    "forbidden": [
+      "用 0 表示未知",
+      "用演练成绩填充正式结果",
+      "把 10 种子复用当作 10 次独立模型生成",
+      "把加权总分当作词典序质量"
+    ]
+  }
+}

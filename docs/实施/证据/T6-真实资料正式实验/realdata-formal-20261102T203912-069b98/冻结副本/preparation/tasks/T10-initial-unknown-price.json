@@ -1,0 +1,211 @@
+{
+  "task_binding": {
+    "task_id": "T10-initial-unknown-price",
+    "stratum": "fault",
+    "input_binding": {
+      "kind": "real",
+      "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+      "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+      "planning_allowed": true,
+      "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+    },
+    "fault_injected": true,
+    "fault_kind": "artificial_unknown_ticket_price",
+    "fault_note": "仅在T10任务快照副本把已知价格改为unknown/null；非原始资料缺失，不回写源资料。",
+    "fault_point": {
+      "kind": "unknown_ticket_price",
+      "node_id": "CS-REAL-32",
+      "original": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "ticket_type_scope": "普通成人进入湖南烈士公园公共园区；文旅厅指南注明免费开放。不含园内可能另收费项目，也不把烈士纪念塔/纪念堂内部陈列并入本园区票种。"
+      },
+      "injected": {
+        "ticket_price_status": "unknown",
+        "ticket_price_cents": null
+      },
+      "removed_from_task_copy_only": true
+    },
+    "title": "真实故障诊断：任务副本将公园票价改为unknown",
+    "mode": "initial",
+    "expectation_kind": "unknown_price",
+    "spec": {
+      "task_id": "T10-initial-unknown-price",
+      "title": "真实故障诊断：任务副本将公园票价改为unknown",
+      "mode": "initial",
+      "expectation_kind": "unknown_price",
+      "expectation": "CS-REAL-32 必去；只在任务输入副本把原已知0分修改为票价状态unknown且金额null。未知费用不得按0分通过。",
+      "searchable": [
+        "CS-REAL-32"
+      ],
+      "must_visit": [
+        "CS-REAL-32"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    "input_snapshot": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-31",
+      "origin_id": "CS-START-PRESET-01",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "CS-REAL-32",
+          "name": "湖南烈士公园",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "红色文化",
+            "自然",
+            "休闲"
+          ],
+          "ticket": {
+            "status": "unknown",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 23400,
+              "end_sod": 79200,
+              "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-START-PRESET-01",
+          "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 442
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 448
+        }
+      ],
+      "searchable_ids": [],
+      "candidate_ids": [
+        "CS-REAL-32"
+      ],
+      "must_visit_ids": [
+        "CS-REAL-32"
+      ],
+      "adapter_conflicts": [
+        {
+          "code": "MUST_VISIT_UNAVAILABLE",
+          "node_id": "CS-REAL-32",
+          "status": "blocked",
+          "message": "必去景点 CS-REAL-32 当前不可用：票价未知"
+        }
+      ],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "d10551858c310f97a264c6b1f0b5f8a6b934987bdab919796797a0d6f9cfdae0",
+      "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+      "request_id": "v9-offline-preparation:T10-initial-unknown-price"
+    }
+  },
+  "reference_variable_order": [
+    "CS-REAL-32"
+  ],
+  "full_reference_order": [
+    "CS-REAL-32"
+  ],
+  "manual_expectation": {
+    "expected_formally_passed": false,
+    "expected_full_route": [
+      "CS-REAL-32"
+    ],
+    "expected_conflict_reason": "必去节点票价状态为unknown、金额null；本任务不能产生已知0分的预算结论。",
+    "basis_if_known": "若源记录未注入故障，单点路线票价0分，返程预计11:59:50；该推算只说明注入的字段，不作为T10通过预期。"
+  },
+  "adapter_context": {
+    "requested_snapshot_codes": [
+      "CS-REAL-32"
+    ],
+    "requested_rest_ids": [],
+    "confirmed_reservation_ids": [],
+    "rest_intervals": [],
+    "excluded": [
+      {
+        "code": "CS-REAL-32",
+        "reason": "票价未知"
+      }
+    ],
+    "adapter_conflicts": [
+      {
+        "code": "MUST_VISIT_UNAVAILABLE",
+        "node_id": "CS-REAL-32",
+        "status": "blocked",
+        "message": "必去景点 CS-REAL-32 当前不可用：票价未知"
+      }
+    ],
+    "node_blocks": [],
+    "adapter_notes": [],
+    "applied_rest_ids": [],
+    "applied_node_upper_bounds": {}
+  },
+  "snapshot_copy_fault": {
+    "kind": "unknown_ticket_price",
+    "node_id": "CS-REAL-32",
+    "original": {
+      "ticket_price_status": "known",
+      "ticket_price_cents": 0,
+      "ticket_type_scope": "普通成人进入湖南烈士公园公共园区；文旅厅指南注明免费开放。不含园内可能另收费项目，也不把烈士纪念塔/纪念堂内部陈列并入本园区票种。"
+    },
+    "injected": {
+      "ticket_price_status": "unknown",
+      "ticket_price_cents": null
+    },
+    "removed_from_task_copy_only": true
+  }
+}

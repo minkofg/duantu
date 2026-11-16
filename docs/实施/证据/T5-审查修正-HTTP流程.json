@@ -1,0 +1,523 @@
+{
+  "base": "http://127.0.0.1:8745",
+  "temp_db": "D:\\ai\\deepseek\\毕业设计\\t5_flow_nwjpl61s.sqlite3",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "alice 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "bob 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/new/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 新建行程"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/conditions/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 确认条件"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/draft/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 保存草稿顺序"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/preview/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/compare/1/"
+        }
+      ],
+      "final": "/planning/trips/1/compare/1/",
+      "note": "alice 核算并生成预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "打开发布预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/trips/1/publish/confirm/",
+      "first_status": 400,
+      "status": 400,
+      "redirects": [],
+      "final": "/share/trips/1/publish/confirm/",
+      "note": "alice 缺确认项提交发布（应被拒）"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/trips/1/publish/confirm/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/mine/routes/1/"
+        }
+      ],
+      "final": "/share/mine/routes/1/",
+      "note": "alice 完整确认后发布"
+    },
+    {
+      "method": "GET",
+      "path": "/share/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/",
+      "note": "bob 看公开列表"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "bob 看公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/share/mine/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/mine/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/mine/routes/1/update/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/mine/routes/1/"
+        }
+      ],
+      "final": "/share/mine/routes/1/",
+      "note": "alice 只改标题介绍"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "bob 复查公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/share/mine/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/mine/routes/1/",
+      "note": "alice 打开公开副本管理页"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/routes/1/copy/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/copies/2/"
+        }
+      ],
+      "final": "/share/copies/2/",
+      "note": "bob 复制公开路线"
+    },
+    {
+      "method": "GET",
+      "path": "/share/copies/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/copies/2/",
+      "note": "bob 打开复制落地页"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": "bob 打开复制后的工作台"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/2/conditions/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/2/"
+        }
+      ],
+      "final": "/planning/trips/2/",
+      "note": "bob 用自己的条件确认"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/2/draft/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/2/"
+        }
+      ],
+      "final": "/planning/trips/2/",
+      "note": "bob 保存自己的草稿顺序"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/2/preview/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/2/compare/2/"
+        }
+      ],
+      "final": "/planning/trips/2/compare/2/",
+      "note": "bob 核算并生成预览"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/2/",
+      "note": "bob 复查工作台"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/2/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/2/publish/",
+      "note": "bob 打开发布预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/2/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/2/publish/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/trips/2/publish/confirm/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/mine/routes/2/"
+        }
+      ],
+      "final": "/share/mine/routes/2/",
+      "note": "bob 发布自己的路线"
+    },
+    {
+      "method": "GET",
+      "path": "/share/mine/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/mine/",
+      "note": "bob 看我的发布"
+    },
+    {
+      "method": "GET",
+      "path": "/share/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/",
+      "note": "bob 看公开列表"
+    }
+  ],
+  "checks": [
+    {
+      "check": "发布预览页展示字段清单与确认项",
+      "ok": true
+    },
+    {
+      "check": "缺确认项发布被服务端拒绝(400)",
+      "ok": true
+    },
+    {
+      "check": "完整确认后发布成功(302)",
+      "ok": true
+    },
+    {
+      "check": "公开详情显示首版标题与介绍",
+      "ok": true
+    },
+    {
+      "check": "只改标题介绍成功(302)",
+      "ok": true
+    },
+    {
+      "check": "公开页立刻显示新标题与新介绍",
+      "ok": true
+    },
+    {
+      "check": "管理页列出两个不可变公开版本",
+      "ok": true
+    },
+    {
+      "check": "复制落地页展示参考顺序与下一步",
+      "ok": true
+    },
+    {
+      "check": "工作台预填参考顺序并提示这是起点",
+      "ok": true
+    },
+    {
+      "check": "复制后的行程能核算出预览（不是空壳）",
+      "ok": true
+    },
+    {
+      "check": "bob 能发布自己重新核算的路线(302)",
+      "ok": true
+    },
+    {
+      "check": "bob 的发布列表出现自己的路线",
+      "ok": true
+    },
+    {
+      "check": "公开列表同时出现两条独立公开路线",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}

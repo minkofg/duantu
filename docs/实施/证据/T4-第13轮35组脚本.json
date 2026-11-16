@@ -1,0 +1,513 @@
+{
+  "generated_at": "2026-10-26",
+  "source": "mock",
+  "note": "模拟通过不等于真实模型质量；真实连通待用户配置系统专用 Key 后单独验证。",
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "scripts": [
+    {
+      "no": 1,
+      "name": "澄清：一句话生成待确认 patch",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "预算加到 80",
+          "expect": "生成 pending patch，预算 8000 分",
+          "actual": "patch={'budget_cents': 8000} status=pending"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 2,
+      "name": "澄清：未提到的字段按「其他不变」",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "只改预算",
+          "expect": "候选/时刻保持不变",
+          "actual": "候选=['SYN-A', 'SYN-B', 'SYN-C', 'SYN-D', 'SYN-E'] 出发=35100"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "name": "澄清：信息不足先追问",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "想出去玩",
+          "expect": "questions 非空且不猜字段",
+          "actual": "questions=['具体是哪一天？', '要带老人吗？']"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 4,
+      "name": "确认应用：生成新条件版本",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "确认应用",
+          "expect": "条件版本 1 → 2",
+          "actual": "版本=2 patch=applied"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 5,
+      "name": "陈旧确认：基线变化后拒绝",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "先手工改条件再应用旧建议",
+          "expect": "拒绝并标记 stale",
+          "actual": "HTTP 400 status=stale"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 6,
+      "name": "非法 ID：候选含未知景点",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "order=[SYN-Z]",
+          "expect": "拒绝并留痕",
+          "actual": "AI_SCHEMA_ERROR"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 7,
+      "name": "重复 ID：同一景点出现两次",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "order=[SYN-A,SYN-A]",
+          "expect": "拒绝并留痕",
+          "actual": "order 里出现重复项。"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 8,
+      "name": "缺必去：保留原失败并另存派生个体",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "order=[SYN-B]（必去 SYN-A）",
+          "expect": "原候选失败 + 派生个体",
+          "actual": "派生=['SYN-A', 'SYN-B']"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 9,
+      "name": "首次失败后修正：第二次通过",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "第 1 次非法，第 2 次合法",
+          "expect": "attempts=2 且首次通过阶段=attempt-2",
+          "actual": "attempts=2 first_pass=attempt-2"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 10,
+      "name": "通过早停：不再继续调用",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "第一次即合法",
+          "expect": "只调用 1 次",
+          "actual": "attempts=1 calls=1"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 11,
+      "name": "三次失败：停止且全部留痕",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "三次都失败",
+          "expect": "attempts=3 且不补隐式重试",
+          "actual": "attempts=3 calls=3"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 12,
+      "name": "超时：占一次尝试并继续反馈",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "第 1 次超时",
+          "expect": "记录 AI_TIMEOUT 且占用尝试",
+          "actual": "codes=['AI_TIMEOUT', ''] attempts=2"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 13,
+      "name": "解析失败：单独分类",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "输出非 JSON",
+          "expect": "parse_failed",
+          "actual": "parse_failed"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 14,
+      "name": "HTTP 失败：不冒充成功",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "HTTP 500",
+          "expect": "AI_HTTP_ERROR 且不核算",
+          "actual": "AI_HTTP_ERROR"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 15,
+      "name": "预算不足：额度拒绝、页面可见、纯 GA 仍可用",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "预算 0 分时预留",
+          "expect": "预留被拒绝",
+          "actual": "refused=True"
+        },
+        {
+          "input": "查看 AI 状态",
+          "expect": "blockers 含预算不足",
+          "actual": [
+            "未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）",
+            "系统预算不足，已停止新增付费调用"
+          ]
+        },
+        {
+          "input": "仍提交生成请求",
+          "expect": "退化后仍有 GA 结果",
+          "actual": "run=10"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 16,
+      "name": "预算额度入口：连续预留不超额（线程版见 Django 测试）",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "同一预算连续预留 4 次",
+          "expect": "接受次数与剩余额度一致",
+          "actual": "reserved=4 接受=4"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 17,
+      "name": "原始与派生：成功不改写原失败",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "缺必去候选",
+          "expect": "原候选仍为 rejected",
+          "actual": "原=['SYN-B'] 派生=['SYN-A', 'SYN-B']"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 18,
+      "name": "无 Key：不联网、退化纯 GA 仍可用",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "无 Key 无价格",
+          "expect": "0 次调用且有 GA 结果",
+          "actual": "calls=0 run=12 reason=未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）；价格表未配置（"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 19,
+      "name": "模型期间事实变化：留痕且不覆盖新状态",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "调用期间改条件",
+          "expect": "批次失败、条件保持新值",
+          "actual": "batch=failed 预算=99900"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 20,
+      "name": "独立建议：不启动 GA",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "要建议",
+          "expect": "1 条候选、无新 GA 运行",
+          "actual": "候选=1 run=None"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 21,
+      "name": "独立建议超三候选：截断并留诊断",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "4 条候选",
+          "expect": "最多 3 条",
+          "actual": "候选=3 核算=3"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 22,
+      "name": "进度引导：仍走既有确认表单",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "无 AI 直写入口",
+          "expect": "事实只经既有表单保存",
+          "actual": "执行页 HTTP 200"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 23,
+      "name": "纠错引导：只提示既有纠错表单",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "需要改事实",
+          "expect": "指向既有纠错表单",
+          "actual": "页面含纠错表单"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 24,
+      "name": "归属：他人无法读取私有批次",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "另一用户访问",
+          "expect": "404 且不泄露内容",
+          "actual": "codes=[404, 404]"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 25,
+      "name": "CSRF：缺少令牌被拒绝",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "无 CSRF token",
+          "expect": "403",
+          "actual": "HTTP 403"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 26,
+      "name": "密钥脱敏：库与页面都不出现 Key",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "检查调用留痕与状态摘要",
+          "expect": "无 sk-/Bearer",
+          "actual": "未出现"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 27,
+      "name": "幂等：相同请求重放不再付费",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "同 key 重放",
+          "expect": "不再调用、不重复建批次",
+          "actual": "calls=37 batches=1"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 28,
+      "name": "同键不同载荷：拒绝",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "同 key 换种子",
+          "expect": "409",
+          "actual": "HTTP 409"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 29,
+      "name": "错误分类：超时/HTTP/解析分别留痕",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "连续三种失败",
+          "expect": "三种错误码都在",
+          "actual": "codes=['AI_TIMEOUT', 'AI_HTTP_ERROR', 'AI_PARSE_ERROR']"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 30,
+      "name": "价格未配置：实时调用禁用并说明原因",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "清空价格表",
+          "expect": "live_available=False 且给出原因",
+          "actual": "blockers=['未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）', '价格表未配置（缺少版本或来源日期），实时调用按规则禁用']"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 31,
+      "name": "额度预留：付费前按保守上限占用",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "预留 1 分",
+          "expect": "reserved 增加",
+          "actual": "reserved=1"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 32,
+      "name": "结算：有合法用量按实际扣、释放预留",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "5000 微元用量",
+          "expect": "spent=1 分、reserved=0",
+          "actual": "spent=1 reserved=0"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 33,
+      "name": "退化纯 GA：明确标记原因",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "无可用候选",
+          "expect": "degradation_reason 非空且有 GA 运行",
+          "actual": "未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）；价格表未配置（缺少版本或来源日期），实时调用按规则禁用"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 34,
+      "name": "批次详情：可回查调用与候选",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "打开详情页",
+          "expect": "200 且含留痕区块",
+          "actual": "HTTP 200"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    },
+    {
+      "no": 35,
+      "name": "GA 代际不调用模型",
+      "source": "mock",
+      "rounds": [
+        {
+          "input": "AI 候选后跑 GA",
+          "expect": "模型调用 ≤3 且 GA 有评价提交",
+          "actual": "calls=1 submissions=100"
+        }
+      ],
+      "conclusion": "pass",
+      "note": ""
+    }
+  ]
+}

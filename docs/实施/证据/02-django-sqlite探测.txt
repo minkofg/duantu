@@ -1,0 +1,55 @@
+﻿===== T0 证据 02：Django / SQLite 可导入与读写探测 =====
+命令: .venv\Scripts\python.exe tools\check_env.py
+采集时间(本机): 2026-10-24T20:39:34+08:00
+
+{
+  "check": "T0 environment probe",
+  "python": {
+    "python_version": "3.13.15",
+    "python_full_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "sqlite_library_version": "3.50.4"
+  },
+  "stdlib_sqlite3": {
+    "roundtrip_rows": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3000
+      ]
+    ],
+    "zero_is_distinct_from_missing": true,
+    "pragma_foreign_keys_default": 0,
+    "engine_version": "3.50.4"
+  },
+  "django": {
+    "django_version": "5.2.18",
+    "backend_engine": "django.db.backends.sqlite3",
+    "backend_vendor": "sqlite",
+    "has_select_for_update": false,
+    "supports_transactions": true,
+    "can_release_savepoints": true,
+    "supports_foreign_keys": true,
+    "supports_deferrable_unique_constraints": false,
+    "server_version": "3.50.4",
+    "inserted_rows": 2,
+    "journal_mode": "memory",
+    "pragma_foreign_keys": 1,
+    "rows_after_rollback": 2,
+    "rollback_works": true
+  },
+  "verdict": {
+    "django_importable": true,
+    "sqlite_usable": true,
+    "sqlite_lacks_select_for_update": true
+  }
+}
+
+VERDICT: PASS
+exit=0

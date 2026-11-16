@@ -1,0 +1,106 @@
+{% extends "planning/stats_base.html" %}
+{% load ui management_ui %}
+{% block title %}请求摘要 #{{ lookup.request.id }}{% endblock %}
+{% block task_content %}
+<div class="console-page-heading d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1>生成请求摘要 #{{ lookup.request.id }}</h1>
+    <div class="small text-muted">{{ lookup.request.created_at }} · {{ lookup.request.mode }} · {{ lookup.request.source }}</div>
+  </div>
+</div>
+
+{% include "admin/_action_guide.html" with guide="先看请求结果，再看搜索运行和模型耗时。要核对具体参数，可展开搜索运行里的备查明细。" %}
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="panel">
+      <h2>请求</h2><p>策略：{{ lookup.request.strategy }}</p>{% if lookup.route %}<p>累计门票 {% include "planning/_task_value.html" with value=lookup.route.ticket_cents unit="ticket_cents" suffix="分" %} · 兴趣分 {{ lookup.route.interest_score|default_if_none:'—' }} · 景点数 {{ lookup.route.planned_count|default_if_none:'—' }} · 交通 {% include "planning/_task_value.html" with value=lookup.route.drive_seconds unit="seconds" suffix="秒" %}</p>{% endif %}
+      <dl class="row small mb-0">
+        <dt class="col-6">结果</dt><dd class="col-6"><span class="console-pill outcome-{{ lookup.request.status_code }}">{{ lookup.request.status }}</span></dd>
+        <dt class="col-6">失败原因</dt><dd class="col-6" title="{{ lookup.request.error_code }}">{{ lookup.request.error_code|management_error_label|default:lookup.request.error_code|dash }}</dd>
+        <dt class="col-6">退化</dt><dd class="col-6">{{ lookup.request.degraded|yesno_cn }}</dd>
+        <dt class="col-6">首次可行阶段</dt><dd class="col-6">{{ lookup.request.first_pass_stage|dash }}</dd>
+        <dt class="col-6">最终来源</dt><dd class="col-6">{{ lookup.request.final_source|dash }}</dd>
+        <dt class="col-6">停止原因</dt><dd class="col-6">{{ lookup.request.stop_reason|stop_label|dash }}</dd>
+        <dt class="col-6">历史记录（legacy）</dt><dd class="col-6">{{ lookup.request.legacy|yesno_cn }}</dd>
+      </dl>
+    </div>
+
+    <div class="panel mt-4">
+      <h2>搜索运行</h2>
+      <dl class="row small mb-0">
+        <dt class="col-6">随机种子</dt><dd class="col-6 mono">{{ lookup.search.seed|dash }}</dd>
+        <dt class="col-6">算法版本</dt><dd class="col-6 mono">{{ lookup.search.algorithm_version|dash }}</dd>
+        <dt class="col-6">搜索耗时</dt><dd class="col-6">{% include "planning/_task_value.html" with value=lookup.search.duration_ms unit="milliseconds" suffix="毫秒" %}</dd>
+        <dt class="col-6">快照指纹（前 12 位）</dt><dd class="col-6 mono">{{ lookup.search.snapshot_key|dash }}</dd>
+      </dl>
+      {% if lookup.search.params or lookup.search.counts %}
+      <dl class="console-metric-grid">
+        <div><dt>总评价提交</dt><dd>{% include "planning/_task_value.html" with value=lookup.search.counts.submissions unit="" suffix="次" %}</dd></div>
+        <div><dt>缓存命中</dt><dd>{% include "planning/_task_value.html" with value=lookup.search.counts.cache_hits unit="" suffix="次" %}</dd></div>
+        <div><dt>实际路网核算</dt><dd>{% include "planning/_task_value.html" with value=lookup.search.counts.calculations unit="" suffix="次" %}</dd></div>
+        <div><dt>种群规模</dt><dd>{{ lookup.search.params.population|dash }}</dd></div>
+        <div><dt>最大代数</dt><dd>{{ lookup.search.params.max_generations|dash }}</dd></div>
+        <div><dt>停止原因</dt><dd title="{{ lookup.search.stop_reason }}">{{ lookup.search.stop_reason|stop_label|dash }}</dd></div>
+      </dl>
+      <details class="console-drawer"><summary>全部参数与计数（备查）</summary>
+        <p>提交预算 {{ lookup.search.params.max_submissions|dash }} · 精英复用 {{ lookup.search.counts.elite_reused|dash }}</p>
+        <p class="task-unit">诊断代码 {{ lookup.request.error_code|dash }} · 停止原因 {{ lookup.search.stop_reason|dash }}</p>
+        <div class="console-key-columns">
+          <section><h3>参数</h3><dl>{% for key,value in lookup.search.params.items %}<dt><code>{{ key }}</code></dt><dd>{{ value|dash }}</dd>{% endfor %}</dl></section>
+          <section><h3>计数</h3><dl>{% for key,value in lookup.search.counts.items %}<dt><code>{{ key }}</code></dt><dd>{{ value|dash }}</dd>{% endfor %}</dl></section>
+        </div>
+      </details>
+      {% else %}<p class="console-muted">本次请求没有搜索运行记录。</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="panel">
+      <h2>AI 阶段</h2>
+      <dl class="row small mb-0">
+        <dt class="col-6">模型</dt><dd class="col-6 mono">{{ lookup.ai.model_id|dash }}</dd>
+        <dt class="col-6">提示模板版本</dt><dd class="col-6 mono">{{ lookup.ai.prompt_version|dash }}</dd>
+        <dt class="col-6">模型尝试</dt><dd class="col-6">{{ lookup.ai.attempts }}</dd>
+        <dt class="col-6">候选核算</dt><dd class="col-6">{{ lookup.ai.calculations }}</dd>
+        <dt class="col-6">首次通过阶段</dt><dd class="col-6">{{ lookup.ai.first_pass_stage|dash }}</dd>
+        <dt class="col-6">退化原因</dt><dd class="col-6">{{ lookup.ai.degradation_reason|dash }}</dd>
+        <dt class="col-6">真实种子数</dt><dd class="col-6">{{ lookup.ai.seed_routes }}</dd>
+        <dt class="col-6">派生来源</dt><dd class="col-6 mono">{{ lookup.ai.seed_sources }}</dd>
+      </dl>
+      {% if lookup.ai.timing %}<details class="console-drawer"><summary>模型阶段耗时明细</summary>
+        <dl>{% for key,value in lookup.ai.timing.items %}<dt>{{ key }}</dt><dd>{% include "planning/_task_value.html" with value=value unit="milliseconds" suffix="毫秒" %}</dd>{% endfor %}</dl>
+      </details>{% endif %}
+    </div>
+
+    <div class="panel mt-4">
+      <h2>调用与费用口径</h2>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>来源</th><th>模型</th><th>预留（微元）</th><th>用量估算（微元）</th><th>口径</th><th>结束原因</th><th>耗时</th></tr></thead>
+          <tbody>
+            {% for call in lookup.calls %}
+              <tr>
+                <td>{{ call.source }}</td>
+                <td class="mono">{{ call.model_id }}</td>
+                <td>{% include "planning/_task_value.html" with value=call.estimated_micros unit="micros" %}</td>
+                <td>{% include "planning/_task_value.html" with value=call.settled_micros unit="micros" %}</td>
+                <td>{{ call.cost_basis|dash }}</td>
+                <td class="mono">{{ call.finish_reason|dash }}</td>
+                <td>{% include "planning/_task_value.html" with value=call.duration_ms unit="milliseconds" suffix="毫秒" %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="7" class="text-muted">本次请求没有模型调用。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="form-text mb-0">
+        真实 {{ lookup.flags.live_calls }} 次 / 模拟 {{ lookup.flags.mock_calls }} 次；
+        重放={{ lookup.flags.replayed|yesno_cn }}；退化={{ lookup.flags.degraded|yesno_cn }}；历史记录={{ lookup.flags.legacy|yesno_cn }}。
+      </p>
+    </div>
+  </div>
+</div>
+<details class="console-drawer"><summary>摘要展示范围</summary><p>{{ lookup.note }}</p></details>
+{% endblock %}

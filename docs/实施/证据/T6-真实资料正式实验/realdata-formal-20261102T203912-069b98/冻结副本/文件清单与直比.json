@@ -1,0 +1,549 @@
+{
+  "method": "full_snapshot_direct_comparison",
+  "method_revision": "正式实验冻结方式修订-v2-20261102",
+  "digest_or_hash_used": false,
+  "preparation_source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation",
+  "file_count": 76,
+  "files": [
+    {
+      "key": "runtime:routesearch/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\__init__.py",
+      "copy_path": "冻结副本/source/routesearch/__init__.py",
+      "byte_length": 2335,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/engine.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\engine.py",
+      "copy_path": "冻结副本/source/routesearch/engine.py",
+      "byte_length": 13341,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/evaluate.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\evaluate.py",
+      "copy_path": "冻结副本/source/routesearch/evaluate.py",
+      "byte_length": 11044,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/model.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\model.py",
+      "copy_path": "冻结副本/source/routesearch/model.py",
+      "byte_length": 17279,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/operators.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\operators.py",
+      "copy_path": "冻结副本/source/routesearch/operators.py",
+      "byte_length": 7163,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/random_source.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\random_source.py",
+      "copy_path": "冻结副本/source/routesearch/random_source.py",
+      "byte_length": 1326,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/runner.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\runner.py",
+      "copy_path": "冻结副本/source/routesearch/runner.py",
+      "byte_length": 1648,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:routesearch/serialize.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\serialize.py",
+      "copy_path": "冻结副本/source/routesearch/serialize.py",
+      "byte_length": 10917,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\__init__.py",
+      "copy_path": "冻结副本/source/tripcalc/__init__.py",
+      "byte_length": 1748,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/calculator.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\calculator.py",
+      "copy_path": "冻结副本/source/tripcalc/calculator.py",
+      "byte_length": 33342,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/codes.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\codes.py",
+      "copy_path": "冻结副本/source/tripcalc/codes.py",
+      "byte_length": 3917,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/model.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\model.py",
+      "copy_path": "冻结副本/source/tripcalc/model.py",
+      "byte_length": 7314,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/sample.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\sample.py",
+      "copy_path": "冻结副本/source/tripcalc/sample.py",
+      "byte_length": 4857,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:tripcalc/validate.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\validate.py",
+      "copy_path": "冻结副本/source/tripcalc/validate.py",
+      "byte_length": 39353,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\__init__.py",
+      "copy_path": "冻结副本/source/aiadapter/__init__.py",
+      "byte_length": 2389,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/client.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\client.py",
+      "copy_path": "冻结副本/source/aiadapter/client.py",
+      "byte_length": 11585,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/config.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\config.py",
+      "copy_path": "冻结副本/source/aiadapter/config.py",
+      "byte_length": 10014,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/errors.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\errors.py",
+      "copy_path": "冻结副本/source/aiadapter/errors.py",
+      "byte_length": 2352,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/prompts.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\prompts.py",
+      "copy_path": "冻结副本/source/aiadapter/prompts.py",
+      "byte_length": 2770,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/redact.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\redact.py",
+      "copy_path": "冻结副本/source/aiadapter/redact.py",
+      "byte_length": 2423,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/schema.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\schema.py",
+      "copy_path": "冻结副本/source/aiadapter/schema.py",
+      "byte_length": 8909,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:aiadapter/transport.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\transport.py",
+      "copy_path": "冻结副本/source/aiadapter/transport.py",
+      "byte_length": 8140,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\__init__.py",
+      "copy_path": "冻结副本/source/experiments/__init__.py",
+      "byte_length": 1470,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/__main__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\__main__.py",
+      "copy_path": "冻结副本/source/experiments/__main__.py",
+      "byte_length": 17196,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/formal.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\formal.py",
+      "copy_path": "冻结副本/source/experiments/formal.py",
+      "byte_length": 154759,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/fixtures.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\fixtures.py",
+      "copy_path": "冻结副本/source/experiments/fixtures.py",
+      "byte_length": 3650,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/freeze.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\freeze.py",
+      "copy_path": "冻结副本/source/experiments/freeze.py",
+      "byte_length": 8540,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/index.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\index.py",
+      "copy_path": "冻结副本/source/experiments/index.py",
+      "byte_length": 32755,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/realdata.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\realdata.py",
+      "copy_path": "冻结副本/source/experiments/realdata.py",
+      "byte_length": 74078,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/realdata_taskprep_v9.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\realdata_taskprep_v9.py",
+      "copy_path": "冻结副本/source/experiments/realdata_taskprep_v9.py",
+      "byte_length": 49698,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/runner.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\runner.py",
+      "copy_path": "冻结副本/source/experiments/runner.py",
+      "byte_length": 42749,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:experiments/tasks.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\tasks.py",
+      "copy_path": "冻结副本/source/experiments/tasks.py",
+      "byte_length": 13359,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\__init__.py",
+      "copy_path": "冻结副本/source/planning/__init__.py",
+      "byte_length": 2,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/ai_budget.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\ai_budget.py",
+      "copy_path": "冻结副本/source/planning/ai_budget.py",
+      "byte_length": 13786,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/ai_services.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\ai_services.py",
+      "copy_path": "冻结副本/source/planning/ai_services.py",
+      "byte_length": 64947,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/calc_adapter.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\calc_adapter.py",
+      "copy_path": "冻结副本/source/planning/calc_adapter.py",
+      "byte_length": 44442,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/errors.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\errors.py",
+      "copy_path": "冻结副本/source/planning/errors.py",
+      "byte_length": 2395,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/idempotency.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\idempotency.py",
+      "copy_path": "冻结副本/source/planning/idempotency.py",
+      "byte_length": 2573,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/models.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\models.py",
+      "copy_path": "冻结副本/source/planning/models.py",
+      "byte_length": 32662,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/request_log.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\request_log.py",
+      "copy_path": "冻结副本/source/planning/request_log.py",
+      "byte_length": 20716,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/search_services.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\search_services.py",
+      "copy_path": "冻结副本/source/planning/search_services.py",
+      "byte_length": 31137,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:planning/services.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\services.py",
+      "copy_path": "冻结副本/source/planning/services.py",
+      "byte_length": 35955,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:catalog/__init__.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\__init__.py",
+      "copy_path": "冻结副本/source/catalog/__init__.py",
+      "byte_length": 2,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:catalog/maintenance.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\maintenance.py",
+      "copy_path": "冻结副本/source/catalog/maintenance.py",
+      "byte_length": 3271,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:catalog/models.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\models.py",
+      "copy_path": "冻结副本/source/catalog/models.py",
+      "byte_length": 22393,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:catalog/presentation.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\presentation.py",
+      "copy_path": "冻结副本/source/catalog/presentation.py",
+      "byte_length": 4279,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:catalog/rules.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\rules.py",
+      "copy_path": "冻结副本/source/catalog/rules.py",
+      "byte_length": 4390,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:accounts/models.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\accounts\\models.py",
+      "copy_path": "冻结副本/source/accounts/models.py",
+      "byte_length": 754,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:execution/models.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\execution\\models.py",
+      "copy_path": "冻结副本/source/execution/models.py",
+      "byte_length": 4714,
+      "identical_at_registration": true
+    },
+    {
+      "key": "runtime:sharing/models.py",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\sharing\\models.py",
+      "copy_path": "冻结副本/source/sharing/models.py",
+      "byte_length": 6953,
+      "identical_at_registration": true
+    },
+    {
+      "key": "docs:system-spec",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\系统设计规格.md",
+      "copy_path": "冻结副本/docs/系统设计规格.md",
+      "byte_length": 39909,
+      "identical_at_registration": true
+    },
+    {
+      "key": "docs:formal-plan-v1",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\正式实验方案-v1.md",
+      "copy_path": "冻结副本/docs/正式实验方案-v1.md",
+      "byte_length": 15854,
+      "identical_at_registration": true
+    },
+    {
+      "key": "docs:freeze-method-v2",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\正式实验冻结方式修订-v2-20261102.md",
+      "copy_path": "冻结副本/docs/正式实验冻结方式修订-v2-20261102.md",
+      "byte_length": 3255,
+      "identical_at_registration": true
+    },
+    {
+      "key": "docs:real-task-guide-v9.1",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\真实任务说明-v9.1.md",
+      "copy_path": "冻结副本/docs/真实任务说明-v9.1.md",
+      "byte_length": 7945,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:availability",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-日期可用性.json",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-日期可用性.json",
+      "byte_length": 15716,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:catalog_projection",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json",
+      "byte_length": 597294,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:compiled_snapshot",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "byte_length": 595598,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:matrix",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+      "byte_length": 768411,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:member_stats",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-字段缺项与规划统计.json",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-字段缺项与规划统计.json",
+      "byte_length": 9755,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:review_candidate",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\真实景点资料-20261031.7.1-review.json",
+      "copy_path": "冻结副本/data/真实景点资料-20261031.7.1-review.json",
+      "byte_length": 266831,
+      "identical_at_registration": true
+    },
+    {
+      "key": "source-data:source_table",
+      "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-资料来源表.csv",
+      "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-资料来源表.csv",
+      "byte_length": 43798,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:manifest.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\manifest.json",
+      "copy_path": "冻结副本/preparation/manifest.json",
+      "byte_length": 4512,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:member-source-basis.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\member-source-basis.json",
+      "copy_path": "冻结副本/preparation/member-source-basis.json",
+      "byte_length": 198305,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:task-definitions.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\task-definitions.json",
+      "copy_path": "冻结副本/preparation/task-definitions.json",
+      "byte_length": 8983,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T01-initial-baseline.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T01-initial-baseline.json",
+      "copy_path": "冻结副本/preparation/tasks/T01-initial-baseline.json",
+      "byte_length": 10750,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T02-initial-must-visit-c.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T02-initial-must-visit-c.json",
+      "copy_path": "冻结副本/preparation/tasks/T02-initial-must-visit-c.json",
+      "byte_length": 7045,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T03-initial-tight-budget.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T03-initial-tight-budget.json",
+      "copy_path": "冻结副本/preparation/tasks/T03-initial-tight-budget.json",
+      "byte_length": 10741,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T04-initial-tight-time.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T04-initial-tight-time.json",
+      "copy_path": "冻结副本/preparation/tasks/T04-initial-tight-time.json",
+      "byte_length": 7156,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T05-initial-rest-noon.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T05-initial-rest-noon.json",
+      "copy_path": "冻结副本/preparation/tasks/T05-initial-rest-noon.json",
+      "byte_length": 6324,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T06-initial-reservation.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T06-initial-reservation.json",
+      "copy_path": "冻结副本/preparation/tasks/T06-initial-reservation.json",
+      "byte_length": 5824,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T07-remaining-normal.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T07-remaining-normal.json",
+      "copy_path": "冻结副本/preparation/tasks/T07-remaining-normal.json",
+      "byte_length": 8372,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T08-remaining-return-only.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T08-remaining-return-only.json",
+      "copy_path": "冻结副本/preparation/tasks/T08-remaining-return-only.json",
+      "byte_length": 8943,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T09-initial-missing-transport.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T09-initial-missing-transport.json",
+      "copy_path": "冻结副本/preparation/tasks/T09-initial-missing-transport.json",
+      "byte_length": 8369,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:tasks/T10-initial-unknown-price.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T10-initial-unknown-price.json",
+      "copy_path": "冻结副本/preparation/tasks/T10-initial-unknown-price.json",
+      "byte_length": 7235,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:unified-calculation-preflight.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\unified-calculation-preflight.json",
+      "copy_path": "冻结副本/preparation/unified-calculation-preflight.json",
+      "byte_length": 27706,
+      "identical_at_registration": true
+    },
+    {
+      "key": "prepared-input:离线绑定恢复快照-非正式冻结.json",
+      "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\离线绑定恢复快照-非正式冻结.json",
+      "copy_path": "冻结副本/preparation/离线绑定恢复快照-非正式冻结.json",
+      "byte_length": 72508,
+      "identical_at_registration": true
+    }
+  ],
+  "exclusions": [
+    "secret/config credential files and .env",
+    "environment-specific Django settings",
+    "main/test databases and user records",
+    "virtual environments and node_modules",
+    "PBF files and OSRM mmap/routing artifacts"
+  ],
+  "note": "只复制本正式消费者列出的源码、v9.1任务包、已引用原始资料和规则文档；不复制整个工作区。"
+}

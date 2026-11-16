@@ -1,0 +1,29 @@
+{
+  "runId": 1792979960356,
+  "mode": "mock",
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "工作台AI状态与表单均可见"
+    },
+    {
+      "name": "确认两候选甲必去、50元预算和固定休息"
+    },
+    {
+      "name": "聊天预算差异确认前不写入、确认后其他条件保留"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [
+    {
+      "url": "http://127.0.0.1:8734/planning/trips/1/ai/clarify/",
+      "status": 500
+    }
+  ],
+  "tripUrl": "http://127.0.0.1:8734/planning/trips/1/",
+  "passed": false,
+  "error": "Expected values to be strictly equal:\n\n500 !== 302\n"
+}

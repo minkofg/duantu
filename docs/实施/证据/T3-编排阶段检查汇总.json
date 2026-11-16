@@ -1,0 +1,47 @@
+[
+  {
+    "name": "T2独立10探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终T2独立10探针.txt"
+  },
+  {
+    "name": "T2尾项9探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终T2尾项9探针.txt"
+  },
+  {
+    "name": "四小案例",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终四小案例.txt"
+  },
+  {
+    "name": "开发时间测量",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终开发时间测量.txt"
+  },
+  {
+    "name": "配置",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终配置.txt"
+  },
+  {
+    "name": "无遗漏迁移",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终无遗漏迁移.txt"
+  },
+  {
+    "name": "干净迁移",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终干净迁移.txt"
+  },
+  {
+    "name": "T0样例",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终T0样例.txt"
+  },
+  {
+    "name": "依赖",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T3-编排最终依赖.txt"
+  }
+]

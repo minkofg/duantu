@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}管理公开副本 · {{ route.title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ route.title }}</h1>
+    <div class="publish-status-line"><span>{{ route.get_status_display }}</span><span>当前修订号 <strong>{{ route.revision }}</strong></span></div>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:my_routes' %}">返回我的发布</a>
+</div>
+
+{% if public_url %}
+<div class="panel mb-4">
+  <div class="publish-link-row">
+    <input class="form-control form-control-sm" aria-label="公开路线链接" value="{{ public_url }}" readonly data-public-link>
+    <button class="btn btn-outline-primary" type="button" data-copy-public-link>复制链接</button>
+  </div>
+  <a class="btn btn-sm btn-primary mt-2" href="{{ public_url }}">查看公开路线</a>
+  <div class="small text-muted" role="status" data-copy-link-status></div>
+  {% if local_only_link %}<p class="small text-muted mt-2 mb-0">当前链接只能在这台电脑上打开。</p>{% endif %}
+</div>
+{% endif %}
+
+{% if route.status == "hidden" %}
+  <div class="alert alert-warning py-2">该公开副本已被管理员下架，内容保持原样；你可以修改标题介绍，但不会自动恢复公开。</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="panel">
+      <h2>标题与介绍</h2>
+      <form method="post" action="{% url 'sharing:update_route' route.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ route.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <div class="mb-2">
+          <label class="form-label" for="m-title">公开标题</label>
+          <input class="form-control form-control-sm" id="m-title" name="title" maxlength="80" value="{{ route.title }}">
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="m-summary">介绍</label>
+          <textarea class="form-control form-control-sm" id="m-summary" name="summary" rows="4" maxlength="2000">{{ route.summary }}</textarea>
+        </div>
+        <button class="btn btn-sm btn-primary" type="submit">保存标题与介绍</button>
+      </form>
+    </div>
+
+    <div class="panel mt-4">
+      <h2>主动更新计划</h2>
+      <p class="small">更新计划会按当前条件与<strong>最新有效资料重新核算</strong>，通过后生成新的不可变公开版本。</p>
+      <form method="post" action="{% url 'sharing:update_route' route.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ route.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="title" value="{{ route.title }}">
+        <input type="hidden" name="summary" value="{{ route.summary }}">
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" name="confirmed_field" value="plan" id="cp-plan">
+          <label class="form-check-label small" for="cp-plan">我确认按当前条件与资料重新核算并更新公开计划</label>
+        </div>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" name="confirmed_field" value="fields" id="cp-fields">
+          <label class="form-check-label small" for="cp-fields">我已确认重新核算后的字段清单</label>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="confirmed_field" value="review" id="cp-review">
+          <label class="form-check-label small" for="cp-review">我理解新版本依据的是本次重新核算的结论</label>
+        </div>
+        <p class="form-text">这三项<strong>由服务端强制校验</strong>：缺任何一项都不会更新计划。</p>
+        <button class="btn btn-sm btn-outline-primary" type="submit">重新核算并更新计划</button>
+      </form>
+      <p class="form-text mb-0">
+        只改标题与介绍时不需要这三项，但同样会生成<strong>新的不可变公开版本</strong>，
+        公开页读的就是最新版本。
+      </p>
+    </div>
+
+    <div class="panel mt-4">
+      <h2>撤回 / 删除</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <form method="post" action="{% url 'sharing:withdraw' route.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ route.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">撤回公开</button>
+        </form>
+        <form method="post" action="{% url 'sharing:delete_public' route.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ route.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}">
+          <button class="btn btn-sm btn-outline-danger" type="submit">删除公开副本</button>
+        </form>
+      </div>
+      <p class="form-text mb-0">撤回与删除都只影响公开可见性；他人已复制的草稿继续可用自己的数据。</p>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="panel">
+      <h2>公开版本</h2>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>版本</th><th>景点数</th><th>标准门票合计（分）</th><th>创建时间</th></tr></thead>
+          <tbody>
+            {% for version in versions %}
+              <tr>
+                <td>v{{ version.version_no }}</td>
+                <td>{{ version.projection.stops|length }}</td>
+                <td>{{ version.projection.standard_ticket_cents|dash }}</td>
+                <td>{{ version.created_at|date:"Y-m-d H:i" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">还没有公开版本。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel mt-4">
+      <h2>本副本的评论</h2>
+      {% for comment in comments %}
+        <div class="border-bottom pb-2 mb-2">
+          <div class="small text-muted">
+            #{{ comment.pk }} · {{ comment.get_status_display }} · {{ comment.created_at|date:"Y-m-d H:i" }}
+          </div>
+          <div class="small">{{ comment.body }}</div>
+        </div>
+      {% empty %}
+        <p class="small text-muted mb-0">还没有评论。</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

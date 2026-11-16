@@ -1,0 +1,142 @@
+{
+  "label": "合成演练，非正式论文实证",
+  "notice": "本批为**合成数据演练**，只含随机 GA 与人工候选夹具 GA，不含真实模型调用；不是正式论文实证。",
+  "batch_id": "7cd76b3338b9f3ce",
+  "content_digest": "7cd76b3338b9f3ceaa728e45f4c7fb8770e25338681fade5b67bba42413a2af8",
+  "algorithm_version": "ga-1.1.0",
+  "dataset": "SYN-DS-T0/1.0.0",
+  "params": {
+    "population": 80,
+    "elites": 2,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "max_generations": 60,
+    "max_submissions": 4000,
+    "wall_clock_limit_seconds": 5.0
+  },
+  "seeds": [
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261101,
+    20261102,
+    20261103
+  ],
+  "groups": {
+    "random": "随机初始化 GA（无外部候选）",
+    "fixture": "人工固定候选夹具初始化 GA（fixture/manual，非真实 AI）"
+  },
+  "this_run": {
+    "attempts": 0,
+    "executed": 0,
+    "skipped_complete": 200,
+    "failed": 0,
+    "tail_recovered": false,
+    "tail_backup": ""
+  },
+  "record_lines": {
+    "start": 200,
+    "complete": 200,
+    "failed": 0,
+    "total": 400,
+    "note": "行数 ≠ 逻辑 run 数：一个逻辑 run 可能先有 start、再有 complete（或 failed），重跑还会再追加新的 start/complete。分母只按逻辑 run 去重。"
+  },
+  "denominator": {
+    "planned_logical_runs": 200,
+    "recorded_logical_runs": 200,
+    "unplanned_keys_present": [],
+    "by_category": {
+      "未找到可行解：约束不可满足（核算完整）": 20,
+      "未找到可行解：关键资料缺失/未知金额（不可完整核算）": 40,
+      "正式通过（找到可行解）": 140
+    },
+    "note": "同一逻辑 run 只计一次分母；中断与失败同样进分母。"
+  },
+  "by_group": {
+    "fixture": {
+      "succeeded": 70,
+      "constraint_failed": 10,
+      "missing_catalog": 20
+    },
+    "random": {
+      "succeeded": 70,
+      "constraint_failed": 10,
+      "missing_catalog": 20
+    }
+  },
+  "by_task": {
+    "T01-initial-baseline": {
+      "succeeded": 20
+    },
+    "T02-initial-must-visit-c": {
+      "succeeded": 20
+    },
+    "T03-initial-tight-budget": {
+      "succeeded": 20
+    },
+    "T04-initial-tight-time": {
+      "constraint_failed": 20
+    },
+    "T05-initial-rest-noon": {
+      "succeeded": 20
+    },
+    "T06-initial-reservation": {
+      "succeeded": 20
+    },
+    "T07-remaining-normal": {
+      "succeeded": 20
+    },
+    "T08-remaining-return-only": {
+      "succeeded": 20
+    },
+    "T09-initial-missing-transport": {
+      "missing_catalog": 20
+    },
+    "T10-initial-unknown-price": {
+      "missing_catalog": 20
+    }
+  },
+  "candidate_diagnostics": {
+    "accepted": 190,
+    "repaired_missing_must_visit": 40,
+    "rejected_illegal": 30
+  },
+  "pairing": {
+    "pairs": 100,
+    "both_succeeded": 70,
+    "one_side_succeeded": 0,
+    "both_failed": 30,
+    "interest_score_equal": 70,
+    "planned_count_equal": 70,
+    "one_side_detail": [],
+    "note": "只对双边都正式通过的配对比较质量；不写「AI 优于纯 GA」结论——本组是人工夹具，不是模型候选。"
+  },
+  "timing": {
+    "build_ms_p50": 0.599,
+    "search_ms_p50": 71.615,
+    "search_ms_p95": 85.077,
+    "search_ms_max": 95.474,
+    "serialize_ms_p50": 0.032,
+    "ga_ms_p50": 71.0,
+    "ga_ms_p95": 84.0,
+    "ga_ms_max": 95.0,
+    "total_ms_p50": 72.083,
+    "total_ms_max": 334.352,
+    "wall_clock_triggered": 0,
+    "measured_runs": 200,
+    "note": "四段分别由真实时钟边界测得：build / search（只包住搜索调用）/ serialize / total（端到端）；ga_ms 是引擎内部自测耗时。本机实测，不是性能承诺；时间上限先触发时不承诺逐代计数可精确复现。"
+  },
+  "model": {
+    "calls": 0,
+    "time_ms": null,
+    "tokens": null,
+    "cost_micros": null,
+    "note": "不适用：合成演练只有随机 GA 与人工候选夹具 GA，没有真实模型调用。未知一律为 null，不用 0 冒充实测。"
+  },
+  "unknown_policy": "未知不当零：未知金额、未发现可行解与中断分别统计。"
+}

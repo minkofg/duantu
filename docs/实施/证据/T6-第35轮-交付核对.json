@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "svg_padding": {
+      "svg_count": 5,
+      "all_marked": true,
+      "all_evidence_rewritten_false": true,
+      "rows": [
+        {
+          "svg": "01-模块与架构.svg",
+          "has_source_marker": true,
+          "has_margin_marker": true,
+          "viewbox": "-32 -32 2417.41 1978",
+          "source_viewbox": "4 4 2345.41 1906",
+          "margin": 36,
+          "evidence_matches": true,
+          "evidence_rewritten": false
+        },
+        {
+          "svg": "02-数据关系.svg",
+          "has_source_marker": true,
+          "has_margin_marker": true,
+          "viewbox": "-32 -32 3394.74 2716.75",
+          "source_viewbox": "4 4 3322.74 2644.75",
+          "margin": 36,
+          "evidence_matches": true,
+          "evidence_rewritten": false
+        },
+        {
+          "svg": "03-规划-确认-采用.svg",
+          "has_source_marker": true,
+          "has_margin_marker": true,
+          "viewbox": "-32 -32 3390.32 808.792",
+          "source_viewbox": "4 4 3318.32 736.792",
+          "margin": 36,
+          "evidence_matches": true,
+          "evidence_rewritten": false
+        },
+        {
+          "svg": "04-遗传算法.svg",
+          "has_source_marker": true,
+          "has_margin_marker": true,
+          "viewbox": "-32 -32 1278 2870",
+          "source_viewbox": "4 4 1206 2798",
+          "margin": 36,
+          "evidence_matches": true,
+          "evidence_rewritten": false
+        },
+        {
+          "svg": "05-执行与剩余规划.svg",
+          "has_source_marker": true,
+          "has_margin_marker": true,
+          "viewbox": "-32 -32 1621.47 1816",
+          "source_viewbox": "4 4 1549.47 1744",
+          "margin": 36,
+          "evidence_matches": true,
+          "evidence_rewritten": false
+        }
+      ]
+    },
+    "png_from_svg": {
+      "count": 5,
+      "rows": [
+        {
+          "svg": "01-模块与架构.svg",
+          "png": "01-模块与架构.png",
+          "canvas": [
+            2417,
+            1978
+          ],
+          "png_size": [
+            4834,
+            3956
+          ],
+          "matches_canvas_x_scale": true,
+          "min_edge_px": 78,
+          "cleanup": {
+            "work": true,
+            "profile": true
+          }
+        },
+        {
+          "svg": "02-数据关系.svg",
+          "png": "02-数据关系.png",
+          "canvas": [
+            3394,
+            2716
+          ],
+          "png_size": [
+            6788,
+            5432
+          ],
+          "matches_canvas_x_scale": true,
+          "min_edge_px": 76,
+          "cleanup": {
+            "work": true,
+            "profile": true
+          }
+        },
+        {
+          "svg": "03-规划-确认-采用.svg",
+          "png": "03-规划-确认-采用.png",
+          "canvas": [
+            3390,
+            808
+          ],
+          "png_size": [
+            6780,
+            1616
+          ],
+          "matches_canvas_x_scale": true,
+          "min_edge_px": 77,
+          "cleanup": {
+            "work": true,
+            "profile": true
+          }
+        },
+        {
+          "svg": "04-遗传算法.svg",
+          "png": "04-遗传算法.png",
+          "canvas": [
+            1278,
+            2870
+          ],
+          "png_size": [
+            2556,
+            5740
+          ],
+          "matches_canvas_x_scale": true,
+          "min_edge_px": 79,
+          "cleanup": {
+            "work": true,
+            "profile": true
+          }
+        },
+        {
+          "svg": "05-执行与剩余规划.svg",
+          "png": "05-执行与剩余规划.png",
+          "canvas": [
+            1621,
+            1816
+          ],
+          "png_size": [
+            3242,
+            3632
+          ],
+          "matches_canvas_x_scale": true,
+          "min_edge_px": 82,
+          "cleanup": {
+            "work": true,
+            "profile": true
+          }
+        }
+      ]
+    },
+    "no_sweep": {
+      "problems": []
+    },
+    "protocol": {
+      "plan_step1_has_prompt_and_request_model": true,
+      "plan_step2_has_served_model_and_usage": true,
+      "plan_says_do_not_mix": true,
+      "plan_share_semantics": true,
+      "template_step1": [
+        "数据与来源",
+        "任务定义",
+        "10 个种子",
+        "算法参数",
+        "提示模板版本",
+        "请求里的模型标识",
+        "生成参数（温度/上限等）",
+        "评价规则与阈值",
+        "分母与分层口径"
+      ],
+      "template_step2": [
+        "服务实际返回的模型标识",
+        "usage（tokens）",
+        "原始响应",
+        "候选批次摘要",
+        "冻结摘要引用"
+      ],
+      "template_has_pairing_share_rule": true,
+      "template_model_reference_split": true
+    },
+    "boundaries": {
+      "source_files_changed": [],
+      "old_evidence_file_count": 22,
+      "frozen_evidence": {
+        "docs/实施/证据/T6-准备阶段/逐条运行.jsonl": "8791eb022a3b0d11",
+        "docs/实施/T6-第33轮回执.md": "cece8192413256cf",
+        "docs/实施/T6-第34轮回执.md": "210258c8baa9e27b",
+        "docs/实施/证据/T6-第34轮-图渲染.json": "15e7d8183a8c3bca",
+        "docs/实施/证据/T6-第34轮-交付核对.json": "5ba6e0f038b869e2"
+      }
+    }
+  },
+  "problems": [],
+  "passed": true
+}

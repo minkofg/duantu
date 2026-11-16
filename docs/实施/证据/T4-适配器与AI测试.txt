@@ -1,0 +1,233 @@
+===== T4 证据：适配器测试与 AI Django 入口测试 =====
+采集时间(本机): 2026-10-26T09:59:58+08:00
+全部使用 mock 传输，未发生任何真实付费调用。
+
+[1] planning.test_ai_adapter -v 2
+test_authorization_header_never_appears_in_results (planning.test_ai_adapter.ClientTests.test_authorization_header_never_appears_in_results) ... ok
+test_content_json_accepts_fenced_output (planning.test_ai_adapter.ClientTests.test_content_json_accepts_fenced_output) ... ok
+test_http_error_is_classified (planning.test_ai_adapter.ClientTests.test_http_error_is_classified) ... ok
+test_missing_price_disables_live_calls (planning.test_ai_adapter.ClientTests.test_missing_price_disables_live_calls) ... ok
+test_network_error_is_classified (planning.test_ai_adapter.ClientTests.test_network_error_is_classified) ... ok
+test_no_key_returns_no_key_without_any_http_call (planning.test_ai_adapter.ClientTests.test_no_key_returns_no_key_without_any_http_call) ... ok
+test_one_chat_call_is_exactly_one_transport_call (planning.test_ai_adapter.ClientTests.test_one_chat_call_is_exactly_one_transport_call) ... ok
+test_parse_and_structure_errors_are_separated (planning.test_ai_adapter.ClientTests.test_parse_and_structure_errors_are_separated) ... ok
+test_response_body_is_truncated_by_byte_limit (planning.test_ai_adapter.ClientTests.test_response_body_is_truncated_by_byte_limit) ... ok
+test_timeout_is_classified (planning.test_ai_adapter.ClientTests.test_timeout_is_classified) ... ok
+test_usage_is_recorded_and_unknown_stays_none (planning.test_ai_adapter.ClientTests.test_usage_is_recorded_and_unknown_stays_none) ... ok
+test_load_config_ignores_harness_env_and_reads_only_our_variables (planning.test_ai_adapter.ConfigTests.test_load_config_ignores_harness_env_and_reads_only_our_variables) ... ok
+test_no_key_means_no_network_and_a_clear_reason (planning.test_ai_adapter.ConfigTests.test_no_key_means_no_network_and_a_clear_reason) ... ok
+test_only_official_https_host_is_accepted (planning.test_ai_adapter.ConfigTests.test_only_official_https_host_is_accepted) ... ok
+test_price_table_estimates_and_rounds_up (planning.test_ai_adapter.ConfigTests.test_price_table_estimates_and_rounds_up) ... ok
+test_safe_summary_never_contains_the_key (planning.test_ai_adapter.ConfigTests.test_safe_summary_never_contains_the_key) ... ok
+test_keys_and_auth_headers_are_removed (planning.test_ai_adapter.RedactTests.test_keys_and_auth_headers_are_removed) ... ok
+test_long_text_is_truncated (planning.test_ai_adapter.RedactTests.test_long_text_is_truncated) ... ok
+test_mapping_keeps_structure (planning.test_ai_adapter.RedactTests.test_mapping_keeps_structure) ... ok
+test_candidate_order_rules (planning.test_ai_adapter.SchemaTests.test_candidate_order_rules) ... ok
+test_patch_accepts_whitelisted_fields (planning.test_ai_adapter.SchemaTests.test_patch_accepts_whitelisted_fields) ... ok
+test_patch_distinguishes_omit_from_clear (planning.test_ai_adapter.SchemaTests.test_patch_distinguishes_omit_from_clear) ... ok
+test_patch_rejects_must_visit_outside_candidates (planning.test_ai_adapter.SchemaTests.test_patch_rejects_must_visit_outside_candidates) ... ok
+test_patch_rejects_unknown_field (planning.test_ai_adapter.SchemaTests.test_patch_rejects_unknown_field) ... ok
+test_patch_rejects_unknown_or_duplicate_ids (planning.test_ai_adapter.SchemaTests.test_patch_rejects_unknown_or_duplicate_ids) ... ok
+test_patch_validates_ranges_and_ordering (planning.test_ai_adapter.SchemaTests.test_patch_validates_ranges_and_ordering) ... ok
+test_suggestion_is_capped_at_three_with_diagnostic (planning.test_ai_adapter.SchemaTests.test_suggestion_is_capped_at_three_with_diagnostic) ... ok
+test_suggestion_skips_bad_items_and_keeps_good_ones (planning.test_ai_adapter.SchemaTests.test_suggestion_skips_bad_items_and_keeps_good_ones) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 28 tests in 0.003s
+System.Management.Automation.RemoteException
+OK
+Found 28 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
+exit=0
+
+[2] planning.test_ai_django -v 2
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Found 26 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+test_confirming_the_patch_creates_a_new_condition_version (planning.test_ai_django.AiClarifyTests.test_confirming_the_patch_creates_a_new_condition_version) ... ok
+test_finished_trip_cannot_be_written_by_ai (planning.test_ai_django.AiClarifyTests.test_finished_trip_cannot_be_written_by_ai) ... ok
+test_invalid_patch_from_model_is_rejected_and_kept_as_failure (planning.test_ai_django.AiClarifyTests.test_invalid_patch_from_model_is_rejected_and_kept_as_failure) ... ok
+test_omitted_fields_keep_current_values (planning.test_ai_django.AiClarifyTests.test_omitted_fields_keep_current_values) ... ok
+test_patch_is_proposed_but_condition_is_not_written (planning.test_ai_django.AiClarifyTests.test_patch_is_proposed_but_condition_is_not_written) ... ok
+test_stale_patch_is_refused (planning.test_ai_django.AiClarifyTests.test_stale_patch_is_refused) ... ok
+test_admin_does_not_get_private_batches (planning.test_ai_django.AiPermissionTests.test_admin_does_not_get_private_batches) ... ok
+test_get_is_not_allowed_on_write_endpoints (planning.test_ai_django.AiPermissionTests.test_get_is_not_allowed_on_write_endpoints) ... ok
+test_missing_request_key_is_rejected (planning.test_ai_django.AiPermissionTests.test_missing_request_key_is_rejected) ... ok
+test_other_user_cannot_read_or_write_ai_records (planning.test_ai_django.AiPermissionTests.test_other_user_cannot_read_or_write_ai_records) ... ok
+test_ai_assisted_search_creates_batch_run_and_preview_without_adopting (planning.test_ai_django.AiSearchTests.test_ai_assisted_search_creates_batch_run_and_preview_without_adopting) ... ok
+test_ga_generations_do_not_call_the_model (planning.test_ai_django.AiSearchTests.test_ga_generations_do_not_call_the_model) ... ok
+test_missing_must_visit_is_recorded_as_a_derived_individual (planning.test_ai_django.AiSearchTests.test_missing_must_visit_is_recorded_as_a_derived_individual) ... ok
+test_replay_does_not_call_the_model_again (planning.test_ai_django.AiSearchTests.test_replay_does_not_call_the_model_again) ... ok
+test_second_attempt_is_used_after_the_first_fails (planning.test_ai_django.AiSearchTests.test_second_attempt_is_used_after_the_first_fails) ... ok
+test_three_failures_stop_and_keep_the_original_failures (planning.test_ai_django.AiSearchTests.test_three_failures_stop_and_keep_the_original_failures) ... ok
+test_without_key_it_degrades_to_pure_ga_and_still_runs (planning.test_ai_django.AiSearchTests.test_without_key_it_degrades_to_pure_ga_and_still_runs) ... ok
+test_facts_changing_during_the_model_call_are_not_overwritten (planning.test_ai_django.AiStaleTests.test_facts_changing_during_the_model_call_are_not_overwritten) ... ok
+test_status_reports_key_price_and_budget_separately (planning.test_ai_django.AiStatusTests.test_status_reports_key_price_and_budget_separately) ... ok
+test_without_key_the_workbench_says_so_and_stays_usable (planning.test_ai_django.AiStatusTests.test_without_key_the_workbench_says_so_and_stays_usable) ... ok
+test_more_than_three_items_is_truncated_with_a_diagnostic (planning.test_ai_django.AiSuggestionTests.test_more_than_three_items_is_truncated_with_a_diagnostic) ... ok
+test_suggestion_returns_at_most_three_without_starting_ga (planning.test_ai_django.AiSuggestionTests.test_suggestion_returns_at_most_three_without_starting_ga) ... ok
+test_budget_exhaustion_blocks_further_reservations (planning.test_ai_django.AiBudgetTests.test_budget_exhaustion_blocks_further_reservations) ... ok
+test_concurrent_reservations_cannot_overrun_the_budget (planning.test_ai_django.AiBudgetTests.test_concurrent_reservations_cannot_overrun_the_budget) ... Exception in thread Thread-2 (worker):
+Traceback (most recent call last):
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+System.Management.Automation.RemoteException
+The above exception was the direct cause of the following exception:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\test_ai_django.py", line 515, in worker
+    results.append(ai_budget.reserve(reservation))
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_budget.py", line 85, in reserve
+    ).update(reserved_cents=F("reserved_cents") + reservation.cents)
+      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\query.py", line 1263, in update
+    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 2060, in execute_sql
+    row_count = super().execute_sql(result_type)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: database is locked
+Exception in thread Thread-3 (worker):
+Traceback (most recent call last):
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+System.Management.Automation.RemoteException
+The above exception was the direct cause of the following exception:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\test_ai_django.py", line 515, in worker
+    results.append(ai_budget.reserve(reservation))
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_budget.py", line 85, in reserve
+    ).update(reserved_cents=F("reserved_cents") + reservation.cents)
+      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\query.py", line 1263, in update
+    rows = query.get_compiler(self.db).execute_sql(ROW_COUNT)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 2060, in execute_sql
+    row_count = super().execute_sql(result_type)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: database is locked
+ok
+test_reservation_and_settlement_math (planning.test_ai_django.AiBudgetTests.test_reservation_and_settlement_math) ... ok
+test_unknown_usage_keeps_the_conservative_reservation (planning.test_ai_django.AiBudgetTests.test_unknown_usage_keeps_the_conservative_reservation) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 26 tests in 8.324s
+System.Management.Automation.RemoteException
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+exit=0

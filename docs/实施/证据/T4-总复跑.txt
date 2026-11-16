@@ -1,0 +1,43 @@
+===== T4 证据：总复跑（T4 + T2/T3 + T1 + 探针 + 小案例）=====
+采集时间(本机): 2026-10-26T10:00:24+08:00
+演示库保留；未打印密码、密钥或私人会话；系统内模型与地图调用 0。
+
+[1] Django 全量业务测试（T2 + T3 + T4）
+Ran 260 tests in 63.904s
+OK
+exit=0
+
+[2] 原 141 项 tripcalc 回归
+Ran 141 tests in 0.018s
+OK
+
+[3] T2 独立探针（10 项）
+Ran 10 tests in 1.674s
+OK
+
+[4] T2 尾项探针（9 项）
+Ran 9 tests in 2.089s
+OK
+
+[5] T3 独立业务探针
+Ran 10 tests in 1.603s
+OK
+
+[6] T3 独立核心核验
+Ran 8 tests in 0.214s
+OK
+
+[7] 四个小案例独立枚举对照
+汇总：0 个案例未命中
+exit=0
+
+[8] T0 样例检查与依赖
+VERDICT: PASS
+No broken requirements found.
+pip_check_exit=0
+
+[9] 依赖清单（确认未新增第三方包）
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5

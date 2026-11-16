@@ -1,0 +1,518 @@
+[
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\.gitignore",
+    "Hash": "C07913F800DD136FF250F8F51556044F555A61C006F44F380F4636618C7A4B42"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\admin.py",
+    "Hash": "1F4B761CCA28FE34EB73F043EE2C38697C7EDEF9FB3F5C98ECB27392F34E6D25"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\apps.py",
+    "Hash": "9D15991D8D05BDE65A91050A19590B08CA6A207D5FB895D2C613F907A8CC86D1"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\forms.py",
+    "Hash": "20D9DC47B8D661F254229198A51ECE00CE18034410A6F4D3694678F315799FF6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\migrations\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\migrations\\0001_initial.py",
+    "Hash": "8D1F584792172BFA5330B75DB2F1617A4FF0922F6DFD21EF1A56DF981F7D20E4"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\models.py",
+    "Hash": "1090BF5D85041F946F4CA962CE59AE275A93C30BF5C10AD12657A465AEBE5C27"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\tests.py",
+    "Hash": "7BA1FCAEEF8A2DA0AD8515867C9E124611B930091C85F59829E69043F666822A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\urls.py",
+    "Hash": "634F278104BD580C4532B4F50956A28A8D68C7BEBB3D75B609A8343D8405CEB5"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\accounts\\views.py",
+    "Hash": "68846193493A516135128DC5ADA8F868DEDD6D0143766B35B81CD5696B0272D4"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\admin.py",
+    "Hash": "4A89BC9CB913FC86BF874CE14670896BBDFF0A16A2FCB76C8DCC8356215F2B13"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\apps.py",
+    "Hash": "A794516045965D35C32CA67529CCE359606D43D6E66DB8523786A1E1DE1256C0"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\maintenance.py",
+    "Hash": "6651526835335EB7D75E9D76760C20195ECC3D632126E2909B4AD0C33BAFA51E"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\management\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\management\\commands\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\management\\commands\\import_synthetic_catalog.py",
+    "Hash": "9B28139B04B1D1DBFFCD423BCAC546DBC2B3F04C452E11E0112901F7DEE7CA79"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\migrations\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\migrations\\0001_initial.py",
+    "Hash": "BE2EB8F576B3C32BBF37EFFABF0A9EB934022EB58651119E7D43AF083EA5B87B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\models.py",
+    "Hash": "0374F0BE236437BA95AE3B67CA1C1062CDC8E70CE0A4E9EA7F7BED0B89C246D4"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\urls.py",
+    "Hash": "877381E64E651BD83591B11C469766F9C4DEDC79A82E2D318AA6BFE2F0E6E32B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\catalog\\views.py",
+    "Hash": "513B9E283185AA6650C32953F501388E92C64C0AA0D56794AF3453908C87FB73"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\__init__.py",
+    "Hash": "FB1BD79095DC61D69E30A70C5C0F24C6898FA478311EEADA00AA20504C3E5D44"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\apps.py",
+    "Hash": "F909CAC528FD56B7BE1863582332FDFC4A8D53EC90DD5AB466613DE788F5260E"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\asgi.py",
+    "Hash": "AE3CEE25FA7660114FE15AA3881D14BCCDA5F844BBE0F469D6E3456CE821F70B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\settings.py",
+    "Hash": "50FB2C2F27203E977062AF6520F2808C3CAA0E8EDAF7B86A47F8B8034A8A77E7"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\urls.py",
+    "Hash": "99455293F7689FB2CA3A600A3D583CB7E1A4D8157C91E8DA5698D5795ABFBBDA"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\views.py",
+    "Hash": "D7CE55B9B06CF2BFADC0EBB9BF158B2A0D11D7F4532E94B6689C925C53C44A1F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\config\\wsgi.py",
+    "Hash": "B69E8F716E9AB4FB041FFDD527E6C3BAEB4F166DFE756916FFE24F0239DEA261"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\CONTEXT.md",
+    "Hash": "F1513EE9EC17B1A9337241B164C06497F68A636438E08E912389B639F6243BC7"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\admin.py",
+    "Hash": "0B6B2A3BCF2A13BF533472FC2789488D69F200EB6115676836FA3E089233EF28"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\apps.py",
+    "Hash": "094DD4D9861F82151AB60B4A89DD889DD463E1997E95F6B6E4B5935E6EAA98C5"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\migrations\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\migrations\\0001_initial.py",
+    "Hash": "C063D93C5EEA2A8FE5FBC6988D4C1F342D4C461502CE1301C34FDAD82B02DEAD"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\models.py",
+    "Hash": "D3C6A83E40986E5C5E12693274F1C837EB3D52D3DB9858B1939B385332753368"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\services.py",
+    "Hash": "3940F5527DF85AF7A0599810D37E8C1EF4D6DCBE0700FF3129013198DF9C2FB9"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\tests.py",
+    "Hash": "16E42A3F11A877735984AAE50E19F50F5819BC832ACADE43A1250225C5429F18"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\urls.py",
+    "Hash": "E1BB0F5870F195837AC528DDAAD235060B0F4CAFC96592D0BE641D5B61E3AF67"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\execution\\views.py",
+    "Hash": "DC7ECB4B836ED77F96FF1E5BA31552C86C9BE1534F2429DE6CA2E5A0DFB9CEBB"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\manage.py",
+    "Hash": "41D7F7D00A74EE03B1BC53CA38FBD7881D9801118DA37DFF5994FF0B59B5B881"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\admin.py",
+    "Hash": "EB08D9A3040257D053CEBE12F40A4B74A91742B1E129BD24A4DC925EA1CCBDE7"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\apps.py",
+    "Hash": "FF0FF608AFDDBB00A1474D41FAF611479923D26814EE71E18994C74B6BBD36A1"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\calc_adapter.py",
+    "Hash": "1DC06D368D8401C14931C331D9EFEC224A67BC286E095AD52048DCC431B0540E"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\errors.py",
+    "Hash": "AAB7D21B4387C223D6781AC9EBF1ABB03D53576A88FEAD9E03EB4E38D71CF9D9"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\idempotency.py",
+    "Hash": "1673806585B0FFA3075A1210840D225D95DE61B8802C2B0593ED8D8D11572040"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\management\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\management\\commands\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\management\\commands\\demo_t2_flow.py",
+    "Hash": "D88C511F4219EB499631B9416EB2823A63C8AB0B8529DF353B3BDCC5C4863C55"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\migrations\\__init__.py",
+    "Hash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\migrations\\0001_initial.py",
+    "Hash": "3241CDBAC6C71F3397AC937D9786427C2D7AB347748C167903E2DD2B90E3FBD5"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\migrations\\0002_conditionversion_trip_date_trip_frozen_tags.py",
+    "Hash": "5E34861ABB1ED516D7260988B4195C715186EE944DD2E0186F7074ADA0F88416"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\migrations\\0003_searchrun.py",
+    "Hash": "CDA1E3D705CE05B44D7709F5534C210E0420459D1BF7A2684304D57FB457F39F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\migrations\\0004_alter_searchrun_unique_together_and_more.py",
+    "Hash": "454C17792BAA0C1FE235549FE19C2DEAF65E98CA589F34EF8636A72958255CC6"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\models.py",
+    "Hash": "11D6ADF23578EC14C6F5AB2F3E6E66D65B94A160DBDDAED7AECE78834398780C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\search_services.py",
+    "Hash": "3D249BC4F025CDBB7F0675DD5820F8E16D1E2D1D33ED929387634F2A8DC7F188"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\services.py",
+    "Hash": "154C41D47015EC4C840363AC89CDE0D4CF42D44E457F38B98B5D60F9027F7C6A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\shortcuts.py",
+    "Hash": "3B03779143B1C943C332F3B6C2EC61D75D5BFEC139483E9EB4BCF7C59270471F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\templatetags\\__init__.py",
+    "Hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\templatetags\\ui.py",
+    "Hash": "8B9F6E30CE63CCFACA11D45A15B2734F1E4720F0AAFF1CB620DF388D230D348C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_concurrency.py",
+    "Hash": "305E46F2A521CC42D35F467B278A5FA76433FC77294C0094A0E1E0DAE94755D1"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_interleave.py",
+    "Hash": "6D1208B3E9622C826990860F1A8AA74D323A2F40B85F386873690D9C25F62B28"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_permissions.py",
+    "Hash": "052698F0E1DB0CF3E41260F14C73D56C27DFB51BB7F18C616C7B84BA7AD8776A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_review_fixes.py",
+    "Hash": "1186656DDC70F6A090A61F92F4F0945F0AEA72EC21D6587522F94A4F5D3A457B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_search_core.py",
+    "Hash": "7E2B2ACA623F6B7221F8771AC3F04815134E26BE6EE51556993336A3E0683677"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_search_django.py",
+    "Hash": "3954A7918FA0E03B01BB50E83099FBD81C4FEDA8B85C4E0033030C1BE9283A9A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\test_tail_fixes.py",
+    "Hash": "4407A738D97FF651E6ED6A4296511DD76C270E1CD85DD30BF9212C79095DAFD3"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\tests.py",
+    "Hash": "BF725B5F90228F459883F464A66ABF0D447E5945023B9F7980A274DA6D466C20"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\testutils.py",
+    "Hash": "F44D0DC4070B5DDBD426BA4252232983293E55063C3D96F0A9F72CCC990F52FB"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\urls.py",
+    "Hash": "24CED10C6AFD024199400EB08A466569CD35B65215BEA8DA481FC6AA2394D21B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\planning\\views.py",
+    "Hash": "BA880A8CDC17DDBE8911779CD21EA7D920086A5472A306FAFD2C0E33FC41A96A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\requirements.lock.txt",
+    "Hash": "E4279CE790625F25252F88D239747EA120C36846AA996381087499C698AD796C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\requirements.txt",
+    "Hash": "52DEEEF4DCFD3AD1404CF5321A6FED31AD7E0AE3E56C2E111B72C0FA7080CDFA"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\__init__.py",
+    "Hash": "75827484205FFCCA6F44918FC62DE5AECF80AA6F5D7A14A125A4D968791F6883"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\engine.py",
+    "Hash": "68B9A5189A053343F6F9608AC8DCD362557845A01783C233A8684CDAC2B7798F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\evaluate.py",
+    "Hash": "EFC3AFA6345A8ACB118A80C78968852FFAA73EA62B1092CA2718668C2A0BF33B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\model.py",
+    "Hash": "361DBD84AD2D05D5976C8F788DF785F5679ABACE21036471E60E46A855A6880C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\operators.py",
+    "Hash": "DF27D74728408EABF779AAAEED1B3FFC60FC0A29FC8E1501EBC34284D04F770B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\random_source.py",
+    "Hash": "6D756FA03A3EC7376E9C86F69117E7A2A1D0002EBE77AA0999B079D54550B547"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\runner.py",
+    "Hash": "241206A898D76973517BA8DBCCBDF6E28258FDD683206D6356376490B68C1F2E"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\serialize.py",
+    "Hash": "0D608F915884D27A350E138C9806F851FB26925C215B9811B9980F0D8A33A85F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\static\\app.css",
+    "Hash": "F7934FF9D53B9B8C6275F741090E41B68B5E2310F03F4DA6B6E79929DA21D070"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\static\\vendor\\bootstrap\\bootstrap.bundle.min.js",
+    "Hash": "0833B2E9C3A26C258476C46266E6877FC75218625162E0460BE9A3A098A61C6C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\static\\vendor\\bootstrap\\bootstrap.min.css",
+    "Hash": "3C8F27E6009CCFD710A905E6DCF12D0EE3C6F2AC7DA05B0572D3E0D12E736FC8"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\static\\vendor\\bootstrap\\README.md",
+    "Hash": "BFB6EF1F2D5EE84DC1D92CA3D271BD73BFFF7421CFA351E0BE0BB18AEA3B8BCF"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\accounts\\login.html",
+    "Hash": "0EA775AE920CADAE3DAD9691AB458813FEDB53964936B8E25CBD67A25C726D5D"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\accounts\\password.html",
+    "Hash": "2D07BA8A8476605F6E4F12E81244E2731828FB069BE958ED1171C735F555CB9B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\accounts\\profile.html",
+    "Hash": "B8BFEE119FC3BBC27B3AAC8F88F5804881B8F480DF7A6E398B164171A4481AE7"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\accounts\\register.html",
+    "Hash": "1EBD5CBA7855A5FEB3219473127E0CEA7214E9A3CEDD93AB3F84575E4C2A0DF7"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\base.html",
+    "Hash": "35203C60967EE0F4F5D26BFDA46E9B5089E40B16C0FEC88573C63DDDC2DBCE0C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\catalog\\place_detail.html",
+    "Hash": "8A35B8FCDF5CC535148AC9DF70FCD2EC8852CEAD2E8A8D7BD3E6A9D09DBEE84E"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\catalog\\place_list.html",
+    "Hash": "9B4AB812D60FD405CA71C7ADA2727ACF517C60EE57EC78C2C046FCA3A03446E1"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\domain_error.html",
+    "Hash": "2E45C07BDF0DE76C383F8B51AF5A7EB70F9D0728293E8D6B8C7F738BF904EE24"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\execution\\detail.html",
+    "Hash": "71E8276C98AA2A9A906B622EEA5B40372744C900464DA4F38FC316976B7B53CB"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\home.html",
+    "Hash": "686039E4012F3E4167CBFCEBE0763C2B7BC7A5D6ABBFF78DDF7C4B4418765337"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\_result.html",
+    "Hash": "89A7E738C753503EDE20FE92EE398A8FE8DFEB9B4A97C1FF85D1902FBAAA6D79"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\candidates.html",
+    "Hash": "FACFBCBA5CF561AC2B5035E7ABE0052B2FCB79EA1CBBD06160AD9A07CCF15EDD"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\catalog_diff.html",
+    "Hash": "AD3E3C3400C47B3222366F9DBC3CBCCA17276F7B10F2FABEB586BA02CF295166"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\compare.html",
+    "Hash": "C738640A9F0F8969A1F18E4CC4DEA1471061775147357922A9AF4FF1DC635D17"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\condition_review.html",
+    "Hash": "93ABE17B076BB8CA967A101842ACA4A618FDC3BABCB7ADCECF83737D529B8956"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\search_run_detail.html",
+    "Hash": "B10F0FFD2B0581BA6A0D6985B973D05CD0836E0530D99F2639423E63D41BBD23"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\search_runs.html",
+    "Hash": "7A24523FF9DF9FACA1AF355EE475B3BAFDA7DC5AE5FC1CB92B1D798B6E835281"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\trip_detail.html",
+    "Hash": "186230B058D90602898C47740685A0471D7E81F0DDCDF16BCF5A57CC39DB8020"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\templates\\planning\\trip_list.html",
+    "Hash": "11E72B370AE3B700364160FAB0A5DD5DC085313224219047E2A6C09FAD8D1153"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\__init__.py",
+    "Hash": "85F870E87AD0CBA52865E8FD7878933DCECC29AE77D51FC9F128F16DBE3D7A8F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\fixtures.py",
+    "Hash": "330BACE42BCF49827FA98897CDBD329B4CFC43097EA288471284DEBB1039ED7A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_corrections.py",
+    "Hash": "5F638D3DCE5AD398792E1289B6C943EF70B48217D7E0B6661E5E083199E84217"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_remaining.py",
+    "Hash": "F6E3B540EF8083B188825820CB37DE1539B64D8D4ABD37A403D20D09D1517A50"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_sample.py",
+    "Hash": "C5032BADAA81739D5CB207BEC5E91EDE6002464A3A1BC934DDB0C11CBD50F430"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_timeline.py",
+    "Hash": "796791E8C023E10B5FE16F3E521AE50CFEE348C5B3AF76CD5EBFBBCB5705916F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_validation.py",
+    "Hash": "A78A986CC9243E592A0DFBA81E64DD6065027F63B9E57A0E0CA469DCF7F129AC"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_clean_migrate.py",
+    "Hash": "F3DE4F808D549CF71279BE333ECD9A412F100875F3093FFDBA464EF0F8EB23E8"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_env.py",
+    "Hash": "A50FE6ED19293B569C3F859D5A67AB2226908E548166AEED94A9D444F787B415"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_http_form_flow.py",
+    "Hash": "0D60A6B0B6C0AD4183BF54BCA31E05AD1C42A8BE14B24083A107402DE3FC23F4"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_http_ga_flow.py",
+    "Hash": "33786F165E5FB7A0DCC36A3AED1BDAF04361C592674381DBC5E5F1470D41859A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_search_cases.py",
+    "Hash": "E1A2BF8B867F6C1CC7246174ADD9588363298468D6D3D813781579F6B9110830"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_search_timing.py",
+    "Hash": "4AC4ACADA4C453EBE50F42C74B9D5BD41EE03B89134726A6F9201CA585DF5265"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\check_synthetic_sample.py",
+    "Hash": "5E0AFFB2BD28E0F7B60EB17EF4652CD2272F95819CEA1A60502A0AE9C7D739EB"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\demo_calculate.py",
+    "Hash": "038E9FC8AB0713D13D9AD285380BFB9C2B30A2A8F76459396A39BD4A128377B0"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\probe_t1_defects.py",
+    "Hash": "67124FCD7F1CA821533DAB2A34D2960FA9AA3477EE69DBE4CE11013AD4C4D0D1"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\probe_t1_summary.py",
+    "Hash": "3BC5B6A89083BA81B2F068F301E50B86E371B755049467C3F5C35865D72A09F5"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\__init__.py",
+    "Hash": "D3F8A058EB409585517A943C5F960A21341C8986BCB949CE34FECB9902ACC420"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\calculator.py",
+    "Hash": "C34850044C49C90F87DE3ED1B71EE871BFEEC16FC05BB98D42BE8FD6699C98D8"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\codes.py",
+    "Hash": "DEB35991B0020F0994BBB7198AF5F891BE551F3AAF63A72B03B4D3055E8E672B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\model.py",
+    "Hash": "0350C5AD0583F2DAE4DE02C4CD982BA00339B5E354210A04350BCC6F23257193"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\sample.py",
+    "Hash": "ABFC903C589FDDB75657025084BCB3E2BB8B2BAAB3658BB54BF5BEBBDAE95C4B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\validate.py",
+    "Hash": "3055868B5912839046525AB20778051469345DD6BCFAA29184F335BAFEF3F635"
+  }
+]

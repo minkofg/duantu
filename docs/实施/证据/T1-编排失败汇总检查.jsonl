@@ -1,0 +1,6 @@
+{"case": "rest_impossible", "passed": true, "totals": [null, null, null, null], "ticket_cents": 3000}
+{"case": "closed", "passed": true, "totals": [null, null, null, null], "ticket_cents": 0}
+{"case": "missing_leg", "passed": true, "totals": [null, null, null, null], "ticket_cents": 3000}
+{"case": "normal", "passed": true, "totals": [2640, 0, 12600, 3600], "finish": 53940}
+{"case": "deadline_only", "passed": true, "totals": [2640, 0, 12600, 3600], "finish": 53940}
+{"total": 5, "failures": 0}

@@ -1,0 +1,84 @@
+test_aborted_finish_is_not_accepted (__main__.AdapterBoundaryTests.test_aborted_finish_is_not_accepted) ... FAIL
+test_cache_usage_cannot_exceed_prompt (__main__.AdapterBoundaryTests.test_cache_usage_cannot_exceed_prompt) ... FAIL
+test_inconsistent_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_inconsistent_usage_is_unknown_or_rejected) ... FAIL
+test_invalid_calendar_date_rejected (__main__.AdapterBoundaryTests.test_invalid_calendar_date_rejected) ... FAIL
+test_length_finish_is_not_accepted_as_complete_candidate (__main__.AdapterBoundaryTests.test_length_finish_is_not_accepted_as_complete_candidate) ... FAIL
+test_micro_price_matches_independent_arithmetic (__main__.AdapterBoundaryTests.test_micro_price_matches_independent_arithmetic) ... ok
+test_missing_usage_is_unknown (__main__.AdapterBoundaryTests.test_missing_usage_is_unknown) ... ok
+test_negative_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_negative_usage_is_unknown_or_rejected) ... FAIL
+test_no_key_blocks_live_transport_without_network (__main__.AdapterBoundaryTests.test_no_key_blocks_live_transport_without_network) ... ok
+test_outbound_json_is_bounded_and_non_thinking (__main__.AdapterBoundaryTests.test_outbound_json_is_bounded_and_non_thinking) ... FAIL
+test_zero_and_omitted_fields_distinguished (__main__.AdapterBoundaryTests.test_zero_and_omitted_fields_distinguished) ... ok
+
+======================================================================
+FAIL: test_aborted_finish_is_not_accepted (__main__.AdapterBoundaryTests.test_aborted_finish_is_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 51, in test_aborted_finish_is_not_accepted
+    self.assertFalse(result.ok,'已中断响应仍当成功候选')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 已中断响应仍当成功候选
+
+======================================================================
+FAIL: test_cache_usage_cannot_exceed_prompt (__main__.AdapterBoundaryTests.test_cache_usage_cannot_exceed_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 61, in test_cache_usage_cannot_exceed_prompt
+    self.assertTrue(error is not None or not parsed['usage'].known,'缓存命中大于输入被当合法usage')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 缓存命中大于输入被当合法usage
+
+======================================================================
+FAIL: test_inconsistent_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_inconsistent_usage_is_unknown_or_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 66, in test_inconsistent_usage_is_unknown_or_rejected
+    self.assertTrue(error is not None or not parsed['usage'].known,'缓存分项不等于输入仍被结算')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 缓存分项不等于输入仍被结算
+
+======================================================================
+FAIL: test_invalid_calendar_date_rejected (__main__.AdapterBoundaryTests.test_invalid_calendar_date_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 81, in test_invalid_calendar_date_rejected
+    with self.assertRaises(Exception):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Exception not raised
+
+======================================================================
+FAIL: test_length_finish_is_not_accepted_as_complete_candidate (__main__.AdapterBoundaryTests.test_length_finish_is_not_accepted_as_complete_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 46, in test_length_finish_is_not_accepted_as_complete_candidate
+    self.assertFalse(result.ok,'截断结束被当作完整成功响应')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 截断结束被当作完整成功响应
+
+======================================================================
+FAIL: test_negative_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_negative_usage_is_unknown_or_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 56, in test_negative_usage_is_unknown_or_rejected
+    self.assertTrue(error is not None or not parsed['usage'].known,'负token被接受会低估费用')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 负token被接受会低估费用
+
+======================================================================
+FAIL: test_outbound_json_is_bounded_and_non_thinking (__main__.AdapterBoundaryTests.test_outbound_json_is_bounded_and_non_thinking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 36, in test_outbound_json_is_bounded_and_non_thinking
+    self.assertEqual(p['model'],'deepseek-flash','默认仍使用未核实旧模型名')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deepseek-chat' != 'deepseek-flash'
+- deepseek-chat
+?          ^ --
++ deepseek-flash
+?          ^^^^
+ : 默认仍使用未核实旧模型名
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+FAILED (failures=7)

@@ -1,0 +1,41 @@
+﻿===== T1 证据 17：尾项复现探针（修正前）=====
+命令: .venv\Scripts\python.exe tools\probe_t1_summary.py
+采集时间(本机): 2026-10-25T10:35:16+08:00
+
+probe exit=0
+==============================================================================
+T1 尾项复现探针：时间轴不可行时的时间汇总（数据全部为合成测试数据）
+==============================================================================
+
+[T1] 休息无合法位置（起点与景点都不允许休息）
+  时间轴可行 = False   可完整核算 = True
+  finish_sod = None   return_sod = 40500
+  汇总秒数: drive=1800 wait=0 visit=3600 rest=0
+  累计门票 = 0 分（金额核算独立于时间失败）
+  冲突 = ['REST_PLACEMENT_IMPOSSIBLE']
+  诊断段数 = 3
+
+[T2] 开放窗口放不进完整游览（窗口 28800-30600，游览 3600 秒）
+  时间轴可行 = False   可完整核算 = True
+  finish_sod = None   return_sod = None
+  汇总秒数: drive=900 wait=0 visit=0 rest=0
+  累计门票 = 0 分（金额核算独立于时间失败）
+  冲突 = ['VISIT_WINDOW_IMPOSSIBLE']
+  诊断段数 = 1
+
+[T3] 缺有向路段 SYN-C -> SYN-A
+  时间轴可行 = False   可完整核算 = False
+  finish_sod = None   return_sod = None
+  汇总秒数: drive=None wait=None visit=None rest=None
+  累计门票 = 7500 分（金额核算独立于时间失败）
+  冲突 = ['MISSING_DIRECTED_TRANSPORT']
+  诊断段数 = 0
+
+[T4] 对照：正常可行闭环（T0 手算 HC-1）
+  时间轴可行 = True   可完整核算 = True
+  finish_sod = 53940   return_sod = 53940
+  汇总秒数: drive=2640 wait=0 visit=12600 rest=3600
+  累计门票 = 3000 分（金额核算独立于时间失败）
+  冲突 = []
+  诊断段数 = 6
+

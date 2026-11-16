@@ -1,0 +1,917 @@
+{
+  "label": "真实资料任务准备，非正式实验结果",
+  "record_kind": "input_correctness_precheck_not_formal_experiment_result",
+  "dataset_key": "REAL-DS-CS/2026-10-31.7.1-review",
+  "applicable_date": "2026-10-31",
+  "task_count": 10,
+  "normal_prechecks": 8,
+  "fault_prechecks": 2,
+  "all_expectations_match": true,
+  "mismatched_tasks": [],
+  "candidate_model_requests": 0,
+  "ga_runs": 0,
+  "formal_logical_runs_executed": 0,
+  "formal_denominator_preserved": {
+    "task_count": 10,
+    "normal_count": 8,
+    "fault_count": 2,
+    "initial_normal_count": 6,
+    "remaining_normal_count": 2,
+    "planned_logical_runs": 200,
+    "normal_planned_runs": 160,
+    "fault_planned_runs": 40,
+    "groups": [
+      "random",
+      "fixture"
+    ],
+    "seeds": [
+      20261025,
+      20261026,
+      20261027,
+      20261028,
+      20261029,
+      20261030,
+      20261031,
+      20261101,
+      20261102,
+      20261103
+    ],
+    "search_params": {
+      "population": 80,
+      "elites": 2,
+      "tournament_size": 3,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.2,
+      "max_generations": 60,
+      "max_submissions": 4000,
+      "wall_clock_limit_seconds": 5.0
+    },
+    "status": "planned_only_not_executed"
+  },
+  "digest_obligation": {
+    "status": "not_implemented",
+    "note": "This package is not a formal request freeze and does not satisfy the required formal source/batch digest obligation. No source/code hash or hash scan was created."
+  },
+  "results": [
+    {
+      "task_id": "T01-initial-baseline",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-08"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-08"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-08"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-08"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 49109,
+        "finish_sod": 49109,
+        "drive_seconds": 5009,
+        "visit_seconds": 9000,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 8000,
+        "cumulative_ticket_cents": 8000,
+        "budget_cents": 50000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-08",
+            "source": "standard",
+            "cents": 8000
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 35100,
+            "end_sod": 37539,
+            "seconds": 2439,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-08",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 37539,
+            "end_sod": 46539,
+            "seconds": 9000,
+            "node_id": "CS-REAL-08",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 46539,
+            "end_sod": 49109,
+            "seconds": 2570,
+            "node_id": null,
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-32"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 2,
+        "return_sod": 43190,
+        "finish_sod": 43190,
+        "drive_seconds": 890,
+        "visit_seconds": 7200,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 0,
+        "budget_cents": 10000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-32",
+            "source": "standard",
+            "cents": 0
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 35100,
+            "end_sod": 35548,
+            "seconds": 448,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 35548,
+            "end_sod": 42748,
+            "seconds": 7200,
+            "node_id": "CS-REAL-32",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 42748,
+            "end_sod": 43190,
+            "seconds": 442,
+            "node_id": null,
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-32"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 43190,
+        "finish_sod": 43190,
+        "drive_seconds": 890,
+        "visit_seconds": 7200,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 0,
+        "budget_cents": 10000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-32",
+            "source": "standard",
+            "cents": 0
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 35100,
+            "end_sod": 35548,
+            "seconds": 448,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 35548,
+            "end_sod": 42748,
+            "seconds": 7200,
+            "node_id": "CS-REAL-32",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 42748,
+            "end_sod": 43190,
+            "seconds": 442,
+            "node_id": null,
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-32"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 43190,
+        "finish_sod": 43190,
+        "drive_seconds": 890,
+        "visit_seconds": 7200,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 0,
+        "budget_cents": 50000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-32",
+            "source": "standard",
+            "cents": 0
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 35100,
+            "end_sod": 35548,
+            "seconds": 448,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 35548,
+            "end_sod": 42748,
+            "seconds": 7200,
+            "node_id": "CS-REAL-32",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 42748,
+            "end_sod": 43190,
+            "seconds": 442,
+            "node_id": null,
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-32"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 1,
+        "return_sod": 42290,
+        "finish_sod": 42290,
+        "drive_seconds": 890,
+        "visit_seconds": 7200,
+        "rest_seconds": 1800,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 0,
+        "budget_cents": 10000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-32",
+            "source": "standard",
+            "cents": 0
+          }
+        ],
+        "segments": [
+          {
+            "kind": "rest",
+            "start_sod": 32400,
+            "end_sod": 34200,
+            "seconds": 1800,
+            "node_id": "CS-START-PRESET-01",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 34200,
+            "end_sod": 34648,
+            "seconds": 448,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 34648,
+            "end_sod": 41848,
+            "seconds": 7200,
+            "node_id": "CS-REAL-32",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 41848,
+            "end_sod": 42290,
+            "seconds": 442,
+            "node_id": null,
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-26"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-26"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-26"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-26"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 1,
+        "return_sod": 38904,
+        "finish_sod": 38904,
+        "drive_seconds": 1104,
+        "visit_seconds": 5400,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 0,
+        "budget_cents": 10000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-26",
+            "source": "standard",
+            "cents": 0
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 32400,
+            "end_sod": 32909,
+            "seconds": 509,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-26",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 32909,
+            "end_sod": 38309,
+            "seconds": 5400,
+            "node_id": "CS-REAL-26",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 38309,
+            "end_sod": 38904,
+            "seconds": 595,
+            "node_id": null,
+            "from_node_id": "CS-REAL-26",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-08"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-08"
+      ],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-08"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-08"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 60759,
+        "finish_sod": 60759,
+        "drive_seconds": 5085,
+        "visit_seconds": 9000,
+        "rest_seconds": 0,
+        "paid_total_cents": 20000,
+        "future_due_total_cents": 8000,
+        "cumulative_ticket_cents": 28000,
+        "budget_cents": 30000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-01",
+            "source": "paid",
+            "cents": 20000
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "source": "standard",
+            "cents": 8000
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 46674,
+            "end_sod": 49189,
+            "seconds": 2515,
+            "node_id": null,
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-08",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 49189,
+            "end_sod": 58189,
+            "seconds": 9000,
+            "node_id": "CS-REAL-08",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 58189,
+            "end_sod": 60759,
+            "seconds": 2570,
+            "node_id": null,
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": true,
+      "actual_formally_passed": true,
+      "fully_calculable": true,
+      "expectation_match": true,
+      "manual_reference_variable_order": [],
+      "full_route_order_including_fixed_prefix": [],
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_point": {},
+      "conflicts": [],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": true,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": true,
+        "return_only": true,
+        "return_only_eligible": true,
+        "planned_node_ids": [],
+        "must_visit_satisfied_ids": [],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 60759,
+        "finish_sod": 60759,
+        "drive_seconds": 2570,
+        "visit_seconds": 0,
+        "rest_seconds": 0,
+        "paid_total_cents": 28000,
+        "future_due_total_cents": 0,
+        "cumulative_ticket_cents": 28000,
+        "budget_cents": 30000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-01",
+            "source": "paid",
+            "cents": 20000
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "source": "paid",
+            "cents": 8000
+          }
+        ],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 58189,
+            "end_sod": 60759,
+            "seconds": 2570,
+            "node_id": null,
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": false,
+      "actual_formally_passed": false,
+      "fully_calculable": false,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-01"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32",
+        "CS-REAL-01"
+      ],
+      "fault_injected": true,
+      "fault_kind": "artificial_removed_directed_leg",
+      "fault_point": {
+        "kind": "removed_directed_leg",
+        "from_node_id": "CS-REAL-32",
+        "to_node_id": "CS-REAL-01",
+        "original_leg": {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-01",
+          "duration_seconds": 628,
+          "distance_m": 7956,
+          "source_name": "OSM / local OSRM v26.10.0",
+          "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+          "source_date": "2026-10-31"
+        },
+        "required_by": "fixed_order CS-REAL-32 plus must-visit CS-REAL-01",
+        "removed_from_task_copy_only": true
+      },
+      "conflicts": [
+        {
+          "code": "MISSING_DIRECTED_TRANSPORT",
+          "message": "缺少有向路段 CS-REAL-32 -> CS-REAL-01，不能按 0 秒、反向耗时或直线距离代替",
+          "node_id": null,
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-01",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        }
+      ],
+      "adapter_conflicts": [],
+      "calculation": {
+        "fully_calculable": false,
+        "timeline_feasible": false,
+        "future_hard_constraints_passed": false,
+        "budget_passed": true,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": null,
+        "finish_sod": null,
+        "drive_seconds": null,
+        "visit_seconds": null,
+        "rest_seconds": null,
+        "paid_total_cents": 0,
+        "future_due_total_cents": 20000,
+        "cumulative_ticket_cents": 20000,
+        "budget_cents": 50000,
+        "ticket_lines": [
+          {
+            "node_id": "CS-REAL-32",
+            "source": "standard",
+            "cents": 0
+          },
+          {
+            "node_id": "CS-REAL-01",
+            "source": "standard",
+            "cents": 20000
+          }
+        ],
+        "segments": []
+      },
+      "error": null
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "record_kind": "unified_calculation_reference_route_precheck_not_formal_result",
+      "expected_formally_passed": false,
+      "actual_formally_passed": false,
+      "fully_calculable": false,
+      "expectation_match": true,
+      "manual_reference_variable_order": [
+        "CS-REAL-32"
+      ],
+      "full_route_order_including_fixed_prefix": [
+        "CS-REAL-32"
+      ],
+      "fault_injected": true,
+      "fault_kind": "artificial_unknown_ticket_price",
+      "fault_point": {
+        "kind": "unknown_ticket_price",
+        "node_id": "CS-REAL-32",
+        "original": {
+          "ticket_price_status": "known",
+          "ticket_price_cents": 0,
+          "ticket_type_scope": "普通成人进入湖南烈士公园公共园区；文旅厅指南注明免费开放。不含园内可能另收费项目，也不把烈士纪念塔/纪念堂内部陈列并入本园区票种。"
+        },
+        "injected": {
+          "ticket_price_status": "unknown",
+          "ticket_price_cents": null
+        },
+        "removed_from_task_copy_only": true
+      },
+      "conflicts": [
+        {
+          "code": "MISSING_TICKET_PRICE",
+          "message": "CS-REAL-32 的标准票价未知，不能按 0 参与核算",
+          "node_id": "CS-REAL-32",
+          "from_node_id": null,
+          "to_node_id": null,
+          "expected": null,
+          "actual": null,
+          "detail": "unknown"
+        }
+      ],
+      "adapter_conflicts": [
+        {
+          "code": "MUST_VISIT_UNAVAILABLE",
+          "node_id": "CS-REAL-32",
+          "status": "blocked",
+          "message": "必去景点 CS-REAL-32 当前不可用：票价未知"
+        }
+      ],
+      "calculation": {
+        "fully_calculable": false,
+        "timeline_feasible": true,
+        "future_hard_constraints_passed": true,
+        "budget_passed": false,
+        "return_only": false,
+        "return_only_eligible": false,
+        "planned_node_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_satisfied_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_unmet_ids": [],
+        "interest_score": 0,
+        "return_sod": 43190,
+        "finish_sod": 43190,
+        "drive_seconds": 890,
+        "visit_seconds": 7200,
+        "rest_seconds": 0,
+        "paid_total_cents": 0,
+        "future_due_total_cents": null,
+        "cumulative_ticket_cents": null,
+        "budget_cents": 10000,
+        "ticket_lines": [],
+        "segments": [
+          {
+            "kind": "drive",
+            "start_sod": 35100,
+            "end_sod": 35548,
+            "seconds": 448,
+            "node_id": null,
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "is_prediction": false
+          },
+          {
+            "kind": "visit",
+            "start_sod": 35548,
+            "end_sod": 42748,
+            "seconds": 7200,
+            "node_id": "CS-REAL-32",
+            "from_node_id": null,
+            "to_node_id": null,
+            "is_prediction": false
+          },
+          {
+            "kind": "drive",
+            "start_sod": 42748,
+            "end_sod": 43190,
+            "seconds": 442,
+            "node_id": null,
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "is_prediction": false
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

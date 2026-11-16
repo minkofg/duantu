@@ -1,0 +1,29 @@
+===== T5 第一部分证据 2：隐私哨兵 / 审核 / 统计 =====
+命令: manage.py test sharing.tests.PrivacySentinelTests sharing.tests.ReviewTests sharing.tests.StatsTests -v 2
+采集时间(本机): 2026-10-26T20:27:06+08:00
+临时库 + 屏蔽真实配置；未做真实模型/地图调用。
+
+test_copy_does_not_inherit_private_state (sharing.tests.PrivacySentinelTests.test_copy_does_not_inherit_private_state) ... ok
+test_no_private_field_leaks_into_public_pages_or_copy (sharing.tests.PrivacySentinelTests.test_no_private_field_leaks_into_public_pages_or_copy) ... ok
+test_admin_takedown_does_not_rewrite_content_and_logs (sharing.tests.ReviewTests.test_admin_takedown_does_not_rewrite_content_and_logs) ... ok
+test_catalog_version_referenced_by_public_version_cannot_be_deleted (sharing.tests.ReviewTests.test_catalog_version_referenced_by_public_version_cannot_be_deleted) ... ok
+test_hidden_route_is_not_public (sharing.tests.ReviewTests.test_hidden_route_is_not_public) ... ok
+test_normal_user_cannot_open_admin_stats (sharing.tests.ReviewTests.test_normal_user_cannot_open_admin_stats) ... ok
+test_admin_summary_does_not_expose_private_content (sharing.tests.StatsTests.test_admin_summary_does_not_expose_private_content) ... ok
+test_ai_and_ga_are_one_request (sharing.tests.StatsTests.test_ai_and_ga_are_one_request) ... ok
+test_input_error_request_is_recorded (sharing.tests.StatsTests.test_input_error_request_is_recorded) ... ok
+test_legacy_source_is_marked (sharing.tests.StatsTests.test_legacy_source_is_marked) ... ok
+test_null_amount_is_not_summed_as_zero (sharing.tests.StatsTests.test_null_amount_is_not_summed_as_zero) ... ok
+test_ordinary_post_cannot_forge_experiment_source (sharing.tests.StatsTests.test_ordinary_post_cannot_forge_experiment_source) ... ok
+test_replay_does_not_add_a_request (sharing.tests.StatsTests.test_replay_does_not_add_a_request) ... ok
+test_same_key_other_payload_keeps_original (sharing.tests.StatsTests.test_same_key_other_payload_keeps_original) ... ok
+test_zero_denominator_is_not_applicable (sharing.tests.StatsTests.test_zero_denominator_is_not_applicable) ... ok
+Ran 15 tests in 3.146s
+OK
+
+隐私哨兵覆盖的禁止字段：
+  visits / payments / reported_current_sod / reported_location / current_activity / estimated_leave
+  chat / ai_response / request_key / intent_digest / input_snapshot / snapshot_key
+  interest_tags / budget_cents / candidate_codes / must_visit_codes / reservation_statements
+  frozen_versions / trip_id / plan_id
+公开页面另逐项断言不含：实际付款金额、实际离开时刻、执行报告字段名。

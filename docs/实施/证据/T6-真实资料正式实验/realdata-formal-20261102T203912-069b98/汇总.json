@@ -1,0 +1,1930 @@
+{
+  "label": "真实资料正式实验",
+  "experiment_kind": "realdata_formal",
+  "group_labels": {
+    "random": "纯GA随机初始化（A组）",
+    "fixture": "模型候选初始化（B组）"
+  },
+  "batch_id": "realdata-formal-20261102T203912-069b98",
+  "notice": "固定 2026-10-31 真实资料正式批次；真实传输 22 次、隔离替身 0 次、资料与候选来源以本批冻结及第二步记录为准。",
+  "source_counts": {
+    "mock": 0,
+    "live": 22,
+    "unknown": 0,
+    "not_sent_tasks": 0,
+    "note": "按第二步记录的**实际传输来源**统计：mock=本地替身，live=真实传输，未发出=被阻断；成功与已发送失败都保留来源。"
+  },
+  "denominator": {
+    "planned_logical_runs": 200,
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "recorded_logical_runs": 200,
+    "note": "未执行/中断/异常/正常失败都在分母里；分母按预定逻辑 run 去重；计划与分层来自本批冻结。"
+  },
+  "by_status": {
+    "预算内未发现可行解·约束不满足（核算完整）": 20,
+    "预算内未发现可行解·关键资料缺失/未知金额": 20,
+    "核算通过": 160
+  },
+  "by_scope": {
+    "normal_160": {
+      "核算通过": 160
+    },
+    "fault_40": {
+      "预算内未发现可行解·约束不满足（核算完整）": 20,
+      "预算内未发现可行解·关键资料缺失/未知金额": 20
+    }
+  },
+  "by_mode": {
+    "initial": {
+      "预算内未发现可行解·约束不满足（核算完整）": 20,
+      "预算内未发现可行解·关键资料缺失/未知金额": 20,
+      "核算通过": 120
+    },
+    "remaining": {
+      "核算通过": 40
+    }
+  },
+  "by_task": {
+    "T01-initial-baseline": {
+      "核算通过": 20
+    },
+    "T02-initial-must-visit-c": {
+      "核算通过": 20
+    },
+    "T03-initial-tight-budget": {
+      "核算通过": 20
+    },
+    "T04-initial-tight-time": {
+      "核算通过": 20
+    },
+    "T05-initial-rest-noon": {
+      "核算通过": 20
+    },
+    "T06-initial-reservation": {
+      "核算通过": 20
+    },
+    "T07-remaining-normal": {
+      "核算通过": 20
+    },
+    "T08-remaining-return-only": {
+      "核算通过": 20
+    },
+    "T09-initial-missing-transport": {
+      "预算内未发现可行解·关键资料缺失/未知金额": 20
+    },
+    "T10-initial-unknown-price": {
+      "预算内未发现可行解·约束不满足（核算完整）": 20
+    }
+  },
+  "pairing": {
+    "both_succeeded": 80,
+    "one_side_succeeded": 0,
+    "both_failed": 20,
+    "not_yet_completed": 0,
+    "by_task": {
+      "T01-initial-baseline": {
+        "both_succeeded": 10
+      },
+      "T02-initial-must-visit-c": {
+        "both_succeeded": 10
+      },
+      "T03-initial-tight-budget": {
+        "both_succeeded": 10
+      },
+      "T04-initial-tight-time": {
+        "both_succeeded": 10
+      },
+      "T05-initial-rest-noon": {
+        "both_succeeded": 10
+      },
+      "T06-initial-reservation": {
+        "both_succeeded": 10
+      },
+      "T07-remaining-normal": {
+        "both_succeeded": 10
+      },
+      "T08-remaining-return-only": {
+        "both_succeeded": 10
+      },
+      "T09-initial-missing-transport": {
+        "both_failed": 10
+      },
+      "T10-initial-unknown-price": {
+        "both_failed": 10
+      }
+    },
+    "note": "双成功/单边成功/双败/尚未完成分别报告（全量、按任务都给）；质量只对**双成功且质量已知**的配对按词典序比较（兴趣分最大 → 计划景点数最大 → 交通秒数最小）；未知质量不补 0、不参与优劣。"
+  },
+  "quality_on_both_succeeded": {
+    "compared_pairs": 80,
+    "B_better": 0,
+    "A_better": 0,
+    "equal": 80,
+    "unknown_quality": 0,
+    "by_task": {
+      "T01-initial-baseline": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T02-initial-must-visit-c": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T03-initial-tight-budget": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T04-initial-tight-time": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T05-initial-rest-noon": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T06-initial-reservation": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T07-remaining-normal": {
+        "pairs": 10,
+        "equal": 10
+      },
+      "T08-remaining-return-only": {
+        "pairs": 10,
+        "equal": 10
+      }
+    },
+    "pairs": [
+      {
+        "pair_key": "T01-initial-baseline|20261025",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261026",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261027",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261028",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261029",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261030",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261031",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261101",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261102",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261103",
+        "task_id": "T01-initial-baseline",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 5479
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261025",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261026",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261027",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261028",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261029",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261030",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261031",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261101",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261102",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261103",
+        "task_id": "T02-initial-must-visit-c",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261025",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261026",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261027",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261028",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261029",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261030",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261031",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261101",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261102",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T03-initial-tight-budget|20261103",
+        "task_id": "T03-initial-tight-budget",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 3234
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261025",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261026",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261027",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261028",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261029",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261030",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261031",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261101",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261102",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T04-initial-tight-time|20261103",
+        "task_id": "T04-initial-tight-time",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261025",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261026",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261027",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261028",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261029",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261030",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261031",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261101",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261102",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T05-initial-rest-noon|20261103",
+        "task_id": "T05-initial-rest-noon",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261025",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261026",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261027",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261028",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261029",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261030",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261031",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261101",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261102",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T06-initial-reservation|20261103",
+        "task_id": "T06-initial-reservation",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "B": {
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261025",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261026",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261027",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261028",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261029",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261030",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261031",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261101",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261102",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T07-remaining-normal|20261103",
+        "task_id": "T07-remaining-normal",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261025",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261025,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261026",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261026,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261027",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261027,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261028",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261028,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261029",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261029,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261030",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261030,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261031",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261031,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261101",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261101,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261102",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261102,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      },
+      {
+        "pair_key": "T08-remaining-return-only|20261103",
+        "task_id": "T08-remaining-return-only",
+        "seed": 20261103,
+        "bucket": "both_succeeded",
+        "A_category": "succeeded",
+        "B_category": "succeeded",
+        "quality_comparable": true,
+        "lexicographic_better": "equal",
+        "A": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "B": {
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570
+        },
+        "quality_unknown_note": ""
+      }
+    ]
+  },
+  "ai_evaluation": {
+    "task_level_denominator": 10,
+    "attempt_level_denominator": 22,
+    "attempts_by_batch": {
+      "realdata-formal-20261102T203912-069b98:T01-initial-baseline": 3,
+      "realdata-formal-20261102T203912-069b98:T02-initial-must-visit-c": 2,
+      "realdata-formal-20261102T203912-069b98:T03-initial-tight-budget": 3,
+      "realdata-formal-20261102T203912-069b98:T04-initial-tight-time": 3,
+      "realdata-formal-20261102T203912-069b98:T05-initial-rest-noon": 1,
+      "realdata-formal-20261102T203912-069b98:T06-initial-reservation": 1,
+      "realdata-formal-20261102T203912-069b98:T07-remaining-normal": 1,
+      "realdata-formal-20261102T203912-069b98:T08-remaining-return-only": 2,
+      "realdata-formal-20261102T203912-069b98:T09-initial-missing-transport": 3,
+      "realdata-formal-20261102T203912-069b98:T10-initial-unknown-price": 3
+    },
+    "first_candidate_legal": 7,
+    "first_candidate_calculable": 3,
+    "first_candidate_formally_passed": 3,
+    "final_passed_after_feedback": 5,
+    "repaired_tasks": 0,
+    "rejected_first_candidate_tasks": 3,
+    "original_failure_categories": {
+      "VISIT_WINDOW_IMPOSSIBLE": 3,
+      "BUDGET_EXCEEDED": 1,
+      "VISIT_WINDOW_IMPOSSIBLE,BUDGET_EXCEEDED": 1,
+      "DEADLINE_EXCEEDED,BUDGET_EXCEEDED": 2,
+      "DEADLINE_EXCEEDED": 3,
+      "AI_SCHEMA_ERROR": 6,
+      "EMPTY_INITIAL_ROUTE,MUST_VISIT_NOT_IN_ORDER,MUST_VISIT_UNAVAILABLE": 1
+    },
+    "not_requested_reasons": {},
+    "usage_known_attempts": 22,
+    "usage_unknown_attempts": 0,
+    "usage_totals": {
+      "prompt_tokens": 28764,
+      "cached_tokens": 0,
+      "miss_tokens": 28764,
+      "completion_tokens": 1163,
+      "total_tokens": 29927,
+      "known": 22,
+      "consistent": 22
+    },
+    "usage_note": "逐次 usage 完整保留在第二步记录里；汇总只对**已知值**求和，未知不计入也不填 0",
+    "note": "统计来自第二步持久化记录（按候选批次去重），**不从 10 个种子的 GA 行加总**；GA 通过不得倒推 AI 通过。"
+  },
+  "model": {
+    "task_level_batches": 10,
+    "cost": {
+      "local_reservation_micros": 1258752,
+      "local_reservation_micros_known_subtotal": 1258752,
+      "local_reservation_micros_unknown_attempts": 0,
+      "estimated_by_frozen_price_micros": 66832,
+      "estimated_by_frozen_price_micros_known_subtotal": 66832,
+      "estimated_by_frozen_price_micros_unknown_attempts": 0,
+      "actual_verifiable_micros": null,
+      "actual_verifiable_micros_known_subtotal": null,
+      "actual_verifiable_micros_unknown_attempts": 22,
+      "unit": "micro-currency units",
+      "note": "按第二步候选调用记录汇总，不乘 GA 种子；未知字段保持 null，实扣独立于本地账本。"
+    },
+    "degraded_tasks": 1,
+    "degrade_reasons": {
+      "candidate_rejected": 1
+    }
+  },
+  "timing": {
+    "search_ms_p50": 58.48,
+    "search_ms_samples": 200,
+    "model_generation_ms_p50": 2137.493,
+    "candidate_calculation_ms_p50": 0.183,
+    "model_timing_samples": 10,
+    "candidate_timing_samples": 10,
+    "first_end_to_end_ms_p50": 17327.314,
+    "first_end_to_end_samples": 10,
+    "replay_ms": null,
+    "replay_note": "未执行独立重放：本轮没有独立重放步骤，重放耗时不适用（不把序列化时间写成重放）",
+    "replay_values_seen": [],
+    "note": "搜索耗时来自搜索本身（每次运行）；模型生成与候选核算按**任务批次**统计（不重复当 100 次独立测量）；首次端到端按任务从候选请求开始到首个 GA 结果结束；未执行独立重放 → null + 原因"
+  },
+  "report_title": "真实资料正式实验运行报告",
+  "this_run": {
+    "attempts": 200,
+    "executed": 200,
+    "failed": 0,
+    "skipped": 0,
+    "resumed": false,
+    "interrupted": false
+  }
+}

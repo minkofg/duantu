@@ -1,0 +1,2779 @@
+{
+  "dataset": {
+    "key": "REAL-DS-CS/2026-10-30.3-review",
+    "title": "长沙真实景点候选资料版本（2026-10-30）",
+    "scope": "20 个真实景点 + 1 个研究预设起点；含来源化位置与本地 OSRM 有向静态交通估计。",
+    "license_reference": "OpenStreetMap ODbL-1.0（署名：© OpenStreetMap contributors）；票务/时窗为公开页面参考值，逐条标来源与日期。",
+    "is_synthetic": false,
+    "planning_ready": false,
+    "applicable_date": "2026-10-30",
+    "source_file": ""
+  },
+  "places": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 20000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 10800,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            79200
+          ]
+        ],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=7121",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://gs.ctrip.com/html5/you/sight/changsha148/9433.html",
+        "window_boundary_source": "single_window",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_polygon_centroid",
+          "source_object": "way/486708169",
+          "source_url": "https://www.openstreetmap.org/way/486708169",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 113.04903831541147,
+          "lat": 28.24004794999245,
+          "point_role": "derived_boundary_centroid_for_feasibility",
+          "identity_check": "本地 OSM 面对象名称与「长沙世界之窗」一致；未被同名对象替换",
+          "entrance_verified": false,
+          "note": "边界几何中心，仅用于固定交通估计与展示；不是官方停车/下客入口"
+        },
+        "road_anchor": {
+          "lon": 113.050236,
+          "lat": 28.237944,
+          "snap_distance_m": 261.145,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "官方现行票价页",
+          "官方开放时间公告",
+          "停止售票时间",
+          "停车入口",
+          "允许休息区域",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 15000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 10800,
+        "open_window_status": "pending_source",
+        "open_windows": [],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C/2870363",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C/2870363",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_polygon_centroid",
+          "source_object": "way/273714591",
+          "source_url": "https://www.openstreetmap.org/way/273714591",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 113.0501088821186,
+          "lat": 28.235345633867016,
+          "point_role": "derived_boundary_centroid_for_feasibility",
+          "identity_check": "本地 OSM 面对象名称与「长沙海底世界」一致",
+          "entrance_verified": false,
+          "note": "边界几何中心，仅用于固定交通估计与展示"
+        },
+        "road_anchor": {
+          "lon": 113.049743,
+          "lat": 28.234283,
+          "snap_distance_m": 123.161,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "官方票价公示页",
+          "官方开放时间公告",
+          "停止入园时间",
+          "夏令时起止日期",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 3000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 9000,
+        "open_window_status": "pending_source",
+        "open_windows": [],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "ticket_source_category": "government",
+        "window_source_url": "https://m.voc.com.cn/xhn/news/202409/20728307.html",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_polygon_centroid",
+          "source_object": "way/481120086",
+          "source_url": "https://www.openstreetmap.org/way/481120086",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 112.97580670844572,
+          "lat": 28.187125959401328,
+          "point_role": "derived_boundary_centroid_for_feasibility",
+          "identity_check": "本地 OSM 面对象名称「天心阁」，另有同名节点（售票处/西门）可佐证",
+          "entrance_verified": false,
+          "note": "边界几何中心；本地另有「天心阁西门」「天心阁售票处」节点，可作为后续入口来源线索"
+        },
+        "road_anchor": {
+          "lon": 112.976103,
+          "lat": 28.186778,
+          "snap_distance_m": 48.294,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "现行夜游票价",
+          "官方在线票价页",
+          "官方开放时间公告页",
+          "停车入口",
+          "允许休息区域",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            61200
+          ]
+        ],
+        "requires_reservation": true,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://yuyues.hnmuseum.com",
+        "ticket_source_category": "venue_site",
+        "window_source_url": "http://yuyues.hnmuseum.com",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_polygon_centroid",
+          "source_object": "way/269856520",
+          "source_url": "https://www.openstreetmap.org/way/269856520",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 112.98819643682721,
+          "lat": 28.215328960209423,
+          "point_role": "derived_boundary_centroid_for_feasibility",
+          "identity_check": "本地 OSM 面对象名称「湖南省博物馆」，另有同名节点佐证",
+          "entrance_verified": false,
+          "note": "边界几何中心；院区实际入口/停车入口未核实"
+        },
+        "road_anchor": {
+          "lon": 112.988218,
+          "lat": 28.216504,
+          "snap_distance_m": 130.235,
+          "road_name": "德雅路",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "当前在展特展票价"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            61200
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://www.chinaleifeng.com/content/646946/62/14736780.html",
+        "ticket_source_category": "venue_site",
+        "window_source_url": "https://www.chinaleifeng.com/content/646840/67/14025038.html",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "identity_check": "已实读本地场馆面对象及边界，恢复原五点验证的场馆参考点",
+          "point_role": "derived_boundary_centroid_for_feasibility",
+          "status": "known",
+          "note": "替换误识别的同名公交站；不称停车/下客入口",
+          "source_file": "hunan-261028.osm.pbf",
+          "source_url": "https://www.openstreetmap.org/way/656179368",
+          "entrance_verified": false,
+          "crs": "WGS84",
+          "lat": 28.207355422035114,
+          "source_kind": "osm_polygon_centroid",
+          "lon": 112.83962675464568,
+          "source_object": "way/656179368"
+        },
+        "road_anchor": {
+          "lon": 112.838043,
+          "lat": 28.206714,
+          "snap_distance_m": 170.94,
+          "road_name": "雷高路辅路",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "停止售票时间"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 9000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 14400,
+        "open_window_status": "unknown",
+        "open_windows": [],
+        "requires_reservation": true,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "ticket_source_category": "government",
+        "window_source_url": "https://touch.travel.qunar.com/poi/701553",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本地 OSM 仅有「大围山镇」镇中心节点，不得当作公园入口；本轮未取得可回查的公园范围/入口开放数据"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "官方开放时窗",
+          "停止入园/停止售票时间",
+          "摆渡车等单独付费项目价格",
+          "停车入口",
+          "允许休息区域",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            61200
+          ]
+        ],
+        "requires_reservation": true,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+        "ticket_source_category": "government",
+        "window_source_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本轮未取得可回查的开放数据对象；未用同名村镇或公交站冒充"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "停止入馆时间",
+          "官方预约渠道与提前期"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 8000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 9000,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            68400
+          ]
+        ],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "ticket_source_category": "government",
+        "window_source_url": "https://my.trip.com/travel-guide/attraction/changsha/jinggang-ancient-town-99775",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本地 OSM 仅有「靖港镇」镇中心节点，不得当作景区入口；未取得可回查的景区范围对象"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "官方票价公示页",
+          "官方开放时间公告",
+          "停止售票时间",
+          "停车入口",
+          "允许休息区域"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "unknown",
+        "ticket_price_cents": null,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "pending_source",
+        "open_windows": [],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "ticket_source_category": "government",
+        "window_source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E5%B8%82%E6%B5%8F%E9%98%B3%E8%8B%8D%E5%9D%8A%E6%97%85%E6%B8%B8%E5%8C%BA/64844273",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q16924601",
+          "source_url": "https://www.wikidata.org/entity/Q16924601",
+          "license": "CC0",
+          "lon": 113.883274028,
+          "lat": 28.081898206,
+          "point_role": "entity_position_of_hu_yaobang_residence",
+          "identity_check": "Wikidata 实体为「胡耀邦故居」，位于苍坊旅游区内；**按景区内实体位置使用，不等同景区大门**",
+          "entrance_verified": false,
+          "note": "旅游区整体范围与大门位置未核实；本地 OSM 无对应面对象"
+        },
+        "road_anchor": {
+          "lon": 113.882889,
+          "lat": 28.081861,
+          "snap_distance_m": 38.065,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "官方开放时间公告",
+          "停止入馆时间",
+          "周一是否闭馆",
+          "停车入口",
+          "允许休息区域",
+          "适用日期与参观范围绑定后的机器时窗/入园截止",
+          "所选参观范围对应的普通成人基础票价"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 4000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 10800,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            61200
+          ]
+        ],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://www.cszoo.com.cn",
+        "ticket_source_category": "official",
+        "window_source_url": "http://www.cszoo.com.cn",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "entrance_verified": false,
+          "crs": "WGS84",
+          "lat": 28.039034,
+          "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+          "lon": 113.010648,
+          "source_object": "Q59255587",
+          "source_license": "CC0",
+          "checked_on": "2026-10-30",
+          "source_url": "https://www.wikidata.org/wiki/Q59255587",
+          "source_kind": "wikidata_entity_position",
+          "status": "known",
+          "identity_check": "公开Wikidata实体标签为长沙生态动物园；替换误当场馆的公交站，不声称精确入口",
+          "source_file": "Wikidata坐标线索.json",
+          "point_role": "entity_position_reference_not_vehicle_entrance"
+        },
+        "road_anchor": {
+          "lon": 113.008905,
+          "lat": 28.04073,
+          "snap_distance_m": 254.372,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "夜游票价"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 7200,
+        "open_window_status": "pending_source",
+        "open_windows": [],
+        "requires_reservation": true,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://www.hnfbg.cn/mobile/ryyy.html",
+        "ticket_source_category": "venue_site",
+        "window_source_url": "http://www.hnfbg.cn/mobile/ryyy.html",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "entrance_verified": false,
+          "crs": "WGS84",
+          "lat": 28.1075,
+          "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+          "lon": 113.025833333,
+          "source_object": "Q16868484",
+          "source_license": "CC0",
+          "checked_on": "2026-10-30",
+          "source_url": "https://www.wikidata.org/wiki/Q16868484",
+          "source_kind": "wikidata_entity_position",
+          "status": "known",
+          "identity_check": "公开Wikidata实体标签为湖南省森林植物园；替换误当场馆的公交站，不声称精确入口",
+          "source_file": "Wikidata坐标线索.json",
+          "point_role": "entity_position_reference_not_vehicle_entrance"
+        },
+        "road_anchor": {
+          "lon": 113.026999,
+          "lat": 28.107245,
+          "snap_distance_m": 117.991,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "季节起止日期",
+          "停止入园时间",
+          "固定闭园日",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "unknown",
+        "ticket_price_cents": null,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 10800,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            30600,
+            61200
+          ]
+        ],
+        "requires_reservation": true,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://www.shiyanhumenpiao.com",
+        "ticket_source_category": "venue_site",
+        "window_source_url": "https://sight.qunar.com/706176810",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_named_object",
+          "source_object": "node/6149140328",
+          "source_url": "https://www.openstreetmap.org/node/6149140328",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 113.080874,
+          "lat": 28.0104911,
+          "point_role": "osm_named_venue_object",
+          "identity_check": "本地 OSM 具名对象「石燕湖生态公园」；「石燕湖景区公交首末站」「石燕湖村」**不采用**为景区位置",
+          "entrance_verified": false,
+          "note": "具名对象位置；景区大门位置未核实"
+        },
+        "road_anchor": {
+          "lon": 113.081668,
+          "lat": 28.009935,
+          "snap_distance_m": 99.465,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "普通成人基础门票",
+          "停止入园/停止售票时间",
+          "官方预约渠道与提前期"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 16700,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 10800,
+        "open_window_status": "unknown",
+        "open_windows": [],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=2028",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://www.tuniu.com/menpiao/38412",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本轮未取得可回查的开放数据对象或公开地址级坐标依据"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "官方开放时窗",
+          "官方票价公示",
+          "停止入场时间",
+          "预约要求"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 3500,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            28800,
+            61200
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=7183",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://gs.ctrip.com/html5/you/sight/ningxiang2846/119736.html",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q10952626",
+          "source_url": "https://www.wikidata.org/entity/Q10952626",
+          "license": "CC0",
+          "lon": 111.971,
+          "lat": 28.1766,
+          "point_role": "entity_position_of_miyin_temple",
+          "identity_check": "Wikidata 实体为「密印寺」，位于沩山密印景区内；**按景区内实体位置使用，不等同景区大门**",
+          "entrance_verified": false,
+          "note": "景区范围与大门位置未核实；本地 OSM 无对应面对象"
+        },
+        "road_anchor": {
+          "lon": 111.971009,
+          "lat": 28.176626,
+          "snap_distance_m": 3.014,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "官方现行票价公示",
+          "官方开放时窗与停止入园时间",
+          "预约要求"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 7200,
+        "open_window_status": "pending_source",
+        "open_windows": [],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://hk.trip.com/travel-guide/attraction/changsha/yanghu-wetland-park-13526155",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://m.cs.bendibao.com/xiuxian/119935.shtm",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "entrance_verified": false,
+          "crs": "WGS84",
+          "lat": 28.129205,
+          "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+          "lon": 112.934001,
+          "source_object": "Q28973127",
+          "source_license": "CC0",
+          "checked_on": "2026-10-30",
+          "source_url": "https://www.wikidata.org/wiki/Q28973127",
+          "source_kind": "wikidata_entity_position",
+          "status": "known",
+          "identity_check": "公开Wikidata实体标签为洋湖湿地公园；替换误当场馆的公交站，不声称精确入口",
+          "source_file": "Wikidata坐标线索.json",
+          "point_role": "entity_position_reference_not_vehicle_entrance"
+        },
+        "road_anchor": {
+          "lon": 112.934303,
+          "lat": 28.129196,
+          "snap_distance_m": 29.688,
+          "road_name": "和顺路",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "现行预约要求",
+          "夏季/冬季划分的具体日期",
+          "官方开放时间公告原文",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 5000,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 9000,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            30600,
+            63000
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://hunan.sina.cn/travel/2025-09-21/detail-infrfwnh7369785.d.html",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "http://hunan.sina.cn/travel/2025-09-21/detail-infrnwh7369785.d.html",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本地 OSM 只有「关山」「关山村」等村镇对象，不得当作景区入口；未取得可回查的景区范围对象"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "官方现行票价公示",
+          "官方开放时窗",
+          "预约要求"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "unknown",
+        "ticket_price_cents": null,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 14400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            28800,
+            61200
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=188805",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://hk.trip.com/moments/theme/poi-changsha-heimi-peak-national-forest-park-84661-attraction-993137",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q11179725",
+          "source_url": "https://www.wikidata.org/entity/Q11179725",
+          "license": "CC0",
+          "lon": 113.014586111,
+          "lat": 28.459713888,
+          "point_role": "entity_position_of_heimeifeng_peak",
+          "identity_check": "Wikidata 实体为「黑麋峰」（山峰）；公园范围大，**按山体实体位置使用，不等同公园大门**",
+          "entrance_verified": false,
+          "note": "森林公园范围与入口未核实；本地 OSM 无对应面对象"
+        },
+        "road_anchor": {
+          "lon": 113.012758,
+          "lat": 28.46365,
+          "snap_distance_m": 471.518,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "普通游客标准成人门票",
+          "停止入园时间",
+          "非望城居民的预约要求"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 7200,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            63000
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=186289&channel=touch",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=186289&channel=touch",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本轮未取得可回查的开放数据对象或公开地址级坐标依据"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "官方免费开放公告原文",
+          "停止入园时间",
+          "重大活动收费期间票价",
+          "预约要求"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 0,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 5400,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            61200
+          ]
+        ],
+        "requires_reservation": false,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "http://m.qsqyhsjng.com/col.jsp?id=106",
+        "ticket_source_category": "venue_site",
+        "window_source_url": "http://m.qsqyhsjng.com/col.jsp?id=106",
+        "window_boundary_source": "explicit_in_source",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "unknown",
+          "unknown_reason": "本轮未取得可回查的开放数据对象；未用同名村镇或公交站冒充"
+        },
+        "road_anchor": null,
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "停止售票时间",
+          "适用日期与参观范围绑定后的机器时窗/入园截止"
+        ]
+      }
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "kind": "attraction",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "known",
+        "ticket_price_cents": 9900,
+        "visit_duration_status": "researcher_model_parameter",
+        "visit_duration_seconds": 9000,
+        "open_window_status": "known",
+        "open_windows": [
+          [
+            32400,
+            75600
+          ]
+        ],
+        "requires_reservation": null,
+        "rest_allowed": null,
+        "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+        "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=469338",
+        "ticket_source_category": "aggregator_reference",
+        "window_source_url": "https://www.qianggen.net/2009/tuan107148",
+        "window_boundary_source": "stored_known",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "osm_named_object",
+          "source_object": "node/10287147719",
+          "source_url": "https://www.openstreetmap.org/node/10287147719",
+          "source_file": "hunan-261028.osm.pbf",
+          "crs": "WGS84",
+          "lon": 112.8293998,
+          "lat": 28.4105192,
+          "point_role": "osm_named_attraction_object",
+          "identity_check": "本地 OSM 具名对象「铜官窑古镇」（标签 attraction）；「长沙铜官窑遗址」为另一对象，**不混用**",
+          "entrance_verified": false,
+          "note": "具名景区对象位置；古镇范围与车行入口未核实"
+        },
+        "road_anchor": {
+          "lon": 112.829123,
+          "lat": 28.409939,
+          "snap_distance_m": 69.773,
+          "road_name": "",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": [
+          "停车入口",
+          "允许休息区域",
+          "官方成人挂牌价",
+          "停止入园时间",
+          "官方预约渠道"
+        ]
+      }
+    },
+    {
+      "code": "CS-START-PRESET-01",
+      "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+      "kind": "origin",
+      "enabled": false,
+      "verification_status": "research_candidate",
+      "planning_allowed": false,
+      "version": {
+        "ticket_price_status": "not_applicable",
+        "ticket_price_cents": null,
+        "visit_duration_status": "not_applicable",
+        "visit_duration_seconds": 0,
+        "open_window_status": "unknown",
+        "open_windows": [],
+        "requires_reservation": false,
+        "rest_allowed": true,
+        "source_name": "研究者预设",
+        "source_note": "研究预设的城市中心参考点；不是官方行程起点，不冒称场馆入口",
+        "source_date": "2026-10-30"
+      },
+      "provenance": {
+        "ticket_source_url": "",
+        "ticket_source_category": "researcher_preset",
+        "window_source_url": "",
+        "window_boundary_source": "",
+        "window_applicable_date": "2026-10-30",
+        "position": {
+          "status": "known",
+          "source_kind": "researcher_preset_reference",
+          "source_object": "researcher_preset",
+          "crs": "WGS84",
+          "lon": 112.9798,
+          "lat": 28.1952,
+          "point_role": "researcher_preset_city_origin",
+          "entrance_verified": false,
+          "note": "**研究者预设**的城市中心参考点（公开地名，未做现场核对，精度约百米级）；不是官方行程起点、不是任何场馆入口；与真实景点节点分开管理，旧 SYN 起点与用户历史不受影响"
+        },
+        "road_anchor": {
+          "lon": 112.979766,
+          "lat": 28.19515,
+          "snap_distance_m": 6.469,
+          "road_name": "浏正街",
+          "source_kind": "osrm_nearest_driving_road",
+          "note": "驾车道路吸附点；不是官方停车/下客入口"
+        },
+        "unknown_fields": []
+      }
+    }
+  ],
+  "legs": [
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 97,
+      "distance_m": 994,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 718,
+      "distance_m": 13319,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 530,
+      "distance_m": 9241,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 1247,
+      "distance_m": 24698,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 4664,
+      "distance_m": 98076,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1511,
+      "distance_m": 26390,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 1161,
+      "distance_m": 21054,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 2021,
+      "distance_m": 32074,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6886,
+      "distance_m": 129424,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 1165,
+      "distance_m": 23757,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3151,
+      "distance_m": 43515,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2068,
+      "distance_m": 36305,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 692,
+      "distance_m": 12425,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 103,
+      "distance_m": 766,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 621,
+      "distance_m": 12326,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 433,
+      "distance_m": 8248,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 1150,
+      "distance_m": 23705,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 4697,
+      "distance_m": 99228,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1414,
+      "distance_m": 25396,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 1065,
+      "distance_m": 20061,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1924,
+      "distance_m": 31081,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6789,
+      "distance_m": 128430,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 1069,
+      "distance_m": 22763,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3055,
+      "distance_m": 42522,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 1972,
+      "distance_m": 35312,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 595,
+      "distance_m": 11432,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 821,
+      "distance_m": 13595,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 737,
+      "distance_m": 13450,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 311,
+      "distance_m": 5064,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 933,
+      "distance_m": 16122,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5262,
+      "distance_m": 110494,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1197,
+      "distance_m": 18959,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 850,
+      "distance_m": 12786,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1861,
+      "distance_m": 27191,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6647,
+      "distance_m": 119259,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 644,
+      "distance_m": 10046,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3267,
+      "distance_m": 47967,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 1989,
+      "distance_m": 33235,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 206,
+      "distance_m": 2385,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 571,
+      "distance_m": 8329,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 487,
+      "distance_m": 8184,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 309,
+      "distance_m": 4684,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 987,
+      "distance_m": 17080,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5012,
+      "distance_m": 105228,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1406,
+      "distance_m": 21784,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 1059,
+      "distance_m": 15610,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 2070,
+      "distance_m": 30016,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6690,
+      "distance_m": 124155,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 914,
+      "distance_m": 14985,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3078,
+      "distance_m": 44439,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 1860,
+      "distance_m": 30200,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 283,
+      "distance_m": 3790,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 1275,
+      "distance_m": 24890,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 1191,
+      "distance_m": 24745,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 995,
+      "distance_m": 17074,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 981,
+      "distance_m": 17015,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5716,
+      "distance_m": 121788,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1664,
+      "distance_m": 31717,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 1569,
+      "distance_m": 28724,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 2362,
+      "distance_m": 41376,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 5798,
+      "distance_m": 104008,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 969,
+      "distance_m": 18413,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3173,
+      "distance_m": 53913,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 1530,
+      "distance_m": 30690,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 961,
+      "distance_m": 16509,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 4563,
+      "distance_m": 96967,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 4495,
+      "distance_m": 96197,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 5081,
+      "distance_m": 108527,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 4893,
+      "distance_m": 104449,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 5610,
+      "distance_m": 119906,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 5765,
+      "distance_m": 118597,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 5379,
+      "distance_m": 111272,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 6211,
+      "distance_m": 120319,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 11249,
+      "distance_m": 224631,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 5463,
+      "distance_m": 116880,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 7515,
+      "distance_m": 138723,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 6417,
+      "distance_m": 132630,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 5055,
+      "distance_m": 107633,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 1476,
+      "distance_m": 25931,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 1391,
+      "distance_m": 25786,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 1210,
+      "distance_m": 19516,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 1372,
+      "distance_m": 22317,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 1617,
+      "distance_m": 30723,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5808,
+      "distance_m": 119784,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 826,
+      "distance_m": 11110,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1323,
+      "distance_m": 15853,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 7331,
+      "distance_m": 133860,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 1113,
+      "distance_m": 16424,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 4218,
+      "distance_m": 63470,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2995,
+      "distance_m": 58230,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 1307,
+      "distance_m": 20108,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 1158,
+      "distance_m": 20024,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 1074,
+      "distance_m": 19879,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 960,
+      "distance_m": 14743,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 1126,
+      "distance_m": 17768,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 1583,
+      "distance_m": 29527,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5499,
+      "distance_m": 111296,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 876,
+      "distance_m": 9948,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1464,
+      "distance_m": 17588,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 7297,
+      "distance_m": 132664,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 905,
+      "distance_m": 11745,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3854,
+      "distance_m": 55465,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2771,
+      "distance_m": 48256,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 1059,
+      "distance_m": 15839,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 1997,
+      "distance_m": 31622,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 1913,
+      "distance_m": 31477,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 1855,
+      "distance_m": 28630,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 2021,
+      "distance_m": 31655,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 2239,
+      "distance_m": 40499,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 6298,
+      "distance_m": 124968,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1346,
+      "distance_m": 15920,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 1444,
+      "distance_m": 18166,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 7954,
+      "distance_m": 143636,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 1834,
+      "distance_m": 25441,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 4762,
+      "distance_m": 69319,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 3618,
+      "distance_m": 68006,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 1954,
+      "distance_m": 29726,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 6916,
+      "distance_m": 128991,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 6832,
+      "distance_m": 128846,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 6651,
+      "distance_m": 119408,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 6636,
+      "distance_m": 123711,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 5765,
+      "distance_m": 103754,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 11357,
+      "distance_m": 225890,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 7321,
+      "distance_m": 134051,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 7225,
+      "distance_m": 131058,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 8018,
+      "distance_m": 143710,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 6625,
+      "distance_m": 120747,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 8128,
+      "distance_m": 141352,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 6486,
+      "distance_m": 118128,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 6617,
+      "distance_m": 118843,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 1221,
+      "distance_m": 23710,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 1137,
+      "distance_m": 23565,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 739,
+      "distance_m": 12434,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 898,
+      "distance_m": 15459,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 939,
+      "distance_m": 18512,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5633,
+      "distance_m": 118720,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1085,
+      "distance_m": 15827,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 785,
+      "distance_m": 11454,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1804,
+      "distance_m": 25860,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6653,
+      "distance_m": 121649,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3505,
+      "distance_m": 56802,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2126,
+      "distance_m": 38949,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 816,
+      "distance_m": 13525,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 3205,
+      "distance_m": 42125,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 3174,
+      "distance_m": 43226,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 3237,
+      "distance_m": 43245,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 3064,
+      "distance_m": 40156,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 3238,
+      "distance_m": 45126,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 7632,
+      "distance_m": 141602,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 4304,
+      "distance_m": 62998,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 3908,
+      "distance_m": 55374,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 4867,
+      "distance_m": 68607,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 8300,
+      "distance_m": 142860,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 3496,
+      "distance_m": 52889,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2336,
+      "distance_m": 29967,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 3211,
+      "distance_m": 42350,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 2074,
+      "distance_m": 33584,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 2046,
+      "distance_m": 34935,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 1992,
+      "distance_m": 33133,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 1819,
+      "distance_m": 30045,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 1532,
+      "distance_m": 30738,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 6468,
+      "distance_m": 132896,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 3032,
+      "distance_m": 53229,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 2732,
+      "distance_m": 48856,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 3736,
+      "distance_m": 60065,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6459,
+      "distance_m": 118040,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 2088,
+      "distance_m": 38234,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 2152,
+      "distance_m": 28433,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-START-PRESET-01",
+      "duration_seconds": 1966,
+      "distance_m": 32239,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 774,
+      "distance_m": 12004,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-02",
+      "duration_seconds": 690,
+      "distance_m": 11858,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-03",
+      "duration_seconds": 93,
+      "distance_m": 1148,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-04",
+      "duration_seconds": 265,
+      "distance_m": 3472,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-05",
+      "duration_seconds": 927,
+      "distance_m": 15702,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-09",
+      "duration_seconds": 5215,
+      "distance_m": 108902,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-10",
+      "duration_seconds": 1236,
+      "distance_m": 19732,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-11",
+      "duration_seconds": 890,
+      "distance_m": 13559,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-12",
+      "duration_seconds": 1900,
+      "distance_m": 27964,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-14",
+      "duration_seconds": 6641,
+      "distance_m": 118839,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-15",
+      "duration_seconds": 734,
+      "distance_m": 11202,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-17",
+      "duration_seconds": 3220,
+      "distance_m": 46376,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-20",
+      "duration_seconds": 2002,
+      "distance_m": 32137,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-30"
+    }
+  ],
+  "input_version": "REAL-DS-CS/2026-10-30.3-review"
+}

@@ -1,0 +1,32 @@
+{
+  "runId": 1792930999953,
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "两候选甲必去及休息条件确认"
+    },
+    {
+      "name": "初始GA运行详情、未自动采用及手机布局"
+    },
+    {
+      "name": "GA比较采用后开始"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/1/",
+  "firstRun": "http://127.0.0.1:8732/planning/trips/1/ga-runs/1/",
+  "mobileRun": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "mobileWorkbench": {
+    "width": 390,
+    "scrollWidth": 396
+  },
+  "passed": false,
+  "error": "The expression evaluated to a falsy value:\n\n  assert((await page.locator('main').innerText()).includes('预计离开'))\n"
+}

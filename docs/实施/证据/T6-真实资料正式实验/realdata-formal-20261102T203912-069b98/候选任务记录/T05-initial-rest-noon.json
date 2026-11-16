@@ -1,0 +1,115 @@
+{
+  "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T05-initial-rest-noon",
+  "requested_model": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "served_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 786,
+    "cached_tokens": 0,
+    "miss_tokens": 786,
+    "completion_tokens": 37,
+    "total_tokens": 823,
+    "known": true,
+    "consistent": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 786,
+        "cached_tokens": 0,
+        "miss_tokens": 786,
+        "completion_tokens": 37,
+        "total_tokens": 823,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9898508,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 32400, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [\\\"自然\\\"], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-32\\\", \\\"seconds\\\": 442, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"seconds\\\": 448, \\\"to_node_i…（已截断，原长 2450）",
+        "raw_response_text": "{\"id\":\"0561e80c-6d85-48e6-bdf8-523c0c6c0b64\",\"object\":\"chat.completion\",\"created\":1793623204,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":786,\"completion_tokens\":37,\"total_tokens\":823,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":786},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 786,
+          "cached_tokens": 0,
+          "miss_tokens": 786,
+          "completion_tokens": 37,
+          "total_tokens": 823,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 1868,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32"
+      ],
+      "evaluation": {
+        "formally_passed": true,
+        "fully_calculable": true,
+        "interest_score": 1,
+        "planned_count": 1,
+        "drive_seconds": 890,
+        "conflict_codes": [],
+        "conflict_messages": [],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [],
+      "status": "passed"
+    }
+  ],
+  "attempt_count": 1,
+  "raw_candidate": [
+    "CS-REAL-32"
+  ],
+  "raw_candidate_legal": true,
+  "passed_order": [
+    "CS-REAL-32"
+  ],
+  "derived_seed_route": null,
+  "feedback_rounds_used": 0,
+  "ai_passed": true,
+  "provider_error": "",
+  "not_requested_reason": "",
+  "request_started_at": 41060.0222706,
+  "request_started_process": 43472,
+  "model_generation_ms": 1132.679,
+  "candidate_calculation_ms": 0.183,
+  "recovered_persisted_attempts": 0,
+  "inject_kind": "passed_candidate",
+  "inject_note": "",
+  "injection_route": [
+    "CS-REAL-32"
+  ],
+  "ai_degraded": false,
+  "degrade_reason": null,
+  "candidate_source_method": "model_candidate_initialization",
+  "first_end_to_end_ms": 17183.338,
+  "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+  "first_end_to_end_run": "T05-initial-rest-noon|random|20261025"
+}

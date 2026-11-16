@@ -1,0 +1,237 @@
+{
+  "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T10-initial-unknown-price",
+  "requested_model": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "served_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 981,
+    "cached_tokens": 0,
+    "miss_tokens": 981,
+    "completion_tokens": 45,
+    "total_tokens": 1026,
+    "known": true,
+    "consistent": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知仍纳入行程\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 799,
+        "cached_tokens": 0,
+        "miss_tokens": 799,
+        "completion_tokens": 30,
+        "total_tokens": 829,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9878556,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"blocked\\\"}], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-32\\\", …（已截断，原长 2507）",
+        "raw_response_text": "{\"id\":\"44678dc5-a213-48d5-a09c-6c9f001b6cd9\",\"object\":\"chat.completion\",\"created\":1793623212,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知仍纳入行程\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":799,\"completion_tokens\":30,\"total_tokens\":829,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":799},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 799,
+          "cached_tokens": 0,
+          "miss_tokens": 799,
+          "completion_tokens": 30,
+          "total_tokens": 829,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知仍纳入行程\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 1838,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "status": "rejected",
+      "error_code": "AI_SCHEMA_ERROR",
+      "message": "order 里出现未知标识：CS-REAL-32",
+      "order": [
+        "CS-REAL-32"
+      ]
+    },
+    {
+      "attempt": 2,
+      "raw_text": "{\"order\": [], \"reason\": \"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 907,
+        "cached_tokens": 0,
+        "miss_tokens": 907,
+        "completion_tokens": 38,
+        "total_tokens": 945,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9876718,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知仍纳入行程\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"blocked\\\"}], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_n…（已截断，原长 2795）",
+        "raw_response_text": "{\"id\":\"6d1243f9-89a0-41c9-a6e0-b8af33d29db4\",\"object\":\"chat.completion\",\"created\":1793623213,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [], \\\"reason\\\": \\\"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":907,\"completion_tokens\":38,\"total_tokens\":945,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":907},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 907,
+          "cached_tokens": 0,
+          "miss_tokens": 907,
+          "completion_tokens": 38,
+          "total_tokens": 945,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [], \"reason\": \"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 2118,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [],
+      "evaluation": {
+        "formally_passed": false,
+        "fully_calculable": true,
+        "interest_score": 0,
+        "planned_count": 0,
+        "drive_seconds": null,
+        "conflict_codes": [
+          "EMPTY_INITIAL_ROUTE",
+          "MUST_VISIT_NOT_IN_ORDER"
+        ],
+        "conflict_messages": [
+          "初始路线至少需要包含一个景点",
+          "必去景点 CS-REAL-32 不在选定顺序中，必去要求未满足"
+        ],
+        "adapter_conflicts": [
+          "MUST_VISIT_UNAVAILABLE"
+        ]
+      },
+      "failure_categories": [
+        "EMPTY_INITIAL_ROUTE",
+        "MUST_VISIT_NOT_IN_ORDER",
+        "MUST_VISIT_UNAVAILABLE"
+      ],
+      "status": "calc_failed"
+    },
+    {
+      "attempt": 3,
+      "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 981,
+        "cached_tokens": 0,
+        "miss_tokens": 981,
+        "completion_tokens": 45,
+        "total_tokens": 1026,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9874600,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [], \\\"reason\\\": \\\"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32；核算未通过：EMPTY_INITIAL_ROUTE、MUST_VISIT_NOT_IN_ORDER、MUST_VISIT_UNAVAILABLE。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"b…（已截断，原长 2953）",
+        "raw_response_text": "{\"id\":\"8992d1ec-3bec-42aa-94f7-ac390bac47ba\",\"object\":\"chat.completion\",\"created\":1793623214,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":981,\"completion_tokens\":45,\"total_tokens\":1026,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":981},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 981,
+          "cached_tokens": 0,
+          "miss_tokens": 981,
+          "completion_tokens": 45,
+          "total_tokens": 1026,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 2322,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "status": "rejected",
+      "error_code": "AI_SCHEMA_ERROR",
+      "message": "order 里出现未知标识：CS-REAL-32",
+      "order": [
+        "CS-REAL-32"
+      ]
+    }
+  ],
+  "attempt_count": 3,
+  "raw_candidate": [
+    "CS-REAL-32"
+  ],
+  "raw_candidate_legal": true,
+  "passed_order": null,
+  "derived_seed_route": null,
+  "feedback_rounds_used": 2,
+  "ai_passed": false,
+  "provider_error": "",
+  "not_requested_reason": "",
+  "request_started_at": 41068.3118519,
+  "request_started_process": 43472,
+  "model_generation_ms": 2457.068,
+  "candidate_calculation_ms": 0.116,
+  "recovered_persisted_attempts": 0,
+  "inject_kind": "legal_candidate_calc_failed",
+  "inject_note": "",
+  "injection_route": [
+    "CS-REAL-32"
+  ],
+  "ai_degraded": false,
+  "degrade_reason": null,
+  "candidate_source_method": "model_candidate_initialization",
+  "first_end_to_end_ms": 14599.849,
+  "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+  "first_end_to_end_run": "T10-initial-unknown-price|random|20261025"
+}

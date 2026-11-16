@@ -1,0 +1,1072 @@
+{
+  "dataset_id": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "list_checked_at": "2026-10-26",
+  "verification_round": "T6第33/34轮候选包；2026-10-30补充杨开慧、秋收起义、雷锋官方依据",
+  "verified_on": "2026-10-30",
+  "scope": "在 2024 年湖南省政府名录的 20 条存在性记录之上，逐字段核实运营事实（票价/开放时间/停止入园/预约等）的**候选资料包**。",
+  "planning_ready": false,
+  "planning_ready_scope": "整包标志：本资料包整体**不可规划**、不入库；每行另有自己的 planning_allowed 字段。",
+  "provider_route_data_included": false,
+  "map_license_note": "地图/交通数据保存许可未变（allow_provider_storage 保持 false）；本清单**不含任何交通数据**，交通字段恒为空。",
+  "not_sufficient_note": "本清单**不满足** T5 的真实资料要求：它只是候选资料包，未入库、未把任何条目改成可规划。",
+  "method": {
+    "reading_policy": "只读检索公开的政府/场馆页面；不登录、不联系场馆、不抓地图 POI、不请求任何 API、不批量复制网页全文或图片。",
+    "verified_field_requires": "官方场馆页或政府页的**直接页面 URL**；有发布日期就记，没有就写「页面无发布日期」。",
+    "unknown_policy": "找不到来源 / 来源不可读 / 存在冲突 → 保持 unknown，并写后续动作；**不为凑数硬填**。",
+    "freshness_rule": "历史名录或旧政府文章只能证明**当时**情况；带日期的官方公告按其适用范围使用，节假日/暑期/临时公告不得当全年规则。",
+    "modeling_param_rule": "建议游览时长若由研究者设定，必须标「建模参数，非官方事实」，不杜撰来源。",
+    "ownership_rule": "无法确认归属的站点**不得称为官网**，只标「候选入口（归属未确认）」。",
+    "single_side_rule": "只有单侧（本实现仓）取得页面时，标注「单侧核实」，不冒称双方独立确认。"
+  },
+  "fields": {
+    "ticket_status": "known | unknown | not_applicable",
+    "open_time_status": "known | known_seasonal | unknown",
+    "last_entry_status": "known | unknown",
+    "reservation_required": "true | false | null（未知）",
+    "rest_allowed": "true | false | null（未知）",
+    "parking_entrance": "null（未知，需现场/官方入口证据）",
+    "coordinates": "null（未知，本清单不采集坐标）",
+    "suggested_visit_seconds": "null（若给出必须标建模参数）",
+    "pending_items": "该条**待核实事项（合并项）**的数量，与 pending_notes 逐条对应；不是逐字段未证实字段数"
+  },
+  "places": [
+    {
+      "code": "CS-REAL-01",
+      "source_name": "长沙世界之窗",
+      "alias": [],
+      "priority": "detailed",
+      "official_source_status": "no_official_source_found",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [
+        {
+          "field": "ticket_standard_adult_cents",
+          "url": "http://www.hunan.gov.cn/xxgk/wjk/szbmwj/201103/t20110329_4884268.html",
+          "publisher": "湖南省人民政府门户（省物价局批复）",
+          "page_date": "2011-03-29",
+          "checked_on": "2026-10-28",
+          "scope": "仅该批复当时：景区普通门票由 80 元/人次调整为 90 元/人次",
+          "summary": "省级价格主管部门的历史批复，只能证明 2011 年前后的价格，**不能代表 2026 当前票价**。",
+          "freshness": "historical_only"
+        }
+      ],
+      "conflicts": [],
+      "pending_items": 5,
+      "pending_notes": [
+        "当前普通成人标准票价与游览范围",
+        "开放时间与停止入园时间",
+        "是否需要预约",
+        "停车入口",
+        "坐标"
+      ],
+      "next_actions": [
+        "等官方渠道（景区官网/官方公众号/景区现场公告）或价格主管部门新文；未取得前保持不可规划"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-02",
+      "source_name": "长沙海底世界",
+      "alias": [],
+      "priority": "detailed",
+      "official_source_status": "single_side_page_only_no_rules",
+      "official_entrances": [
+        {
+          "url": "http://www.cshdsj.com.cn/",
+          "ownership": "venue_unconfirmed_by_both",
+          "note": "本实现仓侧 HTTP 200 取得页脚（湘ICP备13008825号-1、地址「开福区三一大道501号」、电话 0731-84256002）；Codex 侧后续请求 403，未独立确认"
+        }
+      ],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [
+        {
+          "field": "official_entrances",
+          "url": "http://www.cshdsj.com.cn/",
+          "publisher": "长沙海底世界（场馆站）",
+          "page_date": "页面无发布日期",
+          "checked_on": "2026-10-28",
+          "scope": "**单侧核实**：本实现仓取得首页与「景区资讯」页；两页均未提供票价与开放时间规则页",
+          "summary": "站点可访问且页脚含备案号/地址/电话，但**未由双方独立确认**，且没有可引用的运营规则页。",
+          "freshness": "single_side_current_page_no_rules"
+        }
+      ],
+      "conflicts": [
+        "本实现仓 200 与 Codex 侧 403 不一致，归属证据仅单侧"
+      ],
+      "pending_items": 6,
+      "pending_notes": [
+        "普通成人标准票价与游览范围",
+        "开放时间",
+        "停止入园时间",
+        "是否需要预约",
+        "停车入口",
+        "坐标"
+      ],
+      "next_actions": [
+        "换官方公众号或重试官网规则页取证；未取得前保持不可规划"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-03",
+      "source_name": "长沙天心阁",
+      "alias": [],
+      "priority": "detailed",
+      "official_source_status": "official_site_suspended",
+      "official_entrances": [
+        {
+          "url": "http://www.hntxg.cn/",
+          "ownership": "venue_suspended",
+          "note": "2026-10-28 实测返回「站点已暂停」，无法作为当前规则来源"
+        }
+      ],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [
+        {
+          "field": "official_source_status",
+          "url": "http://www.hntxg.cn/",
+          "publisher": "天心阁景区（原官网域名）",
+          "page_date": "页面无发布日期（已暂停）",
+          "checked_on": "2026-10-28",
+          "scope": "域名可解析但站点被停止运行",
+          "summary": "官方站点当前不可用，无法据此确认任何当前运营字段。",
+          "freshness": "unavailable"
+        },
+        {
+          "field": "open_window",
+          "url": "https://hn.rednet.cn/content/646843/67/14296141.html",
+          "publisher": "红网湖南频道（转载景区通告口径）",
+          "page_date": "2024-09",
+          "checked_on": "2026-10-28",
+          "scope": "2024 年 9 月夜游试运营通告口径：日游按原票务政策；**夜游**临时票价 58 元/人（自正式开园起 10 个月）",
+          "summary": "**非场馆官方页面**的转载；临时票价已过有效期风险高。**58 元是历史临时夜游价，绝不能填成 2026 普通成人日游票价。**",
+          "freshness": "secondary_and_temporary"
+        },
+        {
+          "field": "official_source_status",
+          "url": "https://www.cstxgz.com/channels/30_6.html",
+          "publisher": "天心国资（公告列表页）",
+          "page_date": "2024-09",
+          "checked_on": "2026-10-28",
+          "scope": "外围线索：夜游公告列表显示临时票价有 10 个月期限",
+          "summary": "仅列表页线索，**未核实正文与 2026 后续政策**，不作字段依据。",
+          "freshness": "lead_only"
+        }
+      ],
+      "conflicts": [
+        "官方站点不可用，只有二手转载；临时夜游票价与普通日游票价不是同一口径"
+      ],
+      "pending_items": 5,
+      "pending_notes": [
+        "当前普通成人标准票价与游览范围",
+        "当前开放时间与停止售票/进场时间",
+        "是否需要预约",
+        "停车入口",
+        "坐标"
+      ],
+      "next_actions": [
+        "等官网恢复或改用官方公众号/官方小程序取证；未取得前保持不可规划"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-04",
+      "source_name": "湖南省博物馆",
+      "alias": [
+        "湖南博物院"
+      ],
+      "priority": "detailed",
+      "official_source_status": "official_site_verified",
+      "official_entrances": [
+        {
+          "url": "https://www.hnmuseum.com/zh-hans/content/参观",
+          "ownership": "venue",
+          "note": "**当前参观页**（优先于任何旧公告）；页脚「湖南博物院 版权所有」、湘ICP备14005632号"
+        }
+      ],
+      "fields": {
+        "ticket_status": "known",
+        "ticket_standard_adult_cents": 0,
+        "free_scope_note": "当前参观页明示「免费开放范围：基本陈列（长沙马王堆汉墓陈列、湖南人——三湘历史文化陈列、专题陈列）」；**特展是否收费本页未说明，不得推断特展免费**",
+        "open_time_status": "known",
+        "open_window": {
+          "open_start_sod": 32400,
+          "open_end_sod": 61200,
+          "display": "09:00—17:00",
+          "days": "周二至周日"
+        },
+        "last_entry_status": "known",
+        "last_entry_sod": 57600,
+        "last_entry_display": "16:00 停止入馆",
+        "closed_days": "每周一闭馆；**法定节假日/延长开放服务以馆方通告为准**",
+        "reservation_required": true,
+        "reservation_note": "可提前五天（不含当天）经官方微信服务号/官方支付宝小程序实名制分时段预约；65 周岁以上等凭证件原件免预约参观基本陈列",
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [
+        {
+          "field": "open_window / last_entry_sod / ticket_status / reservation_required",
+          "url": "https://www.hnmuseum.com/zh-hans/content/参观",
+          "publisher": "湖南博物院（场馆官网）",
+          "page_date": "页面无发布日期",
+          "checked_on": "2026-10-28",
+          "scope": "**当前参观规则页**：开放时间、免费开放范围、预约方式、地址与咨询电话",
+          "summary": "周二至周日 09:00—17:00（16:00 停止入馆），周一闭馆；免费开放范围为基本陈列；预约可提前五天（不含当天）。**本轮以该当前页为准。**",
+          "freshness": "current_page"
+        },
+        {
+          "field": "open_window（**历史**）",
+          "url": "https://wwj.hunan.gov.cn/wwj/c100310/c100313/202506/t20250625_33721661.html",
+          "publisher": "湖南省文物局（转载 2025 年暑期公告）",
+          "page_date": "2025-06-25",
+          "checked_on": "2026-10-28",
+          "scope": "仅 2025-07-01 至 08-31 的**暑期延长开放**与该公告当时的实名预约规则",
+          "summary": "**暑期临时口径，不能当 2026 全年规则**；不得用它的「七天预约」覆盖当前页的五天预约。",
+          "freshness": "historical_only"
+        },
+        {
+          "field": "reservation_required",
+          "url": "https://wwj.hunan.gov.cn/wwj/c100310/c100311/202307/t20230725_29409780.html",
+          "publisher": "湖南省文物局（政府）",
+          "page_date": "2023-07-25",
+          "checked_on": "2026-10-28",
+          "scope": "全省博物馆预约情况说明，提到湖南博物院采用全网预约票务系统",
+          "summary": "政府页面印证预约渠道与提前预约做法；具体时段以馆方当前页为准。",
+          "freshness": "dated_2023"
+        }
+      ],
+      "conflicts": [
+        "2025 暑期公告（延长开放、七天预约）与当前参观页（常规时间、五天预约）口径不同 → 以当前页为准，旧公告仅作历史"
+      ],
+      "pending_items": 4,
+      "pending_notes": [
+        "特展票价（本页未说明）",
+        "停车入口的具体位置",
+        "坐标",
+        "允许休息的区域"
+      ],
+      "next_actions": [
+        "特展票价需查馆方展览页或票务页；坐标与停车入口需官方地图/公告页证据"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-05",
+      "source_name": "长沙市雷锋纪念馆",
+      "alias": [
+        "湖南雷锋纪念馆"
+      ],
+      "priority": "detailed",
+      "official_source_status": "official_site_verified",
+      "official_entrances": [
+        {
+          "url": "https://www.chinaleifeng.com/",
+          "ownership": "venue",
+          "note": "中国雷锋网，页面自述「由湖南雷锋纪念馆主办」；**当前页脚**给出参观时间"
+        }
+      ],
+      "fields": {
+        "ticket_status": "known",
+        "ticket_standard_adult_cents": 0,
+        "free_scope_note": "省文旅厅2026-09-23指南所述馆区普通参观免费；讲解/研学等不据此判免费",
+        "open_time_status": "known",
+        "open_window": {
+          "open_start_sod": 32400,
+          "open_end_sod": 61200,
+          "display": "09:00—17:00",
+          "days": "周二至周日"
+        },
+        "last_entry_status": "known",
+        "last_entry_sod": 59400,
+        "last_entry_display": "16:30 游客停止进馆",
+        "closed_days": "周一闭馆（**国家法定假日除外**）",
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": "",
+        "reservation_note": "来源存在差异：馆方2026-02恢复通告称免预约；省文旅厅2026-09指南称需提前预约，待核实当前安排"
+      },
+      "evidence": [
+        {
+          "field": "open_window / last_entry_sod / closed_days",
+          "url": "https://www.chinaleifeng.com/",
+          "publisher": "湖南雷锋纪念馆（中国雷锋网，**当前页脚**）",
+          "page_date": "页面无发布日期（页脚为当前内容）",
+          "checked_on": "2026-10-28",
+          "scope": "页脚参观说明：参观时间 周二至周日 09:00—17:00（16:30 游客停止进馆）；闭馆时间 周一（国家法定假日除外）",
+          "summary": "**当前页脚是本轮 known 字段的来源**；法定假日例外必须保留。",
+          "freshness": "current_page"
+        },
+        {
+          "field": "open_window（**历史**）",
+          "url": "https://www.chinaleifeng.com/m/content/646840/74/14050778.html",
+          "publisher": "湖南雷锋纪念馆（中国雷锋网）",
+          "page_date": "2024-06-30",
+          "checked_on": "2026-10-28",
+          "scope": "2024 年恢复开放时的开馆安排",
+          "summary": "**仅作历史依据**，不作为当前 known 字段的来源。",
+          "freshness": "historical_only"
+        },
+        {
+          "field": "venue_scope",
+          "url": "https://www.chinaleifeng.com/",
+          "publisher": "湖南雷锋纪念馆（中国雷锋网）",
+          "page_date": "页面无发布日期",
+          "checked_on": "2026-10-28",
+          "scope": "馆区含雷锋生平事迹陈列馆、雷锋故居、长沙国防人防教育馆、长沙好人馆等",
+          "summary": "首页另有《关于雷锋故居暂停开放的通告》标题（**正文本轮读取失败**）→ 属**分区**范围，**不能扩大为整个馆闭馆**，也不能无视分区差异。",
+          "freshness": "partial_read"
+        },
+        {
+          "field": "address",
+          "url": "https://www.hunan.gov.cn/hnszf/jxxx/hslv/c101474/202108/t20210827_20403366.html",
+          "publisher": "湖南省人民政府门户",
+          "page_date": "2021-08-27",
+          "checked_on": "2026-10-28",
+          "scope": "地址、联络电话与重点推介展馆",
+          "summary": "地址为长沙市望城区雷锋街道正兴路42号，电话 0731-88107959、88165506；与场馆站页脚一致。",
+          "freshness": "dated_2021"
+        },
+        {
+          "page_date": "2026-09-23",
+          "summary": "免费开放；指南写需提前预约，与馆方2月公告存在差异",
+          "scope": "指南所述馆区普通参观",
+          "freshness": "dated_202609_guidance",
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+          "field": "ticket_status / reservation_required",
+          "publisher": "湖南省文化和旅游厅",
+          "checked_on": "2026-10-30"
+        },
+        {
+          "page_date": "2026-02-07",
+          "summary": "当时免预约，讲解另预约；地下停车场与新游客服务中心开始试运行，不证明已核实当前车行入口坐标",
+          "scope": "2026-02-08恢复开放及当时试运行说明",
+          "freshness": "dated_202602_notice",
+          "url": "https://www.chinaleifeng.com/content/646046/99/15684533.html",
+          "field": "reservation_required / parking_information",
+          "publisher": "湖南雷锋纪念馆（中国雷锋网）",
+          "checked_on": "2026-10-30"
+        }
+      ],
+      "conflicts": [
+        "首页出现「雷锋故居暂停开放」标题，与「整馆开放」不是同一范围 → 按分区记录",
+        "2026-02馆方免预约通告与2026-09省文旅厅需预约指南不同，尚未核实当前适用规则"
+      ],
+      "pending_items": 5,
+      "pending_notes": [
+        "当前预约要求存在来源差异",
+        "当前分区开放范围",
+        "停车/驾车入口坐标",
+        "允许休息区域",
+        "建议游览时长建模"
+      ],
+      "next_actions": [
+        "查中国雷锋网「参观须知/讲解预约」栏目确认票价与预约；读故居暂停通告正文确认分区状态"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-11",
+      "source_name": "湖南省森林植物园",
+      "alias": [
+        "湖南省植物园"
+      ],
+      "priority": "detailed",
+      "official_source_status": "official_site_verified",
+      "official_entrances": [
+        {
+          "url": "http://www.hnfbg.cn/mobile/ryyy.html",
+          "ownership": "venue",
+          "note": "官网「入园预约」页（站点标题为「湖南省植物园官网」，湘ICP备18003953号-1）"
+        }
+      ],
+      "fields": {
+        "ticket_status": "known",
+        "ticket_standard_adult_cents": 0,
+        "free_scope_note": "官网「入园预约」页明示「本园实行免费开放、预约入园制度」；免费范围指普通游园，园内单独收费项目本页未说明",
+        "open_time_status": "known_seasonal",
+        "open_window": null,
+        "seasonal_windows": {
+          "summer": {
+            "open_start_sod": 28800,
+            "open_end_sod": 64800,
+            "display": "08:00—18:00"
+          },
+          "winter": {
+            "open_start_sod": 28800,
+            "open_end_sod": 63000,
+            "display": "08:00—17:30"
+          },
+          "note": "**季节性事实**：夏/冬两套时间；**季节起止日期未明确**，因此不得把某个具体 2026 日期自动绑定成某个季节的窗口"
+        },
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": true,
+        "reservation_note": "免费开放、预约入园；通过「湖南省植物园」官方公众号预约，刷预约码通行；65 周岁及以上老年人凭身份证直接入园免预约；14 周岁以下儿童无需预约但须监护人全程陪同；每人每日限约 1 次；每日共 40000 个名额，20:00 开放次日 20000 个、当日 6:00 开放剩余 20000 个（「春之歌」花展另有规则）",
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [
+        {
+          "field": "ticket_status / reservation_required / open_window（季节性）",
+          "url": "http://www.hnfbg.cn/mobile/ryyy.html",
+          "publisher": "湖南省植物园（场馆官网，**当前完整页**）",
+          "page_date": "页面无发布日期",
+          "checked_on": "2026-10-28",
+          "scope": "免费开放与预约入园制度、免预约人群、分时放票规则、页脚开放时间（夏季 08:00—18:00 / 冬季 08:00—17:30）",
+          "summary": "当前页完整可读：普通游园免费并预约；老人/儿童例外与分时放票均可读；页脚给出**季节性**开放时间。",
+          "freshness": "current_page"
+        },
+        {
+          "field": "reservation_required（**历史**）",
+          "url": "http://whhlyt.hunan.gov.cn/whhlyt/news/mtjj/202303/t20230329_29300284.html",
+          "publisher": "湖南省文化和旅游厅（政府）",
+          "page_date": "2023-03-29",
+          "checked_on": "2026-10-28",
+          "scope": "2023 年放票口径：每日共 40000 张、**分三个时间点**发放，每日 20:00 开通次日预约通道",
+          "summary": "**与当前页不同（当前页是两个时段）** → 标为**历史**，不得覆盖当前规则。",
+          "freshness": "historical_only"
+        },
+        {
+          "field": "ticket_status（历史）",
+          "url": "https://hunan.gov.cn/hnszf/szf/zfld/cwh/hd_2/202001/t20200101_11024084.html",
+          "publisher": "湖南省人民政府门户",
+          "page_date": "2020-01-01",
+          "checked_on": "2026-10-28",
+          "scope": "省植物园启动「省市共建、免费开放」",
+          "summary": "历史依据，支持免费开放口径；不能单独代表 2026 当前状态。",
+          "freshness": "historical_only"
+        }
+      ],
+      "conflicts": [
+        "2023 放票公告为三个时段，当前页为两个时段 → 以当前页为准"
+      ],
+      "pending_items": 4,
+      "pending_notes": [
+        "夏/冬季节的起止日期（无法把某个 2026 日期绑定到季节窗口）",
+        "停止入园时间",
+        "停车入口",
+        "坐标"
+      ],
+      "next_actions": [
+        "查官网「信息与公告」或官方公众号的季节切换与停止入园公告"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-06",
+      "source_name": "长沙市大围山国家森林公园",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段（票价/开放时间/停止入园/预约/休息/停车/坐标/接驳）尚未核实"
+      ],
+      "next_actions": [
+        "按本轮同法核实；先确认归属（场馆自述/政府页面/备案信息），未确认归属的站点不得称官网"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-07",
+      "source_name": "长沙市杨开慧纪念馆",
+      "alias": [],
+      "priority": "detailed",
+      "official_source_status": "government_guide_202609_verified",
+      "official_entrances": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+          "note": "湖南省文化和旅游厅2026年出行指南，列明该馆规则",
+          "ownership": "government"
+        }
+      ],
+      "fields": {
+        "ticket_status": "known",
+        "ticket_standard_adult_cents": 0,
+        "free_scope_note": "省文旅厅2026-09-23指南所述纪念馆普通参观免费；不扩展到付费讲解、研学或旅游区其他项目",
+        "open_time_status": "known",
+        "open_window": {
+          "open_end_sod": 61200,
+          "days": "周二至周日",
+          "display": "09:00—17:00",
+          "open_start_sod": 32400
+        },
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": true,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": "",
+        "closed_days": "指南列明周一闭馆；未据此推断法定假日例外",
+        "reservation_note": "省文旅厅2026-09-23指南：需提前预约"
+      },
+      "evidence": [
+        {
+          "page_date": "2026-09-23",
+          "summary": "普通参观免费；周二至周日09:00—17:00，周一闭馆；需提前预约",
+          "scope": "该指南所述馆区与2026参观信息，不证明未列项目或未来公告",
+          "freshness": "dated_202609_guidance",
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+          "field": "ticket_status / open_window / closed_days / reservation_required",
+          "publisher": "湖南省文化和旅游厅",
+          "checked_on": "2026-10-30"
+        }
+      ],
+      "conflicts": [],
+      "pending_items": 5,
+      "pending_notes": [
+        "最晚入馆时间未载",
+        "停车/驾车入口位置",
+        "坐标与道路锚点",
+        "允许休息的区域",
+        "建议游览时长建模"
+      ],
+      "next_actions": [
+        "继续核实场馆当前最晚入馆与入口资料，配置明确标注的研究者游览时长；候选资料暂不入库"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-08",
+      "source_name": "长沙市靖港古镇景区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-09",
+      "source_name": "长沙市浏阳苍坊旅游区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-10",
+      "source_name": "长沙生态动物园",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-12",
+      "source_name": "石燕湖生态旅游景区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-13",
+      "source_name": "长沙市宁乡紫龙湾旅游区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-14",
+      "source_name": "长沙市沩山密印景区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-15",
+      "source_name": "长沙市洋湖湿地景区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-16",
+      "source_name": "长沙市关山旅游区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-17",
+      "source_name": "长沙黑麋峰国家森林公园",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-18",
+      "source_name": "长沙千龙湖生态旅游区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-19",
+      "source_name": "长沙市浏阳秋收起义纪念园",
+      "alias": [
+        "秋收起义文家市会师纪念馆"
+      ],
+      "priority": "detailed",
+      "official_source_status": "government_guide_202609_verified",
+      "official_entrances": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+          "note": "湖南省文化和旅游厅2026年出行指南，列明该馆规则",
+          "ownership": "government"
+        }
+      ],
+      "fields": {
+        "ticket_status": "known",
+        "ticket_standard_adult_cents": 0,
+        "free_scope_note": "省文旅厅2026-09-23指南所述纪念馆普通参观免费；不扩展到付费讲解、研学或旅游区其他项目；仅对应文家市会师纪念馆及指南列明馆区范围",
+        "open_time_status": "known",
+        "open_window": {
+          "open_end_sod": 61200,
+          "days": "周二至周日",
+          "display": "09:00—17:00",
+          "open_start_sod": 32400
+        },
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": false,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": "",
+        "closed_days": "指南列明周一闭馆；未据此推断法定假日例外",
+        "reservation_note": "省文旅厅2026-09-23指南：无需预约"
+      },
+      "evidence": [
+        {
+          "page_date": "2026-09-23",
+          "summary": "普通参观免费；周二至周日09:00—17:00，周一闭馆；无需预约",
+          "scope": "该指南所述馆区与2026参观信息，不证明未列项目或未来公告",
+          "freshness": "dated_202609_guidance",
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+          "field": "ticket_status / open_window / closed_days / reservation_required",
+          "publisher": "湖南省文化和旅游厅",
+          "checked_on": "2026-10-30"
+        }
+      ],
+      "conflicts": [],
+      "pending_items": 5,
+      "pending_notes": [
+        "最晚入馆时间未载",
+        "停车/驾车入口位置",
+        "坐标与道路锚点",
+        "允许休息的区域",
+        "建议游览时长建模"
+      ],
+      "next_actions": [
+        "继续核实场馆当前最晚入馆与入口资料，配置明确标注的研究者游览时长；候选资料暂不入库"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    },
+    {
+      "code": "CS-REAL-20",
+      "source_name": "长沙市新华联铜官窑古镇景区",
+      "alias": [],
+      "priority": "pending",
+      "official_source_status": "not_verified_this_round",
+      "official_entrances": [],
+      "fields": {
+        "ticket_status": "unknown",
+        "ticket_standard_adult_cents": null,
+        "free_scope_note": "",
+        "open_time_status": "unknown",
+        "open_window": null,
+        "last_entry_status": "unknown",
+        "last_entry_sod": null,
+        "reservation_required": null,
+        "rest_allowed": null,
+        "parking_entrance": null,
+        "coordinates": null,
+        "suggested_visit_seconds": null,
+        "suggested_visit_note": ""
+      },
+      "evidence": [],
+      "conflicts": [],
+      "pending_items": 1,
+      "pending_notes": [
+        "全部运营字段尚未核实"
+      ],
+      "next_actions": [
+        "同 CS-REAL-06"
+      ],
+      "transport_ready": false,
+      "planning_allowed": false
+    }
+  ],
+  "summary": {
+    "total_ids": 20,
+    "detailed_verified_this_round": 6,
+    "pending_this_round": 14,
+    "fields_verified_known": 4,
+    "pending_items_total": 43,
+    "pending_items_note": "「待核实事项（合并项）」按每条 pending_notes 的条目数合并计数（细查条按具体事项计，未核实条合并为 1 项）；**不是逐字段未证实字段数**。",
+    "official_sites_confirmed": [
+      "CS-REAL-04",
+      "CS-REAL-05",
+      "CS-REAL-11"
+    ],
+    "official_sites_single_side": [
+      "CS-REAL-02"
+    ],
+    "official_sites_unavailable": [
+      "CS-REAL-03"
+    ],
+    "official_sites_not_found": [
+      "CS-REAL-01"
+    ],
+    "planning_allowed_all_false": true,
+    "not_claiming": "本清单不声称满足 T5 真实资料要求；不声称任何条目可规划；不含交通数据；不改地图许可。"
+  }
+}

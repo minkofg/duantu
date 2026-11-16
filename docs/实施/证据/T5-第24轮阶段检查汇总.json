@@ -1,0 +1,47 @@
+[
+  {
+    "name": "T5审计并发探针2项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-T5审计并发探针2项.txt"
+  },
+  {
+    "name": "T5请求终态并发1项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-T5请求终态并发1项.txt"
+  },
+  {
+    "name": "T5请求终态4项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-T5请求终态4项.txt"
+  },
+  {
+    "name": "T5跨进程确定性1项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-T5跨进程确定性1项.txt"
+  },
+  {
+    "name": "重放确定性9项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-重放确定性9项.txt"
+  },
+  {
+    "name": "请求终态18项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-请求终态18项.txt"
+  },
+  {
+    "name": "请求日志15项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-请求日志15项.txt"
+  },
+  {
+    "name": "分享42项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-分享42项.txt"
+  },
+  {
+    "name": "配置",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第24轮-配置.txt"
+  }
+]

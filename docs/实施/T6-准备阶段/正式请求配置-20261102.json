@@ -1,0 +1,17 @@
+{
+  "model_id": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "connect_timeout": 5,
+  "total_timeout": 30,
+  "max_response_bytes": 262144,
+  "max_output_tokens": 1024,
+  "max_input_bytes": 24000,
+  "price_table": {
+    "version": "DeepSeek-V4.1-Flash-1017",
+    "source_date": "2026-10-26",
+    "input_micros_per_million": 2000000,
+    "cached_input_micros_per_million": 40000,
+    "output_micros_per_million": 8000000
+  },
+  "reviewed_on": "2026-11-02"
+}

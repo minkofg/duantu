@@ -1,0 +1,118 @@
+{
+  "version": "REAL-DS-CS/2026-10-30.4-review",
+  "applicable_date": "2026-10-30",
+  "counts": {
+    "attractions": 24,
+    "total_nodes": 25,
+    "positions_known": 23,
+    "road_anchors": 23,
+    "matrix_expected_pairs": 506,
+    "matrix_known_pairs": 506,
+    "matrix_unknown_pairs": 0,
+    "field_calculable_members": 13,
+    "reservation_confirmations_needed_among_calculable": 11,
+    "reservation_requirement_unknown_among_calculable": 6
+  },
+  "field_calculable_codes": [
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-10",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24"
+  ],
+  "reservation_confirmations_needed_codes": [
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24"
+  ],
+  "reservation_requirement_unknown_codes": [
+    "CS-REAL-05",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-23"
+  ],
+  "missing_positions": [
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "reason": "仅有可回查地址；本地PBF/Wikidata无身份吻合的景区对象或准确开放坐标，未用商业地图POI/镇中心代替。"
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "reason": "人民路34号对应旧址地址可查，但公开旧址坐标互相冲突且与全园/历史陈列馆范围不一致；未用单一旧址坐标冒充全园。"
+    }
+  ],
+  "per_node_exclusions": [
+    {
+      "code": "CS-REAL-01",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-02",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-03",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-06",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-09",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-11",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-12",
+      "reason": "票价未知"
+    },
+    {
+      "code": "CS-REAL-13",
+      "reason": "缺可回查位置；缺道路落点；票价未知；时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-15",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-17",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-19",
+      "reason": "缺可回查位置；缺道路落点"
+    }
+  ],
+  "adapter_conflicts": [],
+  "anchor_failures": [],
+  "matrix_unknown_pairs": [],
+  "notes": [
+    "planning_ready remains false; candidate only.",
+    "Reservations are explicit user inputs, not online booking evidence.",
+    "Unknown ticket/window/position remain unknown; no straight-line or fixed-speed fallback."
+  ]
+}

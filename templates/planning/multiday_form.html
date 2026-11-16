@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}跨日自驾规划 · 短途旅行规划{% endblock %}
+{% block content %}
+<header class="planner-heading">
+  <div><a class="planner-back" href="{% url 'planning:assistant' %}">← 行程助手</a><h1>跨日自驾规划</h1></div>
+</header>
+<form method="post" class="panel" data-busy-form data-busy-title="正在按日期安排路线…">
+  {% csrf_token %}{{ form.request_key }}{{ form.non_field_errors }}
+  {% include "planning/_multiday_fields.html" %}
+  <button class="btn btn-primary mt-3" type="submit">生成跨日路线</button>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{
+  "runId": 1792932800048,
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "两候选甲必去及休息条件确认"
+    },
+    {
+      "name": "初始GA运行详情、未自动采用及手机布局"
+    },
+    {
+      "name": "GA比较采用后开始"
+    },
+    {
+      "name": "当前活动缺预测时失败留痕"
+    },
+    {
+      "name": "预测固定下剩余GA方案采用"
+    },
+    {
+      "name": "实际报告保留且旧GA预览不可采用"
+    },
+    {
+      "name": "剩余GA与仅返程、实际返回并结束"
+    },
+    {
+      "name": "行程结束后按持久快照重放仍与原路线一致"
+    },
+    {
+      "name": "他人运行详情及CSRF拒绝"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/1/",
+  "firstRun": "http://127.0.0.1:8732/planning/trips/1/ga-runs/1/",
+  "mobileRun": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "mobileWorkbench": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "passed": true
+}

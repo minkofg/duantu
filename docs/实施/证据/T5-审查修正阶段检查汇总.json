@@ -1,0 +1,92 @@
+[
+  {
+    "name": "全量业务",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-全量业务.txt"
+  },
+  {
+    "name": "T1回归",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T1回归.txt"
+  },
+  {
+    "name": "T2独立10探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T2独立10探针.txt"
+  },
+  {
+    "name": "T2尾项9探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T2尾项9探针.txt"
+  },
+  {
+    "name": "T3核心8探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T3核心8探针.txt"
+  },
+  {
+    "name": "T3业务10探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T3业务10探针.txt"
+  },
+  {
+    "name": "T4适配器14探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T4适配器14探针.txt"
+  },
+  {
+    "name": "T4业务22探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T4业务22探针.txt"
+  },
+  {
+    "name": "T4预算2探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T4预算2探针.txt"
+  },
+  {
+    "name": "T4并发2探针",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T4并发2探针.txt"
+  },
+  {
+    "name": "T5独立业务6项",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T5独立业务6项.txt"
+  },
+  {
+    "name": "35组模拟脚本",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-35组模拟脚本.txt"
+  },
+  {
+    "name": "四小案例",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-四小案例.txt"
+  },
+  {
+    "name": "配置",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-配置.txt"
+  },
+  {
+    "name": "无遗漏迁移",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-无遗漏迁移.txt"
+  },
+  {
+    "name": "干净迁移",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-干净迁移.txt"
+  },
+  {
+    "name": "T0样例",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-T0样例.txt"
+  },
+  {
+    "name": "依赖",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-审查修正-依赖.txt"
+  }
+]

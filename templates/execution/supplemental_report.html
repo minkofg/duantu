@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.name }} · 补录进度{% endblock %}
+{% block content %}
+<div class="planner-heading">
+  <div>
+    <a class="planner-back" href="{% url 'execution:detail' trip.pk %}">← 当天路线</a>
+    <h1>补录进度</h1>
+    <p>{{ trip.name }}</p>
+  </div>
+</div>
+{% if form_error %}<div class="alert alert-danger" role="alert">{{ form_error.message }}</div>{% endif %}
+<section class="panel">
+  {% include "execution/_manual_report.html" %}
+</section>
+{% if trip.reported_current_sod != None %}
+  <details class="source-note mt-3">
+    <summary>按已记录进度查看剩余安排</summary>
+    {% include "planning/_result.html" with result=remaining_result %}
+  </details>
+{% endif %}
+{% endblock %}

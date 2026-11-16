@@ -1,0 +1,5320 @@
+{
+  "mode": "initial",
+  "date": "2026-10-31",
+  "origin_id": "CS-START-PRESET-01",
+  "depart_sod": 35100,
+  "deadline_sod": 64800,
+  "budget_cents": 10000,
+  "interest_tags": [],
+  "reservation_ids": [],
+  "rest_intervals": [],
+  "nodes": [
+    {
+      "node_id": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "主题娱乐"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 20000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 81000,
+          "label": "2026万神戏精节周五至周日"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 77400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "主题娱乐",
+        "动植物",
+        "科普"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 15000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [],
+      "open_windows_status": "pending_source",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "古镇文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 3000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 9000
+      },
+      "open_windows": [],
+      "open_windows_status": "pending_source",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "科普"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": 57600,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "红色文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "动植物"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 9000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 14400
+      },
+      "open_windows": [],
+      "open_windows_status": "unknown",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "红色文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "古镇文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 8000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 9000
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 68400,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 61200,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "红色文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [],
+      "open_windows_status": "pending_source",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "动植物",
+        "科普"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 4000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 57600,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "动植物",
+        "科普"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 7200
+      },
+      "open_windows": [],
+      "open_windows_status": "pending_source",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "休闲"
+      ],
+      "ticket": {
+        "status": "unknown",
+        "cents": null
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 30600,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "温泉休闲"
+      ],
+      "ticket": {
+        "status": "unknown",
+        "cents": null
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [],
+      "open_windows_status": "unknown",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "宗教文化",
+        "自然"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 3500
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 28800,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "动植物",
+        "湿地"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 7200
+      },
+      "open_windows": [],
+      "open_windows_status": "pending_source",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "古镇文化",
+        "自然"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 5000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 9000
+      },
+      "open_windows": [
+        {
+          "start_sod": 30600,
+          "end_sod": 63000,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 61200,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "动植物"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 2700
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 14400
+      },
+      "open_windows": [],
+      "open_windows_status": "unknown",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "湿地",
+        "休闲"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 7200
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 63000,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "红色文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "古镇文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 9900
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 9000
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 75600,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 61200,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-21",
+      "name": "长沙博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-22",
+      "name": "湖南省地质博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "科普"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-23",
+      "name": "隆平水稻博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "农业",
+        "科普",
+        "历史"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-24",
+      "name": "岳麓书院",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "教育文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 4000
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 28200,
+          "end_sod": 64800,
+          "label": ""
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": 63600,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-25",
+      "name": "长沙简牍博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史",
+        "教育文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": "常态周三至次周周一；星期二及农历新年前三日按馆方明示闭馆"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-26",
+      "name": "湖南美术馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "艺术",
+        "教育文化"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": "常态周二至周日；周一闭馆，法定节假日按馆方公告顺延"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": 59400,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-27",
+      "name": "李自健美术馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "艺术"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 7200
+      },
+      "open_windows": [
+        {
+          "start_sod": 34200,
+          "end_sod": 63000,
+          "label": "页面标记全年周二至周日常态档；未绑定年份的个别日期例外不进入可执行规则"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 61200,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-28",
+      "name": "谢子龙影像艺术馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "影像艺术",
+        "艺术"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 5400
+      },
+      "open_windows": [
+        {
+          "start_sod": 36000,
+          "end_sod": 64800,
+          "label": "官方2026-10-07公告：10-01至10-07照常；10-08临时闭馆；10-09恢复常态，常态周二至周日"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 63000,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-29",
+      "name": "橘子洲景区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "红色文化",
+        "休闲"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 25200,
+          "end_sod": 79200,
+          "label": "来源支持的每日常态档"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": 79200,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-30",
+      "name": "岳麓山风景名胜区",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "自然",
+        "红色文化",
+        "历史"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 21600,
+          "end_sod": 79200,
+          "label": "来源支持的每日常态档"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": true,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-31",
+      "name": "湖南省博物馆",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "历史"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 10800
+      },
+      "open_windows": [
+        {
+          "start_sod": 32400,
+          "end_sod": 61200,
+          "label": "常态周二至周日；周一闭馆，法定节假日按馆方公告"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": 57600,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-REAL-32",
+      "name": "湖南烈士公园",
+      "kind": "attraction",
+      "enabled": true,
+      "tags": [
+        "红色文化",
+        "自然",
+        "休闲"
+      ],
+      "ticket": {
+        "status": "known",
+        "cents": 0
+      },
+      "visit_duration": {
+        "status": "known",
+        "seconds": 7200
+      },
+      "open_windows": [
+        {
+          "start_sod": 23400,
+          "end_sod": 79200,
+          "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+        }
+      ],
+      "open_windows_status": "known",
+      "requires_reservation": false,
+      "rest_allowed": false,
+      "last_entry_sod": null,
+      "entry_window": null
+    },
+    {
+      "node_id": "CS-START-PRESET-01",
+      "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+      "kind": "origin",
+      "enabled": true,
+      "tags": [],
+      "ticket": {
+        "status": "not_applicable",
+        "cents": null
+      },
+      "visit_duration": {
+        "status": "not_applicable",
+        "seconds": null
+      },
+      "open_windows": [],
+      "open_windows_status": "not_applicable",
+      "requires_reservation": false,
+      "rest_allowed": true,
+      "last_entry_sod": null,
+      "entry_window": null
+    }
+  ],
+  "legs": [
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 97
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 718
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 530
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1247
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 6854
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2163
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2515
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 4664
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1511
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1161
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2021
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6886
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1165
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2399
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3151
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2770
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2068
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 692
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 556
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1156
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 546
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 974
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 734
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 1052
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1248
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1216
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 997
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 103
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 621
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 433
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1150
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 6887
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2196
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2418
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 4697
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1414
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1065
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1924
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6789
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1069
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2302
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3055
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2674
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1972
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 595
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 459
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1060
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 552
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 877
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 637
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 955
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1152
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1119
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 901
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 821
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 737
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 311
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 933
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7452
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2761
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2444
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5262
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1197
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 850
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1861
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6647
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 644
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2335
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3267
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2699
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1989
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 206
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 468
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 655
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 548
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 466
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 76
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 419
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 727
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 695
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 489
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 571
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 487
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 309
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 987
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7202
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2511
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2342
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5012
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1406
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1059
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2070
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6690
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 914
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2203
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3078
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2597
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1860
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 283
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 328
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 862
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 725
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 588
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 325
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 709
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 979
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 946
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 611
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1275
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1191
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 995
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 981
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7906
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3215
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2017
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5716
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1664
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1569
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2362
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 5798
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 969
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 1609
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3173
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2175
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1530
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 961
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 954
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1258
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 1440
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 911
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 1023
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 1005
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1048
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1015
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 934
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 6865
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 6798
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 7384
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 7195
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 7913
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 8687
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 9181
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5082
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 8067
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 7682
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 8514
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 13552
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 7765
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 9065
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 9817
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 9436
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 8720
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 7358
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 7222
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 7756
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 7097
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 7640
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 7399
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 7687
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 7848
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 7815
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 7663
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 2109
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 2041
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 2627
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 2439
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 3156
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 8626
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 4003
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 6436
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 3420
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 3042
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 3878
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 8584
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 3074
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 4027
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3994
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 4161
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 3262
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 2601
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 2465
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 3066
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 2496
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 2883
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 2643
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 2961
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 3158
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 3125
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 2906
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 2694
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 2653
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 2596
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 2414
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 2077
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 9368
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 4138
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 7178
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 3565
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 3266
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 4277
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6746
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 2622
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 1888
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 2941
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 1003
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1298
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 2570
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 2304
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 2955
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 2977
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 2522
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 2612
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 2600
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 2807
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 2775
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 2545
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 4563
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 4495
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 5081
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 4893
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 5610
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 4954
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 6384
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 6878
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 5765
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 5379
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 6211
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 11249
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 5463
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 6762
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 7515
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 7134
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 6417
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 5055
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 4919
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 5454
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 4795
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 5337
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 5097
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 5385
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 5546
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 5513
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 5361
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1476
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1391
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 1210
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 1372
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1617
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7999
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3289
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 3465
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5808
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 826
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1323
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 7331
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1113
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 3152
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 4218
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 3631
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2995
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 1307
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1578
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 806
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 1261
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 1473
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 1183
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 1210
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1055
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1023
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 1496
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1158
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1074
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 960
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 1126
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1583
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7689
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3003
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 3218
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5499
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 876
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1464
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 7297
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 905
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 3060
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3854
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 3473
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2771
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 1059
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1322
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 652
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 888
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 1251
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 944
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 989
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 847
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 815
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 1275
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1997
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1913
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 1855
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 2021
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 2239
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 8488
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3778
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 4096
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 6298
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1346
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1444
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 7954
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1834
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 3775
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 4762
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 4254
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 3618
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 1954
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 2198
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1520
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 1783
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 2177
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 1875
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 1914
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1776
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1744
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 2201
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 6916
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 6832
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 6651
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 6636
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 5765
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 13547
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 8561
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 6783
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 11357
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 7321
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 7225
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 8018
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 6625
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 5409
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 8128
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 6501
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 6486
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 6617
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 6595
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 6914
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 7096
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 6567
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 6680
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 6662
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 6704
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 6671
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 6591
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1221
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1137
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 739
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 898
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 939
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7823
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3083
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2505
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5633
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1085
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 785
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1804
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6653
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2307
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3505
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2760
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2126
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 816
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 992
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 474
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 974
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 542
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 711
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 279
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 231
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 198
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 565
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 2059
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1975
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 1941
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 1780
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1232
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 8691
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3999
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 1918
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 6500
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 2765
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 2527
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 3463
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 5402
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1883
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3263
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2010
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1620
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 1907
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1738
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 2216
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 2315
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 1857
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 1969
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 1914
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 2069
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 2036
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 1880
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 3205
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 3174
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 3237
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 3064
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 3238
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 9822
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3790
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 3068
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 7632
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 4304
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 3908
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 4867
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 8300
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 3496
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 3443
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 3226
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2336
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 3211
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 2987
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 3789
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 3471
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 3388
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 3252
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 3466
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 3682
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 3649
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 3411
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 2795
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 2753
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 2697
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 2515
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 2177
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 9469
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 4238
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 1003
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 7279
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 3666
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 3366
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 4377
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6488
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 2723
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 1989
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3041
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1399
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 2671
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 2405
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 3056
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 3078
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 2623
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 2713
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 2701
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 2908
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 2876
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 2646
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 2074
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 2046
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 1992
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 1819
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1532
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 8658
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3368
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 1227
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 6468
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 3032
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 2732
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 3736
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6459
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 2088
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 1602
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 2152
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 1385
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 1966
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1668
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 2421
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 2363
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 2000
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 2008
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 2078
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 2274
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 2241
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 2023
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 774
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 690
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 93
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 265
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 927
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7405
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2714
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2439
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5215
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1236
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 890
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1900
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6641
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 734
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2329
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3220
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2695
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2002
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 470
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 692
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 549
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 461
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 138
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 509
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 814
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 781
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 484
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 611
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 526
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 477
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 313
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1012
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7242
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2551
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2200
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5052
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1592
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1245
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2238
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6651
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 989
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2164
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 2985
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2456
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 1669
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 468
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1047
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 866
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 663
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 502
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 765
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1014
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 981
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 686
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1220
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1136
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 669
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 827
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1227
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7822
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3082
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2836
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5632
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 796
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 536
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1503
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6942
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 484
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2638
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3774
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 3091
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2457
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 768
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1032
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 973
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 843
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 640
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 580
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 425
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 393
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 866
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 619
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 516
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 545
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 711
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1410
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7045
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2513
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2800
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 4855
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1349
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 918
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1859
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 7125
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 995
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2759
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3437
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 3056
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2354
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 644
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 915
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 986
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 944
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 572
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 917
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1078
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1045
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 967
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1025
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 941
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 484
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 573
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 876
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7656
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2965
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2396
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5466
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1457
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1145
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2156
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6590
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 514
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2278
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3397
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2652
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2049
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 449
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 656
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 846
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 929
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 512
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 295
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 603
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 570
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 76
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 787
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 703
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 100
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 278
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 953
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7419
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2728
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2465
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5229
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1197
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 850
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1861
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6667
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 705
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2355
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3234
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2720
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2011
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 199
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 483
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 652
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 516
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 486
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 508
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 788
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 756
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 509
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1109
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1025
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 564
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 719
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 865
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7740
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3049
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2431
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5550
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1216
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 904
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1915
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6579
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 278
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2234
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3431
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2686
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2052
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 595
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 788
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 605
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 941
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 321
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 523
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 362
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 329
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 345
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1284
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1199
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 802
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 960
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1051
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7886
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3145
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2688
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5695
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1057
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 757
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1776
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6765
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 239
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2491
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3688
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2943
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2309
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 872
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 1059
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 446
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 1036
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 598
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 773
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 335
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 148
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 621
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1219
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 1134
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 737
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 895
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1064
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7820
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 3080
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2634
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5630
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1069
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 770
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 1789
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6778
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 207
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2437
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3634
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2889
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2255
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 807
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 994
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 459
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 971
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 533
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 708
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 270
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 116
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 556
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 1018
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 934
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 482
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 572
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 875
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7649
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2958
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2389
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5459
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1449
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1138
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2149
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6589
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 507
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2277
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3389
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2644
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2042
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 448
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 655
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 839
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 927
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 94
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 511
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 287
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 595
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 563
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-01",
+      "seconds": 628
+    },
+    {
+      "from_node_id": "CS-REAL-01",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 588
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-02",
+      "seconds": 543
+    },
+    {
+      "from_node_id": "CS-REAL-02",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 492
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-03",
+      "seconds": 468
+    },
+    {
+      "from_node_id": "CS-REAL-03",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 495
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-04",
+      "seconds": 239
+    },
+    {
+      "from_node_id": "CS-REAL-04",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 184
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-05",
+      "seconds": 1146
+    },
+    {
+      "from_node_id": "CS-REAL-05",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1165
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-06",
+      "seconds": 7259
+    },
+    {
+      "from_node_id": "CS-REAL-06",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 7254
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-07",
+      "seconds": 2568
+    },
+    {
+      "from_node_id": "CS-REAL-07",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 2497
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-08",
+      "seconds": 2501
+    },
+    {
+      "from_node_id": "CS-REAL-08",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 2598
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-09",
+      "seconds": 5069
+    },
+    {
+      "from_node_id": "CS-REAL-09",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 4952
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-10",
+      "seconds": 1565
+    },
+    {
+      "from_node_id": "CS-REAL-10",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1556
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-11",
+      "seconds": 1200
+    },
+    {
+      "from_node_id": "CS-REAL-11",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1266
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-12",
+      "seconds": 2211
+    },
+    {
+      "from_node_id": "CS-REAL-12",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 2189
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-14",
+      "seconds": 6850
+    },
+    {
+      "from_node_id": "CS-REAL-14",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 6820
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-15",
+      "seconds": 1074
+    },
+    {
+      "from_node_id": "CS-REAL-15",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1081
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-16",
+      "seconds": 2363
+    },
+    {
+      "from_node_id": "CS-REAL-16",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1963
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-17",
+      "seconds": 3161
+    },
+    {
+      "from_node_id": "CS-REAL-17",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 3167
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-18",
+      "seconds": 2756
+    },
+    {
+      "from_node_id": "CS-REAL-18",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 2699
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-20",
+      "seconds": 2020
+    },
+    {
+      "from_node_id": "CS-REAL-20",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 2003
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-21",
+      "seconds": 487
+    },
+    {
+      "from_node_id": "CS-REAL-21",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 497
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-22",
+      "seconds": 1021
+    },
+    {
+      "from_node_id": "CS-REAL-22",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1011
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-23",
+      "seconds": 836
+    },
+    {
+      "from_node_id": "CS-REAL-23",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 879
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-24",
+      "seconds": 748
+    },
+    {
+      "from_node_id": "CS-REAL-24",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 757
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-25",
+      "seconds": 484
+    },
+    {
+      "from_node_id": "CS-REAL-25",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 461
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-26",
+      "seconds": 869
+    },
+    {
+      "from_node_id": "CS-REAL-26",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 903
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-27",
+      "seconds": 1138
+    },
+    {
+      "from_node_id": "CS-REAL-27",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1144
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-28",
+      "seconds": 1105
+    },
+    {
+      "from_node_id": "CS-REAL-28",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 1078
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-30",
+      "seconds": 771
+    },
+    {
+      "from_node_id": "CS-REAL-30",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 755
+    },
+    {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-START-PRESET-01",
+      "seconds": 442
+    },
+    {
+      "from_node_id": "CS-START-PRESET-01",
+      "to_node_id": "CS-REAL-32",
+      "seconds": 448
+    }
+  ],
+  "searchable_ids": [
+    "CS-REAL-01",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-10",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-30",
+    "CS-REAL-32"
+  ],
+  "candidate_ids": [
+    "CS-REAL-01",
+    "CS-REAL-02",
+    "CS-REAL-03",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-06",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-09",
+    "CS-REAL-10",
+    "CS-REAL-11",
+    "CS-REAL-12",
+    "CS-REAL-13",
+    "CS-REAL-14",
+    "CS-REAL-15",
+    "CS-REAL-16",
+    "CS-REAL-17",
+    "CS-REAL-18",
+    "CS-REAL-19",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-29",
+    "CS-REAL-30",
+    "CS-REAL-31",
+    "CS-REAL-32"
+  ],
+  "must_visit_ids": [],
+  "adapter_conflicts": [],
+  "node_blocks": [
+    [
+      "CS-REAL-02",
+      {
+        "code": "ENTRY_CUTOFF_PENDING",
+        "node_id": "CS-REAL-02",
+        "status": "pending_source",
+        "message": "入园截止语义/适用日期未定"
+      }
+    ],
+    [
+      "CS-REAL-03",
+      {
+        "code": "ENTRY_CUTOFF_PENDING",
+        "node_id": "CS-REAL-03",
+        "status": "pending_source",
+        "message": "入园截止语义/适用日期未定"
+      }
+    ],
+    [
+      "CS-REAL-05",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-05",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-09",
+      {
+        "code": "ENTRY_CUTOFF_PENDING",
+        "node_id": "CS-REAL-09",
+        "status": "pending_source",
+        "message": "入园截止语义/适用日期未定"
+      }
+    ],
+    [
+      "CS-REAL-09",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-09",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-11",
+      {
+        "code": "ENTRY_CUTOFF_PENDING",
+        "node_id": "CS-REAL-11",
+        "status": "pending_source",
+        "message": "入园截止语义/适用日期未定"
+      }
+    ],
+    [
+      "CS-REAL-13",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-13",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-14",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-14",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-15",
+      {
+        "code": "ENTRY_CUTOFF_PENDING",
+        "node_id": "CS-REAL-15",
+        "status": "pending_source",
+        "message": "入园截止语义/适用日期未定"
+      }
+    ],
+    [
+      "CS-REAL-15",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-15",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-16",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-16",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-17",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-17",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-18",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-18",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-20",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-20",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-23",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-23",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-25",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-25",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-27",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-27",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-28",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-28",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ],
+    [
+      "CS-REAL-29",
+      {
+        "code": "SELF_DRIVE_ACCESS_UNSUPPORTED",
+        "node_id": "CS-REAL-29",
+        "status": "blocked",
+        "message": "景点实名入园预约与车辆通行预约是两项规则；现有自驾单模式没有车辆许可和接驳步行契约。当前点为岛屿实体参考点而非车辆入口，不能以OSRM可吸附表示车辆可进入。"
+      }
+    ],
+    [
+      "CS-REAL-31",
+      {
+        "code": "SELF_DRIVE_ACCESS_UNSUPPORTED",
+        "node_id": "CS-REAL-31",
+        "status": "blocked",
+        "message": "重复身份记录CS-REAL-31指向CS-REAL-04；保留本ID审查足迹，不进入规划/矩阵，避免同一场馆重复排程。"
+      }
+    ],
+    [
+      "CS-REAL-31",
+      {
+        "code": "RESERVATION_REQUIREMENT_UNKNOWN",
+        "node_id": "CS-REAL-31",
+        "status": "unknown",
+        "message": "预约要求未知；需要用户明确确认预约情况"
+      }
+    ]
+  ],
+  "seed_routes": [],
+  "seed_sources": [],
+  "fixed_order": [],
+  "execution": null,
+  "snapshot_key": "",
+  "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+  "request_id": "realdata-REAL-DS-CS/2026-10-31.7.1-review",
+  "excluded": [
+    {
+      "code": "CS-REAL-02",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-03",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-06",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-09",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-11",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-12",
+      "reason": "票价未知"
+    },
+    {
+      "code": "CS-REAL-13",
+      "reason": "缺可回查位置；缺道路落点；票价未知；时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-15",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-17",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-19",
+      "reason": "缺可回查位置；缺道路落点"
+    },
+    {
+      "code": "CS-REAL-29",
+      "reason": "缺道路落点；自驾准入未被当前单模式覆盖"
+    },
+    {
+      "code": "CS-REAL-31",
+      "reason": "缺道路落点；自驾准入未被当前单模式覆盖"
+    }
+  ],
+  "adapter_notes": [],
+  "applied_node_upper_bounds": {},
+  "applied_rest_ids": []
+}

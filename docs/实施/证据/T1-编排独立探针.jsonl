@@ -1,0 +1,17 @@
+{"case": "unhashable_order_id", "passed": true, "errors": ["INVALID_ID"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unhashable_origin_id", "passed": true, "errors": ["INVALID_ID"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unhashable_candidate_id", "passed": true, "errors": ["INVALID_ID", "MUST_VISIT_NOT_IN_CANDIDATES", "ORDER_NOT_IN_CANDIDATES", "ORDER_NOT_IN_CANDIDATES"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unhashable_current_location", "passed": true, "errors": ["INVALID_ID"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unhashable_visit_id", "passed": true, "errors": ["INVALID_ID"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unhashable_payment_id", "passed": true, "errors": ["INVALID_ID"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "activity_start_disagrees_with_fact", "passed": true, "errors": ["CURRENT_ACTIVITY_START_MISMATCH"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "active_activity_already_left", "passed": true, "errors": ["CURRENT_ACTIVITY_HAS_LEAVE"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "origin_is_not_a_completed_attraction", "passed": true, "errors": ["VISIT_NODE_NOT_ATTRACTION"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "future_actual_visit_times", "passed": true, "errors": ["ACTUAL_TIME_AFTER_CURRENT", "ACTUAL_TIME_AFTER_CURRENT", "ACTUAL_TIME_AFTER_CURRENT"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "rest_done_out_of_day", "passed": true, "errors": ["SOD_OUT_OF_RANGE"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "rest_missed_out_of_day", "passed": true, "errors": ["SOD_OUT_OF_RANGE"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "future_rest_falsely_marked_done", "passed": true, "errors": ["REST_FACT_AFTER_CURRENT"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "rest_both_done_and_missed", "passed": true, "errors": ["REST_DONE_AND_MISSED"], "conflicts": [], "formally_passed": false, "finish_sod": null}
+{"case": "unsorted_windows_still_choose_earliest", "passed": true, "errors": [], "conflicts": [], "formally_passed": true, "finish_sod": 36900}
+{"case": "current_future_visit_crosses_closing", "passed": true, "errors": [], "conflicts": ["VISIT_WINDOW_IMPOSSIBLE"], "formally_passed": false, "finish_sod": null}
+{"total": 16, "failures": 0}

@@ -1,0 +1,26 @@
+{
+  "scope": "组合边界：异批整行 + 无换行半行（临时目录，未触碰真实批次）",
+  "steps": [
+    {
+      "step": "limit1",
+      "executed": 1
+    },
+    {
+      "step": "refusal",
+      "error": "第 3 条记录属于其它冻结摘要（foreign-batch != 7cd76b3338b9f3ceaa728e45f4c7fb8770e25338681fade5b67bba42413a2af8），拒绝混合批次。"
+    },
+    {
+      "step": "contract",
+      "foreign_batch_refused": true,
+      "all_evidence_bytes_unchanged": true,
+      "new_files": [],
+      "changed_files": []
+    },
+    {
+      "step": "verify_readonly",
+      "exit_code": 2,
+      "unchanged": true
+    }
+  ],
+  "passed": true
+}

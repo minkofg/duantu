@@ -1,0 +1,97 @@
+﻿===== T2 证据 27：R1/R8/R9 修正回归（真实 admin POST 含 M2M、表单闭环、条件确认卡）=====
+命令: manage.py test planning.test_review_fixes -v 2
+采集时间(本机): 2026-10-25T13:17:35+08:00
+
+exit=0
+python.exe : Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+所在位置 行:30 字符: 1
++ & $py manage.py test planning.test_review_fixes -v 2 > "$env:TEMP\r4. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Creating test d...db.sqlite3')...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+Found 20 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+test_catalog_revision_is_read_only_in_admin (planning.test_review_fixes.AdminMaintenanceTests.test_catalog_revision_is_
+read_only_in_admin) ... ok
+test_disabled_place_blocks_adoption (planning.test_review_fixes.AdminMaintenanceTests.test_disabled_place_blocks_adopti
+on) ... ok
+test_disabling_through_admin_bumps_revision_once (planning.test_review_fixes.AdminMaintenanceTests.test_disabling_throu
+gh_admin_bumps_revision_once) ... ok
+test_import_is_idempotent_for_revision (planning.test_review_fixes.AdminMaintenanceTests.test_import_is_idempotent_for_
+revision) ... ok
+test_referenced_place_cannot_change_identity (planning.test_review_fixes.AdminMaintenanceTests.test_referenced_place_ca
+nnot_change_identity) ... ok
+test_referenced_version_cannot_be_deleted_through_admin (planning.test_review_fixes.AdminMaintenanceTests.test_referenc
+ed_version_cannot_be_deleted_through_admin) ... ok
+test_tag_change_through_admin_bumps_revision (planning.test_review_fixes.AdminMaintenanceTests.test_tag_change_through_
+admin_bumps_revision) ... ok
+test_unchanged_admin_save_does_not_bump_revision (planning.test_review_fixes.AdminMaintenanceTests.test_unchanged_admin
+_save_does_not_bump_revision) ... ok
+test_unreferenced_version_can_be_deleted_through_admin (planning.test_review_fixes.AdminMaintenanceTests.test_unreferen
+ced_version_can_be_deleted_through_admin) ... ok
+test_transport_leg_creation_bumps (planning.test_review_fixes.CatalogMaintenanceUnitTests.test_transport_leg_creation_b
+umps) ... ok
+test_unchanged_place_save_does_not_bump (planning.test_review_fixes.CatalogMaintenanceUnitTests.test_unchanged_place_sa
+ve_does_not_bump) ... ok
+test_version_is_immutable (planning.test_review_fixes.CatalogMaintenanceUnitTests.test_version_is_immutable) ... ok
+test_catalog_diff_page_lists_field_level_changes (planning.test_review_fixes.ConditionFormTests.test_catalog_diff_page_
+lists_field_level_changes) ... ok
+test_changing_only_budget_resubmits_without_overlap_error (planning.test_review_fixes.ConditionFormTests.test_changing_
+only_budget_resubmits_without_overlap_error) ... ok
+test_condition_date_snapshot_does_not_follow_trip (planning.test_review_fixes.ConditionFormTests.test_condition_date_sn
+apshot_does_not_follow_trip) ... ok
+test_condition_review_shows_diff_before_confirm (planning.test_review_fixes.ConditionFormTests.test_condition_review_sh
+ows_diff_before_confirm) ... ok
+test_draft_name_and_date_edit_requires_expected_revision (planning.test_review_fixes.ConditionFormTests.test_draft_name
+_and_date_edit_requires_expected_revision) ... ok
+test_form_error_keeps_entered_values (planning.test_review_fixes.ConditionFormTests.test_form_error_keeps_entered_value
+s) ... ok
+test_multiple_rests_and_removal_work (planning.test_review_fixes.ConditionFormTests.test_multiple_rests_and_removal_wor
+k) ... ok
+test_second_rest_slot_is_not_prefilled_with_the_first (planning.test_review_fixes.ConditionFormTests.test_second_rest_s
+lot_is_not_prefilled_with_the_first) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.360s
+
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

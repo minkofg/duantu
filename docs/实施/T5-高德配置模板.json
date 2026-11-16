@@ -1,0 +1,11 @@
+{
+  "_说明": "只填 js_api_key、js_security_code、web_service_key 三项。其余由接入验证配置，不要把这些值发到聊天或提交版本控制。",
+  "js_api_key": "",
+  "js_security_code": "",
+  "web_service_key": "",
+  "map_enabled": false,
+  "web_service_enabled": false,
+  "daily_web_service_limit": 0,
+  "allow_provider_storage": false,
+  "storage_permission_reference": ""
+}

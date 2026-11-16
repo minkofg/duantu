@@ -1,0 +1,285 @@
+{
+  "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T03-initial-tight-budget",
+  "requested_model": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "served_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2059,
+    "cached_tokens": 0,
+    "miss_tokens": 2059,
+    "completion_tokens": 86,
+    "total_tokens": 2145,
+    "known": true,
+    "consistent": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1851,
+        "cached_tokens": 0,
+        "miss_tokens": 1851,
+        "completion_tokens": 89,
+        "total_tokens": 1940,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9920532,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 2515, \\\"to_node_id\\\": \\\"CS-REAL-08\\\"}, {\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"…（已截断，原长 5512）",
+        "raw_response_text": "{\"id\":\"c16d9d48-1fc2-442e-b371-00bcb7e1edfc\",\"object\":\"chat.completion\",\"created\":1793623197,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1851,\"completion_tokens\":89,\"total_tokens\":1940,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1851},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1851,
+          "cached_tokens": 0,
+          "miss_tokens": 1851,
+          "completion_tokens": 89,
+          "total_tokens": 1940,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 4414,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32",
+        "CS-REAL-10",
+        "CS-REAL-01",
+        "CS-REAL-08"
+      ],
+      "evaluation": {
+        "formally_passed": false,
+        "fully_calculable": true,
+        "interest_score": 0,
+        "planned_count": 4,
+        "drive_seconds": null,
+        "conflict_codes": [
+          "VISIT_WINDOW_IMPOSSIBLE",
+          "BUDGET_EXCEEDED"
+        ],
+        "conflict_messages": [
+          "CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口",
+          "累计门票费用 32000 分超过单人门票预算 10000 分"
+        ],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [
+        "VISIT_WINDOW_IMPOSSIBLE",
+        "BUDGET_EXCEEDED"
+      ],
+      "status": "calc_failed"
+    },
+    {
+      "attempt": 2,
+      "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2022,
+        "cached_tokens": 0,
+        "miss_tokens": 2022,
+        "completion_tokens": 86,
+        "total_tokens": 2108,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9916118,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE、BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-…（已截断，原长 5912）",
+        "raw_response_text": "{\"id\":\"b4c3ab6f-ae75-4e48-bee7-f626bc0519a3\",\"object\":\"chat.completion\",\"created\":1793623198,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2022,\"completion_tokens\":86,\"total_tokens\":2108,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":2022},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2022,
+          "cached_tokens": 0,
+          "miss_tokens": 2022,
+          "completion_tokens": 86,
+          "total_tokens": 2108,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 4732,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32",
+        "CS-REAL-10",
+        "CS-REAL-01"
+      ],
+      "evaluation": {
+        "formally_passed": false,
+        "fully_calculable": true,
+        "interest_score": 0,
+        "planned_count": 3,
+        "drive_seconds": 4181,
+        "conflict_codes": [
+          "DEADLINE_EXCEEDED",
+          "BUDGET_EXCEEDED"
+        ],
+        "conflict_messages": [
+          "日程结束时刻 68081 超过截止时刻 64800",
+          "累计门票费用 24000 分超过单人门票预算 10000 分"
+        ],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [
+        "DEADLINE_EXCEEDED",
+        "BUDGET_EXCEEDED"
+      ],
+      "status": "calc_failed"
+    },
+    {
+      "attempt": 3,
+      "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2059,
+        "cached_tokens": 0,
+        "miss_tokens": 2059,
+        "completion_tokens": 86,
+        "total_tokens": 2145,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9911386,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE、BUDGET_EXCEEDED；核算未通过：DEADLINE_EXCEEDED、BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-…（已截断，原长 5984）",
+        "raw_response_text": "{\"id\":\"d3e33f8f-f86e-41f1-95f0-49290eba896b\",\"object\":\"chat.completion\",\"created\":1793623200,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2059,\"completion_tokens\":86,\"total_tokens\":2145,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":2059},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "miss_tokens": 2059,
+          "completion_tokens": 86,
+          "total_tokens": 2145,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 4806,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32",
+        "CS-REAL-10",
+        "CS-REAL-01"
+      ],
+      "evaluation": {
+        "formally_passed": false,
+        "fully_calculable": true,
+        "interest_score": 0,
+        "planned_count": 3,
+        "drive_seconds": 4181,
+        "conflict_codes": [
+          "DEADLINE_EXCEEDED",
+          "BUDGET_EXCEEDED"
+        ],
+        "conflict_messages": [
+          "日程结束时刻 68081 超过截止时刻 64800",
+          "累计门票费用 24000 分超过单人门票预算 10000 分"
+        ],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [
+        "DEADLINE_EXCEEDED",
+        "BUDGET_EXCEEDED"
+      ],
+      "status": "calc_failed"
+    }
+  ],
+  "attempt_count": 3,
+  "raw_candidate": [
+    "CS-REAL-32",
+    "CS-REAL-10",
+    "CS-REAL-01",
+    "CS-REAL-08"
+  ],
+  "raw_candidate_legal": true,
+  "passed_order": null,
+  "derived_seed_route": null,
+  "feedback_rounds_used": 2,
+  "ai_passed": false,
+  "provider_error": "",
+  "not_requested_reason": "",
+  "request_started_at": 41053.1762568,
+  "request_started_process": 43472,
+  "model_generation_ms": 3866.555,
+  "candidate_calculation_ms": 0.607,
+  "recovered_persisted_attempts": 0,
+  "inject_kind": "legal_candidate_calc_failed",
+  "inject_note": "",
+  "injection_route": [
+    "CS-REAL-32",
+    "CS-REAL-10",
+    "CS-REAL-01",
+    "CS-REAL-08"
+  ],
+  "ai_degraded": false,
+  "degrade_reason": null,
+  "candidate_source_method": "model_candidate_initialization",
+  "first_end_to_end_ms": 20917.251,
+  "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+  "first_end_to_end_run": "T03-initial-tight-budget|random|20261025"
+}

@@ -1,0 +1,89 @@
+{% load travel %}
+{% comment %}
+地图面板：**手动加载**、明确状态、不自动重试、不使用浏览器存储。
+
+- 只有 `state == "ready"` 时才渲染官方 SDK 地址（含官方要求的公开 JS Key）；
+- 安全密钥不出现：需要时由同源代理 `/maps/_AMapService` 在服务端注入 `jscode`；
+- 数据以内联 JSON 提供（不是存储），刷新按钮重新向服务端取一次数据；
+- 不隐藏官方 logo / 版权。
+{% endcomment %}
+<section class="panel map-panel"
+         data-map-panel
+         {% if workspace_map or public_route_map %}data-route-map{% endif %}
+         {% if public_route_map %}data-public-route-map id="public-route-map"{% endif %}
+         data-map-state="{{ map_panel.state }}"
+         data-map-service-host="{{ map_panel.service_host }}"
+         data-map-service-ready="{{ map_panel.service_host_ready|yesno:'1,0' }}"
+         data-map-data-url="{{ map_panel.data_url }}"
+         {% if map_panel.sdk_url %}data-map-sdk-url="{{ map_panel.sdk_url }}"{% endif %}>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="mb-0">{% if workspace_map or public_route_map %}路线地图{% else %}景点位置{% endif %}</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-sm btn-outline-primary" data-map-load
+              {% if map_panel.state != "ready" %}disabled{% endif %}>加载地图</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-map-refresh hidden>刷新数据</button>
+      {% if workspace_map %}<button type="button" class="btn btn-sm btn-outline-secondary" data-map-fit hidden>查看全程</button>{% endif %}
+      {% if live_location and trip.status == 'in_progress' %}
+        <button type="button" class="btn btn-sm btn-outline-primary" data-map-location hidden>显示我的位置</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-map-recenter hidden>回到我的位置</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="map-state" data-map-status role="status" aria-live="polite">{% if public_route_map and public_map_preview %}{{ public_map_preview.pins|length }} 处参考位置{% elif map_panel.state == "ready" %}{% if workspace_map %}{{ map_panel.payload.points|length }} 处参考位置{% else %}点击加载，查看景点位置{% endif %}{% elif workspace_map and map_panel.payload.points %}可先查看本地位置概览{% else %}地图暂不可用{% endif %}</div>
+  {% if live_location and trip.status == 'in_progress' %}<div class="map-location-status" data-map-location-status role="status"></div>{% endif %}
+
+  <div class="map-canvas" data-map-canvas hidden></div>
+  {% if workspace_map %}{% route_atlas map_panel.payload as route_atlas_preview %}{% endif %}
+  {% if route_atlas_preview %}
+    {% include "sharing/_public_map_preview.html" with public_map_preview=route_atlas_preview %}
+  {% endif %}
+  {% if public_route_map and public_map_preview %}{% include "sharing/_public_map_preview.html" %}{% endif %}
+  {% if workspace_map and not route_atlas_preview %}<div class="map-placeholder" data-map-placeholder><span class="map-placeholder-icon" aria-hidden="true">⌖</span><strong>地图尚未加载</strong></div>{% endif %}
+  {% if workspace_map %}
+    <div class="route-map-legend" data-map-route-legend hidden>
+      <span data-map-outbound><i></i>游览路段</span>
+      <span data-map-return><i></i>返程</span>
+      <span class="route-map-estimate" data-map-estimate></span>
+      <a class="route-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    </div>
+  {% endif %}
+
+  <details class="source-note"><summary>位置与来源</summary><div class="small mt-2" data-map-attribution>
+    {% if map_panel.payload.points %}
+      <strong>位置参考与来源</strong>
+      <ul class="mb-1" data-map-sources>
+        {% for item in map_panel.payload.points %}
+          <li>
+            {{ item.name }}：来源核对的参考位置；入口/停车点未核实。
+            {% if item.coordinate_source_url %}
+              <a href="{{ item.coordinate_source_url }}" target="_blank" rel="noopener noreferrer">{{ item.coordinate_source }}</a>
+            {% else %}{{ item.coordinate_source }}{% endif %}
+            {% if item.position_note %}<span class="text-muted">— {{ item.position_note }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <ul class="mb-1" data-map-sources></ul>
+    {% endif %}
+    <span class="small text-muted">静态道路数据署名：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>（ODbL）。</span>
+  </div>
+
+  </details>
+  <div class="map-legend small mt-2" {% if workspace_map %}hidden{% endif %}>
+    <div>
+      已知位置：<span data-map-point-count>{{ map_panel.payload.points|length }}</span> 处
+    </div>
+    <div>
+      缺少位置：<span data-map-missing-count>{{ map_panel.payload.unlocatable|length }}</span> 个
+    </div>
+    <ul class="mb-0" data-map-unlocatable>
+      {% for item in map_panel.payload.unlocatable %}
+        <li>{{ item.name }}：{{ item.reason }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <p class="small text-muted mt-2">{% if workspace_map %}静态驾车估算 · 景点参考位置{% else %}参考位置，非停车入口；不提供实时导航。{% endif %}</p>
+  {{ map_panel.payload|json_script:"map-panel-data" }}
+</section>

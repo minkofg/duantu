@@ -1,0 +1,262 @@
+{
+  "created_utc": "2026-10-26T07:05:54.385049+00:00",
+  "dataset": "SYN-DS-T0/1.0.0",
+  "stages": {
+    "clarify": {
+      "id": 4,
+      "kind": "clarify",
+      "status": "succeeded",
+      "attempts": 1,
+      "calculations": 0,
+      "source": "live",
+      "duration_ms": 0,
+      "timing": {
+        "model_ms": 654,
+        "total_ms": 667
+      },
+      "degradation_reason": "",
+      "calls": [
+        {
+          "id": 1,
+          "source": "live",
+          "model_id": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 360,
+            "cached_tokens": 0,
+            "miss_tokens": 360,
+            "completion_tokens": 40,
+            "total_tokens": 400,
+            "known": true,
+            "consistent": true
+          },
+          "estimated_micros": 57216,
+          "settled_micros": null,
+          "cost_basis": "reserved",
+          "finish_reason": "stop",
+          "status": "ok",
+          "error_code": "",
+          "duration_ms": 654
+        }
+      ],
+      "candidates": [],
+      "confirmed_unchanged": true
+    },
+    "apply": {
+      "passed": true,
+      "condition_id": 27
+    },
+    "search": {
+      "id": 5,
+      "kind": "initial",
+      "status": "succeeded",
+      "attempts": 1,
+      "calculations": 1,
+      "source": "live",
+      "duration_ms": 1346,
+      "timing": {
+        "model_ms": 1223,
+        "candidate_calc_ms": 1,
+        "ga_ms": 62,
+        "total_ms": 1346
+      },
+      "degradation_reason": "",
+      "calls": [
+        {
+          "id": 2,
+          "source": "live",
+          "model_id": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 353,
+            "cached_tokens": 0,
+            "miss_tokens": 353,
+            "completion_tokens": 46,
+            "total_tokens": 399,
+            "known": true,
+            "consistent": true
+          },
+          "estimated_micros": 57216,
+          "settled_micros": 1074,
+          "cost_basis": "estimate",
+          "finish_reason": "stop",
+          "status": "ok",
+          "error_code": "",
+          "duration_ms": 1223
+        }
+      ],
+      "candidates": [
+        {
+          "order": [
+            "SYN-A",
+            "SYN-B"
+          ],
+          "status": "passed",
+          "verdict": {
+            "formally_passed": true,
+            "fully_calculable": true,
+            "interest_score": 2,
+            "planned_count": 2,
+            "drive_seconds": 2640,
+            "conflict_codes": [],
+            "conflict_messages": [],
+            "adapter_conflicts": []
+          }
+        }
+      ],
+      "run_id": 9,
+      "preview_id": 35,
+      "counts": {
+        "submissions": 4000,
+        "calculations": 3,
+        "cache_hits": 3997,
+        "elite_reused": 102,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "seed_routes": [
+        [
+          "SYN-A",
+          "SYN-B"
+        ]
+      ]
+    },
+    "suggest": {
+      "id": 6,
+      "kind": "suggestion",
+      "status": "succeeded",
+      "attempts": 1,
+      "calculations": 3,
+      "source": "live",
+      "duration_ms": 0,
+      "timing": {
+        "model_ms": 2107,
+        "candidate_calc_ms": 1,
+        "total_ms": 2118
+      },
+      "degradation_reason": "",
+      "calls": [
+        {
+          "id": 3,
+          "source": "live",
+          "model_id": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 373,
+            "cached_tokens": 0,
+            "miss_tokens": 373,
+            "completion_tokens": 205,
+            "total_tokens": 578,
+            "known": true,
+            "consistent": true
+          },
+          "estimated_micros": 57216,
+          "settled_micros": 2386,
+          "cost_basis": "estimate",
+          "finish_reason": "stop",
+          "status": "ok",
+          "error_code": "",
+          "duration_ms": 2107
+        }
+      ],
+      "candidates": [
+        {
+          "order": [
+            "SYN-A",
+            "SYN-B"
+          ],
+          "status": null,
+          "verdict": {
+            "formally_passed": true,
+            "fully_calculable": true,
+            "interest_score": 2,
+            "planned_count": 2,
+            "drive_seconds": 2640,
+            "conflict_codes": [],
+            "conflict_messages": [],
+            "adapter_conflicts": []
+          }
+        },
+        {
+          "order": [
+            "SYN-A"
+          ],
+          "status": null,
+          "verdict": {
+            "formally_passed": true,
+            "fully_calculable": true,
+            "interest_score": 1,
+            "planned_count": 1,
+            "drive_seconds": 1860,
+            "conflict_codes": [],
+            "conflict_messages": [],
+            "adapter_conflicts": []
+          }
+        },
+        {
+          "order": [
+            "SYN-B",
+            "SYN-A"
+          ],
+          "status": null,
+          "verdict": {
+            "formally_passed": true,
+            "fully_calculable": true,
+            "interest_score": 2,
+            "planned_count": 2,
+            "drive_seconds": 2760,
+            "conflict_codes": [],
+            "conflict_messages": [],
+            "adapter_conflicts": []
+          }
+        }
+      ]
+    },
+    "replay": {
+      "passed": true,
+      "model_calls_added": 0,
+      "search_runs_added": 0
+    }
+  },
+  "real_call_limit": 5,
+  "trip_id": 21,
+  "budget_before": {
+    "budget_cents": 1000,
+    "reserved_cents": 0,
+    "spent_cents": 0,
+    "remaining_cents": 1000,
+    "budget_micros": 10000000,
+    "reserved_micros": 0,
+    "spent_micros": 0,
+    "remaining_micros": 10000000,
+    "price_configured": false,
+    "price_version": "",
+    "price_source_date": "",
+    "model_id": ""
+  },
+  "live_rows_before": 0,
+  "prepared": true,
+  "patch_id": 1,
+  "updated_utc": "2026-10-26T07:31:10.204826+00:00",
+  "real_calls": 3,
+  "budget_after": {
+    "budget_cents": 1000,
+    "reserved_cents": 0,
+    "spent_cents": 6,
+    "remaining_cents": 993,
+    "budget_micros": 10000000,
+    "reserved_micros": 0,
+    "spent_micros": 60676,
+    "remaining_micros": 9939324,
+    "price_configured": true,
+    "price_version": "",
+    "price_source_date": "",
+    "model_id": "",
+    "effective_price_version": "DeepSeek-V4.1-Flash-1017",
+    "effective_price_source_date": "2026-10-26",
+    "effective_price_source": "server-config"
+  },
+  "model_usage_known": true,
+  "usage_estimate_micros": null,
+  "adopted": false,
+  "known_estimates_micros": 3460,
+  "conservative_occupied_micros": 57216
+}

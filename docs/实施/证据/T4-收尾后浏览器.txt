@@ -1,0 +1,16 @@
+===== T4 收尾证据 3：隔离浏览器（两个模式）=====
+命令: node docs\实施\验证\t4-browser.cjs mock / no-key
+采集时间(本机): 2026-10-26T14:10:11+08:00
+服务器接缝 t4-browser-server.py 用独立库（T4_REVIEW_DB），不向演示库添加账号或行程。
+mock 模式含「聊天回复可见」与「独立建议理由可见」断言。
+
+[mock 模式]
+{"name":"AI合法仅返程、实际返回并结束"}
+{"name":"结束后重放AI初始化GA快照一致"}
+{"name":"他人AI详情及CSRF被拒绝"}
+{"passed":true,"mode":"mock","steps":14}
+
+[no-key 模式]
+{"name":"AI关联方案经比较确认采用后开始"}
+{"name":"他人AI详情及CSRF被拒绝"}
+{"passed":true,"mode":"no-key","steps":7}

@@ -1,0 +1,169 @@
+{% load ui %}
+    
+    
+
+    <h3 class="h6">实际游览记录</h3>
+    {% if visits %}
+      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="target" value="visit">
+        <select class="form-select form-select-sm mb-1" name="target_id" required>
+          {% for visit in visits %}
+            <option value="{{ visit.pk }}">{{ visit.place.name }}（到达 {{ visit.arrive_sod|hhmm }}，离开 {{ visit.leave_sod|hhmm }}，{{ visit.get_result_display|default:"结果未确认" }}）</option>
+          {% endfor %}
+        </select>
+        <div class="row g-1 mb-1">
+          <div class="col-5">
+            <select class="form-select form-select-sm" name="field">
+              <option value="arrive_sod">实际到达</option>
+              <option value="visit_start_sod">实际游览开始</option>
+              <option value="leave_sod">实际离开</option>
+            </select>
+          </div>
+          <div class="col-7">
+            <input class="form-control form-control-sm" type="time" step="1" name="new_value">
+          </div>
+        </div>
+        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">保存游览时刻纠错</button>
+      </form>
+
+      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="target" value="visit">
+        <input type="hidden" name="field" value="result">
+        <select class="form-select form-select-sm mb-1" name="target_id" required>
+          {% for visit in visits %}
+            <option value="{{ visit.pk }}">{{ visit.place.name }}（到达 {{ visit.arrive_sod|hhmm }}，离开 {{ visit.leave_sod|hhmm }}，{{ visit.get_result_display|default:"结果未确认" }}）</option>
+          {% endfor %}
+        </select>
+        <div class="row g-1 mb-1">
+          <div class="col-5">
+            <select class="form-select form-select-sm" name="new_value">
+              <option value="">（未确认）</option>
+              <option value="completed">已完成游览</option>
+              <option value="left_early">中途离开</option>
+            </select>
+          </div>
+          <div class="col-7">
+            
+          </div>
+        </div>
+        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">保存游览结果纠错</button>
+      </form>
+    {% else %}
+      <p class="text-muted small">还没有实际游览记录。</p>
+    {% endif %}
+
+    <h3 class="h6">已付门票</h3>
+    {% if payments %}
+      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="target" value="payment">
+        <select class="form-select form-select-sm mb-1" name="target_id" required>
+          {% for payment in payments %}
+            <option value="{{ payment.pk }}">{{ payment.place.name }}（{% if payment.amount_known %}{{ payment.amount_cents|cents }}{% else %}金额未知{% endif %}）</option>
+          {% endfor %}
+        </select>
+        <div class="row g-1 mb-1">
+          <div class="col-5">
+            <select class="form-select form-select-sm" name="field">
+              <option value="amount_cents">已付金额（元，留空表示未知）</option>
+              <option value="amount_known">金额是否已知（是/否）</option>
+            </select>
+          </div>
+          <div class="col-7">
+            <input class="form-control form-control-sm" type="text" name="new_value" placeholder="例如 30.00、0，或 是/否">
+          </div>
+        </div>
+        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">保存门票纠错</button>
+      </form>
+    {% else %}
+      <p class="text-muted small">还没有付款记录。</p>
+    {% endif %}
+
+    <h3 class="h6">休息事实</h3>
+    {% if rest_facts %}
+      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="target" value="rest">
+        <select class="form-select form-select-sm mb-1" name="target_id" required>
+          {% for fact in rest_facts %}
+            <option value="{{ fact.pk }}">{{ fact.start_sod|hhmm }}-{{ fact.end_sod|hhmm }} {{ fact.get_kind_display }}</option>
+          {% endfor %}
+        </select>
+        <div class="row g-1 mb-1">
+          <div class="col-5">
+            <select class="form-select form-select-sm" name="field">
+              <option value="start_sod">休息开始</option>
+              <option value="end_sod">休息结束</option>
+            </select>
+          </div>
+          <div class="col-7">
+            <input class="form-control form-control-sm" type="time" step="1" name="new_value">
+          </div>
+        </div>
+        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">保存休息时刻纠错</button>
+      </form>
+
+      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="target" value="rest">
+        <input type="hidden" name="field" value="kind">
+        <select class="form-select form-select-sm mb-1" name="target_id" required>
+          {% for fact in rest_facts %}
+            <option value="{{ fact.pk }}">{{ fact.start_sod|hhmm }}-{{ fact.end_sod|hhmm }} {{ fact.get_kind_display }}</option>
+          {% endfor %}
+        </select>
+        <div class="row g-1 mb-1">
+          <div class="col-5">
+            <select class="form-select form-select-sm" name="new_value">
+              {% for value, label in rest_kinds %}
+                <option value="{{ value }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-7">
+            
+          </div>
+        </div>
+        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">保存休息事实纠错</button>
+      </form>
+    {% else %}
+      <p class="text-muted small">还没有休息事实。</p>
+    {% endif %}
+
+    <hr>
+    <h3 class="h6">纠错记录（前后值）</h3>
+    <div class="table-responsive">
+    <table class="table table-compact mb-0">
+      <thead><tr><th>目标</th><th>字段</th><th>原值</th><th>新值</th><th>说明</th></tr></thead>
+      <tbody>
+        {% for correction in corrections %}
+          <tr>
+            <td>{{ correction.target }}#{{ correction.target_id }}</td>
+            <td class="mono">{{ correction.field }}</td>
+            <td>{{ correction.old_value|default:"—" }}</td>
+            <td>{{ correction.new_value|default:"—" }}</td>
+            <td>{{ correction.reason }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">还没有纠错记录。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>

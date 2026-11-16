@@ -1,0 +1,2 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "-m", "pip", "check"]
+No broken requirements found.

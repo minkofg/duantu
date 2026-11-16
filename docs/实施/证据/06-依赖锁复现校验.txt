@@ -1,0 +1,35 @@
+﻿===== T0 证据 06：依赖锁可复现性校验（全新临时环境按 requirements.lock.txt 安装）=====
+命令: py -3.13 -m venv .cache\verify-venv ; verify-venv\python -m pip install --require-hashes -r requirements.lock.txt
+采集时间(本机): 2026-10-24T20:40:07+08:00
+
+[1] 创建全新临时隔离环境
+venv exit=0
+
+[2] 按 requirements.lock.txt 带 hash 校验安装]
+Collecting asgiref==3.13.0 (from -r D:\ai\deepseek\毕业设计\requirements.lock.txt (line 11))
+  Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)
+Collecting Django==5.2.18 (from -r D:\ai\deepseek\毕业设计\requirements.lock.txt (line 13))
+  Using cached django-5.2.18-py3-none-any.whl (8.3 MB)
+Collecting sqlparse==0.6.0 (from -r D:\ai\deepseek\毕业设计\requirements.lock.txt (line 15))
+  Using cached sqlparse-0.6.0-py3-none-any.whl (50 kB)
+Collecting tzdata==2026.5 (from -r D:\ai\deepseek\毕业设计\requirements.lock.txt (line 17))
+  Using cached tzdata-2026.5-py2.py3-none-any.whl (347 kB)
+Installing collected packages: tzdata, sqlparse, asgiref, Django
+
+Successfully installed Django-5.2.18 asgiref-3.13.0 sqlparse-0.6.0 tzdata-2026.5
+install exit=0
+
+[3] 复现环境 pip freeze（应与 requirements.lock.txt 的包与版本一致）]
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+
+[4] 复现环境可导入 Django 与 SQLite]
+python 3.13.15
+django 5.2.18
+sqlite_lib 3.50.4
+import exit=0
+
+[5] 清理临时环境]
+removed=True

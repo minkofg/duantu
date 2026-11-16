@@ -1,0 +1,102 @@
+﻿task_id,seed,fault_injected,both_passed,one_side_passed,both_failed,quality_better,A_quality,B_quality
+T01-initial-baseline,20261025,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261026,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261027,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261028,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261029,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261030,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261031,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261101,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261102,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T01-initial-baseline,20261103,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 5479}"
+T02-initial-must-visit-c,20261025,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261026,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261027,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261028,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261029,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261030,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261031,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261101,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261102,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T02-initial-must-visit-c,20261103,False,True,False,False,equal,"{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 2, ""planned_count"": 1, ""drive_seconds"": 890}"
+T03-initial-tight-budget,20261025,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261026,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261027,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261028,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261029,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261030,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261031,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261101,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261102,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T03-initial-tight-budget,20261103,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}","{""interest_score"": 0, ""planned_count"": 2, ""drive_seconds"": 3234}"
+T04-initial-tight-time,20261025,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261026,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261027,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261028,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261029,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261030,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261031,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261101,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261102,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T04-initial-tight-time,20261103,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261025,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261026,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261027,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261028,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261029,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261030,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261031,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261101,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261102,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T05-initial-rest-noon,20261103,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 890}"
+T06-initial-reservation,20261025,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261026,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261027,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261028,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261029,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261030,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261031,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261101,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261102,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T06-initial-reservation,20261103,False,True,False,False,equal,"{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}","{""interest_score"": 1, ""planned_count"": 1, ""drive_seconds"": 1104}"
+T07-remaining-normal,20261025,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261026,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261027,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261028,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261029,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261030,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261031,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261101,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261102,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T07-remaining-normal,20261103,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}","{""interest_score"": 0, ""planned_count"": 1, ""drive_seconds"": 5085}"
+T08-remaining-return-only,20261025,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261026,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261027,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261028,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261029,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261030,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261031,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261101,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261102,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T08-remaining-return-only,20261103,False,True,False,False,equal,"{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}","{""interest_score"": 0, ""planned_count"": 0, ""drive_seconds"": 2570}"
+T09-initial-missing-transport,20261025,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261026,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261027,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261028,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261029,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261030,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261031,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261101,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261102,True,False,False,True,null,null,null
+T09-initial-missing-transport,20261103,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261025,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261026,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261027,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261028,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261029,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261030,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261031,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261101,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261102,True,False,False,True,null,null,null
+T10-initial-unknown-price,20261103,True,False,False,True,null,null,null
+

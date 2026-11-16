@@ -1,0 +1,348 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scope": "隔离临时库渲染 + 真实 Chrome 渲染；未调用真实 AI/地图",
+  "screenshots": [
+    {
+      "page": "01-home",
+      "path": "/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\01-home-desktop1440.png",
+      "bytes": 231663,
+      "ok": true
+    },
+    {
+      "page": "01-home",
+      "path": "/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\01-home-mobile390.png",
+      "bytes": 104823,
+      "ok": true
+    },
+    {
+      "page": "02-guide",
+      "path": "/guide/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\02-guide-desktop1440.png",
+      "bytes": 129064,
+      "ok": true
+    },
+    {
+      "page": "02-guide",
+      "path": "/guide/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\02-guide-mobile390.png",
+      "bytes": 61999,
+      "ok": true
+    },
+    {
+      "page": "03-candidates",
+      "path": "/planning/candidates/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\03-candidates-desktop1440.png",
+      "bytes": 118631,
+      "ok": true
+    },
+    {
+      "page": "03-candidates",
+      "path": "/planning/candidates/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\03-candidates-mobile390.png",
+      "bytes": 62470,
+      "ok": true
+    },
+    {
+      "page": "04-trips",
+      "path": "/planning/trips/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\04-trips-desktop1440.png",
+      "bytes": 114900,
+      "ok": true
+    },
+    {
+      "page": "04-trips",
+      "path": "/planning/trips/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\04-trips-mobile390.png",
+      "bytes": 60599,
+      "ok": true
+    },
+    {
+      "page": "05-workbench",
+      "path": "/planning/trips/1/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\05-workbench-desktop1440.png",
+      "bytes": 153655,
+      "ok": true
+    },
+    {
+      "page": "05-workbench",
+      "path": "/planning/trips/1/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\05-workbench-mobile390.png",
+      "bytes": 66557,
+      "ok": true
+    },
+    {
+      "page": "06-compare",
+      "path": "/planning/trips/1/compare/1/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\06-compare-desktop1440.png",
+      "bytes": 117205,
+      "ok": true
+    },
+    {
+      "page": "06-compare",
+      "path": "/planning/trips/1/compare/1/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\06-compare-mobile390.png",
+      "bytes": 60269,
+      "ok": true
+    },
+    {
+      "page": "07-execution",
+      "path": "/execution/trips/1/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\07-execution-desktop1440.png",
+      "bytes": 145020,
+      "ok": true
+    },
+    {
+      "page": "07-execution",
+      "path": "/execution/trips/1/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\07-execution-mobile390.png",
+      "bytes": 61958,
+      "ok": true
+    },
+    {
+      "page": "08-public",
+      "path": "/share/",
+      "viewport": "desktop1440",
+      "size": "1440x900",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\08-public-desktop1440.png",
+      "bytes": 77323,
+      "ok": true
+    },
+    {
+      "page": "08-public",
+      "path": "/share/",
+      "viewport": "mobile390",
+      "size": "390x844",
+      "png": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第27轮截图\\08-public-mobile390.png",
+      "bytes": 59458,
+      "ok": true
+    }
+  ],
+  "screenshots_ok": 16,
+  "screenshots_total": 16,
+  "metrics": [
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 3,
+      "title": "首页 · 短途旅游路线规划系统",
+      "page": "01-home",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 3,
+      "title": "首页 · 短途旅游路线规划系统",
+      "page": "01-home",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 2,
+      "title": "如何试用 · 短途旅游路线规划系统",
+      "page": "02-guide",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 2,
+      "title": "如何试用 · 短途旅游路线规划系统",
+      "page": "02-guide",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 576,
+      "stepsVisible": true,
+      "primaryButtons": 4,
+      "title": "候选清单 · 短途旅游路线规划系统",
+      "page": "03-candidates",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 708,
+      "stepsVisible": true,
+      "primaryButtons": 4,
+      "title": "候选清单 · 短途旅游路线规划系统",
+      "page": "03-candidates",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 344,
+      "stepsVisible": true,
+      "primaryButtons": 2,
+      "title": "我的行程 · 短途旅游路线规划系统",
+      "page": "04-trips",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 433,
+      "stepsVisible": true,
+      "primaryButtons": 2,
+      "title": "我的行程 · 短途旅游路线规划系统",
+      "page": "04-trips",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 344,
+      "stepsVisible": true,
+      "primaryButtons": 4,
+      "title": "试用行程·单日 · 工作台",
+      "page": "05-workbench",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 412,
+      "stepsVisible": true,
+      "primaryButtons": 4,
+      "title": "试用行程·单日 · 工作台",
+      "page": "05-workbench",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 344,
+      "stepsVisible": true,
+      "primaryButtons": 1,
+      "title": "预览比较 · 试用行程·单日",
+      "page": "06-compare",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 402,
+      "stepsVisible": true,
+      "primaryButtons": 1,
+      "title": "预览比较 · 试用行程·单日",
+      "page": "06-compare",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 1,
+      "title": "执行页 · 试用行程·单日",
+      "page": "07-execution",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": null,
+      "nextStepTop": null,
+      "stepsVisible": true,
+      "primaryButtons": 1,
+      "title": "执行页 · 试用行程·单日",
+      "page": "07-execution",
+      "viewport": "mobile390"
+    },
+    {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 232,
+      "stepsVisible": null,
+      "primaryButtons": 2,
+      "title": "公开路线",
+      "page": "08-public",
+      "viewport": "desktop1440"
+    },
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "nextStepVisible": true,
+      "nextStepTop": 336,
+      "stepsVisible": null,
+      "primaryButtons": 2,
+      "title": "公开路线",
+      "page": "08-public",
+      "viewport": "mobile390"
+    }
+  ],
+  "horizontal_overflow": [],
+  "verdict": "PASS"
+}

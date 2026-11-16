@@ -1,0 +1,520 @@
+{
+  "version": "REAL-DS-CS/2026-10-30.4-review",
+  "applicable_date": "2026-10-30",
+  "planning_ready": false,
+  "request_assumptions": {
+    "interest_tags": [
+      "历史"
+    ],
+    "must_visit_ids": [
+      "CS-REAL-21"
+    ],
+    "rest_ids": [
+      "CS-START-PRESET-01"
+    ],
+    "fixed_rest_intervals": [
+      {
+        "start_sod": 32400,
+        "end_sod": 34200,
+        "label": "固定休息：研究预设起点"
+      }
+    ],
+    "user_confirmed_reservation_ids": [
+      "CS-REAL-04",
+      "CS-REAL-21",
+      "CS-REAL-23"
+    ],
+    "note": "预约确认仅作为显式模拟用户输入，不是在线预约凭证。"
+  },
+  "bridge": {
+    "searchable_ids": [
+      "CS-REAL-04",
+      "CS-REAL-21",
+      "CS-REAL-23"
+    ],
+    "candidate_ids": [
+      "CS-REAL-04",
+      "CS-REAL-21",
+      "CS-REAL-23"
+    ],
+    "adapter_conflicts": [],
+    "node_blocks": []
+  },
+  "selected_nodes": [
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "tags": [
+        "历史",
+        "科普"
+      ],
+      "ticket_scope": "基本陈列普通成人门票（长沙马王堆汉墓陈列、湖南人——三湘历史文化陈列，含专题陈列）；特展/临展为单独收费项目，不计入本值",
+      "ticket_source_url": "http://yuyues.hnmuseum.com",
+      "position_source_url": "https://www.openstreetmap.org/way/269856520"
+    },
+    {
+      "code": "CS-REAL-21",
+      "name": "长沙博物馆",
+      "tags": [
+        "历史"
+      ],
+      "ticket_scope": "普通成人基本陈列；特别展览可能收费，不计入基础值",
+      "ticket_source_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/202304/t20230425_29323425.html",
+      "position_source_url": "https://www.openstreetmap.org/way/466202947"
+    },
+    {
+      "code": "CS-REAL-23",
+      "name": "隆平水稻博物馆",
+      "tags": [
+        "农业",
+        "科普",
+        "历史"
+      ],
+      "ticket_scope": "普通成人基本展陈参观；园区活动/临时产品未计入",
+      "ticket_source_url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/201909/t20190928_10468675.html",
+      "position_source_url": "https://www.openstreetmap.org/node/14244800901"
+    }
+  ],
+  "direct_unified_evaluation": {
+    "route": {
+      "order": [
+        "CS-REAL-21",
+        "CS-REAL-23"
+      ],
+      "fully_calculable": true,
+      "formally_passed": true,
+      "interest_score": 2,
+      "planned_node_ids": [
+        "CS-REAL-21",
+        "CS-REAL-23"
+      ],
+      "must_visit_satisfied_ids": [
+        "CS-REAL-21"
+      ],
+      "must_visit_unmet_ids": [],
+      "ticket_lines": [
+        {
+          "node_id": "CS-REAL-21",
+          "source": "standard",
+          "cents": 0
+        },
+        {
+          "node_id": "CS-REAL-23",
+          "source": "standard",
+          "cents": 0
+        }
+      ],
+      "paid_total_cents": 0,
+      "budget_cents": 10000,
+      "timeline_start": "09:00",
+      "return_time": "13:03",
+      "finish_time": "13:03",
+      "drive_seconds": 1980,
+      "visit_seconds": 10800,
+      "rest_seconds": 1800,
+      "segments": [
+        {
+          "kind": "rest",
+          "start_sod": 32400,
+          "end_sod": 34200,
+          "node_id": "CS-START-PRESET-01",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "固定休息：研究预设起点",
+          "is_prediction": false,
+          "start_time": "09:00",
+          "end_time": "09:30"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 34200,
+          "end_sod": 34670,
+          "node_id": null,
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-21",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "09:30",
+          "end_time": "09:37"
+        },
+        {
+          "kind": "visit",
+          "start_sod": 34670,
+          "end_sod": 40070,
+          "node_id": "CS-REAL-21",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "",
+          "is_prediction": false,
+          "start_time": "09:37",
+          "end_time": "11:07"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 40070,
+          "end_sod": 40936,
+          "node_id": null,
+          "from_node_id": "CS-REAL-21",
+          "to_node_id": "CS-REAL-23",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "11:07",
+          "end_time": "11:22"
+        },
+        {
+          "kind": "visit",
+          "start_sod": 40936,
+          "end_sod": 46336,
+          "node_id": "CS-REAL-23",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "",
+          "is_prediction": false,
+          "start_time": "11:22",
+          "end_time": "12:52"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 46336,
+          "end_sod": 46980,
+          "node_id": null,
+          "from_node_id": "CS-REAL-23",
+          "to_node_id": "CS-START-PRESET-01",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "12:52",
+          "end_time": "13:03"
+        }
+      ],
+      "interest_lines": [
+        {
+          "node_id": "CS-REAL-21",
+          "matched_tags": [
+            "历史"
+          ],
+          "score": 1
+        },
+        {
+          "node_id": "CS-REAL-23",
+          "matched_tags": [
+            "历史"
+          ],
+          "score": 1
+        }
+      ],
+      "conflicts": [],
+      "errors": [],
+      "adapter_conflicts": [],
+      "dataset_note": "统一核算只使用调用方提供的显式快照；不读取实时景点、票价或交通数据。结果反映该快照中的数据和规则，不代表实时状态。"
+    },
+    "counters": {
+      "submissions": 1,
+      "calculations": 1,
+      "cache_hits": 0,
+      "final_verifications": 0
+    }
+  },
+  "pure_ga": {
+    "status": "succeeded",
+    "stop_reason": "generations_exhausted",
+    "counts": {
+      "submissions": 32,
+      "calculations": 9,
+      "cache_hits": 23,
+      "elite_reused": 8,
+      "elite_evaluated": 0,
+      "final_verifications": 1,
+      "errors": 0
+    },
+    "generations": [
+      {
+        "generation": 0,
+        "submissions": 8,
+        "best_rank": 0,
+        "best_interest": 3,
+        "best_planned": 3,
+        "best_drive_seconds": 2103,
+        "feasible_found": 1,
+        "best_order": [
+          "CS-REAL-04",
+          "CS-REAL-21",
+          "CS-REAL-23"
+        ]
+      },
+      {
+        "generation": 1,
+        "submissions": 14,
+        "best_rank": 0,
+        "best_interest": 3,
+        "best_planned": 3,
+        "best_drive_seconds": 2103,
+        "feasible_found": 1,
+        "best_order": [
+          "CS-REAL-04",
+          "CS-REAL-21",
+          "CS-REAL-23"
+        ]
+      },
+      {
+        "generation": 2,
+        "submissions": 20,
+        "best_rank": 0,
+        "best_interest": 3,
+        "best_planned": 3,
+        "best_drive_seconds": 2103,
+        "feasible_found": 1,
+        "best_order": [
+          "CS-REAL-04",
+          "CS-REAL-21",
+          "CS-REAL-23"
+        ]
+      },
+      {
+        "generation": 3,
+        "submissions": 26,
+        "best_rank": 0,
+        "best_interest": 3,
+        "best_planned": 3,
+        "best_drive_seconds": 2103,
+        "feasible_found": 1,
+        "best_order": [
+          "CS-REAL-04",
+          "CS-REAL-21",
+          "CS-REAL-23"
+        ]
+      },
+      {
+        "generation": 4,
+        "submissions": 32,
+        "best_rank": 0,
+        "best_interest": 3,
+        "best_planned": 3,
+        "best_drive_seconds": 2060,
+        "feasible_found": 1,
+        "best_order": [
+          "CS-REAL-23",
+          "CS-REAL-21",
+          "CS-REAL-04"
+        ]
+      }
+    ],
+    "best_order": [
+      "CS-REAL-23",
+      "CS-REAL-21",
+      "CS-REAL-04"
+    ],
+    "best_summary": {
+      "order": [
+        "CS-REAL-23",
+        "CS-REAL-21",
+        "CS-REAL-04"
+      ],
+      "rank": 0,
+      "fully_calculable": true,
+      "formally_passed": true,
+      "interest_score": 3,
+      "planned_count": 3,
+      "drive_seconds": 2060,
+      "hard_violation_count": 0,
+      "overrun_seconds": null,
+      "overrun_cents": null,
+      "error": "",
+      "adapter_conflicts": []
+    },
+    "final_verification": {
+      "order": [
+        "CS-REAL-23",
+        "CS-REAL-21",
+        "CS-REAL-04"
+      ],
+      "rank": 0,
+      "fully_calculable": true,
+      "formally_passed": true,
+      "interest_score": 3,
+      "planned_count": 3,
+      "drive_seconds": 2060,
+      "hard_violation_count": 0,
+      "overrun_seconds": null,
+      "overrun_cents": null,
+      "error": "",
+      "adapter_conflicts": []
+    },
+    "best_route": {
+      "order": [
+        "CS-REAL-23",
+        "CS-REAL-21",
+        "CS-REAL-04"
+      ],
+      "fully_calculable": true,
+      "formally_passed": true,
+      "interest_score": 3,
+      "planned_node_ids": [
+        "CS-REAL-23",
+        "CS-REAL-21",
+        "CS-REAL-04"
+      ],
+      "must_visit_satisfied_ids": [
+        "CS-REAL-21"
+      ],
+      "must_visit_unmet_ids": [],
+      "ticket_lines": [
+        {
+          "node_id": "CS-REAL-23",
+          "source": "standard",
+          "cents": 0
+        },
+        {
+          "node_id": "CS-REAL-21",
+          "source": "standard",
+          "cents": 0
+        },
+        {
+          "node_id": "CS-REAL-04",
+          "source": "standard",
+          "cents": 0
+        }
+      ],
+      "paid_total_cents": 0,
+      "budget_cents": 10000,
+      "timeline_start": "09:00",
+      "return_time": "14:34",
+      "finish_time": "14:34",
+      "drive_seconds": 2060,
+      "visit_seconds": 16200,
+      "rest_seconds": 1800,
+      "segments": [
+        {
+          "kind": "rest",
+          "start_sod": 32400,
+          "end_sod": 34200,
+          "node_id": "CS-START-PRESET-01",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "固定休息：研究预设起点",
+          "is_prediction": false,
+          "start_time": "09:00",
+          "end_time": "09:30"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 34200,
+          "end_sod": 34749,
+          "node_id": null,
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-23",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "09:30",
+          "end_time": "09:39"
+        },
+        {
+          "kind": "visit",
+          "start_sod": 34749,
+          "end_sod": 40149,
+          "node_id": "CS-REAL-23",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "",
+          "is_prediction": false,
+          "start_time": "09:39",
+          "end_time": "11:09"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 40149,
+          "end_sod": 41064,
+          "node_id": null,
+          "from_node_id": "CS-REAL-23",
+          "to_node_id": "CS-REAL-21",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "11:09",
+          "end_time": "11:24"
+        },
+        {
+          "kind": "visit",
+          "start_sod": 41064,
+          "end_sod": 46464,
+          "node_id": "CS-REAL-21",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "",
+          "is_prediction": false,
+          "start_time": "11:24",
+          "end_time": "12:54"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 46464,
+          "end_sod": 46777,
+          "node_id": null,
+          "from_node_id": "CS-REAL-21",
+          "to_node_id": "CS-REAL-04",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "12:54",
+          "end_time": "12:59"
+        },
+        {
+          "kind": "visit",
+          "start_sod": 46777,
+          "end_sod": 52177,
+          "node_id": "CS-REAL-04",
+          "from_node_id": null,
+          "to_node_id": null,
+          "label": "",
+          "is_prediction": false,
+          "start_time": "12:59",
+          "end_time": "14:29"
+        },
+        {
+          "kind": "drive",
+          "start_sod": 52177,
+          "end_sod": 52460,
+          "node_id": null,
+          "from_node_id": "CS-REAL-04",
+          "to_node_id": "CS-START-PRESET-01",
+          "label": "",
+          "is_prediction": false,
+          "start_time": "14:29",
+          "end_time": "14:34"
+        }
+      ],
+      "interest_lines": [
+        {
+          "node_id": "CS-REAL-23",
+          "matched_tags": [
+            "历史"
+          ],
+          "score": 1
+        },
+        {
+          "node_id": "CS-REAL-21",
+          "matched_tags": [
+            "历史"
+          ],
+          "score": 1
+        },
+        {
+          "node_id": "CS-REAL-04",
+          "matched_tags": [
+            "历史"
+          ],
+          "score": 1
+        }
+      ],
+      "conflicts": [],
+      "errors": [],
+      "adapter_conflicts": [],
+      "dataset_note": "统一核算只使用调用方提供的显式快照；不读取实时景点、票价或交通数据。结果反映该快照中的数据和规则，不代表实时状态。"
+    },
+    "measurements": {
+      "duration_ms": 1,
+      "wall_clock_limit_seconds": 5,
+      "wall_clock_triggered": false,
+      "note": "耗时只用于安全上限，不作为性能承诺。"
+    },
+    "failure_reason": "",
+    "model_calls": 0
+  }
+}

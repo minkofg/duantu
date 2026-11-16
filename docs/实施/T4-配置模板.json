@@ -1,0 +1,21 @@
+{
+  "_说明": "T4 系统专用 DeepSeek 配置模板。复制到 secrets/deepseek.json 后**只需填 api_key**；价格已按官方核验快照预填，无需手改。secrets/ 已在 .gitignore 中。",
+  "_价格单位": "微元/百万 token（1 元 = 1000000 微元；1 分 = 10000 微元）",
+  "_价格来源": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing（2026-10-26 核验快照）",
+  "_价格口径": "按 deepseek-flash 高峰档 + 全部输入未命中预留，属保守上界；usage 估算费用不是账户实扣。",
+  "api_key": "",
+  "model_id": "deepseek-flash",
+  "connect_timeout": 5.0,
+  "total_timeout": 30.0,
+  "max_response_bytes": 262144,
+  "max_output_tokens": 1024,
+  "max_input_bytes": 24000,
+  "price": {
+    "version": "DeepSeek-V4.1-Flash-1017",
+    "source_date": "2026-10-26",
+    "input_micros_per_million": 2000000,
+    "cached_input_micros_per_million": 40000,
+    "output_micros_per_million": 8000000,
+    "source_note": "官方定价页高峰档：缓存命中 0.04 元、未命中 2 元、输出 8 元 / 百万 token（2026-10-26 核验）"
+  }
+}

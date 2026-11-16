@@ -1,0 +1,3 @@
+{% load ui management_ui %}
+<span>{{ value|dash }}{% if suffix and value != None and value != '' %} {{ suffix }}{% endif %}</span>
+{% with hint=value|management_unit:unit %}{% if hint %}<small class="task-unit">（{{ hint }}）</small>{% endif %}{% endwith %}

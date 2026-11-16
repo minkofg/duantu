@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ error_title }} · 短途旅行规划</title>
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'app.css' %}"><link rel="stylesheet" href="{% static 'travel/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'travel/shell.css' %}"></head>
+<body class="page-error"><header class="site-header"><div class="site-nav"><a class="travel-brand" href="{% url 'home' %}">短途旅行规划</a></div></header>
+<main class="container travel-main"><section class="panel my-5 mx-auto" style="max-width: 640px">
+<h1>{{ error_title }}</h1><p>{{ error_message }}</p><a class="btn btn-primary" href="{% url 'home' %}">返回首页</a>
+</section></main></body></html>

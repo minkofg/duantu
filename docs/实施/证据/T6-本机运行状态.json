@@ -1,0 +1,13 @@
+{
+  "PID": 15436,
+  "LaunchPID": 39764,
+  "TimeUTC": "2026-10-30T06:23:37.5393670Z",
+  "URL": "http://127.0.0.1:8000/",
+  "StdoutLog": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-local-server-20261030-062337.out.log",
+  "StderrLog": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-local-server-20261030-062337.err.log",
+  "HomeStatus": 200,
+  "GuideStatus": 200,
+  "VerifiedUTC": "2026-10-30T06:23:42.8186634Z",
+  "Stage": "T6第43轮额度中断，产物已审查；前端仍阶段版，真实候选未启用",
+  "FrontendVerified": false
+}

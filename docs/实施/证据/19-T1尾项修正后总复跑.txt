@@ -1,0 +1,502 @@
+﻿===== T1 证据 19：尾项修正后总复跑（测试 / 六类探针 / 尾项探针 / 演示 / T0 回归 / pip check）=====
+采集时间(本机): 2026-10-25T10:36:25+08:00
+
+[1] unittest discover -s tests -t . -v
+unittest exit=0
+python.exe : test_already_elapsed_deviation_is_kept_as_history (tests.test_corrections.CurrentActivityWindowBoundaryTes
+ts.test_already_elapsed_deviation_is_kept_as_history)
+所在位置 行:28 字符: 1
++ & $py -m unittest discover -s tests -t . -v > "$env:TEMP\a.txt" 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_already_el...ept_as_history):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+实际开始早于当天开放（07:30 vs 08:30）属已发生的偏差，未来那段在窗口内即可。 ... ok
+test_estimated_leave_beyond_closing_is_a_conflict (tests.test_corrections.CurrentActivityWindowBoundaryTests.test_estim
+ated_leave_beyond_closing_is_a_conflict) ... ok
+test_estimated_leave_equal_to_closing_is_legal (tests.test_corrections.CurrentActivityWindowBoundaryTests.test_estimate
+d_leave_equal_to_closing_is_legal) ... ok
+test_estimated_leave_within_closing_is_legal (tests.test_corrections.CurrentActivityWindowBoundaryTests.test_estimated_
+leave_within_closing_is_legal) ... ok
+test_actual_times_after_current_time (tests.test_corrections.ExecutionContradictionTests.test_actual_times_after_curren
+t_time) ... ok
+test_arrival_later_than_actual_start (tests.test_corrections.ExecutionContradictionTests.test_arrival_later_than_actual
+_start) ... ok
+test_consistent_record_and_activity_still_pass (tests.test_corrections.ExecutionContradictionTests.test_consistent_reco
+rd_and_activity_still_pass) ... ok
+test_in_progress_activity_may_not_have_leave (tests.test_corrections.ExecutionContradictionTests.test_in_progress_activ
+ity_may_not_have_leave) ... ok
+test_two_different_actual_visit_starts (tests.test_corrections.ExecutionContradictionTests.test_two_different_actual_vi
+sit_starts) ... ok
+test_candidate_ids_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_candidate_ids_with_non_string_id)
+ ... ok
+test_current_activity_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_current_activity_with_non_stri
+ng_id) ... ok
+test_current_location_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_current_location_with_non_stri
+ng_id) ... ok
+test_leg_endpoints_with_non_string_ids (tests.test_corrections.InvalidIdTypeTests.test_leg_endpoints_with_non_string_id
+s) ... ok
+test_must_visit_ids_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_must_visit_ids_with_non_string_i
+d) ... ok
+test_node_id_with_non_string_value (tests.test_corrections.InvalidIdTypeTests.test_node_id_with_non_string_value) ... o
+k
+test_non_request_input_still_raises_type_error (tests.test_corrections.InvalidIdTypeTests.test_non_request_input_still_
+raises_type_error) ... ok
+test_order_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_order_with_non_string_id) ... ok
+test_origin_id_with_dict_value (tests.test_corrections.InvalidIdTypeTests.test_origin_id_with_dict_value) ... ok
+test_origin_id_with_non_string_value (tests.test_corrections.InvalidIdTypeTests.test_origin_id_with_non_string_value) .
+.. ok
+test_payment_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_payment_with_non_string_id) ... ok
+test_reservation_ids_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_reservation_ids_with_non_string
+_id) ... ok
+test_visit_record_with_non_string_id (tests.test_corrections.InvalidIdTypeTests.test_visit_record_with_non_string_id) .
+.. ok
+test_confirmed_early_completion_of_a_real_attraction_still_counts (tests.test_corrections.OriginIsNotAnAttractionTests.
+test_confirmed_early_completion_of_a_real_attraction_still_counts)
+Q14 规则保留：真实景点提前确认完成仍满足必去。 ... ok
+test_origin_cannot_be_a_completed_visit (tests.test_corrections.OriginIsNotAnAttractionTests.test_origin_cannot_be_a_co
+mpleted_visit) ... ok
+test_origin_cannot_be_the_current_activity (tests.test_corrections.OriginIsNotAnAttractionTests.test_origin_cannot_be_t
+he_current_activity) ... ok
+test_origin_cannot_have_a_ticket_payment (tests.test_corrections.OriginIsNotAnAttractionTests.test_origin_cannot_have_a
+_ticket_payment) ... ok
+test_done_interval_out_of_day_range (tests.test_corrections.RestFactConsistencyTests.test_done_interval_out_of_day_rang
+e) ... ok
+test_duplicate_done_interval_is_rejected (tests.test_corrections.RestFactConsistencyTests.test_duplicate_done_interval_
+is_rejected) ... ok
+test_future_rest_cannot_be_marked_done (tests.test_corrections.RestFactConsistencyTests.test_future_rest_cannot_be_mark
+ed_done) ... ok
+test_future_rest_cannot_be_marked_missed (tests.test_corrections.RestFactConsistencyTests.test_future_rest_cannot_be_ma
+rked_missed) ... ok
+test_legitimate_past_facts_are_accepted (tests.test_corrections.RestFactConsistencyTests.test_legitimate_past_facts_are
+_accepted) ... ok
+test_missed_interval_out_of_day_range (tests.test_corrections.RestFactConsistencyTests.test_missed_interval_out_of_day_
+range) ... ok
+test_missed_intervals_may_not_overlap_each_other (tests.test_corrections.RestFactConsistencyTests.test_missed_intervals
+_may_not_overlap_each_other) ... ok
+test_partially_overlapping_done_and_missed (tests.test_corrections.RestFactConsistencyTests.test_partially_overlapping_
+done_and_missed) ... ok
+test_same_interval_cannot_be_both_done_and_missed (tests.test_corrections.RestFactConsistencyTests.test_same_interval_c
+annot_be_both_done_and_missed) ... ok
+test_deadline_conflict_keeps_summary_because_timeline_is_constructible (tests.test_corrections.TimelineSummaryTests.tes
+t_deadline_conflict_keeps_summary_because_timeline_is_constructible) ... ok
+test_feasible_timeline_keeps_exact_summary (tests.test_corrections.TimelineSummaryTests.test_feasible_timeline_keeps_ex
+act_summary) ... ok
+test_missing_directed_transport_returns_unknown_summary (tests.test_corrections.TimelineSummaryTests.test_missing_direc
+ted_transport_returns_unknown_summary) ... ok
+test_rest_without_legal_node_returns_unknown_summary (tests.test_corrections.TimelineSummaryTests.test_rest_without_leg
+al_node_returns_unknown_summary) ... ok
+test_window_too_short_for_full_visit_returns_unknown_summary (tests.test_corrections.TimelineSummaryTests.test_window_t
+oo_short_for_full_visit_returns_unknown_summary) ... ok
+test_late_first_window_does_not_hide_the_earlier_solution (tests.test_corrections.UnsortedOpenWindowTests.test_late_fir
+st_window_does_not_hide_the_earlier_solution) ... ok
+test_multi_window_with_fixed_rest_keeps_earliest_completion (tests.test_corrections.UnsortedOpenWindowTests.test_multi_
+window_with_fixed_rest_keeps_earliest_completion) ... ok
+test_window_order_does_not_change_the_result (tests.test_corrections.UnsortedOpenWindowTests.test_window_order_does_not
+_change_the_result) ... ok
+test_estimate_too_early_is_a_conflict_without_silently_delaying (tests.test_remaining.CurrentActivityTests.test_estimat
+e_too_early_is_a_conflict_without_silently_delaying) ... ok
+test_flags_and_deviations (tests.test_remaining.CurrentActivityTests.test_flags_and_deviations) ... ok
+test_no_extra_standard_visit_after_estimate (tests.test_remaining.CurrentActivityTests.test_no_extra_standard_visit_aft
+er_estimate) ... ok
+test_prediction_is_not_a_completed_visit_and_timeline_starts_at_estimate (tests.test_remaining.CurrentActivityTests.tes
+t_prediction_is_not_a_completed_visit_and_timeline_starts_at_estimate) ... ok
+test_flags_and_return_only_eligibility (tests.test_remaining.PaidOverBudgetReturnOnlyTests.test_flags_and_return_only_e
+ligibility) ... ok
+test_history_deviation_is_preserved (tests.test_remaining.PaidOverBudgetReturnOnlyTests.test_history_deviation_is_prese
+rved) ... ok
+test_raising_budget_passes_but_does_not_erase_history (tests.test_remaining.PaidOverBudgetReturnOnlyTests.test_raising_
+budget_passes_but_does_not_erase_history) ... ok
+test_return_only_timeline_and_budget (tests.test_remaining.PaidOverBudgetReturnOnlyTests.test_return_only_timeline_and_
+budget) ... ok
+test_paid_future_visit_is_not_charged_standard_price_again (tests.test_remaining.PaymentTests.test_paid_future_visit_is
+_not_charged_standard_price_again) ... ok
+test_removed_paid_attraction_still_counts_as_paid (tests.test_remaining.PaymentTests.test_removed_paid_attraction_still
+_counts_as_paid) ... ok
+test_unknown_paid_amount_blocks_full_calculation (tests.test_remaining.PaymentTests.test_unknown_paid_amount_blocks_ful
+l_calculation) ... ok
+test_completed_rest_is_not_scheduled_again (tests.test_remaining.RestStateTests.test_completed_rest_is_not_scheduled_ag
+ain) ... ok
+test_missed_rest_is_preserved_as_history (tests.test_remaining.RestStateTests.test_missed_rest_is_preserved_as_history)
+ ... ok
+test_rest_window_already_past_requires_new_condition (tests.test_remaining.RestStateTests.test_rest_window_already_past
+_requires_new_condition) ... ok
+test_same_rest_is_scheduled_when_not_marked_done (tests.test_remaining.RestStateTests.test_same_rest_is_scheduled_when_
+not_marked_done) ... ok
+test_start_point_is_current_time_without_current_activity (tests.test_remaining.RestStateTests.test_start_point_is_curr
+ent_time_without_current_activity) ... ok
+test_confirmed_completion_satisfies_must_visit_despite_short_stay (tests.test_remaining.VisitResultTests.test_confirmed
+_completion_satisfies_must_visit_despite_short_stay) ... ok
+test_left_early_does_not_satisfy_must_visit (tests.test_remaining.VisitResultTests.test_left_early_does_not_satisfy_mus
+t_visit) ... ok
+test_same_actual_times_different_results_differ (tests.test_remaining.VisitResultTests.test_same_actual_times_different
+_results_differ) ... ok
+test_dataset_shape (tests.test_sample.AdapterTests.test_dataset_shape) ... ok
+test_directed_legs_are_complete_and_have_no_self_loops (tests.test_sample.AdapterTests.test_directed_legs_are_complete_
+and_have_no_self_loops) ... ok
+test_helpers (tests.test_sample.AdapterTests.test_helpers) ... ok
+test_missing_reverse_transport_fixture_is_local_and_does_not_mutate_base (tests.test_sample.AdapterTests.test_missing_r
+everse_transport_fixture_is_local_and_does_not_mutate_base) ... ok
+test_unknown_fixture_raises (tests.test_sample.AdapterTests.test_unknown_fixture_raises) ... ok
+test_unknown_ticket_price_fixture_keeps_zero_distinct (tests.test_sample.AdapterTests.test_unknown_ticket_price_fixture
+_keeps_zero_distinct) ... ok
+test_hc1_normal_loop (tests.test_sample.HandCalculatedScenarioTests.test_hc1_normal_loop) ... ok
+test_hc2_rest_does_not_split_visit (tests.test_sample.HandCalculatedScenarioTests.test_hc2_rest_does_not_split_visit) .
+.. ok
+test_hc3_reservation_blocks_formal_pass (tests.test_sample.HandCalculatedScenarioTests.test_hc3_reservation_blocks_form
+al_pass) ... ok
+test_hc4_paid_over_budget_return_only (tests.test_sample.HandCalculatedScenarioTests.test_hc4_paid_over_budget_return_o
+nly) ... ok
+test_hc5_missing_reverse_transport (tests.test_sample.HandCalculatedScenarioTests.test_hc5_missing_reverse_transport) .
+.. ok
+test_zero_price_and_unknown_price_are_different_outcomes (tests.test_sample.HandCalculatedScenarioTests.test_zero_price
+_and_unknown_price_are_different_outcomes) ... ok
+test_deadline_exactly_equal_passes (tests.test_timeline.BoundaryTests.test_deadline_exactly_equal_passes) ... ok
+test_deadline_over_by_one_second_fails (tests.test_timeline.BoundaryTests.test_deadline_over_by_one_second_fails) ... o
+k
+test_visit_may_end_exactly_at_closing (tests.test_timeline.BoundaryTests.test_visit_may_end_exactly_at_closing) ... ok
+test_visit_over_closing_by_one_second_is_impossible (tests.test_timeline.BoundaryTests.test_visit_over_closing_by_one_s
+econd_is_impossible) ... ok
+test_budget_exactly_equal_passes (tests.test_timeline.DataAndConstraintTests.test_budget_exactly_equal_passes) ... ok
+test_budget_over_by_one_cent_fails (tests.test_timeline.DataAndConstraintTests.test_budget_over_by_one_cent_fails) ... 
+ok
+test_empty_initial_route_is_not_usable (tests.test_timeline.DataAndConstraintTests.test_empty_initial_route_is_not_usab
+le) ... ok
+test_free_ticket_is_counted_and_not_treated_as_unknown (tests.test_timeline.DataAndConstraintTests.test_free_ticket_is_
+counted_and_not_treated_as_unknown) ... ok
+test_missing_reverse_transport_blocks_that_direction_only (tests.test_timeline.DataAndConstraintTests.test_missing_reve
+rse_transport_blocks_that_direction_only) ... ok
+test_must_visit_outside_order_is_a_hard_constraint (tests.test_timeline.DataAndConstraintTests.test_must_visit_outside_
+order_is_a_hard_constraint) ... ok
+test_reservation_not_confirmed_keeps_timeline_feasible (tests.test_timeline.DataAndConstraintTests.test_reservation_not
+_confirmed_keeps_timeline_feasible) ... ok
+test_unknown_ticket_price_blocks_full_calculation (tests.test_timeline.DataAndConstraintTests.test_unknown_ticket_price
+_blocks_full_calculation) ... ok
+test_flags_and_tickets (tests.test_timeline.NormalLoopTests.test_flags_and_tickets) ... ok
+test_interest_score_is_deduplicated_intersection_sum (tests.test_timeline.NormalLoopTests.test_interest_score_is_dedupl
+icated_intersection_sum) ... ok
+test_segment_by_segment_timeline (tests.test_timeline.NormalLoopTests.test_segment_by_segment_timeline) ... ok
+test_totals (tests.test_timeline.NormalLoopTests.test_totals) ... ok
+test_entry_window_missed (tests.test_timeline.OpenWindowTests.test_entry_window_missed) ... ok
+test_entry_window_shifts_visit_start (tests.test_timeline.OpenWindowTests.test_entry_window_shifts_visit_start) ... ok
+test_last_entry_limit_blocks_late_start (tests.test_timeline.OpenWindowTests.test_last_entry_limit_blocks_late_start) .
+.. ok
+test_last_entry_limit_boundary_passes (tests.test_timeline.OpenWindowTests.test_last_entry_limit_boundary_passes) ... o
+k
+test_second_window_used_without_splitting (tests.test_timeline.OpenWindowTests.test_second_window_used_without_splittin
+g) ... ok
+test_a02_rest_does_not_split_visit (tests.test_timeline.RestInsertionTests.test_a02_rest_does_not_split_visit) ... ok
+test_rest_falls_back_to_origin_instead_of_declaring_unsolvable (tests.test_timeline.RestInsertionTests.test_rest_falls_
+back_to_origin_instead_of_declaring_unsolvable)
+SYN-C 不允许休息，但同一顺序仍可在起点安排这次休息。 ... ok
+test_rest_impossible_only_when_no_allowed_node_exists (tests.test_timeline.RestInsertionTests.test_rest_impossible_only
+_when_no_allowed_node_exists) ... ok
+test_rest_never_overlaps_drive_or_visit (tests.test_timeline.RestInsertionTests.test_rest_never_overlaps_drive_or_visit
+) ... ok
+test_two_fixed_rests_are_both_placed (tests.test_timeline.RestInsertionTests.test_two_fixed_rests_are_both_placed) ... 
+ok
+test_error_result_is_blank_and_not_silently_zero (tests.test_validation.ErrorResultShapeTests.test_error_result_is_blan
+k_and_not_silently_zero) ... ok
+test_non_request_input_raises_type_error (tests.test_validation.ErrorResultShapeTests.test_non_request_input_raises_typ
+e_error) ... ok
+test_current_activity_already_has_a_result (tests.test_validation.ExecutionStateConsistencyTests.test_current_activity_
+already_has_a_result) ... ok
+test_current_activity_cannot_be_in_pending_order (tests.test_validation.ExecutionStateConsistencyTests.test_current_act
+ivity_cannot_be_in_pending_order) ... ok
+test_current_activity_inconsistent_with_current_time (tests.test_validation.ExecutionStateConsistencyTests.test_current
+_activity_inconsistent_with_current_time) ... ok
+test_current_location_mismatch_with_current_activity (tests.test_validation.ExecutionStateConsistencyTests.test_current
+_location_mismatch_with_current_activity) ... ok
+test_current_location_unknown (tests.test_validation.ExecutionStateConsistencyTests.test_current_location_unknown) ... 
+ok
+test_duplicate_payment_for_same_attraction (tests.test_validation.ExecutionStateConsistencyTests.test_duplicate_payment
+_for_same_attraction) ... ok
+test_duplicate_visit_record_for_same_attraction (tests.test_validation.ExecutionStateConsistencyTests.test_duplicate_vi
+sit_record_for_same_attraction) ... ok
+test_initial_mode_rejects_execution_facts (tests.test_validation.ExecutionStateConsistencyTests.test_initial_mode_rejec
+ts_execution_facts) ... ok
+test_invalid_history_deviation (tests.test_validation.ExecutionStateConsistencyTests.test_invalid_history_deviation) ..
+. ok
+test_invalid_visit_result_value (tests.test_validation.ExecutionStateConsistencyTests.test_invalid_visit_result_value) 
+... ok
+test_overlapping_completed_rests (tests.test_validation.ExecutionStateConsistencyTests.test_overlapping_completed_rests
+) ... ok
+test_payment_for_unknown_node (tests.test_validation.ExecutionStateConsistencyTests.test_payment_for_unknown_node) ... 
+ok
+test_remaining_mode_requires_execution_facts (tests.test_validation.ExecutionStateConsistencyTests.test_remaining_mode_
+requires_execution_facts) ... ok
+test_visit_times_out_of_order (tests.test_validation.ExecutionStateConsistencyTests.test_visit_times_out_of_order) ... 
+ok
+test_visited_attraction_cannot_reenter_pending_order (tests.test_validation.ExecutionStateConsistencyTests.test_visited
+_attraction_cannot_reenter_pending_order) ... ok
+test_input_dataclasses_are_frozen (tests.test_validation.PurityTests.test_input_dataclasses_are_frozen) ... ok
+test_input_object_is_not_modified (tests.test_validation.PurityTests.test_input_object_is_not_modified) ... ok
+test_result_is_not_shared_between_calls (tests.test_validation.PurityTests.test_result_is_not_shared_between_calls) ...
+ ok
+test_same_input_gives_identical_result (tests.test_validation.PurityTests.test_same_input_gives_identical_result) ... o
+k
+test_depart_after_deadline (tests.test_validation.ValidationErrorTests.test_depart_after_deadline) ... ok
+test_disabled_attraction_in_order (tests.test_validation.ValidationErrorTests.test_disabled_attraction_in_order) ... ok
+test_duplicate_directed_leg (tests.test_validation.ValidationErrorTests.test_duplicate_directed_leg) ... ok
+test_duplicate_node_id_in_snapshot (tests.test_validation.ValidationErrorTests.test_duplicate_node_id_in_snapshot) ... 
+ok
+test_duplicate_node_in_order (tests.test_validation.ValidationErrorTests.test_duplicate_node_in_order) ... ok
+test_invalid_date (tests.test_validation.ValidationErrorTests.test_invalid_date) ... ok
+test_invalid_entry_window (tests.test_validation.ValidationErrorTests.test_invalid_entry_window) ... ok
+test_invalid_mode (tests.test_validation.ValidationErrorTests.test_invalid_mode) ... ok
+test_invalid_rest_interval (tests.test_validation.ValidationErrorTests.test_invalid_rest_interval) ... ok
+test_leg_referencing_unknown_node (tests.test_validation.ValidationErrorTests.test_leg_referencing_unknown_node) ... ok
+test_must_visit_not_in_candidates (tests.test_validation.ValidationErrorTests.test_must_visit_not_in_candidates) ... ok
+test_negative_budget (tests.test_validation.ValidationErrorTests.test_negative_budget) ... ok
+test_non_integer_depart_time (tests.test_validation.ValidationErrorTests.test_non_integer_depart_time) ... ok
+test_open_window_known_but_empty (tests.test_validation.ValidationErrorTests.test_open_window_known_but_empty) ... ok
+test_order_node_not_in_candidates (tests.test_validation.ValidationErrorTests.test_order_node_not_in_candidates) ... ok
+test_origin_kind_mismatch (tests.test_validation.ValidationErrorTests.test_origin_kind_mismatch) ... ok
+test_overlapping_rest_intervals (tests.test_validation.ValidationErrorTests.test_overlapping_rest_intervals) ... ok
+test_self_loop_leg (tests.test_validation.ValidationErrorTests.test_self_loop_leg) ... ok
+test_unknown_node_in_order (tests.test_validation.ValidationErrorTests.test_unknown_node_in_order) ... ok
+test_value_status_inconsistent (tests.test_validation.ValidationErrorTests.test_value_status_inconsistent) ... ok
+
+----------------------------------------------------------------------
+Ran 141 tests in 0.020s
+
+OK
+
+[2] tools\probe_t1_defects.py（六类缺陷，修正后）
+probe_defects exit=0 ; 抛异常次数=0
+
+[3] tools\probe_t1_summary.py（尾项）
+probe_summary exit=0
+==============================================================================
+T1 尾项复现探针：时间轴不可行时的时间汇总（数据全部为合成测试数据）
+==============================================================================
+
+[T1] 休息无合法位置（起点与景点都不允许休息）
+  时间轴可行 = False   可完整核算 = True
+  finish_sod = None   return_sod = None
+  汇总秒数: drive=None wait=None visit=None rest=None
+  累计门票 = 0 分（金额核算独立于时间失败）
+  冲突 = ['REST_PLACEMENT_IMPOSSIBLE']
+  诊断段数 = 3
+
+[T2] 开放窗口放不进完整游览（窗口 28800-30600，游览 3600 秒）
+  时间轴可行 = False   可完整核算 = True
+  finish_sod = None   return_sod = None
+  汇总秒数: drive=None wait=None visit=None rest=None
+  累计门票 = 0 分（金额核算独立于时间失败）
+  冲突 = ['VISIT_WINDOW_IMPOSSIBLE']
+  诊断段数 = 1
+
+[T3] 缺有向路段 SYN-C -> SYN-A
+  时间轴可行 = False   可完整核算 = False
+  finish_sod = None   return_sod = None
+  汇总秒数: drive=None wait=None visit=None rest=None
+  累计门票 = 7500 分（金额核算独立于时间失败）
+  冲突 = ['MISSING_DIRECTED_TRANSPORT']
+  诊断段数 = 0
+
+[T4] 对照：正常可行闭环（T0 手算 HC-1）
+  时间轴可行 = True   可完整核算 = True
+  finish_sod = 53940   return_sod = 53940
+  汇总秒数: drive=2640 wait=0 visit=12600 rest=3600
+  累计门票 = 3000 分（金额核算独立于时间失败）
+  冲突 = []
+  诊断段数 = 6
+
+
+[4] tools\demo_calculate.py
+demo exit=0
+数据：SYN-DS-T0/1.0.0（合成测试数据）
+
+==============================================================================
+示例 1 初始模式：SYN-O0 -> SYN-A -> SYN-B -> SYN-O0（手算预期 14:59 结束）
+==============================================================================
+可完整核算           : True
+时间轴可行           : True
+未来硬约束通过       : True
+累计预算通过         : True
+正式通过             : True
+仅返程 / 仅返程可用  : False / False
+门票 已付/待付/累计  : 0 / 3000 / 3000 分（预算 5000 分，超出 None）
+兴趣分               : 2
+结束 / 截止          : 14:59 / 18:00
+时间线：
+  drive          09:45-10:00    900s  SYN-O0 -> SYN-A
+  visit          10:00-12:00   7200s  SYN-A
+  rest           12:00-13:00   3600s  SYN-A
+  drive          13:00-13:10    600s  SYN-A -> SYN-B
+  visit          13:10-14:40   5400s  SYN-B
+  drive          14:40-14:59   1140s  SYN-B -> SYN-O0
+
+==============================================================================
+示例 2 预约未确认：时间轴可行但未来硬约束不通过（手算预期 13:48 结束）
+==============================================================================
+可完整核算           : True
+时间轴可行           : True
+未来硬约束通过       : False
+累计预算通过         : True
+正式通过             : False
+仅返程 / 仅返程可用  : False / False
+门票 已付/待付/累计  : 0 / 5000 / 5000 分（预算 5000 分，超出 None）
+兴趣分               : 0
+结束 / 截止          : 13:48 / 18:00
+时间线：
+  drive          09:45-10:00    900s  SYN-O0 -> SYN-A
+  visit          10:00-12:00   7200s  SYN-A
+  drive          12:00-12:18   1080s  SYN-A -> SYN-D
+  visit          12:18-13:18   3600s  SYN-D
+  drive          13:18-13:48   1800s  SYN-D -> SYN-O0
+冲突：
+  RESERVATION_NOT_CONFIRMED: SYN-D 要求预约且用户尚未确认预约，包含它的路线不能正式通过
+
+==============================================================================
+示例 3 剩余模式仅返程：已付 120 元对 100 元预算（手算预期 16:33 返回、超 20 元）
+==============================================================================
+可完整核算           : True
+时间轴可行           : True
+未来硬约束通过       : True
+累计预算通过         : False
+正式通过             : False
+仅返程 / 仅返程可用  : True / False
+门票 已付/待付/累计  : 12000 / 0 / 12000 分（预算 10000 分，超出 2000）
+兴趣分               : 0
+结束 / 截止          : 16:33 / 18:00
+时间线：
+  drive          16:00-16:33   1980s  SYN-E -> SYN-O0
+冲突：
+  BUDGET_EXCEEDED: 累计门票费用 12000 分超过单人门票预算 10000 分
+偏差：
+  HISTORY_DEVIATION: 原 100 元条件下已超支 20 元
+  RETURN_ONLY_NOT_ELIGIBLE: 仅返程预览不满足正式条件：累计预算未通过
+
+==============================================================================
+示例 4 仍在游览：预计离开只作预测，时间线从预计离开续算（手算预期 13:16 返回）
+==============================================================================
+可完整核算           : True
+时间轴可行           : True
+未来硬约束通过       : True
+累计预算通过         : True
+正式通过             : True
+仅返程 / 仅返程可用  : True / False
+门票 已付/待付/累计  : 0 / 3000 / 3000 分（预算 5000 分，超出 None）
+兴趣分               : 0
+结束 / 截止          : 13:16 / 18:00
+时间线：
+  fixed_activity 11:00-13:00   7200s  SYN-A（预测）
+  drive          13:00-13:16    960s  SYN-A -> SYN-O0
+偏差：
+  CURRENT_ACTIVITY_UNCONFIRMED: SYN-A 仍在游览：其必去要求按固定完整游览计入未来计划，但实际状态仍未完成
+  RETURN_ONLY_NOT_ELIGIBLE: 仅返程预览不满足正式条件：尚无已确认完成游览的景点；仍有进行中的当前活动
+
+==============================================================================
+示例 5 不可行方案：同时超时限、必去遗漏、超预算（手算预期 16:28 结束、超 5280 秒、超 1500 分）
+==============================================================================
+可完整核算           : True
+时间轴可行           : True
+未来硬约束通过       : False
+累计预算通过         : False
+正式通过             : False
+仅返程 / 仅返程可用  : False / False
+门票 已付/待付/累计  : 0 / 9500 / 9500 分（预算 8000 分，超出 1500）
+兴趣分               : 0
+结束 / 截止          : 16:28 / 15:00
+时间线：
+  drive          09:45-10:10   1500s  SYN-O0 -> SYN-C
+  visit          10:10-13:10  10800s  SYN-C
+  drive          13:10-13:25    900s  SYN-C -> SYN-E
+  visit          13:25-15:55   9000s  SYN-E
+  drive          15:55-16:28   1980s  SYN-E -> SYN-O0
+冲突：
+  DEADLINE_EXCEEDED: 日程结束时刻 59280 超过截止时刻 54000
+  MUST_VISIT_NOT_IN_ORDER: 必去景点 SYN-A 不在选定顺序中，必去要求未满足
+  BUDGET_EXCEEDED: 累计门票费用 9500 分超过单人门票预算 8000 分
+
+违反项数 hard_violation_count = 3
+时间超限秒 deadline_overrun_seconds = 5280
+预算超限分 budget_overrun_cents = 1500
+
+
+[5] T0 回归 + pip check
+check_synthetic_sample exit=0
+}
+
+VERDICT: PASS
+check_env exit=0
+  "verdict": {
+    "django_importable": true,
+    "sqlite_usable": true,
+    "sqlite_lacks_select_for_update": true
+  }
+}
+
+VERDICT: PASS
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+No broken requirements found.
+pip_check_exit=0
+
+[6] 工作区文件（排除 .venv/.cache/__pycache__/graphflow 运行态）]
+      1195  .gitignore
+      5126  CONTEXT.md
+     15456  data\synthetic\SYN-DS-T0-v1.json
+       925  docs\adr\0001-data-version-lifecycle.md
+       917  docs\adr\0002-reuse-ai-candidates-in-experiments.md
+      6546  docs\DeepSeek实施任务单.md
+     14935  docs\共识记录.md
+     17144  docs\开题分析与实现草案.md
+     10719  docs\开源参考调研.md
+      3653  docs\派发\T0-环境与样例准备.md
+      2086  docs\派发\T0-验收修正.md
+      5517  docs\派发\T1-统一核算器.md
+      1812  docs\派发\T1-验收尾项.md
+      5704  docs\派发\T1-验收修正.md
+      2820  docs\实施\T0-编排验收.md
+     17798  docs\实施\T0-环境与数据准备.md
+     16719  docs\实施\T0-回执.md
+     13404  docs\实施\T1-核算模块说明.md
+     30048  docs\实施\T1-回执.md
+     13008  docs\实施\合成样例与独立手算.md
+      1092  docs\实施\证据\01-环境版本.txt
+      1559  docs\实施\证据\02-django-sqlite探测.txt
+      2538  docs\实施\证据\03-依赖锁定.txt
+       729  docs\实施\证据\04-样例JSON解析.txt
+      5532  docs\实施\证据\05-合成样例校验.txt
+      1484  docs\实施\证据\06-依赖锁复现校验.txt
+      1768  docs\实施\证据\07-工作区清单.txt
+     13720  docs\实施\证据\08-T1-测试套件.txt
+      5575  docs\实施\证据\09-T1-公开入口演示.txt
+      2996  docs\实施\证据\10-T0样例回归校验.txt
+      2843  docs\实施\证据\11-T1-依赖与工作区.txt
+      5740  docs\实施\证据\12-T1缺陷复现-修正前.txt
+      5613  docs\实施\证据\13-T1缺陷复现-修正后.txt
+     19423  docs\实施\证据\14-T1修正后测试套件.txt
+      8509  docs\实施\证据\15-T1修正后演示与回归.txt
+      3320  docs\实施\证据\16-T1修正后总复跑与工作区.txt
+      1771  docs\实施\证据\17-T1尾项复现-修正前.txt
+      1882  docs\实施\证据\18-T1尾项复现-修正后.txt
+     27930  docs\实施\证据\19-T1尾项修正后总复跑.txt
+      1848  docs\实施启动记录.md
+     22917  docs\系统方案与验收基线.md
+     39909  docs\系统设计规格.md
+       988  requirements.lock.txt
+       533  requirements.txt
+        28  tests\__init__.py
+      7199  tests\fixtures.py
+     24209  tests\test_corrections.py
+     13420  tests\test_remaining.py
+      8285  tests\test_sample.py
+     19130  tests\test_timeline.py
+     13447  tests\test_validation.py
+      5547  tools\check_env.py
+     19579  tools\check_synthetic_sample.py
+      8163  tools\demo_calculate.py
+     10340  tools\probe_t1_defects.py
+      3426  tools\probe_t1_summary.py
+      1748  tripcalc\__init__.py
+     33315  tripcalc\calculator.py
+      3917  tripcalc\codes.py
+      7314  tripcalc\model.py
+      4857  tripcalc\sample.py
+     39353  tripcalc\validate.py

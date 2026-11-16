@@ -1,0 +1,22 @@
+{% extends "planning/stats_base.html" %}
+{% block title %}固定场景验证{% endblock %}
+{% block task_content %}
+<header class="console-page-heading"><h1>固定场景验证</h1></header>
+{% include "admin/_action_guide.html" with guide="打开一个已保存批次，再按场景和随机种子筛选，查看纯遗传算法和 AI 初始化的对比结果。" %}
+<section class="panel console-batches" aria-labelledby="batch-list-title">
+  <h2 id="batch-list-title">历史批次</h2>
+  {% for batch in batches %}
+  <article class="console-batch">
+    <div>
+      <h3>{{ batch.summary.label }}</h3>
+      <p class="console-muted"><code>{{ batch.id }}</code></p>
+    </div>
+    <dl class="console-batch-counts">
+      <div><dt>计划运行</dt><dd>{{ batch.summary.denominator.planned_logical_runs }}</dd></div>
+      <div><dt>已记录</dt><dd>{{ batch.summary.denominator.recorded_logical_runs }}</dd></div>
+    </dl>
+    <a class="console-button console-button-subtle" href="{% url 'planning:validation_detail' batch.id %}">查看场景、种子和结果{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+  </article>
+  {% empty %}<p class="console-muted">没有已保存的正式批次。</p>{% endfor %}
+</section>
+{% endblock %}

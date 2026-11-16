@@ -1,0 +1,1736 @@
+{
+  "version": "REAL-DS-CS/2026-10-30.2-review",
+  "generated_on": "2026-10-30",
+  "scope_note": "20 个真实景点（沿用原 CS-REAL-01..20 的 ID 与名称/别名，未删除、未改名）+ 1 个明确标注的研究预设起点。位置来源逐条标注；票价/时窗按「官方优先、官方不可读则用近期公开页面参考值并标来源类别」整理，未知保持 unknown、不补 0。",
+  "source_policy": {
+    "official_first": "官方运营方/主管部门现行页面优先；有发布日期/适用期的公告按其范围使用。",
+    "reference_allowed": "官方未公开时，可整理近期公开票务/景点页面上的普通成人基础票价与时窗作为参考值，必须标直接 URL、采集日期、来源类别、票种与范围，不称官方实时价。",
+    "forbidden_values": "起价/最低价、学生价、老人价、儿童价、折扣、团购、夜场、套票、单独付费项目、含交通联票 一律不得当作普通成人标准票价。",
+    "unknown_rule": "来源缺失、不可读或冲突时保持 unknown，不用 0 凑数。",
+    "position_rule": "位置只用 OSM/Wikidata 等开放数据或有公开依据且明确标注的研究参考位置；不得用同名公交站、同名外地景点、镇中心冒充景点入口。",
+    "duration_rule": "建议游览时长是研究者模型参数，逐条标注，不假称官方时长或实测，不按算法结果调参。"
+  },
+  "nodes": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_polygon_centroid",
+        "source_object": "way/486708169",
+        "source_url": "https://www.openstreetmap.org/way/486708169",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 113.04903831541147,
+        "lat": 28.24004794999245,
+        "point_role": "derived_boundary_centroid_for_feasibility",
+        "identity_check": "本地 OSM 面对象名称与「长沙世界之窗」一致；未被同名对象替换",
+        "entrance_verified": false,
+        "note": "边界几何中心，仅用于固定交通估计与展示；不是官方停车/下客入口"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 20000,
+        "ticket_type_scope": "普通成人全天场全票（含园内 50 项游乐设备与萌宠展区）；不含夜场票、年卡及园内单独付费项目",
+        "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=7121",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "200 元为第三方票务页成人标准价（非起价），与百度百科、长沙本地宝所引『全票 200 元/人/张、半价票 100 元』一致；该景区未列入湖南省政府管价景区目录（2025 年），无政府定价，且多个候选官方域名均无法访问，故按参考值记录，不得视为官方实时价格。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 79200,
+            "label": ""
+          }
+        ],
+        "display": "09:00—22:00",
+        "days": "每日",
+        "last_entry_display": "21:00 停止入园",
+        "last_entry_sod": 75600,
+        "source_url": "https://gs.ctrip.com/html5/you/sight/changsha148/9433.html",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "官方渠道为『长沙世界之窗』微信小程序及美团、携程等平台，可线上购票亦可现场购票；未见强制实名预约要求"
+      },
+      "conflicts": [
+        "当期第三方页面显示 09:00—22:00（21:00 停止入园），属万神戏精节夜场口径（10.10—11.8），不得当全年规则；百度百科/知乎另标春秋冬季 09:00—19:00、夏季 08:30—22:00（周五至周日 22:30）。",
+        "第三方页面同时出现『门票 ¥99 起』『全天场预订票成人 198 元』等口径，与本条成人标准票 200 元不同，起价与预订优惠价均未采用。",
+        "未检索到可访问的官方站点票价/时间页（多个候选域名均无法访问），票价与时窗均无官方页面背书。"
+      ],
+      "unknown_fields": [
+        "官方现行票价页",
+        "官方开放时间公告",
+        "停止售票时间",
+        "停车入口",
+        "允许休息区域"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 10800,
+        "type": "theme_park",
+        "rationale": "主题公园/海洋馆/动物园类：园区大、项目多，按 3 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_polygon_centroid",
+        "source_object": "way/273714591",
+        "source_url": "https://www.openstreetmap.org/way/273714591",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 113.0501088821186,
+        "lat": 28.235345633867016,
+        "point_role": "derived_boundary_centroid_for_feasibility",
+        "identity_check": "本地 OSM 面对象名称与「长沙海底世界」一致",
+        "entrance_verified": false,
+        "note": "边界几何中心，仅用于固定交通估计与展示"
+      },
+      "alternative_positions": [
+        {
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q126002097",
+          "source_url": "https://www.wikidata.org/entity/Q126002097",
+          "lon": 113.05011,
+          "lat": 28.235184,
+          "license": "CC0",
+          "note": "Wikidata 实体位置；与本地 OSM 边界中心一致，未覆盖本地几何"
+        }
+      ],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 15000,
+        "ticket_type_scope": "极地海洋馆全价票（成人及身高 1.4 米以上），含极地海洋馆、科教馆-萌宠馆等常规场馆；不含水上乐园（单独计费）与联票套票",
+        "source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C/2870363",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "150 元为多份第三方资料一致的极地海洋馆成人全价（挂牌）票；官方站点 www.cshdsj.com.cn 仅发布场馆、演出与联系电话，未公示票价页，故按参考值记录，不得视为官方实时价格。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 63000,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:30（冬令时）/ 08:30—18:30（夏令时）",
+        "days": "每日",
+        "last_entry_display": "16:30 停止售票（冬令时）/ 17:30 停止售票（夏令时）",
+        "last_entry_sod": 59400,
+        "source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C/2870363",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "官方购票入口为『长沙海底世界』官方微信公众号（菜单栏商城购票）；未见强制预约要求"
+      },
+      "conflicts": [
+        "成人票口径不一：另有 130 元（旅行社页，标为 2026 全价票）、携程/去哪儿成人票 149—150 元（含折扣起价）；本条采用 150 元全价票，起价未采用。",
+        "开放时窗为第三方分季口径（夏令时/冬令时），官方站点未公示；夏令时/冬令时的具体切换日期未见明确界定。",
+        "水上乐园为单独计费项目（第三方标全价 60 元），未计入本条标准票价；官方页亦未给出水上乐园开放期。"
+      ],
+      "unknown_fields": [
+        "官方票价公示页",
+        "官方开放时间公告",
+        "停止入园时间",
+        "夏令时起止日期"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 10800,
+        "type": "theme_park",
+        "rationale": "主题公园/海洋馆/动物园类：园区大、项目多，按 3 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "alias": [
+        "天心阁"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_polygon_centroid",
+        "source_object": "way/481120086",
+        "source_url": "https://www.openstreetmap.org/way/481120086",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.97580670844572,
+        "lat": 28.187125959401328,
+        "point_role": "derived_boundary_centroid_for_feasibility",
+        "identity_check": "本地 OSM 面对象名称「天心阁」，另有同名节点（售票处/西门）可佐证",
+        "entrance_verified": false,
+        "note": "边界几何中心；本地另有「天心阁西门」「天心阁售票处」节点，可作为后续入口来源线索"
+      },
+      "alternative_positions": [
+        {
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q10939614",
+          "source_url": "https://www.wikidata.org/entity/Q10939614",
+          "lon": 112.987988,
+          "lat": 28.189358,
+          "license": "CC0",
+          "note": "与本地 OSM 边界中心相差约 1.2km，**不采信**为同一位置；保留差异记录，不覆盖本地几何"
+        }
+      ],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 3000,
+        "ticket_type_scope": "日游普通门票（阁楼城墙区）成人票；天心公园免费开放，不含讲解服务与夜游项目",
+        "source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "source_category": "government",
+        "page_date": "2025-07-24",
+        "checked_on": "2026-10-30",
+        "note": "湖南省发展和改革委员会《湖南省政府管价景区目录（2025 年）》第 17 项列天心阁（4A，长沙市天心区）门票 30 元/人次，属政府管价，为现行挂牌价依据。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 28800,
+            "open_end_sod": 63000,
+            "label": "日游"
+          }
+        ],
+        "display": "日游 08:00—17:30（夏季）/ 08:00—17:00（冬季）",
+        "days": "每日",
+        "last_entry_display": "16:30 停止售票、17:30 停止进场（夏季）；16:00 停止售票、17:00 停止进场（冬季）",
+        "last_entry_sod": 59400,
+        "source_url": "https://m.voc.com.cn/xhn/news/202409/20728307.html",
+        "source_category": "aggregator_reference",
+        "page_date": "2024-09-24",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "官方通告未要求预约：可经官方微信小程序『夜游天心阁』及抖音、美团、携程线上购票，现场可经自动售票机或扫码购票入园"
+      },
+      "conflicts": [
+        "夜游天心阁挂牌价 58 元/人系 2024-10-01 正式开园起 10 个月的临时票价，现已过期，不得作为现行票价；夜游时段亦无现行官方页面。",
+        "第三方票务页出现成人票 28 元、40 元等不同数值，均非政府目录口径，未采用。",
+        "景区原官网 www.hntxg.cn 现返回『站点已暂停』，其夜游通告页已 404，时窗信息只能回溯媒体转载件，无官方可回查页。"
+      ],
+      "unknown_fields": [
+        "现行夜游票价",
+        "官方在线票价页",
+        "官方开放时间公告页",
+        "停车入口",
+        "允许休息区域"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 9000,
+        "type": "ancient_town",
+        "rationale": "古镇/民俗景区类：以步行为主、含若干院落，按 2.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "alias": [
+        "湖南博物院"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_polygon_centroid",
+        "source_object": "way/269856520",
+        "source_url": "https://www.openstreetmap.org/way/269856520",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.98819643682721,
+        "lat": 28.215328960209423,
+        "point_role": "derived_boundary_centroid_for_feasibility",
+        "identity_check": "本地 OSM 面对象名称「湖南省博物馆」，另有同名节点佐证",
+        "entrance_verified": false,
+        "note": "边界几何中心；院区实际入口/停车入口未核实"
+      },
+      "alternative_positions": [
+        {
+          "source_kind": "wikidata_entity_position",
+          "source_object": "Q5942029",
+          "source_url": "https://www.wikidata.org/entity/Q5942029",
+          "lon": 112.98784,
+          "lat": 28.21526,
+          "license": "CC0",
+          "note": "与本地 OSM 边界中心约 35m，身份与位置一致；未覆盖本地几何"
+        }
+      ],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 0,
+        "ticket_type_scope": "基本陈列普通成人门票（长沙马王堆汉墓陈列、湖南人——三湘历史文化陈列，含专题陈列）；特展/临展为单独收费项目，不计入本值",
+        "source_url": "http://yuyues.hnmuseum.com",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "基本陈列长期免费（免费不免票）；特展/临展单独收费，官方仅在具体展览通告中公布票价；当前在展特展票价官方未见明确公布。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:00（09:00 开放进馆，17:00 闭馆）",
+        "days": "周二至周日；每周一闭馆（逢法定节假日顺延）",
+        "last_entry_display": "16:00 停止入馆",
+        "last_entry_sod": 57600,
+        "source_url": "http://yuyues.hnmuseum.com",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "仅通过官方微信公众号、官方支付宝小程序分时段实名预约；自 2026-07-27 起提前 5 天（不含当天），每日 20:00 放票；65 周岁及以上等凭证件免预约参观基本陈列。"
+      },
+      "conflicts": [
+        "预约提前期冲突：官方 2026-07-27 公告将预约周期由提前 7 天（不含当天）调整为提前 5 天，此前公告与第三方页面仍写「提前 7 天」，以 2026-07-27 公告为准。",
+        "延时开放属临时口径：2025 年暑期延长至 20:30 等，不得当作全年规则。",
+        "特展票价冲突/时效：官方明确票价仅见于历史通告（2024-07-15：成人 98 元、优惠 49 元、联展套票 118/59 元），该展已结束；当前在展特展票价官方未明确。",
+        "第三方平台无官方授权售票：官方 2025-07-31 声明指出多个平台无门票与讲解销售授权；第三方「门票」「代预约」类报价不得当作票价。"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "当前在展特展票价"
+      ],
+      "research_confidence": "high",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "museum_memorial",
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "alias": [
+        "湖南雷锋纪念馆"
+      ],
+      "kind": "attraction",
+      "position": {
+        "identity_check": "已实读本地场馆面对象及边界，恢复原五点验证的场馆参考点",
+        "point_role": "derived_boundary_centroid_for_feasibility",
+        "status": "known",
+        "note": "替换误识别的同名公交站；不称停车/下客入口",
+        "source_file": "hunan-261028.osm.pbf",
+        "source_url": "https://www.openstreetmap.org/way/656179368",
+        "entrance_verified": false,
+        "crs": "WGS84",
+        "lat": 28.207355422035114,
+        "source_kind": "osm_polygon_centroid",
+        "lon": 112.83962675464568,
+        "source_object": "way/656179368"
+      },
+      "alternative_positions": [],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票（全馆免费参观，含雷锋生平事迹陈列馆、长沙国防人防教育馆、长沙好人馆等；雷锋故居为园内单独点位）",
+        "source_url": "https://www.chinaleifeng.com/content/646946/62/14736780.html",
+        "source_category": "venue_site",
+        "page_date": "2025-02-27",
+        "checked_on": "2026-10-30",
+        "note": "馆方页面明确「参观门票免费」；免费讲解属单独服务，15 人以上团队需预约。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:00",
+        "days": "周二至周日（周一闭馆，国家法定节假日除外）",
+        "last_entry_display": "16:30 停止入馆",
+        "last_entry_sod": 59400,
+        "source_url": "https://www.chinaleifeng.com/content/646840/67/14025038.html",
+        "source_category": "venue_site",
+        "page_date": "2024-06-23",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "馆方 2024-06-23《关于取消参观预约的通告》：个人和团队参观无需预约；15 人以上团队如需免费讲解须提前预约。"
+      },
+      "conflicts": [
+        "预约口径冲突：湖南省文旅厅 2026-09-23 页面写雷锋纪念馆「免费开放 需提前预约」，与馆方 2024-06-23 取消预约通告、2025-04 页面「无需预约」不一致；以馆方口径为准。",
+        "点位状态：馆方 2026-10-27 通告，雷锋故居自 2026-10-28 起因维护暂停开放；馆区其他场馆正常开放。",
+        "停车：馆方 2024 年通告称停车场改扩建施工（当时预计持续至 2025 年 12 月），馆区停车场不能停放车辆；实际以馆方最新通告为准。",
+        "馆方 3 月取消周一闭馆、清明与国庆假期正常开放等均为临时口径，不得当作全年规则。",
+        "原稿的公交站优先/同名正门结论已撤回，详见position_identity_review；当前仍为待验收候选"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "停止售票时间"
+      ],
+      "research_confidence": "high",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "museum_memorial",
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本地 OSM 仅有「大围山镇」镇中心节点，不得当作公园入口；本轮未取得可回查的公园范围/入口开放数据"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 9000,
+        "ticket_type_scope": "普通成人门票（旺季，4 月 1 日—10 月 31 日）成人票；淡季为 68 元/人次；不含园内摆渡车等单独付费项目",
+        "source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "source_category": "government",
+        "page_date": "2025-07-24",
+        "checked_on": "2026-10-30",
+        "note": "省发改委《湖南省政府管价景区目录（2025 年）》第 21 项：大围山国家森林公园（4A，浏阳市）区分淡旺季，淡季 68 元、旺季 90 元/人次。按检查日 10-30 属旺季取 90 元；淡季取 68 元。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [],
+        "display": "全天开放（无固定闭园时窗）",
+        "days": "每日",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://touch.travel.qunar.com/poi/701553",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "需预约：官方口径为通过景区官方网站或官方微信公众号预约购票（每日限流 50000 人）；自 2026-10-01 起入园手续统一在四方丘游客服务中心办理"
+      },
+      "conflicts": [
+        "开放时窗无官方公示，仅第三方标注『全年全天开放』，属参考值；景区实际售票与核验集中在四方丘游客服务中心。",
+        "第三方票价与政府目录不一致：携程/去哪儿成人票 68 元、同程 90 元、『90 元起』等；本条采用政府管价目录口径。",
+        "杜鹃花季等特殊时段曾出现限流、预约满额，并有强降雨、台风导致的临时闭园公告，均不得当全年规则。"
+      ],
+      "unknown_fields": [
+        "官方开放时窗",
+        "停止入园/停止售票时间",
+        "摆渡车等单独付费项目价格",
+        "停车入口",
+        "允许休息区域"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 14400,
+        "type": "forest_mountain",
+        "rationale": "森林公园/山地类：含登山与往返步道，按 4 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本轮未取得可回查的开放数据对象；未用同名村镇或公交站冒充"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票（免费开放，含杨开慧故居、烈士陵园、生平业绩陈列馆、杨公庙）",
+        "source_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+        "source_category": "government",
+        "page_date": "2026-09-23",
+        "checked_on": "2026-10-30",
+        "note": "湖南省文化和旅游厅 2026-09-23 页面载「免费开放 需提前预约」；纪念馆自 2010-11-16 起免费向社会开放（红网报道）。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:00",
+        "days": "周二至周日（周一闭馆）",
+        "last_entry_display": "未知（省文旅厅页面未标注停止入馆时间）",
+        "last_entry_sod": null,
+        "source_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070836.html",
+        "source_category": "government",
+        "page_date": "2026-09-23",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "省文旅厅口径为「需提前预约」，但未公布预约渠道与提前期；馆方公开电话 0731-86430095。"
+      },
+      "conflicts": [
+        "时窗冲突：省文旅厅 2026-09-23 给「周二到周日 9:00—17:00（周一闭馆）」且未标停止入馆时间；第三方页面存在 8:00—17:00、节假日 8:00—17:30、9:00—17:00 等多种口径，均未获官方确认。",
+        "预约口径冲突：省文旅厅 2026-09-23 写「需提前预约」，而馆方与长沙县官方页面未公布预约入口，另有第三方页面写「个人参观无需预约」。"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "停止入馆时间",
+        "官方预约渠道与提前期"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "museum_memorial",
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本地 OSM 仅有「靖港镇」镇中心节点，不得当作景区入口；未取得可回查的景区范围对象"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 8000,
+        "ticket_type_scope": "景区普通成人门票（政府管价挂牌价，备注『试行 2 年』）；不含水上梨园演艺游船（88 元）及游船联票（126 元）",
+        "source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "source_category": "government",
+        "page_date": "2025-07-24",
+        "checked_on": "2026-10-30",
+        "note": "省发改委《湖南省政府管价景区目录（2025 年）》第 20 项：靖港古镇景区（4A，长沙市望城区）门票 80 元/人次，备注『试行 2 年』。景区官网 www.csjinggang.com 未公示票价页，第三方 58 元应为低于挂牌价的折扣价。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 68400,
+            "label": ""
+          }
+        ],
+        "display": "09:00—19:00",
+        "days": "每日",
+        "last_entry_display": "17:00 停止入场",
+        "last_entry_sod": 61200,
+        "source_url": "https://my.trip.com/travel-guide/attraction/changsha/jinggang-ancient-town-99775",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "景区实行实名制购票（凭身份证件），可现场或线上购买；未见强制预约要求"
+      },
+      "conflicts": [
+        "票价口径冲突：政府管价目录挂牌 80 元/人次；第三方平台成人票 58 元、百度百科 68 元/人次；另有游船票 88 元、联票 126 元、年卡等，本条采用政府目录挂牌价。",
+        "开放时窗仅第三方口径：Trip.com 09:00—19:00（17:00 停止入场），Klook 标 09:00—22:00，百度百科称古镇全天开放、内部景点夏季 08:00—17:30、春秋冬 08:30—17:00；景区官网无时间公示页。",
+        "游船项目 2026-10-20 至 10-27 因靖港电排冬修临时停运（景区正常开放），属临时公告，不得当全年规则。"
+      ],
+      "unknown_fields": [
+        "官方票价公示页",
+        "官方开放时间公告",
+        "停止售票时间",
+        "停车入口",
+        "允许休息区域"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 9000,
+        "type": "ancient_town",
+        "rationale": "古镇/民俗景区类：以步行为主、含若干院落，按 2.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "alias": [
+        "胡耀邦故里"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "wikidata_entity_position",
+        "source_object": "Q16924601",
+        "source_url": "https://www.wikidata.org/entity/Q16924601",
+        "license": "CC0",
+        "lon": 113.883274028,
+        "lat": 28.081898206,
+        "point_role": "entity_position_of_hu_yaobang_residence",
+        "identity_check": "Wikidata 实体为「胡耀邦故居」，位于苍坊旅游区内；**按景区内实体位置使用，不等同景区大门**",
+        "entrance_verified": false,
+        "note": "旅游区整体范围与大门位置未核实；本地 OSM 无对应面对象"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 3200,
+        "ticket_type_scope": "胡耀邦文物馆、艺术馆成人门票；胡耀邦故居、胡耀邦同志纪念馆、廉政馆门票免费",
+        "source_url": "https://fgw.hunan.gov.cn/fgw/jgzc11/202507/t20250724_33748635.html",
+        "source_category": "government",
+        "page_date": "2025-07-24",
+        "checked_on": "2026-10-30",
+        "note": "省发改委《湖南省政府管价景区目录（2025 年）》第 23 项：苍坊旅游区胡耀邦故里（4A，浏阳市）——胡耀邦文物馆、艺术馆门票 32 元；胡耀邦故居、纪念馆、廉政馆门票免费。即基础游览（故居+纪念馆）免费，32 元为唯一收费展馆的成人票。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 63000,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:30（夏季）/ 09:00—17:00（冬季）",
+        "days": "未知",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://baike.baidu.com/item/%E9%95%BF%E6%B2%99%E5%B8%82%E6%B5%8F%E9%98%B3%E8%8B%8D%E5%9D%8A%E6%97%85%E6%B8%B8%E5%8C%BA/64844273",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "景区由胡耀邦故里管理局运营并设有『苍坊旅游区』官方微信小程序；团队讲解须提前致电 0731-83782568 预约；个人是否强制预约未见官方页面明示，此值按『需预约』保守记录"
+      },
+      "conflicts": [
+        "开放时间仅第三方口径：百度百科标夏季 09:00—17:30、冬季 09:00—17:00；Trip.com 标 09:00—17:30（17:00 停止入场）；另有 08:30—17:00（节假日 08:00—17:30）。官方未公示，周一是否闭馆亦无据。",
+        "票价表述差异：政府目录与百科均为文物馆/艺术馆 32 元、故居与纪念馆免费；另有资料把收费部分写作『文博园 32 元』，表述不同但金额一致。",
+        "2024-06-25 曾因持续强降水暂停开放（临时公告），不得当常态规则。"
+      ],
+      "unknown_fields": [
+        "官方开放时间公告",
+        "停止入馆时间",
+        "周一是否闭馆",
+        "停车入口",
+        "允许休息区域"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "museum_memorial",
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "alias": [],
+      "kind": "attraction",
+      "position": {
+        "entrance_verified": false,
+        "crs": "WGS84",
+        "lat": 28.039034,
+        "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+        "lon": 113.010648,
+        "source_object": "Q59255587",
+        "source_license": "CC0",
+        "checked_on": "2026-10-30",
+        "source_url": "https://www.wikidata.org/wiki/Q59255587",
+        "source_kind": "wikidata_entity_position",
+        "status": "known",
+        "identity_check": "公开Wikidata实体标签为长沙生态动物园；替换误当场馆的公交站，不声称精确入口",
+        "source_file": "Wikidata坐标线索.json",
+        "point_role": "entity_position_reference_not_vehicle_entrance"
+      },
+      "alternative_positions": [],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 4000,
+        "ticket_type_scope": "大门门票（步行游览区）成人票；不含车行区（40 元）、极地馆（58 元）、森林剧场（20 元），也不含通票（75 元）与一票通（148 元）",
+        "source_url": "http://www.cszoo.com.cn",
+        "source_category": "official",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "运营方官网『票价信息』公示：大门门票 40 元、车行区 40 元、通票（步行+车行）75 元、一票通 148 元、步行区+极地馆 88 元、极地馆 58 元、森林剧场 20 元；与省发改委政府管价目录第 16 项一致。基础成人票取大门门票 40 元。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:00（园区运营时间）",
+        "days": "每日",
+        "last_entry_display": "16:00 停止售票（大门票房售票时间 09:00—16:00）；各票种停票时间不同",
+        "last_entry_sod": 57600,
+        "source_url": "http://www.cszoo.com.cn",
+        "source_category": "official",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "官网提供在线购票入口（跳转官方购票页），未见强制预约要求"
+      },
+      "conflicts": [
+        "百度百科列大门门票挂牌 42 元、优惠价 40 元，与官网现行公示 40 元不一致；本条采用官网值。",
+        "第三方（成人票 100 元、儿童票 118 元/老人票 138 元等）属套票或不同票种口径，未采用。",
+        "园区 2026-07-10 起曾推出暑期夜游、2026-07-26 曾因台风临时闭园，均属阶段性安排，不得当全年规则。",
+        "原稿的公交站优先/同名正门结论已撤回，详见position_identity_review；当前仍为待验收候选"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "夜游票价"
+      ],
+      "research_confidence": "high",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 10800,
+        "type": "zoo_park",
+        "rationale": "动物园类：园区大、展区分散，按 3 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "alias": [
+        "省植物园"
+      ],
+      "kind": "attraction",
+      "position": {
+        "entrance_verified": false,
+        "crs": "WGS84",
+        "lat": 28.1075,
+        "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+        "lon": 113.025833333,
+        "source_object": "Q16868484",
+        "source_license": "CC0",
+        "checked_on": "2026-10-30",
+        "source_url": "https://www.wikidata.org/wiki/Q16868484",
+        "source_kind": "wikidata_entity_position",
+        "status": "known",
+        "identity_check": "公开Wikidata实体标签为湖南省森林植物园；替换误当场馆的公交站，不声称精确入口",
+        "source_file": "Wikidata坐标线索.json",
+        "point_role": "entity_position_reference_not_vehicle_entrance"
+      },
+      "alternative_positions": [],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票（全园免费开放；不含园内单独付费项目）",
+        "source_url": "http://www.hnfbg.cn/mobile/ryyy.html",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "官网《游园须知》载「本园实行免费开放、预约入园制度」；自 2020-01-01 起正式免费向公众开放。"
+      },
+      "window": {
+        "status": "known_seasonal",
+        "windows": [
+          {
+            "open_start_sod": 28800,
+            "open_end_sod": 64800,
+            "label": "夏季"
+          }
+        ],
+        "display": "夏季 08:00—18:00 / 冬季 08:00—17:30",
+        "days": "未知（官网未标明每周固定闭园日）",
+        "last_entry_display": "未知（官网未公布停止入园时间）",
+        "last_entry_sod": null,
+        "source_url": "http://www.hnfbg.cn/mobile/ryyy.html",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "须通过官方微信公众号预约，入园刷预约码；每人每日限约 1 次，每日 40000 个名额，20:00 放次日 20000 个、当日 6:00 放剩余 20000 个；65 周岁及以上免预约。"
+      },
+      "conflicts": [
+        "季节起止日期缺失：官网只写「夏季/冬季」，未公布起止月份；第三方给出的月份口径无官方依据，不采用。",
+        "开放时段历史口径冲突：2019-12-31 报道称自 2020-01-01 起调整为 6:00—21:00，与官网现行口径不一致，以官网现行页面为准。",
+        "原稿的公交站优先/同名正门结论已撤回，详见position_identity_review；当前仍为待验收候选"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "季节起止日期",
+        "停止入园时间",
+        "固定闭园日"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 7200,
+        "type": "wetland_park",
+        "rationale": "湿地/生态公园/湖泊类：以环湖步行为主，按 2 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "alias": [
+        "石燕湖"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/6149140328",
+        "source_url": "https://www.openstreetmap.org/node/6149140328",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 113.080874,
+        "lat": 28.0104911,
+        "point_role": "osm_named_venue_object",
+        "identity_check": "本地 OSM 具名对象「石燕湖生态公园」；「石燕湖景区公交首末站」「石燕湖村」**不采用**为景区位置",
+        "entrance_verified": false,
+        "note": "具名对象位置；景区大门位置未核实"
+      },
+      "ticket": {
+        "status": "unknown",
+        "value_kind": "unknown_despite_reference_search",
+        "adult_cents": null,
+        "ticket_type_scope": "普通成人门票（不含园区内单独收费项目）",
+        "source_url": "http://www.shiyanhumenpiao.com",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期（站内动态最新条目 2026-09-09）",
+        "checked_on": "2026-10-30",
+        "note": "该站为景区对外票务/团建接待页，公告主推「舒享套票 75 元/人」，其余均为套票与团建套餐（60/75/118/120/138 元），页面未单列「单独大门票」价；据此无法确定普通成人基础门票数值，故标准成人票记 unknown。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 30600,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "08:30—17:00",
+        "days": "每日",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://sight.qunar.com/706176810",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": true,
+        "note": "聚合页「门票预订信息」注明需提前预约；具体渠道与提前期未知"
+      },
+      "conflicts": [
+        "开放时间冲突：同一聚合站点内页写 08:30—17:00，其图文详情又写 08:00—17:30；百度百科另写 08:00—17:30（日场）+16:30—21:00（夜场），夜场口径不属全年规则",
+        "票价冲突：160 元/人（2019 本地宝）、98 元/人、99 元起（百科）、150 元左右（游记）、75 元套票（venue 页）并存，无官方单独大门票口径"
+      ],
+      "unknown_fields": [
+        "普通成人基础门票",
+        "停止入园/停止售票时间",
+        "官方预约渠道与提前期"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 10800,
+        "type": "theme_park",
+        "rationale": "主题公园/海洋馆/动物园类：园区大、项目多，按 3 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "alias": [
+        "紫龙湾温泉"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本轮未取得可回查的开放数据对象或公开地址级坐标依据"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 16700,
+        "ticket_type_scope": "普通成人温泉门票（标准价，不含住宿/餐饮/康养套餐）",
+        "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=2028",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期（页内最新点评 2026-02-28）",
+        "checked_on": "2026-10-30",
+        "note": "平台「成人票-标准价」167 元，同页另有 168 元档；该值非官方实时价。度假区 2026-09-30 才淡季维保后复园，且采取阶段性半开园，票价与业态仍在调整。"
+      },
+      "window": {
+        "status": "unknown",
+        "windows": [],
+        "display": "unknown",
+        "days": "未知",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://www.tuniu.com/menpiao/38412",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "未知（复园后是否需预约未获官方说明）"
+      },
+      "conflicts": [
+        "开放时间冲突：10:00-22:00（途牛页）与 09:00-23:00（百度百科，引用 2021 年旧口径）不一致，且复园后实际时窗未见官方公示",
+        "价格冲突：门市价 188 元起（百科）、平台成人票 167/168 元、团购单温泉票 248 元并存"
+      ],
+      "unknown_fields": [
+        "官方开放时窗",
+        "官方票价公示",
+        "停止入场时间",
+        "预约要求"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 10800,
+        "type": "resort_spa",
+        "rationale": "温泉/度假区类：含更衣与泡池时间，按 3 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "alias": [
+        "密印寺"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "wikidata_entity_position",
+        "source_object": "Q10952626",
+        "source_url": "https://www.wikidata.org/entity/Q10952626",
+        "license": "CC0",
+        "lon": 111.971,
+        "lat": 28.1766,
+        "point_role": "entity_position_of_miyin_temple",
+        "identity_check": "Wikidata 实体为「密印寺」，位于沩山密印景区内；**按景区内实体位置使用，不等同景区大门**",
+        "entrance_verified": false,
+        "note": "景区范围与大门位置未核实；本地 OSM 无对应面对象"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 3500,
+        "ticket_type_scope": "普通成人门票（不含观光车等园内单独收费项目）",
+        "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=7183",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "平台「成人票-标准价」35 元；该值非官方实时价，且与 68 元套票（含密印寺+千手观音+往返观光车）为不同票种，不可混用。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 28800,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "08:00—17:00",
+        "days": "每日",
+        "last_entry_display": "16:30 停止售票、16:30 停止入园",
+        "last_entry_sod": 59400,
+        "source_url": "https://gs.ctrip.com/html5/you/sight/ningxiang2846/119736.html",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "未知（未取得官方预约口径）"
+      },
+      "conflicts": [
+        "票价冲突：35 元（平台标准价）、30 元（文旅长沙 2025-09 推文）、68 元（百科与套票口径）三者并存，无政府或景区官方现行价目表",
+        "开放时间冲突：08:00—17:00（平台）、07:30—17:30（文旅长沙推文、百科）、08:00—16:30（本地宝 2025-07）、08:00—17:30（旅行社站）不一致",
+        "历史口径：2019-04 湖南省政府网载长株潭共享共建「沩山密印景区取消门票」，与现行收费状态不符，属过期信息"
+      ],
+      "unknown_fields": [
+        "官方现行票价公示",
+        "官方开放时窗与停止入园时间",
+        "预约要求"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "temple_scenic",
+        "rationale": "寺庙/宗教景区类：按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "alias": [
+        "洋湖湿地公园"
+      ],
+      "kind": "attraction",
+      "position": {
+        "entrance_verified": false,
+        "crs": "WGS84",
+        "lat": 28.129205,
+        "note": "采用开放实体位置作为候选参考点；须按新输入重取路网锚点/矩阵再验收",
+        "lon": 112.934001,
+        "source_object": "Q28973127",
+        "source_license": "CC0",
+        "checked_on": "2026-10-30",
+        "source_url": "https://www.wikidata.org/wiki/Q28973127",
+        "source_kind": "wikidata_entity_position",
+        "status": "known",
+        "identity_check": "公开Wikidata实体标签为洋湖湿地公园；替换误当场馆的公交站，不声称精确入口",
+        "source_file": "Wikidata坐标线索.json",
+        "point_role": "entity_position_reference_not_vehicle_entrance"
+      },
+      "alternative_positions": [],
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票：公园免大门票（园内游船、游乐场等单独收费项目不含）",
+        "source_url": "https://hk.trip.com/travel-guide/attraction/changsha/yanghu-wetland-park-13526155",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "多个来源一致为免费开放；未取得景区官网现行免费开放公告原文（官网 yhsdjq.com 直接抓取超时）。0.0 表示免费，不是缺失值。"
+      },
+      "window": {
+        "status": "known_seasonal",
+        "windows": [
+          {
+            "open_start_sod": 25200,
+            "open_end_sod": 77400,
+            "label": "夏季"
+          },
+          {
+            "open_start_sod": 27000,
+            "open_end_sod": 75600,
+            "label": "冬季"
+          }
+        ],
+        "display": "夏季 07:00—21:30；冬季 07:30—21:00",
+        "days": "每日",
+        "last_entry_display": "夏季 21:00 停止入园；冬季 20:30 停止入园（闭园前 30 分钟开始清园）",
+        "last_entry_sod": 75600,
+        "source_url": "https://m.cs.bendibao.com/xiuxian/119935.shtm",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "未知；仅查到 2022 年五一期间需提前一天在洋湖湿地微信公众号免费预约，现行是否仍需预约未获确认"
+      },
+      "conflicts": [
+        "夏/冬季起止日期边界未在任何来源中明确（只给「夏季」「冬季」两档时窗）",
+        "预约要求口径仅见于 2022 年资料，时效性不足",
+        "原稿的公交站优先/同名正门结论已撤回，详见position_identity_review；当前仍为待验收候选"
+      ],
+      "unknown_fields": [
+        "现行预约要求",
+        "夏季/冬季划分的具体日期",
+        "官方开放时间公告原文"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 7200,
+        "type": "wetland_park",
+        "rationale": "湿地/生态公园/湖泊类：以环湖步行为主，按 2 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "alias": [
+        "关山古镇"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本地 OSM 只有「关山」「关山村」等村镇对象，不得当作景区入口；未取得可回查的景区范围对象"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 5000,
+        "ticket_type_scope": "普通成人门票（关山古镇/关山旅游景区大门票，不含园内单独收费项目与住宿套票）",
+        "source_url": "http://hunan.sina.cn/travel/2025-09-21/detail-infrfwnh7369785.d.html",
+        "source_category": "aggregator_reference",
+        "page_date": "2025-09-21",
+        "checked_on": "2026-10-30",
+        "note": "文旅长沙 2025-09-21 推文（经新浪湖南转载）载「关山旅游景区 门票 50 元、开放时间 08:30-17:30、17:00 停止入场」；本地宝旧文亦称现场 50 元/人。该值非官方实时价。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 30600,
+            "open_end_sod": 63000,
+            "label": ""
+          }
+        ],
+        "display": "08:30—17:30",
+        "days": "每日",
+        "last_entry_display": "17:00 停止入场",
+        "last_entry_sod": 61200,
+        "source_url": "http://hunan.sina.cn/travel/2025-09-21/detail-infrnwh7369785.d.html",
+        "source_category": "aggregator_reference",
+        "page_date": "2025-09-21",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "未知（票务咨询电话 0731-85919999，未取得官方预约口径）"
+      },
+      "conflicts": [
+        "票价冲突：50 元（文旅长沙 2025-09）、30 元（百度百科/相约久久）、60 元（游乐旅游网）、45 元与 44.5 元（平台折扣价）并存",
+        "开放时间冲突：08:30—17:30（文旅长沙）、09:00—17:30（携程/欣欣）、09:30—16:30（百度百科/相约久久）、08:00—17:00（游乐旅游网）不一致"
+      ],
+      "unknown_fields": [
+        "官方现行票价公示",
+        "官方开放时窗",
+        "预约要求"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 9000,
+        "type": "ancient_town",
+        "rationale": "古镇/民俗景区类：以步行为主、含若干院落，按 2.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "alias": [
+        "黑麋峰"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "wikidata_entity_position",
+        "source_object": "Q11179725",
+        "source_url": "https://www.wikidata.org/entity/Q11179725",
+        "license": "CC0",
+        "lon": 113.014586111,
+        "lat": 28.459713888,
+        "point_role": "entity_position_of_heimeifeng_peak",
+        "identity_check": "Wikidata 实体为「黑麋峰」（山峰）；公园范围大，**按山体实体位置使用，不等同公园大门**",
+        "entrance_verified": false,
+        "note": "森林公园范围与入口未核实；本地 OSM 无对应面对象"
+      },
+      "ticket": {
+        "status": "unknown",
+        "value_kind": "unknown_despite_reference_search",
+        "adult_cents": null,
+        "ticket_type_scope": "普通成人门票（大门票；园内二销项目另计）",
+        "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=188805",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期（页内最新点评 2025-06-16）",
+        "checked_on": "2026-10-30",
+        "note": "无法定标准成人票值：政府/融媒体口径只覆盖免票人群（2026-09-10 起望城区户籍及常住居民工作日与周末全天免票，试行至 2026-12-31，法定节假日暂停免票），平台同时挂「成人票 ¥27 起」与「门市参考价 0 元 / 大门票免费」，故普通游客标准成人票记 unknown。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 28800,
+            "open_end_sod": 61200,
+            "label": ""
+          }
+        ],
+        "display": "08:00—17:00",
+        "days": "每日",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://hk.trip.com/moments/theme/poi-changsha-heimi-peak-national-forest-park-84661-attraction-993137",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "望城居民免票政策明确「无需预约，随到随核、随到随进，凭本人有效证件原件现场核验」；其他游客预约要求未知"
+      },
+      "conflicts": [
+        "票价状态冲突：成人票 27 元起（去哪儿/同程）与「门市参考价 0 元、大门票免费」同时存在于平台不同入口，另有 2019 年政府降价口径（旺季 45 元、淡季 30 元统一降为 27 元/人次）",
+        "开放时间冲突：08:00—17:00（多数来源）与 07:00—19:00、全天开放（百科用户口径）不一致",
+        "免票政策属限人群、限时段（望城区居民、法定节假日暂停、试行至 2026-12-31），不得当全年通例"
+      ],
+      "unknown_fields": [
+        "普通游客标准成人门票",
+        "停止入园时间",
+        "非望城居民的预约要求"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 14400,
+        "type": "forest_mountain",
+        "rationale": "森林公园/山地类：含登山与往返步道，按 4 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "alias": [
+        "千龙湖"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本轮未取得可回查的开放数据对象或公开地址级坐标依据"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票：景区免费参观，内部游乐项目单独收费；景区开展重大活动时需收费入园",
+        "source_url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=186289&channel=touch",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "平台「门市参考价」栏写明「景区免费参观，内部游乐项目单独收费；景区开展重大活动时需收费入园」；0.0 表示免费常态，不是缺失值。未取得官方现行免费开放公告原文。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 63000,
+            "label": ""
+          }
+        ],
+        "display": "09:00—17:30",
+        "days": "每日（1月1日—12月31日）",
+        "last_entry_display": "未知",
+        "last_entry_sod": null,
+        "source_url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=186289&channel=touch",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "未知"
+      },
+      "conflicts": [
+        "开放时间冲突：09:00—17:30（去哪儿/Trip）与「全天」（相约久久）不一致",
+        "重大活动期间收费入园的具体时点与金额无公示，不得据以推算标准票价"
+      ],
+      "unknown_fields": [
+        "官方免费开放公告原文",
+        "停止入园时间",
+        "重大活动收费期间票价",
+        "预约要求"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 7200,
+        "type": "wetland_park",
+        "rationale": "湿地/生态公园/湖泊类：以环湖步行为主，按 2 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "alias": [
+        "文家市会师纪念馆"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "unknown",
+        "unknown_reason": "本轮未取得可回查的开放数据对象；未用同名村镇或公交站冒充"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_official",
+        "adult_cents": 0,
+        "ticket_type_scope": "普通成人门票（全园免费开放，含会师旧址、历史陈列馆、积谷仓、秋收广场等）",
+        "source_url": "http://m.qsqyhsjng.com/col.jsp?id=106",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "馆方《参观须知》载「全年免费对外开放」，团队及个人均需持有效证件登记参观；免费讲解与收费讲解并存，属单独服务项目。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 63000,
+            "label": ""
+          }
+        ],
+        "display": "7月1日—9月30日 09:00—17:30 / 10月1日—6月30日 09:00—17:00",
+        "days": "历史陈列馆每周一例行闭馆（节假日顺延）；会师旧址全年正常开放",
+        "last_entry_display": "夏季（7月1日—9月30日）17:00 停止入馆；其余时段 16:30 停止入馆",
+        "last_entry_sod": 61200,
+        "source_url": "http://m.qsqyhsjng.com/col.jsp?id=106",
+        "source_category": "venue_site",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": false,
+        "note": "馆方未要求预约；湖南省文旅厅 2026-09-23 页面口径为「免费开放 无需预约」，现场需持有效身份证件登记入馆。"
+      },
+      "conflicts": [
+        "时窗口径冲突：馆方《参观须知》给分季节时窗（7月1日—9月30日 9:00—17:30、17:00 停止入馆；10月1日—6月30日 9:00—17:00、16:30 停止入馆），而湖南省文旅厅 2026-09-23 页面与长沙市委组织部「先锋潮」页面只写「周二至周日 9:00—17:00（周一闭馆）」，未提夏季延长。",
+        "停止入馆时间冲突：第三方页面（iwenbo.fun）写 9:00—17:00（16:00 停止入馆），与馆方 16:30/17:00 不一致。",
+        "2020-03-18 红网报道的「每天 09:00—17:00（16:30 停止入馆）」为疫情期临时开放公告，不得当作全年规则。"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "停止售票时间"
+      ],
+      "research_confidence": "medium",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 5400,
+        "type": "museum_memorial",
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "alias": [
+        "铜官窑古镇"
+      ],
+      "kind": "attraction",
+      "position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/10287147719",
+        "source_url": "https://www.openstreetmap.org/node/10287147719",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.8293998,
+        "lat": 28.4105192,
+        "point_role": "osm_named_attraction_object",
+        "identity_check": "本地 OSM 具名对象「铜官窑古镇」（标签 attraction）；「长沙铜官窑遗址」为另一对象，**不混用**",
+        "entrance_verified": false,
+        "note": "具名景区对象位置；古镇范围与车行入口未核实"
+      },
+      "ticket": {
+        "status": "known",
+        "value_kind": "known_reference",
+        "adult_cents": 9900,
+        "ticket_type_scope": "普通成人全日票（日场，票务平台「标准价」档；不含夜场票、单独付费体验项目、含交通或妆造旅拍的联票）",
+        "source_url": "https://touch.piao.qunar.com/touch/detail.htm?id=469338",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30",
+        "note": "官方站点 xhltgy.com 只有景区介绍与景点页，未公开票价；参考值取去哪儿/携程门票页「铜官窑国风乐园全日票成人票-标准价 ¥99」，同页另有 ¥123、¥128 报价，均为平台参考值，不是官方实时价格。"
+      },
+      "window": {
+        "status": "known",
+        "windows": [
+          {
+            "open_start_sod": 32400,
+            "open_end_sod": 75600,
+            "label": ""
+          }
+        ],
+        "display": "09:00—21:00（周一至周五）/ 09:00—22:00（周六、周日）",
+        "days": "每日",
+        "last_entry_display": "未知（未查到官方停止入园时间；平台口径为夜场票 17:00 起入园）",
+        "last_entry_sod": 61200,
+        "source_url": "https://www.qianggen.net/2009/tuan107148",
+        "source_category": "aggregator_reference",
+        "page_date": "页面无发布日期",
+        "checked_on": "2026-10-30"
+      },
+      "reservation": {
+        "required": null,
+        "note": "官方未公布预约规则；部分平台票种标注「需预约」，口径不一致，未知。"
+      },
+      "conflicts": [
+        "官方（xhltgy.com）未公布门票价格与开放时间，本条目价格与时窗均来自票务/攻略平台，非官方口径。",
+        "成人全日票参考价冲突：去哪儿/携程 全日票成人票标准价 ¥99（同页另有 ¥123、¥128）；攻略页称成人全日票 168 元、老人儿童优待票 128 元、夜场票 100 元；另有攻略页称旺季（3-10月）98 元、淡季（11-次年2月）78 元；Trip.com 折扣前标价折算约 180 元。",
+        "开放时窗冲突：墙根网同页既写「周一至周五 09:00-21:00；周六至周日 09:00-22:00」，又写「周一至周日 09:00-20:00」；另一攻略页写 09:00-20:00，均无官方依据。",
+        "2018 年开园原价（平日 200 元/节假日 300 元）为历史口径，不代表现行价格。",
+        "夜场票 ¥59.9、双人票 ¥239、2日全日票 ¥128、含汉服妆造旅拍 ¥428、飞行影院体验 ¥35 等均为夜场/多日/单独付费/联票类目，按纪律不作为普通成人基础门票。",
+        "外围长沙铜官窑国家考古遗址公园（另一管理主体）有免费入园口径，与本景区门票不是同一收费范围。"
+      ],
+      "unknown_fields": [
+        "停车入口",
+        "允许休息区域",
+        "官方成人挂牌价",
+        "停止入园时间",
+        "官方预约渠道"
+      ],
+      "research_confidence": "low",
+      "suggested_visit": {
+        "status": "researcher_model_parameter",
+        "seconds": 9000,
+        "type": "ancient_town",
+        "rationale": "古镇/民俗景区类：以步行为主、含若干院落，按 2.5 小时设",
+        "note": "研究者按场馆类型设定的建模参数，**不是**官方时长、也不是实测；不按算法结果调参"
+      },
+      "rest_allowed": null,
+      "rest_allowed_note": "资料未明确该场馆允许休息的区域，保持未知；不把未知设施说成已允许",
+      "source_name": "公开页面整理（官方优先，含近期票务/景点页参考值）",
+      "source_note": "逐条来源见 nodes[].ticket/window.source_url 与 conflicts；检索日期 2026-10-30；官方不可读处使用参考值并标来源类别，不称官方实时价",
+      "source_date": "2026-10-30"
+    },
+    {
+      "code": "CS-START-PRESET-01",
+      "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+      "alias": [
+        "研究预设起点"
+      ],
+      "kind": "origin_research_preset",
+      "position": {
+        "status": "known",
+        "source_kind": "researcher_preset_reference",
+        "source_object": "researcher_preset",
+        "crs": "WGS84",
+        "lon": 112.9798,
+        "lat": 28.1952,
+        "point_role": "researcher_preset_city_origin",
+        "entrance_verified": false,
+        "note": "**研究者预设**的城市中心参考点（公开地名，未做现场核对，精度约百米级）；不是官方行程起点、不是任何场馆入口；与真实景点节点分开管理，旧 SYN 起点与用户历史不受影响"
+      },
+      "rest_allowed": true,
+      "rest_allowed_note": "本轮**只允许**该研究预设出发点作为休息节点（研究者设定）；真实场馆的允许休息区域资料未明确，保持未知",
+      "reservation": {
+        "required": false,
+        "note": "研究预设起点不适用预约"
+      },
+      "ticket": {
+        "status": "not_applicable",
+        "adult_cents": null,
+        "ticket_type_scope": "不适用（起点不是收费场馆）",
+        "source_category": "researcher_preset",
+        "note": "起点不计门票；旧 SYN 起点的票价语义不变"
+      },
+      "window": {
+        "status": "not_applicable",
+        "windows": [],
+        "display": "不适用",
+        "days": "不适用",
+        "last_entry_display": "不适用",
+        "last_entry_sod": null,
+        "source_category": "researcher_preset"
+      },
+      "suggested_visit": {
+        "status": "not_applicable",
+        "seconds": 0,
+        "type": "origin",
+        "rationale": "起点不计游览时长",
+        "note": "起点不是游览对象"
+      },
+      "source_name": "研究者预设",
+      "source_note": "研究预设的城市中心参考点；不是官方行程起点，不冒称场馆入口"
+    }
+  ],
+  "merged_from": [
+    "检索结果-A组.json",
+    "检索结果-B组.json",
+    "检索结果-C组.json"
+  ],
+  "merged_codes": [
+    "CS-REAL-01",
+    "CS-REAL-02",
+    "CS-REAL-03",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-06",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-09",
+    "CS-REAL-10",
+    "CS-REAL-11",
+    "CS-REAL-12",
+    "CS-REAL-13",
+    "CS-REAL-14",
+    "CS-REAL-15",
+    "CS-REAL-16",
+    "CS-REAL-17",
+    "CS-REAL-18",
+    "CS-REAL-19",
+    "CS-REAL-20"
+  ],
+  "suggested_visit_rule": {
+    "status": "researcher_model_parameter",
+    "note": "按场馆类型设定的研究者建模参数；逐条理由见 nodes[].suggested_visit.rationale",
+    "types": {
+      "museum_memorial": {
+        "seconds": 5400,
+        "rationale": "博物馆/纪念馆/故居类：以参观陈列为主，按 1.5 小时设"
+      },
+      "theme_park": {
+        "seconds": 10800,
+        "rationale": "主题公园/海洋馆/动物园类：园区大、项目多，按 3 小时设"
+      },
+      "ancient_town": {
+        "seconds": 9000,
+        "rationale": "古镇/民俗景区类：以步行为主、含若干院落，按 2.5 小时设"
+      },
+      "forest_mountain": {
+        "seconds": 14400,
+        "rationale": "森林公园/山地类：含登山与往返步道，按 4 小时设"
+      },
+      "wetland_park": {
+        "seconds": 7200,
+        "rationale": "湿地/生态公园/湖泊类：以环湖步行为主，按 2 小时设"
+      },
+      "temple_scenic": {
+        "seconds": 5400,
+        "rationale": "寺庙/宗教景区类：按 1.5 小时设"
+      },
+      "resort_spa": {
+        "seconds": 10800,
+        "rationale": "温泉/度假区类：含更衣与泡池时间，按 3 小时设"
+      },
+      "zoo_park": {
+        "seconds": 10800,
+        "rationale": "动物园类：园区大、展区分散，按 3 小时设"
+      }
+    }
+  },
+  "position_identity_review": [
+    {
+      "code": "CS-REAL-05",
+      "reason": "本地PBF已实读确认highway=bus_stop、public_transport=platform、bus=yes，不是场馆实体或正门",
+      "rejected_position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/14156608816",
+        "source_url": "https://www.openstreetmap.org/node/14156608816",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.8376606,
+        "lat": 28.2067399,
+        "point_role": "osm_named_venue_object",
+        "identity_check": "本地 OSM 具名对象「雷锋纪念馆」；另有 node/14156608844 同名，另有「雷锋纪念碑」为馆区内纪念碑，不当作馆入口",
+        "entrance_verified": false,
+        "note": "具名对象位置；馆区含雷锋故居等分区，具体车行入口未核实"
+      }
+    },
+    {
+      "code": "CS-REAL-10",
+      "reason": "本地PBF已实读确认highway=bus_stop、public_transport=platform、bus=yes，不是场馆实体或正门",
+      "rejected_position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/13989454634",
+        "source_url": "https://www.openstreetmap.org/node/13989454634",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.9906954,
+        "lat": 28.0392396,
+        "point_role": "osm_named_venue_object",
+        "identity_check": "本地 OSM 具名对象「长沙生态动物园」；另有 node/13989454672 同名",
+        "entrance_verified": false,
+        "note": "具名对象位置；园区面积大，具体入口未核实"
+      }
+    },
+    {
+      "code": "CS-REAL-11",
+      "reason": "本地PBF已实读确认highway=bus_stop、public_transport=platform、bus=yes，不是场馆实体或正门",
+      "rejected_position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/13381739534",
+        "source_url": "https://www.openstreetmap.org/node/13381739534",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 113.0099193,
+        "lat": 28.1080031,
+        "point_role": "osm_named_venue_object",
+        "identity_check": "本地 OSM 具名对象「省植物园」（另有「省植物园北」两节点）",
+        "entrance_verified": false,
+        "note": "具名对象位置；园方公开的西门/北门位置未与本对象逐一核对"
+      }
+    },
+    {
+      "code": "CS-REAL-15",
+      "reason": "本地PBF已实读确认highway=bus_stop、public_transport=platform、bus=yes，不是场馆实体或正门",
+      "rejected_position": {
+        "status": "known",
+        "source_kind": "osm_named_object",
+        "source_object": "node/14019188143",
+        "source_url": "https://www.openstreetmap.org/node/14019188143",
+        "source_file": "hunan-261028.osm.pbf",
+        "crs": "WGS84",
+        "lon": 112.9311933,
+        "lat": 28.1271166,
+        "point_role": "osm_named_main_gate_object",
+        "identity_check": "本地 OSM 具名对象「洋湖湿地公园正门」（另有「洋湖湿地公园」「洋湖湿地」同名对象；「洋湖湿地地铁站」「洋湖街道」**不采用**）",
+        "entrance_verified": false,
+        "note": "采用具名正门对象；是否为车行入口未核实"
+      }
+    }
+  ],
+  "review_note": "Codex仅修订资料输入，不修改系统代码、不导入主库；4条公交站误识别已按本地PBF证据纠正；原始中断稿和182条原输入矩阵保留。新输入需重算矩阵，现有compile_snapshot还须绑定输入version并通过真正适配/导入验证。"
+}

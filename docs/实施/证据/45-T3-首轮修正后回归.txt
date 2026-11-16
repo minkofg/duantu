@@ -1,0 +1,130 @@
+===== T3 证据 45：首轮修正后 T3 回归（核心 33 项 + Django 入口 31 项）=====
+采集时间(本机): 2026-10-25T18:26:29+08:00
+
+[1] manage.py test planning.test_search_core -v 2
+test_adapter_conflicts_block_formal_pass_in_search (planning.test_search_core.AdapterConflictTests.test_adapter_conflicts_block_formal_pass_in_search) ... ok
+test_adapter_conflicts_raise_the_violation_count_in_ranking (planning.test_search_core.AdapterConflictTests.test_adapter_conflicts_raise_the_violation_count_in_ranking) ... ok
+test_a_different_snapshot_does_not_reuse_the_old_conclusion (planning.test_search_core.CacheAndSnapshotTests.test_a_different_snapshot_does_not_reuse_the_old_conclusion) ... ok
+test_route_level_cache_is_reused_within_one_snapshot (planning.test_search_core.CacheAndSnapshotTests.test_route_level_cache_is_reused_within_one_snapshot) ... ok
+test_snapshot_key_changes_with_condition_catalog_and_execution (planning.test_search_core.CacheAndSnapshotTests.test_snapshot_key_changes_with_condition_catalog_and_execution) ... ok
+test_budget_smaller_than_population_stops_in_initialization (planning.test_search_core.CountingAndStopTests.test_budget_smaller_than_population_stops_in_initialization) ... ok
+test_cache_hits_do_not_exceed_the_submission_budget (planning.test_search_core.CountingAndStopTests.test_cache_hits_do_not_exceed_the_submission_budget) ... ok
+test_elites_reuse_known_evaluations_without_new_submissions (planning.test_search_core.CountingAndStopTests.test_elites_reuse_known_evaluations_without_new_submissions) ... ok
+test_final_verification_bypasses_the_cache_and_is_counted_separately (planning.test_search_core.CountingAndStopTests.test_final_verification_bypasses_the_cache_and_is_counted_separately) ... ok
+test_final_verification_failure_blocks_the_plan (planning.test_search_core.CountingAndStopTests.test_final_verification_failure_blocks_the_plan) ... ok
+test_no_feasible_route_reports_diagnosis_and_does_not_claim_exhaustion (planning.test_search_core.CountingAndStopTests.test_no_feasible_route_reports_diagnosis_and_does_not_claim_exhaustion) ... ok
+test_wall_clock_stop_keeps_the_result_and_marks_the_reason (planning.test_search_core.CountingAndStopTests.test_wall_clock_stop_keeps_the_result_and_marks_the_reason) ... ok
+test_budget_first_is_reported_as_population_exhausted (planning.test_search_core.EliteAndStopReasonTests.test_budget_first_is_reported_as_population_exhausted) ... ok
+test_elites_are_the_best_evaluated_not_the_first_slots (planning.test_search_core.EliteAndStopReasonTests.test_elites_are_the_best_evaluated_not_the_first_slots) ... ok
+test_historical_best_feasible_stays_in_the_elites (planning.test_search_core.EliteAndStopReasonTests.test_historical_best_feasible_stays_in_the_elites) ... ok
+test_wall_clock_first_is_not_reported_as_population_exhausted (planning.test_search_core.EliteAndStopReasonTests.test_wall_clock_first_is_not_reported_as_population_exhausted) ... ok
+test_must_visit_selection_is_always_kept (planning.test_search_core.GeneInvariantTests.test_must_visit_selection_is_always_kept) ... ok
+test_order_crossover_keeps_a_valid_arrangement (planning.test_search_core.GeneInvariantTests.test_order_crossover_keeps_a_valid_arrangement) ... ok
+test_permutation_is_always_a_unique_full_arrangement (planning.test_search_core.GeneInvariantTests.test_permutation_is_always_a_unique_full_arrangement) ... ok
+test_selection_bits_are_bound_to_ids_not_positions (planning.test_search_core.GeneInvariantTests.test_selection_bits_are_bound_to_ids_not_positions) ... ok
+test_visited_and_current_activity_never_enter_the_genes (planning.test_search_core.GeneInvariantTests.test_visited_and_current_activity_never_enter_the_genes) ... ok
+test_money_conflict_is_not_counted_as_seconds (planning.test_search_core.OverrunUnitTests.test_money_conflict_is_not_counted_as_seconds) ... ok
+test_unknown_time_overrun_stays_unknown (planning.test_search_core.OverrunUnitTests.test_unknown_time_overrun_stays_unknown) ... ok
+test_derived_seed_seam_is_deterministic_and_labelled (planning.test_search_core.ReproducibilityTests.test_derived_seed_seam_is_deterministic_and_labelled) ... ok
+test_different_seeds_may_explore_differently_but_stay_valid (planning.test_search_core.ReproducibilityTests.test_different_seeds_may_explore_differently_but_stay_valid) ... ok
+test_measured_run_reports_duration_and_wall_clock_flag (planning.test_search_core.ReproducibilityTests.test_measured_run_reports_duration_and_wall_clock_flag) ... ok
+test_same_seed_reproduces_the_same_route_and_trajectory (planning.test_search_core.ReproducibilityTests.test_same_seed_reproduces_the_same_route_and_trajectory) ... ok
+test_search_does_not_touch_the_global_random_state (planning.test_search_core.ReproducibilityTests.test_search_does_not_touch_the_global_random_state) ... ok
+test_illegal_seed_routes_are_rejected_with_diagnostics (planning.test_search_core.SeedRouteSeamTests.test_illegal_seed_routes_are_rejected_with_diagnostics) ... ok
+test_more_than_three_seed_routes_is_refused (planning.test_search_core.SeedRouteSeamTests.test_more_than_three_seed_routes_is_refused) ... ok
+test_pure_ga_still_runs_without_external_candidates (planning.test_search_core.SeedRouteSeamTests.test_pure_ga_still_runs_without_external_candidates) ... ok
+test_seed_routes_change_the_snapshot_key (planning.test_search_core.SeedRouteSeamTests.test_seed_routes_change_the_snapshot_key) ... ok
+test_valid_seed_routes_replace_fixed_positions (planning.test_search_core.SeedRouteSeamTests.test_valid_seed_routes_replace_fixed_positions) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 33 tests in 0.145s
+System.Management.Automation.RemoteException
+OK
+Found 33 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
+exit=0
+
+[2] manage.py test planning.test_search_django -v 2
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Found 31 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+test_admin_cannot_see_other_peoples_search_runs (planning.test_search_django.SearchAdminVisibilityTests.test_admin_cannot_see_other_peoples_search_runs) ... ok
+test_adapter_conflicts_are_recorded_on_the_run (planning.test_search_django.SearchConstraintTests.test_adapter_conflicts_are_recorded_on_the_run) ... ok
+test_finished_trip_rejects_new_search (planning.test_search_django.SearchConstraintTests.test_finished_trip_rejects_new_search) ... ok
+test_idempotent_replay_still_works_after_finish (planning.test_search_django.SearchConstraintTests.test_idempotent_replay_still_works_after_finish) ... ok
+test_left_early_mandatory_requirement_is_not_dropped (planning.test_search_django.SearchConstraintTests.test_left_early_mandatory_requirement_is_not_dropped) ... ok
+test_missing_forecast_blocks_success (planning.test_search_django.SearchConstraintTests.test_missing_forecast_blocks_success) ... ok
+test_mixed_catalog_snapshot_cannot_produce_success (planning.test_search_django.SearchConstraintTests.test_mixed_catalog_snapshot_cannot_produce_success) ... ok
+test_run_detail_is_reachable_and_consistent (planning.test_search_django.SearchConstraintTests.test_run_detail_is_reachable_and_consistent) ... ok
+test_search_input_carries_full_must_visit_and_candidates (planning.test_search_django.SearchConstraintTests.test_search_input_carries_full_must_visit_and_candidates) ... ok
+test_budget_above_the_hard_cap_is_rejected (planning.test_search_django.SearchEntryTests.test_budget_above_the_hard_cap_is_rejected) ... ok
+test_catalog_change_during_search_is_recorded_and_not_overwritten (planning.test_search_django.SearchEntryTests.test_catalog_change_during_search_is_recorded_and_not_overwritten) ... ok
+test_development_source_is_recorded_separately (planning.test_search_django.SearchEntryTests.test_development_source_is_recorded_separately) ... ok
+test_generated_preview_can_be_compared_and_adopted (planning.test_search_django.SearchEntryTests.test_generated_preview_can_be_compared_and_adopted) ... ok
+test_get_on_the_search_endpoint_is_rejected (planning.test_search_django.SearchEntryTests.test_get_on_the_search_endpoint_is_rejected) ... ok
+test_initial_search_creates_a_preview_without_adopting (planning.test_search_django.SearchEntryTests.test_initial_search_creates_a_preview_without_adopting) ... ok
+test_initial_search_then_start_keeps_facts_unchanged (planning.test_search_django.SearchEntryTests.test_initial_search_then_start_keeps_facts_unchanged) ... ok
+test_invalid_parameter_ranges_are_rejected (planning.test_search_django.SearchEntryTests.test_invalid_parameter_ranges_are_rejected) ... ok
+test_missing_request_key_is_rejected (planning.test_search_django.SearchEntryTests.test_missing_request_key_is_rejected) ... ok
+test_no_feasible_run_keeps_the_record_and_offers_no_preview (planning.test_search_django.SearchEntryTests.test_no_feasible_run_keeps_the_record_and_offers_no_preview) ... ok
+test_remaining_search_can_be_adopted (planning.test_search_django.SearchEntryTests.test_remaining_search_can_be_adopted) ... ok
+test_remaining_search_uses_execution_facts_and_creates_a_preview (planning.test_search_django.SearchEntryTests.test_remaining_search_uses_execution_facts_and_creates_a_preview) ... ok
+test_replay_returns_the_original_run_without_searching_again (planning.test_search_django.SearchEntryTests.test_replay_returns_the_original_run_without_searching_again) ... ok
+test_run_list_and_detail_are_owner_only (planning.test_search_django.SearchEntryTests.test_run_list_and_detail_are_owner_only) ... ok
+test_same_key_with_different_payload_is_refused (planning.test_search_django.SearchEntryTests.test_same_key_with_different_payload_is_refused) ... ok
+test_search_without_a_condition_is_rejected (planning.test_search_django.SearchEntryTests.test_search_without_a_condition_is_rejected) ... ok
+test_stale_page_revision_is_refused_and_the_run_is_kept (planning.test_search_django.SearchEntryTests.test_stale_page_revision_is_refused_and_the_run_is_kept) ... ok
+test_workbench_shows_the_ga_entry (planning.test_search_django.SearchEntryTests.test_workbench_shows_the_ga_entry) ... ok
+test_searchable_excludes_visited_and_current_activity (planning.test_search_django.SearchSnapshotTests.test_searchable_excludes_visited_and_current_activity) ... ok
+test_snapshot_key_tracks_catalog_revision (planning.test_search_django.SearchSnapshotTests.test_snapshot_key_tracks_catalog_revision) ... ok
+test_locked_database_returns_structured_busy (planning.test_search_django.SearchLockTests.test_locked_database_returns_structured_busy) ... ok
+test_search_succeeds_after_the_lock_is_released (planning.test_search_django.SearchLockTests.test_search_succeeds_after_the_lock_is_released) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 31 tests in 6.925s
+System.Management.Automation.RemoteException
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+exit=0

@@ -1,0 +1,38 @@
+===== T2 证据 23：五景点人工闭环演示（可重复执行）=====
+命令: .venv\Scripts\python.exe manage.py demo_t2_flow --reset
+采集时间(本机): 2026-10-25T12:27:21+08:00
+演示库: 项目根目录 db.sqlite3（与测试库 test_db.sqlite3 分离）
+
+demo exit=0
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+公共资料已就绪：catalog revision=2
+演示用户 demo 已创建；候选清单 5 个景点，必去 SYN-A
+[1] 行程 #1 已创建，revision=0
+[2] 条件已确认：v1，revision=1
+[3] 预览 #1：正式通过=True 结束=16:25 累计门票=5000 分 兴趣分=2
+      drive          09:45-10:00 SYN-O0->SYN-A
+      visit          10:00-12:00 SYN-A
+      rest           12:00-13:00 SYN-A
+      drive          13:00-13:10 SYN-A->SYN-B
+      visit          13:10-14:40 SYN-B
+      drive          14:40-14:55 SYN-B->SYN-D
+      visit          14:55-15:55 SYN-D
+      drive          15:55-16:25 SYN-D->SYN-O0
+[4] 已采用计划 v2 并开始执行；冻结资料版本 6 个
+[5] 报告 demo-r1 → HTTP 302，revision=6
+[5] 报告 demo-r2 → HTTP 302，revision=7
+[5] 报告 demo-r3 → HTTP 302，revision=8
+[5] 报告 demo-r4 → HTTP 302，revision=9
+[5] 报告 demo-r5 → HTTP 302，revision=10
+[6] 执行页 HTTP 200；revision=10
+[7] 五景点同日尝试（另起一份行程，应给出具体冲突）：
+      正式通过=False 时间轴可行=False
+      VISIT_WINDOW_IMPOSSIBLE：SYN-D 的完整游览（3600 秒）无法放进任何开放窗口
+[8] 行程已结束：status=finished，归档=False
+
+演示账号：demo
+一次性密码（仅本次打印，不写入源码）：<本地临时凭据已屏蔽>
+浏览器入口：http://127.0.0.1:8000/
+演示行程工作台：http://127.0.0.1:8000/planning/trips/1/
+演示执行页：http://127.0.0.1:8000/execution/trips/1/
+当前公共资料修订号=2；最新资料版本数=6；采用计划数=2

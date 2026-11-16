@@ -1,0 +1,3989 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "manage.py", "test", "--noinput"]
+Creating test database for alias 'default'...
+Destroying old test database for alias 'default'...
+..............Found 604 test(s).
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+.dry-run：没有写入任何行；确认后加 --apply。
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": false,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+dry-run：没有写入任何行；确认后加 --apply。
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+......dry-run：没有写入任何行；确认后加 --apply。
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 0,
+    "skipped_existing": 3
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 0,
+    "places_unchanged": 20,
+    "versions_created": 0,
+    "versions_kept": 20,
+    "upgraded_kept": 1
+  },
+  "existing_states": [
+    {
+      "code": "CS-REAL-01",
+      "verification_status": "verified",
+      "verification_label": "已核实",
+      "planning_allowed": true,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-02",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-03",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-04",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-05",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-06",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-07",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-08",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-09",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-10",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-11",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-12",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-13",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-14",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-15",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-16",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-17",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-18",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-19",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-20",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    }
+  ],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": false,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 4
+}
+..导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+...dry-run：没有写入任何行；确认后加 --apply。
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+.{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184个4A景区（2024湖南简况手册）",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "官方链接日期；页面正文无单独发布日期",
+    "scope": "湖南省政府2024名录中的长沙20个独立景区；仅证明该历史名录收录，不证明2026当前评级、营业、票价、坐标或交通"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 0,
+    "places_unchanged": 20,
+    "versions_created": 0,
+    "versions_kept": 20,
+    "upgraded_kept": 0
+  },
+  "existing_states": [
+    {
+      "code": "CS-REAL-01",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-02",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-03",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-04",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-05",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-06",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-07",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-08",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-09",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-10",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-11",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-12",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-13",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-14",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-15",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-16",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-17",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-18",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-19",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-20",
+      "verification_status": "pending_verification",
+      "verification_label": "待核实",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    }
+  ],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "长沙世界之窗",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "长沙海底世界",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "长沙天心阁",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "湖南省博物馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "长沙市雷锋纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "长沙市大围山国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "长沙市杨开慧纪念馆",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "长沙市靖港古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "长沙市浏阳苍坊旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "长沙生态动物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "湖南省森林植物园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "石燕湖生态旅游景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "长沙市沩山密印景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "长沙市洋湖湿地景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "长沙市关山旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "长沙黑麋峰国家森林公园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "长沙千龙湖生态旅游区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "长沙市新华联铜官窑古镇景区",
+      "missing": [
+        "票价",
+        "游览时长",
+        "开放窗口",
+        "是否需要预约",
+        "是否允许休息",
+        "坐标",
+        "接驳/路段依据"
+      ]
+    }
+  ],
+  "notes": [
+    "只证明历史存在性；不证明当前运营、票价、坐标或交通。",
+    "导入为待核实/不可规划：不进入候选清单，不参与正式核算。",
+    "未核实字段一律保持未知，不补 0、不写“全天开放”。",
+    "dry-run 时 places_created/versions_created 表示“将会创建”的数量，库中没有任何写入。",
+    "重导入不降级：已核实/已可规划的条目保持现状，只如实报告状态与身份冲突。"
+  ],
+  "dataset_created": false,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+............................................................................................................................................导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": false,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+dry-run：没有写入任何行；确认后加 --apply。
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 0,
+    "skipped_existing": 3
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+{
+  "dataset_id": "FIX-LEGS-DIRECTION-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 1,
+    "created": 1,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->FIX-LEG-1"
+  ],
+  "reverse_missing": [
+    "FIX-LEG-1->SYN-A"
+  ],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "以下方向没有对应反向路段；这是允许的（方向独立），本命令不会自动补："
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "合成夹具（本项目自建）",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "内部合成夹具，无外部许可要求",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "方向独立：只导入文件里列出的方向，不自动补反向，也不生成 n(n-1) 全矩阵。",
+    "只新增版本：已存在的路段版本行不会被改写或删除。",
+    "本轮只以明确标记的合成夹具验证；不导入任何虚构真实矩阵。"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "所列方向均有反向路段。"
+}
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+....................................................................................................................................................................................................................................导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+.................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 604 tests in 113.473s
+
+OK
+Destroying test database for alias 'default'...
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=3
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=4

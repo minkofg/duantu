@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load ui travel %}
+{% block title %}规划我的一天{% endblock %}
+{% block content %}
+<div class="planner-heading"><div><a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a><h1>这一天，想怎么过？</h1></div><span class="planner-location">长沙 · 单日自驾</span></div>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+{% if missing_reference_places %}<div class="alert alert-warning">原路线中暂不可选的景点：{{ missing_reference_places|join:"、" }}。可继续安排其他景点。</div>{% endif %}
+<form method="post" data-planner-form {% if reference_order %}data-reference-order {% endif %}data-busy-form data-busy-title="正在安排你的行程…">
+{% csrf_token %}<input type="hidden" name="request_key" value="{{ request_key }}"><input type="hidden" name="expected_revision" value="{{ trip.revision|default:0 }}">
+<div class="plan-builder">
+<section class="place-picker">
+  <div class="picker-heading"><h2>想去的地方</h2><span id="picker-count">{{ places|length }} 处可选</span></div>
+  <div class="picker-search"><label class="search-box"><span aria-hidden="true">⌕</span><input id="guided-filter" type="search" placeholder="搜索景点" aria-label="搜索景点"></label><select id="guided-tag" aria-label="筛选景点兴趣"><option value="">全部兴趣</option>{% for tag in tags %}<option value="{{ tag.name }}">{{ tag.name }}</option>{% endfor %}</select></div>
+  <div class="picker-grid">{% for place in places %}
+    <article class="pick-card" id="place-{{ place.code }}" data-place-card data-code="{{ place.code }}" data-dataset="{{ place.dataset_id }}" data-reservation="{% if not place.version or place.version.requires_reservation_status == 'unknown' %}unknown{% elif place.version.requires_reservation %}required{% else %}not_required{% endif %}" data-tags="{% for tag in place.tags.all %}{{ tag.name }}|{% endfor %}">
+      <div class="pick-image">{% include "planning/_place_art.html" with code=place.code place=place %}<span class="pick-category">{% for tag in place.tags.all|slice:':1' %}{{ tag.name }}{% endfor %}</span></div>
+      <div class="pick-body"><h3 data-place-name>{{ place.name }}</h3>{% if place.summary %}<p>{{ place.summary|truncatechars:48 }}</p>{% endif %}<div class="pick-facts"><span>◷ {{ place.version.visit_duration_seconds|minutes }}</span><strong>{{ place.version.ticket_cents|cents }}</strong></div><div class="pick-bottom"><label class="pick-select"><input type="checkbox" name="candidate_codes" value="{{ place.code }}" aria-label="选择{{ place.name }}" {% if place.code in selected %}checked{% endif %}><span aria-hidden="true"><span class="pick-select-add">＋ 加入候选</span><span class="pick-select-done">✓ 已加入</span></span></label><label><input type="checkbox" name="must_visit_codes" value="{{ place.code }}" {% if place.code in must %}checked{% endif %}> 必去</label><a href="{% url 'catalog:place_detail' place.code %}">详情 ↗</a></div>
+      {% if place.version.requires_reservation or place.version.requires_reservation_status == 'unknown' %}<label class="reservation-choice"><input type="checkbox" id="reservation-{{ place.code }}" name="reservation_codes" value="{{ place.code }}" {% if place.code in reserved %}checked{% endif %}> 我确认已按本次日期预约{% if place.version.requires_reservation_status == 'unknown' %}（请核实预约要求）{% endif %}</label>{% endif %}</div>
+    </article>
+  {% endfor %}</div><p class="picker-empty" id="picker-empty" hidden>没有匹配的景点，试试其他关键词或兴趣。</p>
+</section>
+<aside class="plan-sidebar" id="trip-requirements">
+  <section class="selection-panel"><div class="picker-heading"><h2>{% if reference_order %}参考顺序{% else %}本次已选{% endif %}</h2><span id="selected-count">{{ selected|length }} 处</span></div><ul id="selected-place-list" class="selected-place-list" aria-live="polite"></ul><p id="selected-empty">挑几个想去的地方。</p><p class="selected-booking-notice" data-selected-booking-notice role="status" hidden></p></section>
+  <section class="requirements-panel">
+    <h2>出游安排</h2>
+    <label class="workflow-field">日期<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="calendar" %}<input class="form-control" type="date" id="trip-date" name="trip_date" min="2000-01-01" max="2100-12-31" value="{{ day }}" required></span></label>
+    <label class="workflow-field">出发地点<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="pin" %}<select class="form-select" name="origin_code" id="guided-origin">{% for origin in origins %}<option value="{{ origin.code }}" data-dataset="{{ origin.dataset_id }}" {% if origin.code == origin_code %}selected{% endif %}>{% if origin.code == 'CS-START-PRESET-01' %}五一广场附近（长沙）{% else %}{{ origin.name }}{% endif %}</option>{% endfor %}</select></span></label>
+    <div class="guided-times"><label class="workflow-field">出发<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="clock" %}<input class="form-control" type="time" name="depart" value="{{ depart }}" required></span></label><label class="workflow-field">最晚返回<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="clock" %}<input class="form-control" type="time" id="trip-deadline" name="deadline" value="{{ deadline }}" required></span></label></div>
+    <label class="workflow-field">单人门票预算（元）<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="ticket" %}<input class="form-control" type="number" id="trip-budget" min="0" step="0.01" name="budget_yuan" value="{{ budget }}" required></span></label>
+    <details class="planner-options"><summary>偏好与生成方式</summary><div class="preference-tags">{% for tag in tags %}<label><input type="checkbox" name="interest_tags" value="{{ tag.name }}" {% if tag.name in interest_values %}checked{% endif %}><span>{{ tag.name }}</span></label>{% endfor %}</div><label class="rest-toggle"><input type="checkbox" name="rest_enabled" id="rest-enabled" {% if values.rest_enabled %}checked{% endif %}> 安排固定休息</label><div id="rest-fields">{% for code in rest_node_codes %}<input type="hidden" name="rest_node_codes" value="{{ code }}">{% endfor %}{% for slot in rest_slots %}<div class="guided-times"><label>开始<input class="form-control" type="time" name="rest_start" value="{{ slot.0 }}"></label><label>结束<input class="form-control" type="time" name="rest_end" value="{{ slot.1 }}"></label></div>{% endfor %}</div>
+    {% if not reference_order %}<fieldset class="strategy-options"><legend>生成方式</legend><label><input type="radio" name="strategy" value="ga" {% if strategy != 'ai' %}checked{% endif %}> 本地自动规划（不使用AI）</label><label><input type="radio" name="strategy" value="ai" {% if strategy == 'ai' %}checked{% endif %}> AI辅助规划</label></fieldset>{% endif %}<label>行程名称（可选）<input class="form-control" name="name" maxlength="80" value="{{ plan_name }}" placeholder="例如：周末长沙一日游"></label></details>
+    {% if reference_order %}
+      <button class="btn btn-primary generate-route" type="submit" name="strategy" value="reference">按原顺序核算</button>
+      <button class="btn btn-sm btn-outline-primary mt-2 w-100" type="submit" name="strategy" value="ga">帮我重新排序</button>
+    {% else %}
+      <div class="plan-confirmation"><span id="guided-summary"></span><span id="strategy-summary">{% if strategy == 'ai' %}AI辅助规划{% else %}本地自动规划{% endif %}</span></div><button class="btn btn-primary generate-route" type="submit">确认要求并生成路线 →</button>
+    {% endif %}
+  </section>
+</aside></div>
+<a class="mobile-selection" href="#trip-requirements"><span>已选 <b data-selected-number>{{ selected|length }}</b> 处</span><strong>填写安排 →</strong></a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-10-26T12:19:22.189719+00:00",
+  "service": "AMap WebService driving v3",
+  "request_limit": 1,
+  "sample_source": "https://lbs.amap.com/api/webservice/guide/api/direction",
+  "sample": "官方文档北京示例参数，不是本系统景点或用户位置",
+  "provider_route_data_saved": false,
+  "config_switches_changed": false,
+  "billing_account_debit_verified": false,
+  "request_attempted": true,
+  "http_status": 200,
+  "infocode": "10000",
+  "provider_status": "1",
+  "route_available": true,
+  "passed": true
+}

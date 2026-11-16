@@ -1,0 +1,14 @@
+{
+  "TimeUTC": "2026-10-26T07:54:03.0727941Z",
+  "URL": "http://127.0.0.1:8000/",
+  "PID": 38632,
+  "LaunchPID": 6792,
+  "HomeStatus": 200,
+  "CatalogStatus": 200,
+  "CredentialFile": "D:\\ai\\deepseek\\毕业设计\\secrets\\T2-本地演示登录-20261025-150006.txt",
+  "ConfigFile": "D:\\ai\\deepseek\\毕业设计\\secrets\\deepseek.json",
+  "Stage": "T4离线及少量真实连通验收通过，未进入T5",
+  "RealModelCalls": 3,
+  "T5Started": false,
+  "VerifiedUTC": "2026-10-26T10:45:50.2745180Z"
+}

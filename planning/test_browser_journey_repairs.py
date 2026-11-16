@@ -1,0 +1,157 @@
+"""Replay browser QA failures at the real provider/view and execution seams."""
+import json
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from django.test import TestCase
+from django.urls import reverse
+
+from aiadapter import DeepSeekClient, MockResponse, MockTransport
+from catalog.models import Place
+from .models import AiLedger, IdempotencyRecord
+from .services import pending_order
+from .test_ai_adapter import chat_body, config
+from .test_realdata_business_v8 import ORIGIN, V8ImportedCatalogMixin
+from .testutils import T2TestCase
+
+
+class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
+    def setUp(self):
+        super().setUp()
+        self.url = reverse("planning:assistant")
+        page = self.client.get(self.url)
+        provider = Mock(return_value={"tool": "explain_multiday_request", "arguments": {
+            "departure_date": "2026-11-21", "return_date": "2026-11-23", "origin_code": ORIGIN,
+            "lodging_code": ORIGIN, "depart": "08:00", "deadline": "20:30", "budget_yuan": "150",
+            "candidate_codes": ["CS-REAL-10", "CS-REAL-32"], "must_visit_codes": ["CS-REAL-10"],
+        }})
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
+            page = self.post(page, "三日自驾，动物园必去")
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={"tool": "find_places", "arguments": {
+            "query": "CS-REAL-10", "trip_date": "2026-11-21"}})):
+            self.page = self.post(page, "查动物园11月21日门票")
+
+    def post(self, page, message):
+        return self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+                                           "message": message})
+
+    def failed_transport(self):
+        fixture = json.loads(Path(__file__).with_name("fixtures").joinpath(
+            "assistant_explain_incomplete.json").read_text(encoding="utf-8"))
+        body = chat_body(None, finish_reason="tool_calls")
+        body["choices"][0]["message"]["tool_calls"] = [{"id": "qa-incomplete", "type": "function", "function": fixture}]
+        return MockTransport([MockResponse(body=body)])
+
+    def test_recorded_incomplete_explanation_after_refresh_preserves_conditions_and_one_charge(self):
+        page = self.client.get(self.url)
+        before = self.client.session["itinerary_assistant_new"]
+        transport, cfg = self.failed_transport(), config()
+        key = page.context["form_key"]
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post(page, "你先说说为什么这么安排。")
+            self.assertFalse(page.context.get("error"), page.context.get("error"))
+            reply = page.context["chat_turns"][-1]["reply"]
+            for expected in ("08:00", "20:30", "09:00（默认）", "40.00", "生成后"):
+                self.assertIn(expected, reply)
+            self.assertEqual(reply.count("40.00"), 1)
+            state = self.client.session["itinerary_assistant_new"]
+            self.assertEqual(state["values"], before["values"])
+            self.assertEqual(state["multiday"], before["multiday"])
+            self.assertTrue(page.context["can_generate"])
+            self.client.post(self.url, {"action": "message", "request_key": key, "message": "你先说说为什么这么安排。"})
+        self.assertEqual(len(transport.calls), 1)
+        self.assertEqual(AiLedger.objects.filter(stage="assistant-tools").count(), 1)
+        record = IdempotencyRecord.objects.get(scope="assistant-deepseek", key=key)
+        self.assertEqual(record.response_json["recovered_from"]["error"], "invalid_tool")
+        self.assertIn("diagnostic", record.response_json["recovered_from"])
+
+    def test_incomplete_mixed_change_is_not_treated_as_read_only_explanation(self):
+        before = self.client.session["itinerary_assistant_new"]["values"]
+        transport, cfg = self.failed_transport(), config()
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post(self.page, "你先说说为什么这么安排，预算改成75元。")
+        self.assertIn("这次回复没能处理好", page.context["error"])
+        self.assertEqual(self.client.session["itinerary_assistant_new"]["values"], before)
+        self.assertEqual(len(transport.calls), 1)
+
+    def test_query_cards_survive_refresh_as_query_time_facts(self):
+        Place.objects.get(code="CS-REAL-10").versions.update(ticket_cents=6000)
+        page = self.client.get(self.url)
+        self.assertContains(page, "查到的景点")
+        row = page.context["place_results"][0]
+        self.assertEqual(row["ticket"], 4000)
+        self.assertEqual(row["day"].isoformat(), "2026-11-21")
+        self.assertEqual(row["source_date"], self.page.context["place_results"][0]["source_date"])
+        self.assertContains(page, "40.00")
+
+    def test_empty_new_query_replaces_old_cards_instead_of_showing_old_matches(self):
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={"tool": "find_places", "arguments": {
+                "query": "不存在的测试景点"}})):
+            page = self.post(self.page, "查不存在的测试景点")
+        self.assertContains(page, "没有找到这个景点")
+        self.assertNotContains(page, "查到的景点")
+        self.assertNotContains(self.client.get(self.url), "查到的景点")
+
+
+class ExecutionAssistantContextTests(T2TestCase):
+    def setUp(self):
+        super().setUp()
+        self.trip = self.adopted_started_trip(order="SYN-A,SYN-B", budget="100", rests=())
+        response = self.report(self.trip, current="11:00", current_location_code="SYN-A", place_code="SYN-A",
+                               arrive="10:00", visit_start="10:05", leave="11:00", result="completed", payment_yuan="5")
+        self.assertEqual(response.status_code, 302)
+        self.trip.refresh_from_db()
+        self.url = reverse("planning:assistant_trip", args=[self.trip.pk])
+
+    def test_execution_facts_reach_provider_and_remaining_adjustment_can_be_adopted(self):
+        captured = {}
+        def provider(**kwargs):
+            captured.update(kwargs["context"])
+            return {"tool": "adjust_remaining", "arguments": {
+                "location_code": "SYN-A", "adjust_time": "11:00", "skip_codes": ["SYN-B"]}}
+        page = self.client.get(self.url)
+        original_plan = self.trip.adopted_plan_id
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
+            page = self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+                "message": "SYN-B不去了，我已离开SYN-A，请调整剩余路线"})
+        self.assertFalse(page.context.get("error"), page.context.get("error"))
+        self.assertIn("execution", captured)
+        facts = captured["execution"]
+        self.assertEqual(facts["remaining_order"], ["SYN-B"])
+        self.assertEqual(facts["completed_codes"], ["SYN-A"])
+        self.assertEqual(facts["skippable_codes"], ["SYN-B"])
+        self.assertEqual(facts["reported_location_code"], "SYN-A")
+        self.assertEqual(facts["reported_time"], "11:00")
+        self.assertEqual(facts["payments"][0]["amount_cents"], 500)
+        json.dumps(facts)
+        adjustment = page.context["adjustment"]
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.adopted_plan_id, original_plan)
+        response = self.client.post(reverse("execution:adjust", args=[self.trip.pk]), {
+            "request_key": adjustment["request_key"] + "-adjust", "expected_revision": self.trip.revision,
+            **adjustment["form_values"], "skip_codes": adjustment["skip_codes"],
+        })
+        self.assertEqual(response.status_code, 302)
+        self.trip.refresh_from_db()
+        preview = self.trip.previews.latest("pk")
+        self.assertTrue(preview.result_snapshot["formally_passed"])
+        self.assertEqual(self.trip.adopted_plan_id, original_plan)
+        adopted = self.client.post(reverse("planning:guided_adopt", args=[self.trip.pk]), {
+            "request_key": "apply-assistant-adjustment", "expected_revision": self.trip.revision, "preview_id": preview.pk})
+        self.assertEqual(adopted.status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(pending_order(self.trip), [])
+        self.assertEqual(self.trip.visits.get(place__code="SYN-A").result, "completed")
+        self.assertEqual(self.trip.payments.get().amount_cents, 500)
+
+    def test_completed_stop_gets_specific_feedback_instead_of_generic_skip_error(self):
+        page = self.client.get(self.url)
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={"tool": "adjust_remaining", "arguments": {
+                "location_code": "SYN-A", "adjust_time": "11:00", "skip_codes": ["SYN-A"]}})):
+            page = self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+                "message": "这里不去了"})
+        self.assertContains(page, "已完成")
+        self.assertEqual(pending_order(self.trip), ["SYN-B"])
+        self.assertEqual(self.trip.visits.count(), 1)

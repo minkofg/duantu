@@ -1,0 +1,65 @@
+﻿===== T1 证据 11：依赖未新增 与 工作区清单 =====
+命令: .venv\Scripts\python.exe -m pip freeze / pip check ; Get-ChildItem -Recurse
+采集时间(本机): 2026-10-25T10:10:19+08:00
+
+[pip freeze]（应与 requirements.lock.txt 一致，T1 未新增依赖）
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+
+[pip check]
+No broken requirements found.
+
+[工作区文件（排除 .venv/.cache/__pycache__/graphflow 运行态）]
+      1195  .gitignore
+      5126  CONTEXT.md
+     15456  data\synthetic\SYN-DS-T0-v1.json
+       925  docs\adr\0001-data-version-lifecycle.md
+       917  docs\adr\0002-reuse-ai-candidates-in-experiments.md
+      6546  docs\DeepSeek实施任务单.md
+     14935  docs\共识记录.md
+     17144  docs\开题分析与实现草案.md
+     10719  docs\开源参考调研.md
+      3653  docs\派发\T0-环境与样例准备.md
+      2086  docs\派发\T0-验收修正.md
+      5517  docs\派发\T1-统一核算器.md
+      2820  docs\实施\T0-编排验收.md
+     17798  docs\实施\T0-环境与数据准备.md
+     16719  docs\实施\T0-回执.md
+     10533  docs\实施\T1-核算模块说明.md
+     17961  docs\实施\T1-回执.md
+     13008  docs\实施\合成样例与独立手算.md
+      1092  docs\实施\证据\01-环境版本.txt
+      1559  docs\实施\证据\02-django-sqlite探测.txt
+      2538  docs\实施\证据\03-依赖锁定.txt
+       729  docs\实施\证据\04-样例JSON解析.txt
+      5532  docs\实施\证据\05-合成样例校验.txt
+      1484  docs\实施\证据\06-依赖锁复现校验.txt
+      1768  docs\实施\证据\07-工作区清单.txt
+     13720  docs\实施\证据\08-T1-测试套件.txt
+      5575  docs\实施\证据\09-T1-公开入口演示.txt
+      2996  docs\实施\证据\10-T0样例回归校验.txt
+       469  docs\实施\证据\11-T1-依赖与工作区.txt
+      1848  docs\实施启动记录.md
+     22917  docs\系统方案与验收基线.md
+     39909  docs\系统设计规格.md
+       988  requirements.lock.txt
+       533  requirements.txt
+        28  tests\__init__.py
+      7199  tests\fixtures.py
+     13293  tests\test_remaining.py
+      8285  tests\test_sample.py
+     19130  tests\test_timeline.py
+     13447  tests\test_validation.py
+      5547  tools\check_env.py
+     19579  tools\check_synthetic_sample.py
+      8163  tools\demo_calculate.py
+      1748  tripcalc\__init__.py
+     32263  tripcalc\calculator.py
+      3363  tripcalc\codes.py
+      7314  tripcalc\model.py
+      4857  tripcalc\sample.py
+     32112  tripcalc\validate.py
+
+[说明] 上面的清单在生成本文件的过程中采集，因此本文件自身显示的是当时的中间大小；清单同时受“排除 .venv/.cache/__pycache__/graphflow 运行态”约束，不代表全盘文件。

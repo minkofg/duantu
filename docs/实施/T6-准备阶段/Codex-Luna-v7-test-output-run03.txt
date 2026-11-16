@@ -1,0 +1,4094 @@
+reuse verified staged v7 matrix; do not re-request its 56 OSRM directions
+{"field_calculable_by_date": {"2026-10-31": 20, "2026-11-01": 20, "2026-11-02": 10, "2026-11-15": 19}, "files": ["D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-����ͨ����.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-����ͨ.csv", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-�������.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-catalog����Ԥ��.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-ͳһ��������.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-������Դ��.csv", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-�ֶ�ȱ����滮ͳ��.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-���ڿ�����.json", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_staging\\REAL-DS-CS-2026-10-31.7-review-·��dry-run.md"], "matrix_expected": 812, "matrix_known": 812, "matrix_nodes": 29, "matrix_unknown": 0, "reservation_confirmation_count_on_source_date": 17, "version": "REAL-DS-CS/2026-10-31.7-review"}
+Creating test database for alias 'default'...
+
+Destroying old test database for alias 'default'...
+
+Found 148 test(s).
+System check identified no issues (0 silenced).
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+dry-run��û��д���κ��У�ȷ�Ϻ�� --apply��
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": false,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+dry-run��û��д���κ��У�ȷ�Ϻ�� --apply��
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+dry-run��û��д���κ��У�ȷ�Ϻ�� --apply��
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 0,
+    "skipped_existing": 3
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 0,
+    "places_unchanged": 20,
+    "versions_created": 0,
+    "versions_kept": 20,
+    "upgraded_kept": 1
+  },
+  "existing_states": [
+    {
+      "code": "CS-REAL-01",
+      "verification_status": "verified",
+      "verification_label": "�Ѻ�ʵ",
+      "planning_allowed": true,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-02",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-03",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-04",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-05",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-06",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-07",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-08",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-09",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-10",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-11",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-12",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-13",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-14",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-15",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-16",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-17",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-18",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-19",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-20",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    }
+  ],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": false,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 4
+}
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": false,
+  "dataset_exists": false,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+dry-run��û��д���κ��У�ȷ�Ϻ�� --apply��
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 20,
+    "places_unchanged": 0,
+    "versions_created": 20,
+    "versions_kept": 0,
+    "upgraded_kept": 0
+  },
+  "existing_states": [],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+{
+  "dataset_key": "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "184��4A������2024���ϼ���ֲᣩ",
+    "url": "https://www.hunan.gov.cn/topic/2020hnjksc/jkscwzewm/202412/t20241223_33533686.html",
+    "source_date": "2024-12-23",
+    "checked_at": "2026-10-26",
+    "date_basis": "�ٷ��������ڣ�ҳ�������޵�����������",
+    "scope": "����ʡ����2024��¼�еĳ�ɳ20��������������֤������ʷ��¼��¼����֤��2026��ǰ������Ӫҵ��Ʊ�ۡ������ͨ"
+  },
+  "counts": {
+    "places_in_file": 20,
+    "places_created": 0,
+    "places_unchanged": 20,
+    "versions_created": 0,
+    "versions_kept": 20,
+    "upgraded_kept": 0
+  },
+  "existing_states": [
+    {
+      "code": "CS-REAL-01",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-02",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-03",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-04",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-05",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-06",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-07",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-08",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-09",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-10",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-11",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-12",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-13",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-14",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-15",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-16",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-17",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-18",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-19",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    },
+    {
+      "code": "CS-REAL-20",
+      "verification_status": "pending_verification",
+      "verification_label": "����ʵ",
+      "planning_allowed": false,
+      "is_enabled": false,
+      "kept": true
+    }
+  ],
+  "missing_fields": [
+    {
+      "code": "CS-REAL-01",
+      "name": "��ɳ����֮��",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-02",
+      "name": "��ɳ��������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-03",
+      "name": "��ɳ���ĸ�",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-04",
+      "name": "����ʡ�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-05",
+      "name": "��ɳ���׷�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-06",
+      "name": "��ɳ�д�Χɽ����ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-07",
+      "name": "��ɳ����ۼ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-08",
+      "name": "��ɳ�о��۹�����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-09",
+      "name": "��ɳ������Է�������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-10",
+      "name": "��ɳ��̬����԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-11",
+      "name": "����ʡɭ��ֲ��԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-12",
+      "name": "ʯ�����̬���ξ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-13",
+      "name": "��ɳ������������������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-14",
+      "name": "��ɳ����ɽ��ӡ����",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-15",
+      "name": "��ɳ�����ʪ�ؾ���",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-16",
+      "name": "��ɳ�й�ɽ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-17",
+      "name": "��ɳ��������ɭ�ֹ�԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-18",
+      "name": "��ɳǧ������̬������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "��ɳ����������������԰",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    },
+    {
+      "code": "CS-REAL-20",
+      "name": "��ɳ���»���ͭ��Ҥ������",
+      "missing": [
+        "Ʊ��",
+        "����ʱ��",
+        "���Ŵ���",
+        "�Ƿ���ҪԤԼ",
+        "�Ƿ�������Ϣ",
+        "����",
+        "�Ӳ�/·������"
+      ]
+    }
+  ],
+  "notes": [
+    "ֻ֤����ʷ�����ԣ���֤����ǰ��Ӫ��Ʊ�ۡ������ͨ��",
+    "����Ϊ����ʵ/���ɹ滮���������ѡ�嵥����������ʽ���㡣",
+    "δ��ʵ�ֶ�һ�ɱ���δ֪������ 0����д��ȫ�쿪�š���",
+    "dry-run ʱ places_created/versions_created ��ʾ�����ᴴ����������������û���κ�д�롣",
+    "�ص��벻�������Ѻ�ʵ/�ѿɹ滮����Ŀ������״��ֻ��ʵ����״̬�����ݳ�ͻ��"
+  ],
+  "dataset_created": false,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 3
+}
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": false,
+  "dry_run": true,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": false,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+dry-run��û��д���κ��У�ȷ�Ϻ�� --apply��
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 0,
+    "skipped_existing": 3
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+{
+  "dataset_id": "FIX-LEGS-DIRECTION-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 1,
+    "created": 1,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->FIX-LEG-1"
+  ],
+  "reverse_missing": [
+    "FIX-LEG-1->SYN-A"
+  ],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���·���û�ж�Ӧ����·�Σ����������ģ��������������������Զ�����"
+}
+{
+  "dataset_id": "SYN-LEGS-FIXTURE-1",
+  "fixture": true,
+  "provider_data": false,
+  "apply": true,
+  "dry_run": false,
+  "source": {
+    "title": "�ϳɼоߣ�����Ŀ�Խ���",
+    "url": "",
+    "source_date": "2026-10-26"
+  },
+  "license_reference": "�ڲ��ϳɼоߣ����ⲿ����Ҫ��",
+  "version_no": 2,
+  "counts": {
+    "listed": 3,
+    "created": 3,
+    "skipped_existing": 0
+  },
+  "directions": [
+    "SYN-A->SYN-C",
+    "SYN-C->SYN-A",
+    "SYN-B->SYN-D"
+  ],
+  "reverse_missing": [],
+  "notes": [
+    "���������ֻ�����ļ����г��ķ��򣬲��Զ�������Ҳ������ n(n-1) ȫ����",
+    "ֻ�����汾���Ѵ��ڵ�·�ΰ汾�в��ᱻ��д��ɾ����",
+    "����ֻ����ȷ��ǵĺϳɼо���֤���������κ��鹹��ʵ����"
+  ],
+  "dataset_exists": true,
+  "dataset_is_synthetic": true,
+  "note_reverse": "���з�����з���·�Ρ�"
+}
+REALDATA_ROUTE_EVIDENCE {"conflict_codes": [], "drive_seconds": 2060, "finish_sod": 52460, "formally_passed": true, "ga_counts": {"cache_hits": 24, "calculations": 8, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_first_feasible_submission": 1, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 3, "must_visit_satisfied_ids": ["CS-REAL-21", "CS-REAL-23"], "rest_seconds": 1800, "return_sod": 52460, "route_order": ["CS-REAL-23", "CS-REAL-21", "CS-REAL-04"], "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 16200}
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+������ɣ��������� 6���������ϰ汾 6�������汾�����ݱ仯��0������·�� 30������·�ΰ汾 0��catalog revision=2
+V6_REALDATA_ROUTE {"adopted_formally_passed": true, "adopted_plan_id": 1, "conflict_codes": [], "date": "2026-10-30", "drive_seconds": 1826, "finish_sod": 54026, "ga_counts": {"cache_hits": 27, "calculations": 5, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 3, "must_visit_satisfied_ids": ["CS-REAL-26", "CS-REAL-27", "CS-REAL-28"], "order": ["CS-REAL-26", "CS-REAL-27", "CS-REAL-28"], "rest_seconds": 1800, "return_sod": 54026, "route": "hunan-art+li-zijian+xie-zilong", "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 18000}
+V6_REALDATA_ROUTE {"adopted_formally_passed": true, "adopted_plan_id": 1, "conflict_codes": [], "date": "2026-10-30", "drive_seconds": 1194, "finish_sod": 51594, "ga_counts": {"cache_hits": 30, "calculations": 2, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 1, "must_visit_satisfied_ids": ["CS-REAL-25", "CS-REAL-30"], "order": ["CS-REAL-30", "CS-REAL-25"], "rest_seconds": 1800, "return_sod": 51594, "route": "yuelu-mountain+jiandu", "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 16200}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+................................................................................................................F.........FFFF...[31/Oct/2026 11:18:10,983] - Broken pipe from ('127.0.0.1', 63195)
+Exception in thread Thread-10 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xae in position 77: illegal multibyte sequence
+E.....................
+======================================================================
+ERROR: test_edge_browser_user_flow_today_from_login_to_adoption (planning.test_realdata_business_v7.RealDataV7BrowserTests.test_edge_browser_user_flow_today_from_login_to_adoption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\planning\test_realdata_business_v7.py", line 337, in test_edge_browser_user_flow_today_from_login_to_adoption
+    self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
+                                           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+TypeError: can only concatenate str (not "NoneType") to str
+
+======================================================================
+FAIL: test_today_route_hunan_museum_and_hunan_art (planning.test_realdata_business_v7.RealDataV7BusinessTests.test_today_route_hunan_museum_and_hunan_art)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\planning\test_realdata_business_v7.py", line 256, in test_today_route_hunan_museum_and_hunan_art
+    trip = self._assert_passing_route(
+        route=route,
+    ...<2 lines>...
+        route_key="v7-today-hunan-museum-art",
+    )
+  File "D:\ai\deepseek\��ҵ���\planning\test_realdata_business_v7.py", line 210, in _assert_passing_route
+    self.assertEqual(manual.result_snapshot["must_visit_satisfied_ids"], list(route))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['CS-REAL-26', 'CS-REAL-31'] != ['CS-REAL-31', 'CS-REAL-26']
+
+First differing element 0:
+'CS-REAL-26'
+'CS-REAL-31'
+
+- ['CS-REAL-26', 'CS-REAL-31']
++ ['CS-REAL-31', 'CS-REAL-26']
+
+======================================================================
+FAIL: test_date_specific_searchable_counts_exclude_island_and_show_closures (experiments.tests_realdata_v7.RealDataV7ProjectionTests.test_date_specific_searchable_counts_exclude_island_and_show_closures) (date='2026-10-31')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\experiments\tests_realdata_v7.py", line 131, in test_date_specific_searchable_counts_exclude_island_and_show_closures
+    self.assertEqual(len(bridged["searchable_ids"]), expected_count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 14 != 20
+
+======================================================================
+FAIL: test_date_specific_searchable_counts_exclude_island_and_show_closures (experiments.tests_realdata_v7.RealDataV7ProjectionTests.test_date_specific_searchable_counts_exclude_island_and_show_closures) (date='2026-11-01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\experiments\tests_realdata_v7.py", line 131, in test_date_specific_searchable_counts_exclude_island_and_show_closures
+    self.assertEqual(len(bridged["searchable_ids"]), expected_count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 14 != 20
+
+======================================================================
+FAIL: test_date_specific_searchable_counts_exclude_island_and_show_closures (experiments.tests_realdata_v7.RealDataV7ProjectionTests.test_date_specific_searchable_counts_exclude_island_and_show_closures) (date='2026-11-02')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\experiments\tests_realdata_v7.py", line 131, in test_date_specific_searchable_counts_exclude_island_and_show_closures
+    self.assertEqual(len(bridged["searchable_ids"]), expected_count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 8 != 10
+
+======================================================================
+FAIL: test_date_specific_searchable_counts_exclude_island_and_show_closures (experiments.tests_realdata_v7.RealDataV7ProjectionTests.test_date_specific_searchable_counts_exclude_island_and_show_closures) (date='2026-11-15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\experiments\tests_realdata_v7.py", line 131, in test_date_specific_searchable_counts_exclude_island_and_show_closures
+    self.assertEqual(len(bridged["searchable_ids"]), expected_count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 13 != 19
+
+----------------------------------------------------------------------
+Ran 148 tests in 36.091s
+
+FAILED (failures=5, errors=1)
+Destroying test database for alias 'default'...
+
+V7_REALDATA_ROUTE {"adopted_formally_passed": true, "adopted_plan_id": 1, "conflict_codes": [], "date": "2026-11-01", "drive_seconds": 1701, "finish_sod": 46701, "ga_counts": {"cache_hits": 30, "calculations": 2, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 1, "order": ["CS-REAL-25", "CS-REAL-28"], "reservation_test_input": "explicit test-user statements, not online bookings", "rest_seconds": 1800, "return_sod": 46701, "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 10800}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}

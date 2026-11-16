@@ -1,0 +1,10 @@
+{
+  "T1Files": 17,
+  "GAFiles": 8,
+  "Changed": [
+    "D:\\ai\\deepseek\\毕业设计\\routesearch\\__init__.py"
+  ],
+  "FinalCodeFiles": 148,
+  "ReviewedResult": "T1 17文件、GA 7核心文件不变；入口仅增加2行导出，移除后SHA256与T3完全匹配",
+  "InitExportOnlyVerified": true
+}

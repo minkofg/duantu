@@ -1,0 +1,201 @@
+﻿===== T2 证据 21：Django 入口集成测试（含并发/幂等/越权）=====
+命令: .venv\Scripts\python.exe manage.py test accounts planning execution -v 1
+采集时间(本机): 2026-10-25T12:26:36+08:00
+测试库: 真实文件 test_db.sqlite3（与演示库 db.sqlite3 分离）
+
+python.exe : Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+所在位置 行:17 字符: 1
++ & $py manage.py test accounts planning execution -v 2 > "$env:TEMP\t2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Creating test d...db.sqlite3')...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+Found 71 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+test_duplicate_username_is_rejected (accounts.tests.AccountTests.test_duplicate_username_is_rejected) ... ok
+test_login_and_logout (accounts.tests.AccountTests.test_login_and_logout) ... ok
+test_logout_requires_post (accounts.tests.AccountTests.test_logout_requires_post) ... ok
+test_nickname_update (accounts.tests.AccountTests.test_nickname_update) ... ok
+test_password_change_requires_old_password (accounts.tests.AccountTests.test_password_change_requires_old_password) ...
+ ok
+test_profile_requires_login (accounts.tests.AccountTests.test_profile_requires_login) ... ok
+test_register_creates_profile_and_logs_in (accounts.tests.AccountTests.test_register_creates_profile_and_logs_in) ... o
+k
+test_weak_password_is_rejected (accounts.tests.AccountTests.test_weak_password_is_rejected) ... ok
+test_private_pages_redirect_anonymous_to_login (planning.test_permissions.AnonymousAccessTests.test_private_pages_redir
+ect_anonymous_to_login) ... ok
+test_public_catalog_is_browsable (planning.test_permissions.AnonymousAccessTests.test_public_catalog_is_browsable) ... 
+ok
+test_admin_using_normal_entry_only_touches_own_trips (planning.test_permissions.CrossUserTests.test_admin_using_normal_
+entry_only_touches_own_trips) ... ok
+test_bob_cannot_see_alice_trips_in_his_list (planning.test_permissions.CrossUserTests.test_bob_cannot_see_alice_trips_i
+n_his_list) ... ok
+test_private_admin_registration_is_absent (planning.test_permissions.CrossUserTests.test_private_admin_registration_is_
+absent) ... ok
+test_private_pages_return_404_without_leaking_content (planning.test_permissions.CrossUserTests.test_private_pages_retu
+rn_404_without_leaking_content) ... ok
+test_private_writes_return_404 (planning.test_permissions.CrossUserTests.test_private_writes_return_404) ... ok
+test_get_on_write_endpoints_is_rejected (planning.test_permissions.WriteRequiresPostTests.test_get_on_write_endpoints_i
+s_rejected) ... ok
+test_post_without_csrf_token_is_rejected (planning.test_permissions.WriteRequiresPostTests.test_post_without_csrf_token
+_is_rejected) ... ok
+test_checkable_closed_loop (planning.tests.A01FiveAttractionTests.test_checkable_closed_loop)
+A01：可逐段核对的单日闭环（3 个景点，含固定休息）。 ... ok
+test_deadline_overrun_is_reported_with_seconds (planning.tests.A01FiveAttractionTests.test_deadline_overrun_is_reported
+_with_seconds)
+A01：时间线可构造但超出截止时，给出超出的秒数。 ... ok
+test_five_attractions_gives_a_specific_conflict (planning.tests.A01FiveAttractionTests.test_five_attractions_gives_a_sp
+ecific_conflict)
+A01：五景点同日排不下时给出具体冲突（哪个景点、什么原因），而不是含糊失败。 ... ok
+test_preview_does_not_replace_current_plan (planning.tests.A01FiveAttractionTests.test_preview_does_not_replace_current
+_plan) ... ok
+test_rest_does_not_split_visit (planning.tests.A02RestTests.test_rest_does_not_split_visit) ... ok
+test_adopting_an_old_preview_is_refused_after_catalog_update (planning.tests.A06CatalogUpdateTests.test_adopting_an_old
+_preview_is_refused_after_catalog_update) ... ok
+test_new_preview_uses_the_new_version (planning.tests.A06CatalogUpdateTests.test_new_preview_uses_the_new_version) ... 
+ok
+test_start_is_refused_when_catalog_moved (planning.tests.A06CatalogUpdateTests.test_start_is_refused_when_catalog_moved
+) ... ok
+test_started_trip_keeps_frozen_versions (planning.tests.A06CatalogUpdateTests.test_started_trip_keeps_frozen_versions) 
+... ok
+test_confirmed_reservation_allows_formal_pass (planning.tests.A07ReservationTests.test_confirmed_reservation_allows_for
+mal_pass) ... ok
+test_reservation_statement_is_bound_to_trip_date (planning.tests.A07ReservationTests.test_reservation_statement_is_boun
+d_to_trip_date) ... ok
+test_unconfirmed_reservation_blocks_formal_pass (planning.tests.A07ReservationTests.test_unconfirmed_reservation_blocks
+_formal_pass) ... ok
+test_unconfirmed_reservation_can_be_saved_as_conflict_draft (planning.tests.A07ReservationTests.test_unconfirmed_reserv
+ation_can_be_saved_as_conflict_draft) ... ok
+test_idempotency_lookup_is_scoped_to_owner (planning.tests.A09RevisionAndIdempotencyTests.test_idempotency_lookup_is_sc
+oped_to_owner) ... ok
+test_repeat_request_returns_original_success (planning.tests.A09RevisionAndIdempotencyTests.test_repeat_request_returns
+_original_success) ... ok
+test_same_key_with_different_payload_is_refused (planning.tests.A09RevisionAndIdempotencyTests.test_same_key_with_diffe
+rent_payload_is_refused) ... ok
+test_stale_revision_is_refused (planning.tests.A09RevisionAndIdempotencyTests.test_stale_revision_is_refused) ... ok
+test_two_pages_adopting_the_same_preview (planning.tests.A09RevisionAndIdempotencyTests.test_two_pages_adopting_the_sam
+e_preview) ... ok
+test_catalog_is_idempotent_and_versioned (planning.tests.CatalogAdminScopeTests.test_catalog_is_idempotent_and_versione
+d) ... ok
+test_disabled_place_is_not_usable_in_new_plans (planning.tests.CatalogAdminScopeTests.test_disabled_place_is_not_usable
+_in_new_plans) ... ok
+test_place_version_cannot_be_modified_or_deleted (planning.tests.CatalogAdminScopeTests.test_place_version_cannot_be_mo
+dified_or_deleted) ... ok
+test_condition_diff_is_shown (planning.tests.ConditionVersionTests.test_condition_diff_is_shown) ... ok
+test_condition_version_is_immutable_and_versioned (planning.tests.ConditionVersionTests.test_condition_version_is_immut
+able_and_versioned) ... ok
+test_must_visit_must_come_from_candidates (planning.tests.ConditionVersionTests.test_must_visit_must_come_from_candidat
+es) ... ok
+test_archive_is_separate_from_status (planning.tests.TripLifecycleTests.test_archive_is_separate_from_status) ... ok
+test_delete_only_before_start (planning.tests.TripLifecycleTests.test_delete_only_before_start) ... ok
+test_started_trip_cannot_be_deleted (planning.tests.TripLifecycleTests.test_started_trip_cannot_be_deleted) ... ok
+test_actual_payment_over_budget_is_saved_and_history_kept (execution.tests.A03OverBudgetTests.test_actual_payment_over_
+budget_is_saved_and_history_kept) ... ok
+test_raising_budget_passes_new_condition_but_keeps_old_failure (execution.tests.A03OverBudgetTests.test_raising_budget_
+passes_new_condition_but_keeps_old_failure) ... ok
+test_return_only_requires_confirmed_completion_and_budget (execution.tests.A03OverBudgetTests.test_return_only_requires
+_confirmed_completion_and_budget) ... ok
+test_actual_leave_invalidates_prediction_preview (execution.tests.A04PredictionTests.test_actual_leave_invalidates_pred
+iction_preview) ... ok
+test_confirmed_completion_satisfies_must_visit_despite_short_stay (execution.tests.A05VisitResultTests.test_confirmed_c
+ompletion_satisfies_must_visit_despite_short_stay) ... ok
+test_left_early_leaves_must_visit_unmet (execution.tests.A05VisitResultTests.test_left_early_leaves_must_visit_unmet) .
+.. ok
+test_same_times_different_results (execution.tests.A05VisitResultTests.test_same_times_different_results) ... ok
+test_correction_invalidates_previews (execution.tests.CorrectionTests.test_correction_invalidates_previews) ... ok
+test_correction_keeps_old_and_new_values (execution.tests.CorrectionTests.test_correction_keeps_old_and_new_values) ...
+ ok
+test_correction_of_other_users_record_is_not_found (execution.tests.CorrectionTests.test_correction_of_other_users_reco
+rd_is_not_found) ... ok
+test_correction_requires_reason (execution.tests.CorrectionTests.test_correction_requires_reason) ... ok
+test_finish_is_idempotent_by_request_key (execution.tests.FinishTests.test_finish_is_idempotent_by_request_key) ... ok
+test_finish_requires_in_progress_and_records_fact (execution.tests.FinishTests.test_finish_requires_in_progress_and_rec
+ords_fact) ... ok
+test_finished_trip_rejects_further_writes (execution.tests.FinishTests.test_finished_trip_rejects_further_writes) ... o
+k
+test_actual_time_after_current_is_refused (execution.tests.ReportValidationTests.test_actual_time_after_current_is_refu
+sed) ... ok
+test_leave_ends_current_activity (execution.tests.ReportValidationTests.test_leave_ends_current_activity) ... ok
+test_origin_cannot_be_reported_as_a_visit (execution.tests.ReportValidationTests.test_origin_cannot_be_reported_as_a_vi
+sit) ... ok
+test_payment_unknown_differs_from_zero (execution.tests.ReportValidationTests.test_payment_unknown_differs_from_zero) .
+.. ok
+test_report_failure_does_not_undo_saved_facts (execution.tests.ReportValidationTests.test_report_failure_does_not_undo_
+saved_facts) ... ok
+test_report_requires_request_key (execution.tests.ReportValidationTests.test_report_requires_request_key) ... ok
+test_rest_fact_must_be_in_the_past (execution.tests.ReportValidationTests.test_rest_fact_must_be_in_the_past) ... ok
+test_stale_revision_on_report_is_refused (execution.tests.ReportValidationTests.test_stale_revision_on_report_is_refuse
+d) ... ok
+test_adopt_racing_with_progress_report (planning.test_concurrency.AdoptVersusProgressTests.test_adopt_racing_with_progr
+ess_report) ... ok
+test_locked_database_returns_structured_busy_instead_of_500 (planning.test_concurrency.SqliteLockTests.test_locked_data
+base_returns_structured_busy_instead_of_500) ... ok
+test_write_succeeds_after_lock_is_released (planning.test_concurrency.SqliteLockTests.test_write_succeeds_after_lock_is
+_released) ... ok
+test_duplicate_adopt_requests_with_same_key_are_idempotent (planning.test_concurrency.TwoPageAdoptTests.test_duplicate_
+adopt_requests_with_same_key_are_idempotent) ... ok
+test_two_pages_adopting_the_same_preview (planning.test_concurrency.TwoPageAdoptTests.test_two_pages_adopting_the_same_
+preview) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 27.919s
+
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+unittest exit=0

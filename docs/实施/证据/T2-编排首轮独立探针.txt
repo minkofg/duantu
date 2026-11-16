@@ -1,0 +1,143 @@
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_test.sqlite3')...
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_test.sqlite3')...
+
+Found 10 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+test_admin_disable_blocks_adoption (__main__.ReviewProbes.test_admin_disable_blocks_adoption) ... FAIL
+test_adoption_rechecks_catalog_after_validation (__main__.ReviewProbes.test_adoption_rechecks_catalog_after_validation) ... FAIL
+test_changed_condition_cannot_start_old_plan (__main__.ReviewProbes.test_changed_condition_cannot_start_old_plan) ... FAIL
+test_correction_cannot_leave_known_payment_null (__main__.ReviewProbes.test_correction_cannot_leave_known_payment_null) ... FAIL
+test_correction_rejects_inconsistent_actual_times (__main__.ReviewProbes.test_correction_rejects_inconsistent_actual_times) ... FAIL
+test_frozen_remaining_can_adopt_after_unrelated_price_update (__main__.ReviewProbes.test_frozen_remaining_can_adopt_after_unrelated_price_update) ... FAIL
+test_regular_report_cannot_overwrite_fact (__main__.ReviewProbes.test_regular_report_cannot_overwrite_fact) ... FAIL
+test_reported_time_cannot_move_back_without_correction (__main__.ReviewProbes.test_reported_time_cannot_move_back_without_correction) ... FAIL
+test_start_rechecks_catalog_after_calculation (__main__.ReviewProbes.test_start_rechecks_catalog_after_calculation) ... FAIL
+test_started_visit_without_forecast_is_preserved (__main__.ReviewProbes.test_started_visit_without_forecast_is_preserved) ... FAIL
+
+======================================================================
+FAIL: test_admin_disable_blocks_adoption (__main__.ReviewProbes.test_admin_disable_blocks_adoption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 43, in test_admin_disable_blocks_adoption
+    self.assertNotEqual(response.status_code, 302, '已停用景点的旧预览仍成功采用')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 已停用景点的旧预览仍成功采用
+
+======================================================================
+FAIL: test_adoption_rechecks_catalog_after_validation (__main__.ReviewProbes.test_adoption_rechecks_catalog_after_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 55, in test_adoption_rechecks_catalog_after_validation
+    self.assertNotEqual(response.status_code, 302, '资料依赖变化后仍提交旧预览')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 资料依赖变化后仍提交旧预览
+
+======================================================================
+FAIL: test_changed_condition_cannot_start_old_plan (__main__.ReviewProbes.test_changed_condition_cannot_start_old_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 77, in test_changed_condition_cannot_start_old_plan
+    self.assertNotEqual(response.status_code, 302, '当前预算已改1元，仍用旧50元条件开始')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 当前预算已改1元，仍用旧50元条件开始
+
+======================================================================
+FAIL: test_correction_cannot_leave_known_payment_null (__main__.ReviewProbes.test_correction_cannot_leave_known_payment_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 132, in test_correction_cannot_leave_known_payment_null
+    self.assertFalse(payment.amount_known and payment.amount_cents is None, '产生已知但金额为NULL的非法付款')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 产生已知但金额为NULL的非法付款
+
+======================================================================
+FAIL: test_correction_rejects_inconsistent_actual_times (__main__.ReviewProbes.test_correction_rejects_inconsistent_actual_times)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 120, in test_correction_rejects_inconsistent_actual_times
+    self.assertNotEqual(response.status_code, 302, '纠错保存了14点开始但11点离开且当前12点的矛盾事实')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 纠错保存了14点开始但11点离开且当前12点的矛盾事实
+
+======================================================================
+FAIL: test_frozen_remaining_can_adopt_after_unrelated_price_update (__main__.ReviewProbes.test_frozen_remaining_can_adopt_after_unrelated_price_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 95, in test_frozen_remaining_can_adopt_after_unrelated_price_update
+    self.assertEqual(response.status_code, 302, '执行中冻结资料生成的有效预览被最新票价永久阻断')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 409 != 302 : 执行中冻结资料生成的有效预览被最新票价永久阻断
+
+======================================================================
+FAIL: test_regular_report_cannot_overwrite_fact (__main__.ReviewProbes.test_regular_report_cannot_overwrite_fact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 104, in test_regular_report_cannot_overwrite_fact
+    self.assertNotEqual(response.status_code, 302, '普通报告静默改写既有结果，未经过纠错')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 普通报告静默改写既有结果，未经过纠错
+
+======================================================================
+FAIL: test_reported_time_cannot_move_back_without_correction (__main__.ReviewProbes.test_reported_time_cannot_move_back_without_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 111, in test_reported_time_cannot_move_back_without_correction
+    self.assertNotEqual(response.status_code, 302, '普通报告使当前时刻回退4小时')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 普通报告使当前时刻回退4小时
+
+======================================================================
+FAIL: test_start_rechecks_catalog_after_calculation (__main__.ReviewProbes.test_start_rechecks_catalog_after_calculation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 68, in test_start_rechecks_catalog_after_calculation
+    self.assertNotEqual(response.status_code, 302, '核算后资料已变化仍开始执行')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 == 302 : 核算后资料已变化仍开始执行
+
+======================================================================
+FAIL: test_started_visit_without_forecast_is_preserved (__main__.ReviewProbes.test_started_visit_without_forecast_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T2-独立探针.py", line 143, in test_started_visit_without_forecast_is_preserved
+    self.assertFalse(preview.result_snapshot['formally_passed'], '未结束且无预计离开活动被丢弃，后续方案直接通过')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : 未结束且无预计离开活动被丢弃，后续方案直接通过
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.316s
+
+FAILED (failures=10)
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_test.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

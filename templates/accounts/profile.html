@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}本人资料 · 短途旅游路线规划系统{% endblock %}
+{% block content %}
+<div class="row g-4 account-profile-grid">
+  <div class="col-lg-6">
+    <div class="panel account-form-card">
+      <h2>本人资料</h2>
+      <dl class="row mb-3">
+        <dt class="col-4">用户名</dt><dd class="col-8">{{ user.username }}</dd>
+        <dt class="col-4">昵称</dt><dd class="col-8">{{ profile.nickname|default:"（未设置）" }}</dd>
+      </dl>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.nickname.id_for_label }}">修改昵称</label>
+          {{ form.nickname }}
+        </div>
+        <button class="btn btn-primary" type="submit">保存昵称</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel account-form-card">
+      <h2>修改密码</h2>
+      <p class="text-muted small">需要先验证原密码；修改成功后当前会话保持登录。</p>
+      <a class="btn btn-outline-primary" href="{% url 'accounts:password' %}">去修改密码</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

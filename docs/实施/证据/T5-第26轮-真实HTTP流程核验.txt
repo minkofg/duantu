@@ -1,0 +1,6 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\验证\\T5-HTTP流程核验.py"]
+{
+  "checks": 54,
+  "failures": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "routing_feasibility_passed": true,
+  "checked_at_utc": "2026-10-30T00:06:41.386261+00:00",
+  "engine": "OSRM v26.10.0 / MLD / official car profile",
+  "source": "Geofabrik hunan-261028.osm.pbf",
+  "attribution": "© OpenStreetMap contributors; ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "site_count": 5,
+  "directed_nonself_pairs": 20,
+  "known_road_pairs": 20,
+  "unknown_road_pairs": 0,
+  "source_points": "Derived site-boundary centroids; retain actual snapped road positions",
+  "maximum_nearest_snap_m": 261.1454027,
+  "route_cross_checks": [
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-02",
+      "distance_m": 993.4,
+      "duration_s": 96.6,
+      "table_agrees": true
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-04",
+      "distance_m": 5063.4,
+      "duration_s": 310.9,
+      "table_agrees": true
+    }
+  ],
+  "live_traffic": false,
+  "fallback_speed_used": false,
+  "parking_and_vehicle_entrances_verified": false,
+  "business_catalog_changed": false,
+  "formal_research_ready": false,
+  "note": "Only local road coverage/computation validated. These are not certified driving entrances or formal experiment results."
+}

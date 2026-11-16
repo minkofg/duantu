@@ -1,0 +1,29 @@
+===== T3 证据 49：真实 HTTP 页面（含窄屏标记与缺预测提示）=====
+命令: manage.py runserver 127.0.0.1:8736 --noreload 后运行 tools\check_http_ga_flow.py
+采集时间(本机): 2026-10-25T20:47:22+08:00
+未打印任何密码、密钥或私人会话；表格包裹见 templates 变更。
+
+��¼: 200
+���г�: 200
+ȷ������: 200
+����̨�� GA ���: True
+����̨��δ������ʾ: True
+�������� HTTP: 200 ���յ�ַ: http://127.0.0.1:8736/planning/trips/17/ga-runs/4/
+���麬���ժҪ: True
+���麬����: True
+���麬ֹͣԭ��: True
+���м�¼: 4 succeeded generations_exhausted {'submissions': 244, 'calculations': 33, 'cache_hits': 211, 'elite_reused': 20, 'elite_evaluated': 0, 'final_verifications': 1, 'errors': 0}
+���·��: ['SYN-A', 'SYN-C', 'SYN-B']
+�Ƿ��Զ�����: False
+�����б� HTTP 200 �Һ���¼: True
+����̨�� table-responsive: True
+�������麬 table-responsive: True
+CSS ��������������: True
+CSS ��������������: True
+ȱԤ������״̬: no_feasible
+���麬���������: True
+���麬������ʾ: True
+���麬ִ��״̬��ϱ��: True
+����: ͨ��
+exit=0
+（服务器已停止）

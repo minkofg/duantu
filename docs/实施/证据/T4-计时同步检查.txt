@@ -1,0 +1,17 @@
+===== T4 计时显示同步：人工延迟检查 =====
+命令: 临时探针（屏蔽真实配置 + 人工响应 delay=50ms + 独立临时库）
+采集时间(本机): 2026-10-26T15:44:30+08:00
+
+1) 人工延迟 50ms，三种入口的端到端耗时
+   clarify     duration_ms=   56 timing={'model_ms': 52, 'total_ms': 56} 同步且含等待=True
+   suggestion  duration_ms=   53 timing={'model_ms': 51, 'candidate_calc_ms': 0, 'total_ms': 53} 同步且含等待=True
+   initial     duration_ms=   68 timing={'model_ms': 51, 'candidate_calc_ms': 0, 'ga_ms': 3, 'total_ms': 68} 同步且含等待=True
+2) 页面渲染（批次详情）
+   含 53 ms 行: True
+   含 0 ms 行: False
+
+3) 真实验证草稿 trip_id=21 的批次现状（只读，未写库）
+   批次 #4：duration_ms 已与 total_ms 一致（667 ms），无需同步
+   批次 #5：duration_ms 已与 total_ms 一致（1346 ms），无需同步
+   批次 #6：duration_ms 已与 total_ms 一致（2118 ms），无需同步
+   检查 3 个批次；待同步 0 个（预览模式，未写库；加 --apply 生效）

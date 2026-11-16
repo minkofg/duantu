@@ -1,0 +1,28 @@
+﻿===== T0 证据 04：合成样例 JSON 可解析与结构统计 =====
+命令: .venv\Scripts\python.exe -m json.tool data\synthetic\SYN-DS-T0-v1.json
+采集时间(本机): 2026-10-24T20:39:35+08:00
+
+[json.tool 解析结果（只保留退出码与首尾）]
+json.tool exit=0 ; 输出行数=533
+{
+    "dataset_id": "SYN-DS-T0",
+    "dataset_version": "1.0.0",
+...
+        }
+    ]
+}
+
+[结构统计]
+dataset_id SYN-DS-T0
+dataset_version 1.0.0
+synthetic True
+data_source project-self-built-test-data
+nodes 6
+origins 1
+attractions 5
+transport 30
+boundary_fixtures 2
+known_zero_price_nodes ['SYN-B']
+requires_reservation_nodes ['SYN-D']
+rest_allowed_nodes ['SYN-O0', 'SYN-A', 'SYN-B', 'SYN-E']
+bytes 15456

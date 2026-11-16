@@ -1,0 +1,77 @@
+===== T3 证据 39：Django 入口测试（预览/采用/开始、幂等、越权、竞争、锁冲突、失败留痕）=====
+命令: manage.py test planning.test_search_django -v 2
+采集时间(本机): 2026-10-25T18:05:02+08:00
+
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+Found 23 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+test_admin_cannot_see_other_peoples_search_runs (planning.test_search_django.SearchAdminVisibilityTests.test_admin_cannot_see_other_peoples_search_runs) ... ok
+test_budget_above_the_hard_cap_is_rejected (planning.test_search_django.SearchEntryTests.test_budget_above_the_hard_cap_is_rejected) ... ok
+test_catalog_change_during_search_is_recorded_and_not_overwritten (planning.test_search_django.SearchEntryTests.test_catalog_change_during_search_is_recorded_and_not_overwritten) ... ok
+test_development_source_is_recorded_separately (planning.test_search_django.SearchEntryTests.test_development_source_is_recorded_separately) ... ok
+test_generated_preview_can_be_compared_and_adopted (planning.test_search_django.SearchEntryTests.test_generated_preview_can_be_compared_and_adopted) ... ok
+test_get_on_the_search_endpoint_is_rejected (planning.test_search_django.SearchEntryTests.test_get_on_the_search_endpoint_is_rejected) ... ok
+test_initial_search_creates_a_preview_without_adopting (planning.test_search_django.SearchEntryTests.test_initial_search_creates_a_preview_without_adopting) ... ok
+test_initial_search_then_start_keeps_facts_unchanged (planning.test_search_django.SearchEntryTests.test_initial_search_then_start_keeps_facts_unchanged) ... ok
+test_invalid_parameter_ranges_are_rejected (planning.test_search_django.SearchEntryTests.test_invalid_parameter_ranges_are_rejected) ... ok
+test_missing_request_key_is_rejected (planning.test_search_django.SearchEntryTests.test_missing_request_key_is_rejected) ... ok
+test_no_feasible_run_keeps_the_record_and_offers_no_preview (planning.test_search_django.SearchEntryTests.test_no_feasible_run_keeps_the_record_and_offers_no_preview) ... ok
+test_remaining_search_can_be_adopted (planning.test_search_django.SearchEntryTests.test_remaining_search_can_be_adopted) ... ok
+test_remaining_search_uses_execution_facts_and_creates_a_preview (planning.test_search_django.SearchEntryTests.test_remaining_search_uses_execution_facts_and_creates_a_preview) ... ok
+test_replay_returns_the_original_run_without_searching_again (planning.test_search_django.SearchEntryTests.test_replay_returns_the_original_run_without_searching_again) ... ok
+test_run_list_and_detail_are_owner_only (planning.test_search_django.SearchEntryTests.test_run_list_and_detail_are_owner_only) ... ok
+test_same_key_with_different_payload_is_refused (planning.test_search_django.SearchEntryTests.test_same_key_with_different_payload_is_refused) ... ok
+test_search_without_a_condition_is_rejected (planning.test_search_django.SearchEntryTests.test_search_without_a_condition_is_rejected) ... ok
+test_stale_page_revision_is_refused_and_the_run_is_kept (planning.test_search_django.SearchEntryTests.test_stale_page_revision_is_refused_and_the_run_is_kept) ... ok
+test_workbench_shows_the_ga_entry (planning.test_search_django.SearchEntryTests.test_workbench_shows_the_ga_entry) ... ok
+test_searchable_excludes_visited_and_current_activity (planning.test_search_django.SearchSnapshotTests.test_searchable_excludes_visited_and_current_activity) ... ok
+test_snapshot_key_tracks_catalog_revision (planning.test_search_django.SearchSnapshotTests.test_snapshot_key_tracks_catalog_revision) ... ok
+test_locked_database_returns_structured_busy (planning.test_search_django.SearchLockTests.test_locked_database_returns_structured_busy) ... ok
+test_search_succeeds_after_the_lock_is_released (planning.test_search_django.SearchLockTests.test_search_succeeds_after_the_lock_is_released) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 23 tests in 5.522s
+System.Management.Automation.RemoteException
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+System.Management.Automation.RemoteException
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+exit=0

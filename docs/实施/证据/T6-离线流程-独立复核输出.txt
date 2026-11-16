@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "label": "离线流程自检，非正式论文结果",
+  "ordinary_batch": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-离线流程独立复核\\formal-selfcheck-20261029T223125-3112d2",
+  "zero_budget_batch": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-离线流程独立复核\\formal-selfcheck-20261029T223126-6086f0",
+  "actual_ga_calls": 5,
+  "request_values_received": true,
+  "feedback_received": true,
+  "frozen_params_and_seeds_used_after_defaults_changed": true,
+  "resume_attempts_incremented_old_prefix_retained": true,
+  "completed_run_not_repeated": true,
+  "candidate_responses_not_repeated": true,
+  "first_timing_preserved": true,
+  "zero_budget_calls_and_attempts": 0,
+  "zero_budget_ga_completed": 2,
+  "real_model_or_map_calls": 0
+}

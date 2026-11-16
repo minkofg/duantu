@@ -1,0 +1,45 @@
+{% load ui %}
+<section class="assistant-plan-card" aria-labelledby="assistant-plan-title">
+  <div class="assistant-plan-heading">
+    <h2 id="assistant-plan-title">出游安排</h2>
+    <span class="assistant-plan-status {% if can_generate %}is-ready{% endif %}">{% if can_generate %}可生成{% else %}待补充{% endif %}</span>
+  </div>
+  <button type="button" class="assistant-details-toggle" data-assistant-details-toggle aria-controls="assistant-plan-details" aria-expanded="true" hidden><span data-assistant-details-label>收起条件与景点</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div id="assistant-plan-details" data-assistant-plan-details>
+  {% if plan_card.facts %}
+  <dl class="assistant-facts">
+    {% for label, value in plan_card.facts %}<div><dt>{% if label == "出游日期" %}{% include "sharing/_route_icon.html" with icon="calendar" %}{% elif label == "出发地点" %}{% include "sharing/_route_icon.html" with icon="pin" %}{% elif label == "单人门票预算" %}{% include "sharing/_route_icon.html" with icon="ticket" %}{% else %}{% include "sharing/_route_icon.html" with icon="clock" %}{% endif %}{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  {% if plan_card.tags %}<div class="assistant-plan-tags">{% for tag in plan_card.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}
+  {% if plan_card.places %}
+  <h3 class="assistant-places-title">{% if plan_card.all_recommended %}推荐景点{% else %}候选景点{% endif %}</h3>
+  <ol class="assistant-plan-places" aria-label="候选景点">
+    {% for row in plan_card.places %}
+    <li>
+      <span class="assistant-place-number" aria-hidden="true">{{ forloop.counter }}</span>
+      <a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a>
+      <span class="assistant-place-price{% if row.ticket == 0 %} is-free{% endif %}">{% if row.ticket == 0 %}免费{% else %}{{ row.ticket|cents }}{% endif %}</span>
+      <span class="assistant-place-flags">
+        {% if row.recommended and not plan_card.all_recommended %}<span>推荐</span>{% endif %}
+        {% if row.must %}<span class="must-visit">必去</span>{% endif %}
+        {% if row.reserved %}<span class="reservation-confirmed">已确认预约{% if row.booked_dates %} · {{ row.booked_dates|join:"、" }}{% endif %}</span>
+        {% elif row.reservation == 'required' %}<span class="reservation-pending">需预约 · 尚未确认</span>
+        {% elif row.reservation == 'unknown' %}<span class="reservation-pending">预约要求待核实</span>
+        {% else %}<span>无需预约</span>{% endif %}
+      </span>
+      {% if not row.reserved and row.reservation != 'not_required' %}
+        {% include "catalog/_reservation_entry.html" with entry=row.reservation_entry %}
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  </div>
+  {% if can_generate %}
+  <form method="post" class="assistant-generate" data-busy-form>
+    {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+    <button class="btn btn-primary" type="submit" name="action" value="generate">确认并生成路线 <span aria-hidden="true">→</span></button>
+  </form>
+  {% endif %}
+</section>

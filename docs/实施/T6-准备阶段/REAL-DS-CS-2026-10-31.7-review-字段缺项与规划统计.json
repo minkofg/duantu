@@ -1,0 +1,347 @@
+{
+  "version": "REAL-DS-CS/2026-10-31.7-review",
+  "source_date": "2026-10-31",
+  "directory_attraction_count": 31,
+  "with_source_backed_position_count": 29,
+  "with_source_backed_position_codes": [
+    "CS-REAL-01",
+    "CS-REAL-02",
+    "CS-REAL-03",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-06",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-09",
+    "CS-REAL-10",
+    "CS-REAL-11",
+    "CS-REAL-12",
+    "CS-REAL-14",
+    "CS-REAL-15",
+    "CS-REAL-16",
+    "CS-REAL-17",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-29",
+    "CS-REAL-30",
+    "CS-REAL-31"
+  ],
+  "self_drive_matrix_anchor_count_including_origin": 29,
+  "self_drive_matrix_attraction_anchor_count": 28,
+  "self_drive_excluded_codes": [
+    "CS-REAL-29"
+  ],
+  "recurring_normal_schedule_codes": [
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-29",
+    "CS-REAL-30",
+    "CS-REAL-31"
+  ],
+  "finite_date_or_limited_window_codes": [
+    "CS-REAL-01"
+  ],
+  "field_calculable_count_on_source_date": 20,
+  "field_calculable_codes_on_source_date": [
+    "CS-REAL-01",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-10",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-30",
+    "CS-REAL-31"
+  ],
+  "reservation_confirmation_required_count_on_source_date": 17,
+  "reservation_confirmation_required_codes_on_source_date": [
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-30",
+    "CS-REAL-31"
+  ],
+  "remaining_unavailable_on_source_date": [
+    {
+      "code": "CS-REAL-02",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-03",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-06",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-09",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-11",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-12",
+      "reason": "票价未知"
+    },
+    {
+      "code": "CS-REAL-13",
+      "reason": "缺可回查位置；缺道路落点；票价未知；时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-15",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-17",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-19",
+      "reason": "缺可回查位置；缺道路落点"
+    },
+    {
+      "code": "CS-REAL-29",
+      "reason": "缺道路落点；自驾准入未被当前单模式覆盖"
+    }
+  ],
+  "counts_by_date": [
+    {
+      "date": "2026-10-31",
+      "weekday_iso": 6,
+      "searchable_count": 20,
+      "pending_window_codes": [
+        "CS-REAL-02",
+        "CS-REAL-03",
+        "CS-REAL-09",
+        "CS-REAL-11",
+        "CS-REAL-15"
+      ],
+      "closed_conflicts": [],
+      "reservation_confirmation_required_codes": [
+        "CS-REAL-04",
+        "CS-REAL-05",
+        "CS-REAL-07",
+        "CS-REAL-14",
+        "CS-REAL-16",
+        "CS-REAL-18",
+        "CS-REAL-20",
+        "CS-REAL-21",
+        "CS-REAL-22",
+        "CS-REAL-23",
+        "CS-REAL-24",
+        "CS-REAL-25",
+        "CS-REAL-26",
+        "CS-REAL-27",
+        "CS-REAL-28",
+        "CS-REAL-30",
+        "CS-REAL-31"
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "weekday_iso": 7,
+      "searchable_count": 20,
+      "pending_window_codes": [
+        "CS-REAL-02",
+        "CS-REAL-03",
+        "CS-REAL-09",
+        "CS-REAL-11",
+        "CS-REAL-15"
+      ],
+      "closed_conflicts": [],
+      "reservation_confirmation_required_codes": [
+        "CS-REAL-04",
+        "CS-REAL-05",
+        "CS-REAL-07",
+        "CS-REAL-14",
+        "CS-REAL-16",
+        "CS-REAL-18",
+        "CS-REAL-20",
+        "CS-REAL-21",
+        "CS-REAL-22",
+        "CS-REAL-23",
+        "CS-REAL-24",
+        "CS-REAL-25",
+        "CS-REAL-26",
+        "CS-REAL-27",
+        "CS-REAL-28",
+        "CS-REAL-30",
+        "CS-REAL-31"
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "weekday_iso": 1,
+      "searchable_count": 10,
+      "pending_window_codes": [
+        "CS-REAL-02",
+        "CS-REAL-03",
+        "CS-REAL-09",
+        "CS-REAL-11",
+        "CS-REAL-15",
+        "CS-REAL-26",
+        "CS-REAL-27",
+        "CS-REAL-28",
+        "CS-REAL-31"
+      ],
+      "closed_conflicts": [
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-04",
+          "date": "2026-11-02",
+          "message": "湖南省博物馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-05",
+          "date": "2026-11-02",
+          "message": "长沙市雷锋纪念馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-07",
+          "date": "2026-11-02",
+          "message": "长沙市杨开慧纪念馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-19",
+          "date": "2026-11-02",
+          "message": "长沙市浏阳秋收起义纪念园 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-21",
+          "date": "2026-11-02",
+          "message": "长沙博物馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-22",
+          "date": "2026-11-02",
+          "message": "湖南省地质博物馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-23",
+          "date": "2026-11-02",
+          "message": "隆平水稻博物馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-26",
+          "date": "2026-11-02",
+          "message": "湖南美术馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-27",
+          "date": "2026-11-02",
+          "message": "李自健美术馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-28",
+          "date": "2026-11-02",
+          "message": "谢子龙影像艺术馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        },
+        {
+          "code": "CLOSED_ON_DATE",
+          "node_id": "CS-REAL-31",
+          "date": "2026-11-02",
+          "message": "湖南省博物馆 在 2026-11-02（周一）按已登记规则闭馆。"
+        }
+      ],
+      "reservation_confirmation_required_codes": [
+        "CS-REAL-14",
+        "CS-REAL-16",
+        "CS-REAL-18",
+        "CS-REAL-20",
+        "CS-REAL-24",
+        "CS-REAL-25",
+        "CS-REAL-30"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "weekday_iso": 7,
+      "searchable_count": 19,
+      "pending_window_codes": [
+        "CS-REAL-01",
+        "CS-REAL-02",
+        "CS-REAL-03",
+        "CS-REAL-09",
+        "CS-REAL-11",
+        "CS-REAL-15"
+      ],
+      "closed_conflicts": [],
+      "reservation_confirmation_required_codes": [
+        "CS-REAL-04",
+        "CS-REAL-05",
+        "CS-REAL-07",
+        "CS-REAL-14",
+        "CS-REAL-16",
+        "CS-REAL-18",
+        "CS-REAL-20",
+        "CS-REAL-21",
+        "CS-REAL-22",
+        "CS-REAL-23",
+        "CS-REAL-24",
+        "CS-REAL-25",
+        "CS-REAL-26",
+        "CS-REAL-27",
+        "CS-REAL-28",
+        "CS-REAL-30",
+        "CS-REAL-31"
+      ]
+    }
+  ],
+  "matrix_denominator": 812,
+  "matrix_known_direction_count": 812,
+  "matrix_unknown_direction_count": 0,
+  "matrix_anchor_failures": [],
+  "matrix_new_anchor": {
+    "lon": 112.987963,
+    "lat": 28.216517,
+    "snap_distance_m": 139.7249362,
+    "road_name": "德雅路",
+    "source_kind": "osrm_nearest_driving_road",
+    "note": "驾车道路吸附点；不代表场馆停车/下客入口"
+  }
+}

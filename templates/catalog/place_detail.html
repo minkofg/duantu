@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}{{ place.name }} · 景点资料{% endblock %}
+{% block content %}
+<article class="venue-guide">
+  <header class="venue-hero">
+    <div class="venue-hero-heading">
+      <div><a class="planner-back" href="{% url 'catalog:place_list' %}">← 返回景点浏览</a><h1>{{ place.name }}</h1>{% if place.summary %}<p>{{ place.summary }}</p>{% endif %}</div>
+      {% if place.is_enabled and place.planning_allowed %}<div class="saved-place-actions">{% include "catalog/_save_button.html" with saved=is_saved %}<a class="btn btn-primary" href="{% url 'planning:assistant' %}">开始规划{% include "sharing/_route_icon.html" with icon="arrow" %}</a></div>{% endif %}
+    </div>
+    {% if place.code == 'CS-REAL-04' %}<img class="detail-photo" src="{% static 'travel/museum.jpg' %}" alt="湖南博物院建筑">
+    {% elif place.code == 'CS-REAL-24' %}<img class="detail-photo" src="{% static 'travel/academy.jpg' %}" alt="岳麓书院大门">{% endif %}
+  </header>
+
+  {% if duplicate_identity.status == "duplicate" or not place.is_enabled or not place.planning_allowed %}
+  <div class="alert alert-warning" role="status">{{ place.get_verification_status_display }}；暂不可用于路线规划</div>
+  {% endif %}
+
+  {% if latest_version %}
+  {% with detail=version_rows.0 %}
+  <section aria-labelledby="visit-guide-title">
+    <h2 id="visit-guide-title">当前参观资料</h2>
+    <div class="visit-bento">
+      <section>
+        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="ticket" %}</span>
+        <h3>普通成人基础票</h3>
+        <strong class="visit-price">{% if latest_version.ticket_status == "known" %}{{ latest_version.ticket_cents|cents }}
+        {% elif latest_version.ticket_status == "not_applicable" %}不适用
+        {% else %}价格待核实{% endif %}</strong>
+        {% if detail.ticket_scope %}<p>范围：{{ detail.ticket_scope }}</p>{% endif %}
+        {% if detail.ticket_source_url %}<a href="{{ detail.ticket_source_url }}" rel="noopener noreferrer nofollow">查看票价来源</a>{% endif %}
+      </section>
+      <section>
+        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="clock" %}</span>
+        <h3>建议游览时长</h3>
+        <strong>{% if latest_version.duration_status == "known" %}{% if latest_version.visit_duration_seconds|divisibleby:60 %}{{ latest_version.visit_duration_seconds|minutes }}{% else %}{{ latest_version.visit_duration_seconds|seconds_text }}{% endif %}{% else %}待核实{% endif %}</strong>
+        {% if latest_version.duration_source_kind == "engineering_parameter" %}<p class="visit-note">研究者估算，不是场馆实测值</p>{% endif %}
+        {% if detail.duration_note %}<p>{{ detail.duration_note }}</p>{% endif %}
+      </section>
+      <section>
+        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="calendar" %}</span>
+        <h3>个人预约与开放时间</h3>
+        {% if latest_version.requires_reservation_status == "unknown" %}<span class="visit-badge is-pending">预约待核实</span><p>资料待确认；行程中可按本次日期注明你的预约确认</p>
+        {% elif latest_version.requires_reservation %}<span class="visit-badge is-pending">需要预约</span><p>需要预约，请自行确认本次日期的预约</p>
+        {% else %}<span class="visit-badge is-ready">资料记录为无需预约</span>{% endif %}
+        {% if latest_version.requires_reservation or latest_version.requires_reservation_status == "unknown" %}{% include "catalog/_reservation_entry.html" with entry=reservation_entry %}{% endif %}
+        <p>{% if latest_version.window_status == "known" %}按你选择的行程日期匹配星期、季节或活动规则{% else %}待核实{% endif %}</p>
+        {% if detail.window_source_url %}<a href="{{ detail.window_source_url }}" rel="noopener noreferrer nofollow">查看开放时间来源</a>{% endif %}
+      </section>
+      <section>
+        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
+        <h3>地图位置与休息安排</h3>
+        {% if place.coordinate_status == "verified" and place.latitude != None and place.longitude != None %}
+          <p>来源核对的场馆/区域参考位置；入口或停车点未核实。</p>
+        {% else %}<p>坐标未核实，地图上不定位</p>{% endif %}
+        <p>{% if latest_version.rest_allowed_status == "unknown" %}场馆是否允许安排休息仍待确认
+        {% elif latest_version.rest_allowed %}资料记录为允许
+        {% else %}资料记录为不允许{% endif %}</p>
+      </section>
+    </div>
+  </section>
+  {% endwith %}
+  {% endif %}
+
+  {% if map_panel %}{% include "maps/_map_panel.html" %}{% endif %}
+  <details class="public-route-metadata venue-metadata">
+    <summary>{% include "sharing/_route_icon.html" with icon="data" %}<span>场馆数据来源与建模参数说明</span>{% include "sharing/_route_icon.html" with icon="chevron" %}</summary>
+    <div class="public-route-metadata-body">
+      {% if latest_version.source_note %}<p>资料说明：{{ latest_version.source_note }}</p>{% endif %}
+      <p>路段时间来自本地静态 OSRM/OpenStreetMap 路网估计，不含实时交通；地图只标参考位置，不显示驾车路线。</p>
+    <div class="panel">
+      <h2>资料与来源</h2>
+      {% if duplicate_identity.status == "duplicate" %}
+        <div class="alert alert-warning py-2 small">
+          这条记录与已有场馆重复，已排除，不会作为第二个景点启用或排程。
+        </div>
+      {% endif %}
+      <dl class="row mb-0">
+        <dt class="col-5">类型</dt><dd class="col-7">{{ place.get_kind_display }}</dd>
+        {% if not place.is_enabled or not place.planning_allowed %}
+          <dt class="col-5">资料状态</dt>
+          <dd class="col-7">{{ place.get_verification_status_display }}；暂不可用于路线规划</dd>
+        {% endif %}
+        <dt class="col-5">数据来源</dt>
+        <dd class="col-7">
+          {% if place.is_synthetic %}<strong>合成演示资料</strong>{% else %}<strong>场馆参考资料</strong>{% endif %}
+          {% if place.dataset %}
+            <div class="small">{{ place.dataset.title }}</div>
+            {% if place.dataset.source_url %}
+              <div class="small"><a href="{{ place.dataset.source_url }}" rel="noopener noreferrer nofollow">来源链接</a></div>
+            {% endif %}
+            <div class="small">
+              资料日期：{{ place.dataset.source_date|date:"Y-m-d"|default:"—" }}；
+              最近核对：{{ place.dataset.checked_at|date:"Y-m-d"|default:"—" }}
+            </div>
+            {% if place.dataset.scope %}<div class="small text-muted">{{ place.dataset.scope }}</div>{% endif %}
+          {% else %}
+            <div class="small text-muted">未归属任何数据集。</div>
+          {% endif %}
+        </dd>
+        <dt class="col-5">地图位置</dt>
+        <dd class="col-7">
+          {% if place.coordinate_status == "verified" and place.latitude != None and place.longitude != None %}
+            <div class="small text-muted">
+              来源核对的场馆/区域参考位置；入口或停车点未核实。
+              {{ place.coordinate_source_name|default:"" }}
+              {% if place.coordinate_source_date %}（{{ place.coordinate_source_date|date:"Y-m-d" }}）{% endif %}
+              {% if place.coordinate_source_url %} · <a href="{{ place.coordinate_source_url }}" rel="noopener noreferrer nofollow">查看来源</a>{% endif %}
+            </div>
+          {% else %}
+            <span class="text-muted">坐标未核实，地图上不定位</span>
+          {% endif %}
+        </dd>
+        <dt class="col-5">兴趣类别</dt>
+        <dd class="col-7">
+          {% for tag in place.tags.all %}<span class="badge bg-secondary">{{ tag.name }}</span> {% empty %}暂未分类{% endfor %}
+          {% if not place.is_synthetic and place.tags.exists %}<span class="small text-muted">研究者整理，不代表官方标签或满意度</span>{% endif %}
+        </dd>
+        <dt class="col-5">简介</dt><dd class="col-7">{{ place.summary|default:"—" }}</dd>
+      </dl>
+      <details class="tech mt-3">
+        <summary>坐标与资料编号</summary>
+        <div class="tech-body">
+          <div>资料编号：<span class="mono">{{ place.code }}</span></div>
+          {% if place.coordinate_status == "verified" and place.latitude != None and place.longitude != None %}
+            <div>WGS84参考坐标：<span class="mono">{{ place.longitude }}, {{ place.latitude }}</span></div>
+            {% if latest_position.note %}<div>{{ latest_position.note }}</div>{% endif %}
+          {% endif %}
+        </div>
+      </details>
+    </div>
+
+
+    <div class="panel mt-4">
+      <h2>仍待确认的资料</h2>
+      {% if completeness %}
+        <ul class="small mb-2">
+          {% for item in completeness %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="small text-muted mb-2">当前没有登记为未知的项。</p>
+      {% endif %}
+      <p class="small mb-0">
+        闭馆/停开规则：
+        {% if closure_rules.weekday_closed or closure_rules.closed_dates %}
+          每周闭馆 {{ closure_days|join:"、" }}
+          {% if closure_rules.closed_dates %}；临时停开 {{ closure_rules.closed_dates|join:"、" }}{% endif %}
+          {% if closure_rules.note %}（{{ closure_rules.note }}）{% endif %}
+        {% else %}
+          <span class="text-muted">未登记任何闭馆/停开日期规则</span>
+        {% endif %}
+      </p>
+      <p class="small text-muted mb-0">
+        「只登记每天 9—17 的开放窗口」不等于覆盖了博物馆的周一闭馆、节假日与临时停开；
+        需要时请由资料维护者补充适用日期规则。
+      </p>
+    </div>
+    <details class="tech mt-4">
+      <summary>历史资料与字段明细</summary>
+      <div class="tech-body">
+      <div class="panel">
+        <h2>历史资料</h2>
+      <div class="table-responsive">
+        <table class="table table-compact">
+          <thead>
+            <tr><th>版本</th><th>票价</th><th>游览时长</th><th>开放窗口</th><th>预约</th><th>允许休息</th><th>来源</th><th>来源日期</th><th>单位口径</th></tr>
+          </thead>
+          <tbody>
+            {% for detail in version_rows %}
+              {% with version=detail.version %}
+              <tr>
+                <td>v{{ version.version_no }}</td>
+                <td>{{ version.ticket_cents|cents }}<div class="text-muted small">{{ version.ticket_status }}</div></td>
+                <td>{{ version.visit_duration_seconds|seconds_text }}<div class="text-muted small">{{ version.duration_status }}{% if detail.duration_source_kind == "engineering_parameter" %} · 研究者估算{% endif %}</div></td>
+                <td>
+                  {% for window in version.open_windows %}<span class="mono">{{ window.0|hhmm }}-{{ window.1|hhmm }}</span><br>{% empty %}<span class="text-muted">{{ version.window_status }}</span>{% endfor %}
+                </td>
+                <td>
+                  {% if version.requires_reservation_status == "unknown" %}未知{% elif version.requires_reservation_status == "not_applicable" %}不适用{% elif version.requires_reservation %}需要{% else %}不需要{% endif %}
+                  <div class="small text-muted">{{ version.requires_reservation_status }}</div>
+                </td>
+                <td>
+                  {% if version.rest_allowed_status == "unknown" %}未知{% elif version.rest_allowed_status == "not_applicable" %}不适用{% elif version.rest_allowed %}允许{% else %}不允许{% endif %}
+                  <div class="small text-muted">{{ version.rest_allowed_status }}</div>
+                </td>
+                <td>{{ version.source_name|default:"—" }}</td>
+                <td>{{ version.source_date|default:"—" }}</td>
+                <td class="small text-muted">{{ version.unit_note }}</td>
+              </tr>
+              {% if detail.ticket_scope or detail.classification.rationale or detail.position %}
+                <tr>
+                  <td colspan="9" class="small">
+                    {% if detail.ticket_scope %}<div><strong>普通成人基础票范围：</strong>{{ detail.ticket_scope }}</div>{% endif %}
+                    {% if detail.classification.rationale %}
+                      <div><strong>兴趣标签说明：</strong>{{ detail.classification.rationale }}
+                        （研究者分类，非官方标签或满意度）</div>
+                    {% endif %}
+                    {% if detail.duration_note %}<div><strong>游览时长：</strong>{{ detail.duration_note }}</div>{% endif %}
+                    {% if detail.position %}
+                      <div><strong>位置角色：</strong>{{ detail.position.note|default:"来源核对的参考位置" }}
+                        {% if detail.position.source_url %} · <a href="{{ detail.position.source_url }}" rel="noopener noreferrer nofollow">位置来源</a>{% endif %}
+                        {% if not detail.position.entrance_verified %}；入口未核实{% endif %}
+                      </div>
+                    {% endif %}
+                    {% if detail.ticket_source_url %}<div><strong>票价来源：</strong><a href="{{ detail.ticket_source_url }}" rel="noopener noreferrer nofollow">查看来源</a></div>{% endif %}
+                    {% if detail.window_source_url %}<div><strong>开放时段来源：</strong><a href="{{ detail.window_source_url }}" rel="noopener noreferrer nofollow">查看来源</a></div>{% endif %}
+                  </td>
+                </tr>
+              {% endif %}
+              {% endwith %}
+            {% empty %}
+              <tr><td colspan="9" class="text-muted">暂无资料版本。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted small mb-0">资料说明：{{ latest_version.source_note|default:"—" }}</p>
+      <p class="text-muted small mb-0">路段时间来自本地静态 OSRM/OpenStreetMap 路网估计，不含实时交通；地图只标参考位置，不把顺序画成驾车路线。</p>
+      </div>
+      </div>
+    </details>
+
+    <details class="tech mt-4">
+      <summary>道路路段数据</summary>
+      <div class="tech-body">
+      <div class="panel">
+        <h2>从本节点出发的道路时间（研究用）</h2>
+      <div class="table-responsive"><table class="table table-compact mb-0">
+        <thead><tr><th>到达</th><th>耗时</th><th>版本</th><th>来源</th><th>来源日期</th></tr></thead>
+        <tbody>
+          {% for leg in latest_legs %}
+            <tr>
+              <td>{{ leg.to_place.name }} <span class="mono text-muted">{{ leg.to_place.code }}</span></td>
+              <td>{{ leg.seconds|seconds_text }}</td>
+              <td>v{{ leg.version_no }}</td>
+              <td>{{ leg.source_name }}</td>
+              <td>{{ leg.source_date|default:"—" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-muted">暂无路段资料。</td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+      </div>
+      </div>
+    </details>
+    </div>
+  </details>
+</article>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% load ui static %}
+{% block title %}{{ trip.name }} · 当天路线{% endblock %}
+{% block content %}
+<div class="planner-heading"><div><a class="planner-back" href="{% if trip.multiday_id %}{% url 'planning:multiday_detail' trip.multiday_id %}{% else %}{% url 'planning:trip_list' %}{% endif %}">← {% if trip.multiday_id %}跨日行程{% else %}我的行程{% endif %}</a><h1>{{ trip.name }}</h1><p>{{ trip.trip_date }} · {{ condition.depart_sod|hhmm }} 出发 · {{ condition.deadline_sod|hhmm }} {% if trip.day_destination %}前抵达 {{ trip.day_destination.name }}{% else %}前返回{% endif %}</p></div><span class="route-state">{{ trip.get_status_display }}</span></div>
+{% if form_error %}<div class="alert alert-danger" role="alert">{{ form_error.message }}</div>{% endif %}
+{% if adopted %}
+<div class="route-overview"><div><span class="route-workflow-stat-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span><span>景点</span><strong>{{ route_stop_count }} <small>处</small></strong></div><div><span class="route-workflow-stat-icon">{% include "sharing/_route_icon.html" with icon="ticket" %}</span><span>计划门票</span><strong>{{ route_snapshot.cumulative_ticket_cents|cents }}</strong></div><div><span class="route-workflow-stat-icon">{% include "sharing/_route_icon.html" with icon="clock" %}</span><span>计划结束</span><strong>{{ route_snapshot.finish_sod|hhmm }}</strong></div><div class="route-stat-origin"><span class="route-workflow-stat-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span><span>出发地</span><strong>{{ origin_label }}</strong></div><div class="route-main-action">{% if trip.status == 'not_started' %}<form method="post" action="{% url 'execution:start' trip.pk %}" data-busy-form>{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ trip.revision }}"><input type="hidden" name="request_key" value="{{ request_key }}-start"><button class="btn btn-primary" type="submit">开始行程</button></form>{% endif %}</div></div>
+<div class="route-workspace indexed-workspace" data-route-workspace>
+<div class="route-toolbar"><h2>当天路线</h2><div class="route-tools execution-toolbar">{% if trip.status == 'in_progress' and pending_stops %}<button type="button" data-dialog-open="record-dialog">记录游览</button>{% endif %}{% if trip.status == 'not_started' %}<a href="{% if trip.reference_order %}{% url 'planning:guided_edit' trip.pk %}{% else %}{% url 'planning:assistant_trip' trip.pk %}{% endif %}">修改要求</a>{% elif trip.status == 'in_progress' %}<a href="{% url 'planning:assistant_trip' trip.pk %}">让助手调整</a>{% endif %}{% if show_share_route %}<a href="{% url 'sharing:publish_preview' trip.pk %}">分享路线</a>{% endif %}</div></div>
+{% include "planning/_view_switch.html" %}
+<div class="route-panes"><section class="route-pane route-itinerary" data-route-pane="route" aria-label="路线安排">{% include "planning/_route_timeline.html" with show_progress=True %}</section><aside class="route-pane route-map" data-route-pane="map" aria-label="景点地图">{% include "maps/_map_panel.html" with workspace_map=True live_location=True %}</aside></div></div>
+{% else %}<div class="panel"><a href="{% url 'planning:guided_result' trip.pk %}">查看生成的路线</a></div>{% endif %}
+{% if visits or payments or rest_facts or deviations or corrections %}
+  <details class="source-note mt-3" id="trip-records" {% if form_error and request.resolver_match.url_name == 'correct' %}open{% endif %}>
+    <summary>行程记录</summary>
+    {% include "execution/_history.html" %}
+    {% if trip.status == 'in_progress' %}{% if visits or payments or rest_facts %}
+      <details class="source-note mt-2" {% if form_error and request.resolver_match.url_name == 'correct' %}open{% endif %}>
+        <summary>更正记录</summary>
+        {% include "execution/_correction_forms.html" %}
+      </details>
+    {% endif %}{% endif %}
+  </details>
+{% endif %}
+{% if trip.status == 'in_progress' %}
+<div class="d-flex justify-content-end flex-wrap gap-2 mt-3">
+  {% if condition.rest_intervals or rest_facts %}
+    <button class="btn btn-outline-secondary" type="button" data-dialog-open="rest-dialog">记录休息</button>
+    {% include "execution/_optional_records.html" %}
+  {% endif %}
+  <button class="btn btn-outline-primary" type="button" data-dialog-open="adjust-dialog">调整路线</button>
+  <button class="btn btn-outline-secondary" type="button" data-dialog-open="finish-dialog">结束行程</button>
+</div>
+<dialog id="finish-dialog" class="trip-dialog" aria-labelledby="finish-title">
+  <div class="dialog-heading"><h2 id="finish-title">确认结束行程？</h2></div>
+  {% if pending_stops %}<p>还有 {{ pending_stops|length }} 处景点未记录游览结果。</p>{% endif %}
+  <form method="post" action="{% url 'execution:finish' trip.pk %}" class="d-flex justify-content-end flex-wrap gap-2" data-busy-form>
+    {% csrf_token %}
+    <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+    <input type="hidden" name="request_key" value="{{ request_key }}-finish">
+    <button class="btn btn-outline-secondary" type="button" data-dialog-close autofocus>取消</button>
+    <button class="btn btn-danger" type="submit">确认结束</button>
+  </form>
+</dialog>
+<dialog id="record-dialog" class="trip-dialog" aria-labelledby="record-title" {% if form_error and request.resolver_match.url_name == 'quick_action' %}data-open-on-load{% endif %}><div class="dialog-heading"><div><span class="planner-kicker">记录这次游览</span><h2 id="record-title">确认游览结果</h2></div><button type="button" class="dialog-close" data-dialog-close aria-label="关闭游览记录">×</button></div>{% if form_error and request.resolver_match.url_name == 'quick_action' %}<div class="alert alert-danger">{{ form_error.message }}</div>{% endif %}{% if pending_stops %}{% include "execution/_record_progress.html" %}{% else %}<p>路线中的景点均已有结束记录。</p>{% endif %}</dialog>
+<dialog id="adjust-dialog" class="trip-dialog" aria-labelledby="adjust-title" {% if adjust_error %}data-open-on-load{% endif %}><div class="dialog-heading"><h2 id="adjust-title">调整剩余安排</h2><button type="button" class="dialog-close" data-dialog-close aria-label="关闭路线调整">×</button></div>{% if adjust_error %}<div class="alert alert-danger">{{ form_error.message }}</div>{% endif %}<div id="adjust-route">{% include "execution/_adjust_route.html" %}</div></dialog>
+{% endif %}
+<script src="{% static 'travel/public-route.js' %}" defer></script>
+{% endblock %}

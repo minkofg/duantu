@@ -1,0 +1,12 @@
+{
+  "Stage": "T3",
+  "URL": "http://127.0.0.1:8000/",
+  "ProcessId": 38660,
+  "VerifiedAt": "2026-10-25T20:54:21.3674882+08:00",
+  "HomeStatus": 200,
+  "CatalogStatus": 200,
+  "CredentialFile": "D:\\ai\\deepseek\\毕业设计\\secrets\\T2-本地演示登录-20261025-150006.txt",
+  "HarnessTurn": 12,
+  "HarnessStatus": "completed",
+  "T4Started": false
+}

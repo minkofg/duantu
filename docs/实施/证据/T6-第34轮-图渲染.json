@@ -1,0 +1,415 @@
+{
+  "scope": "SVG → PNG（本机 Chrome headless；唯一临时输出 + 签名/尺寸校验后原子替换；画布四周留边距）",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale": 2,
+  "canvas_margin": 36,
+  "figures": [
+    {
+      "source": "docs/实施/T6-准备阶段/图/01-模块与架构.svg",
+      "png": "docs/实施/T6-准备阶段/图/01-模块与架构.png",
+      "svg_width": 2345,
+      "svg_height": 1906,
+      "scale": 2,
+      "base_margin": 36,
+      "attempts": [
+        {
+          "margin": 36,
+          "canvas_width": 2417,
+          "canvas_height": 1978,
+          "expected_png_width": 4834,
+          "expected_png_height": 3956,
+          "rendered": true,
+          "failure": "",
+          "edge_check": {
+            "available": true,
+            "empty": false,
+            "image_width": 4834,
+            "image_height": 3956,
+            "content_bbox": [
+              86,
+              87,
+              4755,
+              3876
+            ],
+            "edge_distances_px": {
+              "left": 86,
+              "top": 87,
+              "right": 78,
+              "bottom": 79
+            },
+            "threshold_px": 6,
+            "touching_edges": [],
+            "ok": true
+          },
+          "browser_exit": 0,
+          "browser_stderr_tail": "496140 bytes written to file D:\\ai\\deepseek\\毕业设计\\docs\\实施\\T6-准备阶段\\图\\01-模块与架构.tmp-99cdd302.png\n",
+          "temp_png_width": 4834,
+          "temp_png_height": 3956,
+          "png_bytes": 496140,
+          "profile_cleanup": "ok",
+          "attempt": 1
+        }
+      ],
+      "margin_used": 36,
+      "replaced": true,
+      "ok": true,
+      "failure": "",
+      "canvas_width": 2417,
+      "canvas_height": 1978,
+      "expected_png_width": 4834,
+      "expected_png_height": 3956,
+      "browser_exit": 0,
+      "temp_png_width": 4834,
+      "temp_png_height": 3956,
+      "png_bytes": 496140,
+      "edge_check": {
+        "available": true,
+        "empty": false,
+        "image_width": 4834,
+        "image_height": 3956,
+        "content_bbox": [
+          86,
+          87,
+          4755,
+          3876
+        ],
+        "edge_distances_px": {
+          "left": 86,
+          "top": 87,
+          "right": 78,
+          "bottom": 79
+        },
+        "threshold_px": 6,
+        "touching_edges": [],
+        "ok": true
+      },
+      "profile_cleanup": "ok"
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/02-数据关系.svg",
+      "png": "docs/实施/T6-准备阶段/图/02-数据关系.png",
+      "svg_width": 3322,
+      "svg_height": 2644,
+      "scale": 2,
+      "base_margin": 36,
+      "attempts": [
+        {
+          "margin": 36,
+          "canvas_width": 3394,
+          "canvas_height": 2716,
+          "expected_png_width": 6788,
+          "expected_png_height": 5432,
+          "rendered": true,
+          "failure": "",
+          "edge_check": {
+            "available": true,
+            "empty": false,
+            "image_width": 6788,
+            "image_height": 5432,
+            "content_bbox": [
+              89,
+              86,
+              6644,
+              5355
+            ],
+            "edge_distances_px": {
+              "left": 89,
+              "top": 86,
+              "right": 143,
+              "bottom": 76
+            },
+            "threshold_px": 6,
+            "touching_edges": [],
+            "ok": true
+          },
+          "browser_exit": 0,
+          "browser_stderr_tail": "797270 bytes written to file D:\\ai\\deepseek\\毕业设计\\docs\\实施\\T6-准备阶段\\图\\02-数据关系.tmp-98c45e7f.png\n",
+          "temp_png_width": 6788,
+          "temp_png_height": 5432,
+          "png_bytes": 797270,
+          "profile_cleanup": "ok",
+          "attempt": 1
+        }
+      ],
+      "margin_used": 36,
+      "replaced": true,
+      "ok": true,
+      "failure": "",
+      "canvas_width": 3394,
+      "canvas_height": 2716,
+      "expected_png_width": 6788,
+      "expected_png_height": 5432,
+      "browser_exit": 0,
+      "temp_png_width": 6788,
+      "temp_png_height": 5432,
+      "png_bytes": 797270,
+      "edge_check": {
+        "available": true,
+        "empty": false,
+        "image_width": 6788,
+        "image_height": 5432,
+        "content_bbox": [
+          89,
+          86,
+          6644,
+          5355
+        ],
+        "edge_distances_px": {
+          "left": 89,
+          "top": 86,
+          "right": 143,
+          "bottom": 76
+        },
+        "threshold_px": 6,
+        "touching_edges": [],
+        "ok": true
+      },
+      "profile_cleanup": "ok"
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/03-规划-确认-采用.svg",
+      "png": "docs/实施/T6-准备阶段/图/03-规划-确认-采用.png",
+      "svg_width": 3318,
+      "svg_height": 736,
+      "scale": 2,
+      "base_margin": 36,
+      "attempts": [
+        {
+          "margin": 36,
+          "canvas_width": 3390,
+          "canvas_height": 808,
+          "expected_png_width": 6780,
+          "expected_png_height": 1616,
+          "rendered": true,
+          "failure": "",
+          "edge_check": {
+            "available": true,
+            "empty": false,
+            "image_width": 6780,
+            "image_height": 1616,
+            "content_bbox": [
+              86,
+              86,
+              6702,
+              1531
+            ],
+            "edge_distances_px": {
+              "left": 86,
+              "top": 86,
+              "right": 77,
+              "bottom": 84
+            },
+            "threshold_px": 6,
+            "touching_edges": [],
+            "ok": true
+          },
+          "browser_exit": 0,
+          "browser_stderr_tail": "292751 bytes written to file D:\\ai\\deepseek\\毕业设计\\docs\\实施\\T6-准备阶段\\图\\03-规划-确认-采用.tmp-fa9a1714.png\n",
+          "temp_png_width": 6780,
+          "temp_png_height": 1616,
+          "png_bytes": 292751,
+          "profile_cleanup": "ok",
+          "attempt": 1
+        }
+      ],
+      "margin_used": 36,
+      "replaced": true,
+      "ok": true,
+      "failure": "",
+      "canvas_width": 3390,
+      "canvas_height": 808,
+      "expected_png_width": 6780,
+      "expected_png_height": 1616,
+      "browser_exit": 0,
+      "temp_png_width": 6780,
+      "temp_png_height": 1616,
+      "png_bytes": 292751,
+      "edge_check": {
+        "available": true,
+        "empty": false,
+        "image_width": 6780,
+        "image_height": 1616,
+        "content_bbox": [
+          86,
+          86,
+          6702,
+          1531
+        ],
+        "edge_distances_px": {
+          "left": 86,
+          "top": 86,
+          "right": 77,
+          "bottom": 84
+        },
+        "threshold_px": 6,
+        "touching_edges": [],
+        "ok": true
+      },
+      "profile_cleanup": "ok"
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/04-遗传算法.svg",
+      "png": "docs/实施/T6-准备阶段/图/04-遗传算法.png",
+      "svg_width": 1206,
+      "svg_height": 2798,
+      "scale": 2,
+      "base_margin": 36,
+      "attempts": [
+        {
+          "margin": 36,
+          "canvas_width": 1278,
+          "canvas_height": 2870,
+          "expected_png_width": 2556,
+          "expected_png_height": 5740,
+          "rendered": true,
+          "failure": "",
+          "edge_check": {
+            "available": true,
+            "empty": false,
+            "image_width": 2556,
+            "image_height": 5740,
+            "content_bbox": [
+              86,
+              86,
+              2476,
+              5660
+            ],
+            "edge_distances_px": {
+              "left": 86,
+              "top": 86,
+              "right": 79,
+              "bottom": 79
+            },
+            "threshold_px": 6,
+            "touching_edges": [],
+            "ok": true
+          },
+          "browser_exit": 0,
+          "browser_stderr_tail": "445734 bytes written to file D:\\ai\\deepseek\\毕业设计\\docs\\实施\\T6-准备阶段\\图\\04-遗传算法.tmp-49dec7c5.png\n",
+          "temp_png_width": 2556,
+          "temp_png_height": 5740,
+          "png_bytes": 445734,
+          "profile_cleanup": "ok",
+          "attempt": 1
+        }
+      ],
+      "margin_used": 36,
+      "replaced": true,
+      "ok": true,
+      "failure": "",
+      "canvas_width": 1278,
+      "canvas_height": 2870,
+      "expected_png_width": 2556,
+      "expected_png_height": 5740,
+      "browser_exit": 0,
+      "temp_png_width": 2556,
+      "temp_png_height": 5740,
+      "png_bytes": 445734,
+      "edge_check": {
+        "available": true,
+        "empty": false,
+        "image_width": 2556,
+        "image_height": 5740,
+        "content_bbox": [
+          86,
+          86,
+          2476,
+          5660
+        ],
+        "edge_distances_px": {
+          "left": 86,
+          "top": 86,
+          "right": 79,
+          "bottom": 79
+        },
+        "threshold_px": 6,
+        "touching_edges": [],
+        "ok": true
+      },
+      "profile_cleanup": "ok"
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/05-执行与剩余规划.svg",
+      "png": "docs/实施/T6-准备阶段/图/05-执行与剩余规划.png",
+      "svg_width": 1549,
+      "svg_height": 1744,
+      "scale": 2,
+      "base_margin": 36,
+      "attempts": [
+        {
+          "margin": 36,
+          "canvas_width": 1621,
+          "canvas_height": 1816,
+          "expected_png_width": 3242,
+          "expected_png_height": 3632,
+          "rendered": true,
+          "failure": "",
+          "edge_check": {
+            "available": true,
+            "empty": false,
+            "image_width": 3242,
+            "image_height": 3632,
+            "content_bbox": [
+              88,
+              86,
+              3154,
+              3549
+            ],
+            "edge_distances_px": {
+              "left": 88,
+              "top": 86,
+              "right": 87,
+              "bottom": 82
+            },
+            "threshold_px": 6,
+            "touching_edges": [],
+            "ok": true
+          },
+          "browser_exit": 0,
+          "browser_stderr_tail": "372234 bytes written to file D:\\ai\\deepseek\\毕业设计\\docs\\实施\\T6-准备阶段\\图\\05-执行与剩余规划.tmp-f46939d6.png\n",
+          "temp_png_width": 3242,
+          "temp_png_height": 3632,
+          "png_bytes": 372234,
+          "profile_cleanup": "ok",
+          "attempt": 1
+        }
+      ],
+      "margin_used": 36,
+      "replaced": true,
+      "ok": true,
+      "failure": "",
+      "canvas_width": 1621,
+      "canvas_height": 1816,
+      "expected_png_width": 3242,
+      "expected_png_height": 3632,
+      "browser_exit": 0,
+      "temp_png_width": 3242,
+      "temp_png_height": 3632,
+      "png_bytes": 372234,
+      "edge_check": {
+        "available": true,
+        "empty": false,
+        "image_width": 3242,
+        "image_height": 3632,
+        "content_bbox": [
+          88,
+          86,
+          3154,
+          3549
+        ],
+        "edge_distances_px": {
+          "left": 88,
+          "top": 86,
+          "right": 87,
+          "bottom": 82
+        },
+        "threshold_px": 6,
+        "touching_edges": [],
+        "ok": true
+      },
+      "profile_cleanup": "ok"
+    }
+  ],
+  "passed": true,
+  "failure_policy": "任一张失败：保留原成品并在本文件记失败原因，不把失败说成成功。"
+}

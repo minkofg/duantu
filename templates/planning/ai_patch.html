@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}条件变更确认 · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">AI 条件变更建议（待确认）</h1>
+    <div class="small text-muted">
+      模型只给出待确认字段；确认后走现有条件入口，生成新的不可变条件版本。
+    </div>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
+</div>
+
+{% if patch.reply %}
+  <div class="alert alert-secondary py-2">
+    <strong>模型回复：</strong>{{ patch.reply }}
+    <div class="small text-muted">这只是措辞，不是已核实事实；下面的差异卡才是真正要确认的内容。</div>
+  </div>
+{% endif %}
+
+{% if patch.questions %}
+  <div class="alert alert-info py-2">
+    <strong>模型还有这些需要你补充：</strong>
+    <ul class="mb-0 small">{% for item in patch.questions %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<div class="panel mb-3">
+  <h2>差异卡（旧值 / 新值）</h2>
+  <div class="table-responsive">
+    <table class="table table-compact mb-0">
+      <thead><tr><th>字段</th><th>旧值</th><th>新值</th><th>说明</th></tr></thead>
+      <tbody>
+        {% for row in patch.diff_rows %}
+          <tr class="table-warning">
+            <td>{{ row.label }}</td>
+            <td class="text-muted">{{ row.before|dash }}</td>
+            <td>{{ row.after|dash }}</td>
+            <td>{% if row.cleared %}显式清空{% else %}拟变更{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted">模型没有给出任何字段变更。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="form-text mb-0">未出现在差异卡里的字段按「其他不变」处理；省略与显式清空是两回事。</p>
+</div>
+
+<div class="panel">
+  <h2>确认应用</h2>
+  <form method="post" action="{% url 'planning:ai_patch_apply' trip.pk patch.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+    <input type="hidden" name="request_key" value="{{ ai_request_key }}">
+    <p class="small">
+      确认后：生成新的条件版本、旧预览失效；不会自动改实际进度、不会写付款、不会采用任何方案。
+      若条件版本已经变化，这条建议会被标为过期并拒绝应用。
+    </p>
+    <button class="btn btn-primary btn-sm" type="submit" {% if not patch.is_open %}disabled{% endif %}>
+      确认应用这些变更
+    </button>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">取消</a>
+    {% if not patch.is_open %}
+      <span class="form-text ms-2">该建议当前状态：{{ patch.get_status_display }}{% if patch.note %}（{{ patch.note }}）{% endif %}</span>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

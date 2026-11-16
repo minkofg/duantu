@@ -1,0 +1,276 @@
+{
+  "step": 1,
+  "step_label": "请求前冻结（我方请求侧）",
+  "label": "离线流程自检，非正式论文结果",
+  "batch_id": "formal-selfcheck-20261029T212907-e500c4",
+  "created_at": "2026-10-29T21:29:08",
+  "digest_obligation": {
+    "status": "not_implemented",
+    "note": "本轮按任务要求不计算任何哈希/摘要；绑定依靠批次 ID、原文快照与直接内容比对。方案里原先的摘要义务（若正式协议要求）**尚未实现**，列为待办。"
+  },
+  "rules": {
+    "planned_logical_runs": 200,
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "groups": {
+      "random": "随机初始化 GA（无外部候选）",
+      "fixture": "人工固定候选夹具初始化 GA（fixture/manual，非真实 AI）"
+    },
+    "pairing": "两组共享任务/数据/参数/评价预算/配对随机流；只有 B 组注入该批候选，A 组不注入",
+    "quality_order": [
+      {
+        "key": "interest_score",
+        "direction": "max"
+      },
+      {
+        "key": "planned_count",
+        "direction": "max"
+      },
+      {
+        "key": "drive_seconds",
+        "direction": "min"
+      }
+    ],
+    "candidate_policy": "每任务一批候选；首份失败最多反馈 2 次；通过即停；任务内 10 种子复用该批",
+    "keep_everything": [
+      "未执行",
+      "中断",
+      "异常",
+      "正常失败",
+      "时间上限触发"
+    ],
+    "rerun_policy": "异常/中断允许重试且保留旧 attempt；正常失败与超时不得择优重跑",
+    "budget_stop_rule": "预算触顶只停止新增模型请求：A 组继续，B 组按无 AI 退化并如实标注",
+    "no_solution_wording": "不得从有限搜索宣称全局无解；只写「预算内未发现可行解」并列出具体核算冲突",
+    "self_check": true,
+    "provider_kind": "scripted-local"
+  },
+  "inputs": [
+    {
+      "task_id": "T01-initial-baseline",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "初始规划：五景点候选、甲必去、宽松预算",
+      "mode": "initial",
+      "expectation_kind": "closed_loop"
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "初始规划：丙为必去、三景点候选",
+      "mode": "initial",
+      "expectation_kind": "must_visit"
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "紧预算：候选门票合计 125 元、预算 60 元",
+      "mode": "initial",
+      "expectation_kind": "tight_budget"
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "紧时间：15:30 出发、17:30 返程截止",
+      "mode": "initial",
+      "expectation_kind": "tight_time"
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "固定休息：12:00—13:00 午休、三景点候选",
+      "mode": "initial",
+      "expectation_kind": "rest"
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "预约：丁需预约且已确认、丙丁候选",
+      "mode": "initial",
+      "expectation_kind": "reservation"
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "stratum": "remaining_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "剩余规划：丙已完成并付款，当前 13:00 在丙",
+      "mode": "remaining",
+      "expectation_kind": "remaining"
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "stratum": "remaining_normal",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "title": "仅返程：全部景点已完成、无当前活动",
+      "mode": "remaining",
+      "expectation_kind": "return_only"
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "stratum": "fault",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": true,
+      "fault_kind": "artificial_removed_directed_leg",
+      "fault_note": "人工移除某条有向路段以模拟缺交通；**不是**原始真实资料缺失",
+      "title": "资料缺失：移除 SYN-C → SYN-A 路段，且顺序被固定为 丙→甲",
+      "mode": "initial",
+      "expectation_kind": "missing_catalog"
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "stratum": "fault",
+      "input_binding": {
+        "kind": "synthetic",
+        "dataset_id": "SYN-DS-T0/1.0.0",
+        "dataset_path": "data/synthetic/SYN-DS-T0-v1.json",
+        "source_declaration": "synthetic-local-fixture",
+        "planning_allowed": false,
+        "note": "合成样例：仅用于离线流程自检，不可用于真实规划"
+      },
+      "fault_injected": true,
+      "fault_kind": "artificial_unknown_ticket_price",
+      "fault_note": "人工把某景点票价置为 unknown 以模拟未知金额；**不是**原始真实资料缺失",
+      "title": "未知票价：丁戊都是必去，丁票价状态 unknown",
+      "mode": "initial",
+      "expectation_kind": "unknown_price"
+    }
+  ],
+  "seeds": [
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261101,
+    20261102,
+    20261103
+  ],
+  "params": {
+    "population": 80,
+    "elites": 2,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "max_generations": 60,
+    "max_submissions": 4000,
+    "wall_clock_limit_seconds": 5.0
+  },
+  "algorithm_version": "ga-1.1.0",
+  "prompt": {
+    "stage": "candidate",
+    "prompt_version": "t4-1.0.0",
+    "system_prompt": "你是路线候选助手。只输出一个 JSON 对象：{\"order\": [\"景点ID\", ...], \"reason\": \"简短理由\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。",
+    "request_preview": [
+      {
+        "role": "system",
+        "content": "你是路线候选助手。只输出一个 JSON 对象：{\"order\": [\"景点ID\", ...], \"reason\": \"简短理由\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。"
+      },
+      {
+        "role": "user",
+        "content": "<自检占位：请求前冻结>"
+      }
+    ]
+  },
+  "model_request": {
+    "requested_model": "scripted-local-model",
+    "generation_params": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "provider_kind": "scripted-local"
+  }
+}

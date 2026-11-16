@@ -1,0 +1,80 @@
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+Found 22 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+  Applying planning.0006_ailedger_remove_aibudget_budget_cents_and_more... OK
+  Applying planning.0007_remove_aicall_actual_cents_and_more... OK
+test_ai_search_idempotency_survives_initial_to_running (__main__.AiBusinessTests.test_ai_search_idempotency_survives_initial_to_running) ... ok
+test_budget_patch_requires_confirmation_and_preserves_other_fields (__main__.AiBusinessTests.test_budget_patch_requires_confirmation_and_preserves_other_fields) ... ok
+test_budget_refusal_does_not_settle_unreserved_call (__main__.AiBusinessTests.test_budget_refusal_does_not_settle_unreserved_call) ... ok
+test_chat_can_collect_initial_conditions_before_form_confirmation (__main__.AiBusinessTests.test_chat_can_collect_initial_conditions_before_form_confirmation) ... ok
+test_configured_key_echo_never_persists_in_candidates_or_calls (__main__.AiBusinessTests.test_configured_key_echo_never_persists_in_candidates_or_calls) ... ok
+test_date_patch_changes_trip_and_condition_date (__main__.AiBusinessTests.test_date_patch_changes_trip_and_condition_date) ... FAIL
+test_first_pass_stops_model_and_does_not_adopt (__main__.AiBusinessTests.test_first_pass_stops_model_and_does_not_adopt) ... ok
+test_inflight_same_key_never_starts_second_model_call (__main__.AiBusinessTests.test_inflight_same_key_never_starts_second_model_call) ... ok
+test_invalid_ai_config_does_not_break_local_workbench (__main__.AiBusinessTests.test_invalid_ai_config_does_not_break_local_workbench) ... ok
+test_legal_return_only_raw_candidate_stops_after_one_attempt (__main__.AiBusinessTests.test_legal_return_only_raw_candidate_stops_after_one_attempt) ... ok
+test_missing_forecast_preflight_does_not_spend_model_attempt (__main__.AiBusinessTests.test_missing_forecast_preflight_does_not_spend_model_attempt) ... ok
+test_missing_must_visit_retains_failure_and_derived_seed (__main__.AiBusinessTests.test_missing_must_visit_retains_failure_and_derived_seed) ... ok
+test_no_key_clarification_does_not_fabricate_model_calls (__main__.AiBusinessTests.test_no_key_clarification_does_not_fabricate_model_calls) ... ok
+test_raw_failed_response_is_preserved (__main__.AiBusinessTests.test_raw_failed_response_is_preserved) ... ok
+test_remaining_ai_preserves_current_activity_and_payment (__main__.AiBusinessTests.test_remaining_ai_preserves_current_activity_and_payment) ... ok
+test_rest_interval_patch_can_be_reviewed_and_confirmed (__main__.AiBusinessTests.test_rest_interval_patch_can_be_reviewed_and_confirmed) ... ok
+test_same_key_different_long_text_is_rejected (__main__.AiBusinessTests.test_same_key_different_long_text_is_rejected) ... ok
+test_server_config_price_works_without_manual_database_price_setup (__main__.AiBusinessTests.test_server_config_price_works_without_manual_database_price_setup) ... ok
+test_stale_request_rejected_before_model_call (__main__.AiBusinessTests.test_stale_request_rejected_before_model_call) ... ok
+test_suggestion_does_not_start_ga_and_rejects_changed_basis (__main__.AiBusinessTests.test_suggestion_does_not_start_ga_and_rejects_changed_basis) ... ok
+test_three_timeouts_do_not_calculate_fake_candidates (__main__.AiBusinessTests.test_three_timeouts_do_not_calculate_fake_candidates) ... ok
+test_unstarted_trip_with_ai_records_can_be_deleted (__main__.AiBusinessTests.test_unstarted_trip_with_ai_records_can_be_deleted) ... ok
+
+======================================================================
+FAIL: test_date_patch_changes_trip_and_condition_date (__main__.AiBusinessTests.test_date_patch_changes_trip_and_condition_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 70, in test_date_patch_changes_trip_and_condition_date
+    self.assertEqual(active.trip_date,old_date,'AI确认改写了已开始行程的历史日期，绕过既有表单限制')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: datetime.date(2026, 10, 28) != datetime.date(2026, 10, 24) : AI确认改写了已开始行程的历史日期，绕过既有表单限制
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.209s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

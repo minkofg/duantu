@@ -1,0 +1,31 @@
+{
+  "realModelCallsAdded": 0,
+  "pages": [
+    {
+      "stage": "search",
+      "batchId": 5,
+      "status": 200,
+      "costMicros": 1074,
+      "durationMs": 1346,
+      "size": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "stage": "suggest",
+      "batchId": 6,
+      "status": 200,
+      "costMicros": 2386,
+      "durationMs": 2118,
+      "size": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  ],
+  "externalRequests": [],
+  "unexpectedPosts": [],
+  "pageErrors": [],
+  "passed": true
+}

@@ -1,0 +1,387 @@
+{
+  "label": "离线流程自检，非正式论文结果",
+  "batch_id": "formal-selfcheck-20261029T212621-c05180",
+  "notice": "离线流程自检，非正式论文结果；不含任何真实模型调用或真实资料。",
+  "denominator": {
+    "planned_logical_runs": 200,
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "recorded_logical_runs": 200,
+    "note": "未执行/中断/异常/正常失败都在分母里；分母按预定逻辑 run 去重。"
+  },
+  "by_status": {
+    "异常": 60,
+    "核算通过": 140
+  },
+  "by_stratum": {
+    "initial_normal": {
+      "succeeded": 100,
+      "exception": 20
+    },
+    "remaining_normal": {
+      "succeeded": 40
+    },
+    "fault": {
+      "exception": 40
+    }
+  },
+  "by_task": {
+    "T01-initial-baseline": {
+      "succeeded": 20
+    },
+    "T02-initial-must-visit-c": {
+      "succeeded": 20
+    },
+    "T03-initial-tight-budget": {
+      "succeeded": 20
+    },
+    "T04-initial-tight-time": {
+      "exception": 20
+    },
+    "T05-initial-rest-noon": {
+      "succeeded": 20
+    },
+    "T06-initial-reservation": {
+      "succeeded": 20
+    },
+    "T07-remaining-normal": {
+      "succeeded": 20
+    },
+    "T08-remaining-return-only": {
+      "succeeded": 20
+    },
+    "T09-initial-missing-transport": {
+      "exception": 20
+    },
+    "T10-initial-unknown-price": {
+      "exception": 20
+    }
+  },
+  "pairing": {
+    "both_succeeded": 70,
+    "one_side_succeeded": 0,
+    "both_failed": 0,
+    "not_yet_completed": 30,
+    "note": "双成功/单边成功/双败/尚未完成分别报告；质量只对**双成功**按词典序比较（兴趣分最大 → 计划景点数最大 → 交通秒数最小）。"
+  },
+  "quality_on_both_succeeded": {
+    "compared_pairs": 70,
+    "B_better": 0,
+    "A_better": 0,
+    "equal": 70,
+    "pairs": [
+      {
+        "pair_key": "T01-initial-baseline|20261025",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261026",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261027",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261028",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261029",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261030",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261031",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261101",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261102",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T01-initial-baseline|20261103",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261025",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261026",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261027",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261028",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261029",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261030",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261031",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261101",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261102",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      },
+      {
+        "pair_key": "T02-initial-must-visit-c|20261103",
+        "A": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "B": {
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3420
+        },
+        "lexicographic_better": "equal"
+      }
+    ]
+  },
+  "timing": {
+    "model_generation_ms_p50": 0.009,
+    "candidate_calculation_ms_p50": 0.121,
+    "search_ms_p50": 74.587,
+    "replay_ms_p50": 0.013,
+    "first_end_to_end_ms_p50": 75.164,
+    "note": "五段分开统计；10 种子复用同一批候选，模型费用不乘 10；未知一律 null。"
+  },
+  "model": {
+    "candidate_attempts_total": 100,
+    "task_level_batches": 7,
+    "usage": "按服务返回记录；本地替身返回的 usage 也如实标注来源",
+    "cost": {
+      "local_reservation_micros": null,
+      "estimated_by_frozen_price_micros": null,
+      "actual_verifiable_micros": null,
+      "note": "本地记账/估算/实际扣费三者分开；未知不填 0，不把本地占用当供应商实扣"
+    },
+    "degraded_runs": 10,
+    "note": "GA 成功不得记成 AI 成功：AI 结论只来自候选评价，GA 结论只来自搜索。"
+  },
+  "ai_evaluation": {
+    "tasks_with_ai_batch": 7,
+    "tasks_ai_passed": 6,
+    "note": "AI 侧只报「首份/反馈后是否通过、原始失败类别、被修复/被拒绝」，不由 GA 结果倒推。"
+  },
+  "this_run": {
+    "attempts": 200,
+    "executed": 140,
+    "failed": 60,
+    "interrupted": false
+  }
+}

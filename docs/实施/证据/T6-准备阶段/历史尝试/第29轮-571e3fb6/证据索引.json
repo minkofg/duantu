@@ -1,0 +1,4383 @@
+{
+  "notice": "证据索引：引用实现仓里**已存在**的成果；不新写镜像测试，不把旧日志冒充本轮新跑。",
+  "scenario_count": 439,
+  "scenarios_with_function_expectation": 12,
+  "scenarios_with_module_expectation": 427,
+  "scenarios_without_expectation_note": 0,
+  "scenarios": [
+    {
+      "id": "tests.test_timeline::test_segment_by_segment_timeline",
+      "module": "tests/test_timeline.py",
+      "line": 44,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:44",
+      "command": "python -m unittest discover -s tests -t .  # test_segment_by_segment_timeline"
+    },
+    {
+      "id": "tests.test_timeline::test_totals",
+      "module": "tests/test_timeline.py",
+      "line": 55,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:55",
+      "command": "python -m unittest discover -s tests -t .  # test_totals"
+    },
+    {
+      "id": "tests.test_timeline::test_flags_and_tickets",
+      "module": "tests/test_timeline.py",
+      "line": 64,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:64",
+      "command": "python -m unittest discover -s tests -t .  # test_flags_and_tickets"
+    },
+    {
+      "id": "tests.test_timeline::test_interest_score_is_deduplicated_intersection_sum",
+      "module": "tests/test_timeline.py",
+      "line": 80,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:80",
+      "command": "python -m unittest discover -s tests -t .  # test_interest_score_is_deduplicated_intersection_sum"
+    },
+    {
+      "id": "tests.test_timeline::test_a02_rest_does_not_split_visit",
+      "module": "tests/test_timeline.py",
+      "line": 91,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:91",
+      "command": "python -m unittest discover -s tests -t .  # test_a02_rest_does_not_split_visit"
+    },
+    {
+      "id": "tests.test_timeline::test_rest_falls_back_to_origin_instead_of_declaring_unsolvable",
+      "module": "tests/test_timeline.py",
+      "line": 114,
+      "expectation": "SYN-C 不允许休息，但同一顺序仍可在起点安排这次休息。",
+      "expectation_source": "function",
+      "entry": "tests/test_timeline.py:114",
+      "command": "python -m unittest discover -s tests -t .  # test_rest_falls_back_to_origin_instead_of_declaring_unsolvable"
+    },
+    {
+      "id": "tests.test_timeline::test_rest_impossible_only_when_no_allowed_node_exists",
+      "module": "tests/test_timeline.py",
+      "line": 134,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:134",
+      "command": "python -m unittest discover -s tests -t .  # test_rest_impossible_only_when_no_allowed_node_exists"
+    },
+    {
+      "id": "tests.test_timeline::test_two_fixed_rests_are_both_placed",
+      "module": "tests/test_timeline.py",
+      "line": 149,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:149",
+      "command": "python -m unittest discover -s tests -t .  # test_two_fixed_rests_are_both_placed"
+    },
+    {
+      "id": "tests.test_timeline::test_rest_never_overlaps_drive_or_visit",
+      "module": "tests/test_timeline.py",
+      "line": 167,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:167",
+      "command": "python -m unittest discover -s tests -t .  # test_rest_never_overlaps_drive_or_visit"
+    },
+    {
+      "id": "tests.test_timeline::test_deadline_exactly_equal_passes",
+      "module": "tests/test_timeline.py",
+      "line": 197,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:197",
+      "command": "python -m unittest discover -s tests -t .  # test_deadline_exactly_equal_passes"
+    },
+    {
+      "id": "tests.test_timeline::test_deadline_over_by_one_second_fails",
+      "module": "tests/test_timeline.py",
+      "line": 205,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:205",
+      "command": "python -m unittest discover -s tests -t .  # test_deadline_over_by_one_second_fails"
+    },
+    {
+      "id": "tests.test_timeline::test_visit_may_end_exactly_at_closing",
+      "module": "tests/test_timeline.py",
+      "line": 214,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:214",
+      "command": "python -m unittest discover -s tests -t .  # test_visit_may_end_exactly_at_closing"
+    },
+    {
+      "id": "tests.test_timeline::test_visit_over_closing_by_one_second_is_impossible",
+      "module": "tests/test_timeline.py",
+      "line": 229,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:229",
+      "command": "python -m unittest discover -s tests -t .  # test_visit_over_closing_by_one_second_is_impossible"
+    },
+    {
+      "id": "tests.test_timeline::test_second_window_used_without_splitting",
+      "module": "tests/test_timeline.py",
+      "line": 252,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:252",
+      "command": "python -m unittest discover -s tests -t .  # test_second_window_used_without_splitting"
+    },
+    {
+      "id": "tests.test_timeline::test_last_entry_limit_blocks_late_start",
+      "module": "tests/test_timeline.py",
+      "line": 275,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:275",
+      "command": "python -m unittest discover -s tests -t .  # test_last_entry_limit_blocks_late_start"
+    },
+    {
+      "id": "tests.test_timeline::test_last_entry_limit_boundary_passes",
+      "module": "tests/test_timeline.py",
+      "line": 290,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:290",
+      "command": "python -m unittest discover -s tests -t .  # test_last_entry_limit_boundary_passes"
+    },
+    {
+      "id": "tests.test_timeline::test_entry_window_shifts_visit_start",
+      "module": "tests/test_timeline.py",
+      "line": 306,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:306",
+      "command": "python -m unittest discover -s tests -t .  # test_entry_window_shifts_visit_start"
+    },
+    {
+      "id": "tests.test_timeline::test_entry_window_missed",
+      "module": "tests/test_timeline.py",
+      "line": 323,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:323",
+      "command": "python -m unittest discover -s tests -t .  # test_entry_window_missed"
+    },
+    {
+      "id": "tests.test_timeline::test_free_ticket_is_counted_and_not_treated_as_unknown",
+      "module": "tests/test_timeline.py",
+      "line": 344,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:344",
+      "command": "python -m unittest discover -s tests -t .  # test_free_ticket_is_counted_and_not_treated_as_unknown"
+    },
+    {
+      "id": "tests.test_timeline::test_unknown_ticket_price_blocks_full_calculation",
+      "module": "tests/test_timeline.py",
+      "line": 351,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:351",
+      "command": "python -m unittest discover -s tests -t .  # test_unknown_ticket_price_blocks_full_calculation"
+    },
+    {
+      "id": "tests.test_timeline::test_missing_reverse_transport_blocks_that_direction_only",
+      "module": "tests/test_timeline.py",
+      "line": 372,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:372",
+      "command": "python -m unittest discover -s tests -t .  # test_missing_reverse_transport_blocks_that_direction_only"
+    },
+    {
+      "id": "tests.test_timeline::test_must_visit_outside_order_is_a_hard_constraint",
+      "module": "tests/test_timeline.py",
+      "line": 405,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:405",
+      "command": "python -m unittest discover -s tests -t .  # test_must_visit_outside_order_is_a_hard_constraint"
+    },
+    {
+      "id": "tests.test_timeline::test_empty_initial_route_is_not_usable",
+      "module": "tests/test_timeline.py",
+      "line": 422,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:422",
+      "command": "python -m unittest discover -s tests -t .  # test_empty_initial_route_is_not_usable"
+    },
+    {
+      "id": "tests.test_timeline::test_budget_exactly_equal_passes",
+      "module": "tests/test_timeline.py",
+      "line": 431,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:431",
+      "command": "python -m unittest discover -s tests -t .  # test_budget_exactly_equal_passes"
+    },
+    {
+      "id": "tests.test_timeline::test_budget_over_by_one_cent_fails",
+      "module": "tests/test_timeline.py",
+      "line": 447,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:447",
+      "command": "python -m unittest discover -s tests -t .  # test_budget_over_by_one_cent_fails"
+    },
+    {
+      "id": "tests.test_timeline::test_reservation_not_confirmed_keeps_timeline_feasible",
+      "module": "tests/test_timeline.py",
+      "line": 463,
+      "expectation": "初始模式时间线测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_timeline.py:463",
+      "command": "python -m unittest discover -s tests -t .  # test_reservation_not_confirmed_keeps_timeline_feasible"
+    },
+    {
+      "id": "tests.test_remaining::test_return_only_timeline_and_budget",
+      "module": "tests/test_remaining.py",
+      "line": 67,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:67",
+      "command": "python -m unittest discover -s tests -t .  # test_return_only_timeline_and_budget"
+    },
+    {
+      "id": "tests.test_remaining::test_flags_and_return_only_eligibility",
+      "module": "tests/test_remaining.py",
+      "line": 82,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:82",
+      "command": "python -m unittest discover -s tests -t .  # test_flags_and_return_only_eligibility"
+    },
+    {
+      "id": "tests.test_remaining::test_history_deviation_is_preserved",
+      "module": "tests/test_remaining.py",
+      "line": 92,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:92",
+      "command": "python -m unittest discover -s tests -t .  # test_history_deviation_is_preserved"
+    },
+    {
+      "id": "tests.test_remaining::test_raising_budget_passes_but_does_not_erase_history",
+      "module": "tests/test_remaining.py",
+      "line": 98,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:98",
+      "command": "python -m unittest discover -s tests -t .  # test_raising_budget_passes_but_does_not_erase_history"
+    },
+    {
+      "id": "tests.test_remaining::test_prediction_is_not_a_completed_visit_and_timeline_starts_at_estimate",
+      "module": "tests/test_remaining.py",
+      "line": 124,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:124",
+      "command": "python -m unittest discover -s tests -t .  # test_prediction_is_not_a_completed_visit_and_timeline_starts_at_estimate"
+    },
+    {
+      "id": "tests.test_remaining::test_no_extra_standard_visit_after_estimate",
+      "module": "tests/test_remaining.py",
+      "line": 136,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:136",
+      "command": "python -m unittest discover -s tests -t .  # test_no_extra_standard_visit_after_estimate"
+    },
+    {
+      "id": "tests.test_remaining::test_flags_and_deviations",
+      "module": "tests/test_remaining.py",
+      "line": 142,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:142",
+      "command": "python -m unittest discover -s tests -t .  # test_flags_and_deviations"
+    },
+    {
+      "id": "tests.test_remaining::test_estimate_too_early_is_a_conflict_without_silently_delaying",
+      "module": "tests/test_remaining.py",
+      "line": 154,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:154",
+      "command": "python -m unittest discover -s tests -t .  # test_estimate_too_early_is_a_conflict_without_silently_delaying"
+    },
+    {
+      "id": "tests.test_remaining::test_confirmed_completion_satisfies_must_visit_despite_short_stay",
+      "module": "tests/test_remaining.py",
+      "line": 185,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:185",
+      "command": "python -m unittest discover -s tests -t .  # test_confirmed_completion_satisfies_must_visit_despite_short_stay"
+    },
+    {
+      "id": "tests.test_remaining::test_left_early_does_not_satisfy_must_visit",
+      "module": "tests/test_remaining.py",
+      "line": 193,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:193",
+      "command": "python -m unittest discover -s tests -t .  # test_left_early_does_not_satisfy_must_visit"
+    },
+    {
+      "id": "tests.test_remaining::test_same_actual_times_different_results_differ",
+      "module": "tests/test_remaining.py",
+      "line": 201,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:201",
+      "command": "python -m unittest discover -s tests -t .  # test_same_actual_times_different_results_differ"
+    },
+    {
+      "id": "tests.test_remaining::test_paid_future_visit_is_not_charged_standard_price_again",
+      "module": "tests/test_remaining.py",
+      "line": 213,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:213",
+      "command": "python -m unittest discover -s tests -t .  # test_paid_future_visit_is_not_charged_standard_price_again"
+    },
+    {
+      "id": "tests.test_remaining::test_removed_paid_attraction_still_counts_as_paid",
+      "module": "tests/test_remaining.py",
+      "line": 233,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:233",
+      "command": "python -m unittest discover -s tests -t .  # test_removed_paid_attraction_still_counts_as_paid"
+    },
+    {
+      "id": "tests.test_remaining::test_unknown_paid_amount_blocks_full_calculation",
+      "module": "tests/test_remaining.py",
+      "line": 253,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:253",
+      "command": "python -m unittest discover -s tests -t .  # test_unknown_paid_amount_blocks_full_calculation"
+    },
+    {
+      "id": "tests.test_remaining::test_completed_rest_is_not_scheduled_again",
+      "module": "tests/test_remaining.py",
+      "line": 287,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:287",
+      "command": "python -m unittest discover -s tests -t .  # test_completed_rest_is_not_scheduled_again"
+    },
+    {
+      "id": "tests.test_remaining::test_same_rest_is_scheduled_when_not_marked_done",
+      "module": "tests/test_remaining.py",
+      "line": 295,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:295",
+      "command": "python -m unittest discover -s tests -t .  # test_same_rest_is_scheduled_when_not_marked_done"
+    },
+    {
+      "id": "tests.test_remaining::test_missed_rest_is_preserved_as_history",
+      "module": "tests/test_remaining.py",
+      "line": 303,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:303",
+      "command": "python -m unittest discover -s tests -t .  # test_missed_rest_is_preserved_as_history"
+    },
+    {
+      "id": "tests.test_remaining::test_rest_window_already_past_requires_new_condition",
+      "module": "tests/test_remaining.py",
+      "line": 310,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:310",
+      "command": "python -m unittest discover -s tests -t .  # test_rest_window_already_past_requires_new_condition"
+    },
+    {
+      "id": "tests.test_remaining::test_start_point_is_current_time_without_current_activity",
+      "module": "tests/test_remaining.py",
+      "line": 317,
+      "expectation": "剩余模式（执行中重规划）测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_remaining.py:317",
+      "command": "python -m unittest discover -s tests -t .  # test_start_point_is_current_time_without_current_activity"
+    },
+    {
+      "id": "tests.test_corrections::test_order_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 68,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:68",
+      "command": "python -m unittest discover -s tests -t .  # test_order_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_origin_id_with_non_string_value",
+      "module": "tests/test_corrections.py",
+      "line": 74,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:74",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_id_with_non_string_value"
+    },
+    {
+      "id": "tests.test_corrections::test_origin_id_with_dict_value",
+      "module": "tests/test_corrections.py",
+      "line": 79,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:79",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_id_with_dict_value"
+    },
+    {
+      "id": "tests.test_corrections::test_candidate_ids_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 83,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:83",
+      "command": "python -m unittest discover -s tests -t .  # test_candidate_ids_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_must_visit_ids_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 88,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:88",
+      "command": "python -m unittest discover -s tests -t .  # test_must_visit_ids_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_reservation_ids_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 92,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:92",
+      "command": "python -m unittest discover -s tests -t .  # test_reservation_ids_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_node_id_with_non_string_value",
+      "module": "tests/test_corrections.py",
+      "line": 96,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:96",
+      "command": "python -m unittest discover -s tests -t .  # test_node_id_with_non_string_value"
+    },
+    {
+      "id": "tests.test_corrections::test_leg_endpoints_with_non_string_ids",
+      "module": "tests/test_corrections.py",
+      "line": 102,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:102",
+      "command": "python -m unittest discover -s tests -t .  # test_leg_endpoints_with_non_string_ids"
+    },
+    {
+      "id": "tests.test_corrections::test_current_location_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 112,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:112",
+      "command": "python -m unittest discover -s tests -t .  # test_current_location_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_visit_record_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 117,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:117",
+      "command": "python -m unittest discover -s tests -t .  # test_visit_record_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_payment_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 123,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:123",
+      "command": "python -m unittest discover -s tests -t .  # test_payment_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_current_activity_with_non_string_id",
+      "module": "tests/test_corrections.py",
+      "line": 134,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:134",
+      "command": "python -m unittest discover -s tests -t .  # test_current_activity_with_non_string_id"
+    },
+    {
+      "id": "tests.test_corrections::test_non_request_input_still_raises_type_error",
+      "module": "tests/test_corrections.py",
+      "line": 145,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:145",
+      "command": "python -m unittest discover -s tests -t .  # test_non_request_input_still_raises_type_error"
+    },
+    {
+      "id": "tests.test_corrections::test_two_different_actual_visit_starts",
+      "module": "tests/test_corrections.py",
+      "line": 153,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:153",
+      "command": "python -m unittest discover -s tests -t .  # test_two_different_actual_visit_starts"
+    },
+    {
+      "id": "tests.test_corrections::test_arrival_later_than_actual_start",
+      "module": "tests/test_corrections.py",
+      "line": 167,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:167",
+      "command": "python -m unittest discover -s tests -t .  # test_arrival_later_than_actual_start"
+    },
+    {
+      "id": "tests.test_corrections::test_in_progress_activity_may_not_have_leave",
+      "module": "tests/test_corrections.py",
+      "line": 179,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:179",
+      "command": "python -m unittest discover -s tests -t .  # test_in_progress_activity_may_not_have_leave"
+    },
+    {
+      "id": "tests.test_corrections::test_actual_times_after_current_time",
+      "module": "tests/test_corrections.py",
+      "line": 193,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:193",
+      "command": "python -m unittest discover -s tests -t .  # test_actual_times_after_current_time"
+    },
+    {
+      "id": "tests.test_corrections::test_consistent_record_and_activity_still_pass",
+      "module": "tests/test_corrections.py",
+      "line": 215,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:215",
+      "command": "python -m unittest discover -s tests -t .  # test_consistent_record_and_activity_still_pass"
+    },
+    {
+      "id": "tests.test_corrections::test_origin_cannot_be_a_completed_visit",
+      "module": "tests/test_corrections.py",
+      "line": 234,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:234",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_cannot_be_a_completed_visit"
+    },
+    {
+      "id": "tests.test_corrections::test_origin_cannot_be_the_current_activity",
+      "module": "tests/test_corrections.py",
+      "line": 248,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:248",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_cannot_be_the_current_activity"
+    },
+    {
+      "id": "tests.test_corrections::test_origin_cannot_have_a_ticket_payment",
+      "module": "tests/test_corrections.py",
+      "line": 259,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:259",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_cannot_have_a_ticket_payment"
+    },
+    {
+      "id": "tests.test_corrections::test_confirmed_early_completion_of_a_real_attraction_still_counts",
+      "module": "tests/test_corrections.py",
+      "line": 271,
+      "expectation": "Q14 规则保留：真实景点提前确认完成仍满足必去。",
+      "expectation_source": "function",
+      "entry": "tests/test_corrections.py:271",
+      "command": "python -m unittest discover -s tests -t .  # test_confirmed_early_completion_of_a_real_attraction_still_counts"
+    },
+    {
+      "id": "tests.test_corrections::test_done_interval_out_of_day_range",
+      "module": "tests/test_corrections.py",
+      "line": 300,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:300",
+      "command": "python -m unittest discover -s tests -t .  # test_done_interval_out_of_day_range"
+    },
+    {
+      "id": "tests.test_corrections::test_missed_interval_out_of_day_range",
+      "module": "tests/test_corrections.py",
+      "line": 308,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:308",
+      "command": "python -m unittest discover -s tests -t .  # test_missed_interval_out_of_day_range"
+    },
+    {
+      "id": "tests.test_corrections::test_future_rest_cannot_be_marked_done",
+      "module": "tests/test_corrections.py",
+      "line": 316,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:316",
+      "command": "python -m unittest discover -s tests -t .  # test_future_rest_cannot_be_marked_done"
+    },
+    {
+      "id": "tests.test_corrections::test_future_rest_cannot_be_marked_missed",
+      "module": "tests/test_corrections.py",
+      "line": 329,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:329",
+      "command": "python -m unittest discover -s tests -t .  # test_future_rest_cannot_be_marked_missed"
+    },
+    {
+      "id": "tests.test_corrections::test_same_interval_cannot_be_both_done_and_missed",
+      "module": "tests/test_corrections.py",
+      "line": 340,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:340",
+      "command": "python -m unittest discover -s tests -t .  # test_same_interval_cannot_be_both_done_and_missed"
+    },
+    {
+      "id": "tests.test_corrections::test_partially_overlapping_done_and_missed",
+      "module": "tests/test_corrections.py",
+      "line": 352,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:352",
+      "command": "python -m unittest discover -s tests -t .  # test_partially_overlapping_done_and_missed"
+    },
+    {
+      "id": "tests.test_corrections::test_missed_intervals_may_not_overlap_each_other",
+      "module": "tests/test_corrections.py",
+      "line": 364,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:364",
+      "command": "python -m unittest discover -s tests -t .  # test_missed_intervals_may_not_overlap_each_other"
+    },
+    {
+      "id": "tests.test_corrections::test_duplicate_done_interval_is_rejected",
+      "module": "tests/test_corrections.py",
+      "line": 375,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:375",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_done_interval_is_rejected"
+    },
+    {
+      "id": "tests.test_corrections::test_legitimate_past_facts_are_accepted",
+      "module": "tests/test_corrections.py",
+      "line": 386,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:386",
+      "command": "python -m unittest discover -s tests -t .  # test_legitimate_past_facts_are_accepted"
+    },
+    {
+      "id": "tests.test_corrections::test_late_first_window_does_not_hide_the_earlier_solution",
+      "module": "tests/test_corrections.py",
+      "line": 433,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:433",
+      "command": "python -m unittest discover -s tests -t .  # test_late_first_window_does_not_hide_the_earlier_solution"
+    },
+    {
+      "id": "tests.test_corrections::test_window_order_does_not_change_the_result",
+      "module": "tests/test_corrections.py",
+      "line": 445,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:445",
+      "command": "python -m unittest discover -s tests -t .  # test_window_order_does_not_change_the_result"
+    },
+    {
+      "id": "tests.test_corrections::test_multi_window_with_fixed_rest_keeps_earliest_completion",
+      "module": "tests/test_corrections.py",
+      "line": 451,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:451",
+      "command": "python -m unittest discover -s tests -t .  # test_multi_window_with_fixed_rest_keeps_earliest_completion"
+    },
+    {
+      "id": "tests.test_corrections::test_estimated_leave_beyond_closing_is_a_conflict",
+      "module": "tests/test_corrections.py",
+      "line": 494,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:494",
+      "command": "python -m unittest discover -s tests -t .  # test_estimated_leave_beyond_closing_is_a_conflict"
+    },
+    {
+      "id": "tests.test_corrections::test_estimated_leave_within_closing_is_legal",
+      "module": "tests/test_corrections.py",
+      "line": 500,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:500",
+      "command": "python -m unittest discover -s tests -t .  # test_estimated_leave_within_closing_is_legal"
+    },
+    {
+      "id": "tests.test_corrections::test_already_elapsed_deviation_is_kept_as_history",
+      "module": "tests/test_corrections.py",
+      "line": 509,
+      "expectation": "实际开始早于当天开放（07:30 vs 08:30）属已发生的偏差，未来那段在窗口内即可。",
+      "expectation_source": "function",
+      "entry": "tests/test_corrections.py:509",
+      "command": "python -m unittest discover -s tests -t .  # test_already_elapsed_deviation_is_kept_as_history"
+    },
+    {
+      "id": "tests.test_corrections::test_estimated_leave_equal_to_closing_is_legal",
+      "module": "tests/test_corrections.py",
+      "line": 517,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:517",
+      "command": "python -m unittest discover -s tests -t .  # test_estimated_leave_equal_to_closing_is_legal"
+    },
+    {
+      "id": "tests.test_corrections::test_rest_without_legal_node_returns_unknown_summary",
+      "module": "tests/test_corrections.py",
+      "line": 535,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:535",
+      "command": "python -m unittest discover -s tests -t .  # test_rest_without_legal_node_returns_unknown_summary"
+    },
+    {
+      "id": "tests.test_corrections::test_window_too_short_for_full_visit_returns_unknown_summary",
+      "module": "tests/test_corrections.py",
+      "line": 565,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:565",
+      "command": "python -m unittest discover -s tests -t .  # test_window_too_short_for_full_visit_returns_unknown_summary"
+    },
+    {
+      "id": "tests.test_corrections::test_missing_directed_transport_returns_unknown_summary",
+      "module": "tests/test_corrections.py",
+      "line": 593,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:593",
+      "command": "python -m unittest discover -s tests -t .  # test_missing_directed_transport_returns_unknown_summary"
+    },
+    {
+      "id": "tests.test_corrections::test_feasible_timeline_keeps_exact_summary",
+      "module": "tests/test_corrections.py",
+      "line": 611,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:611",
+      "command": "python -m unittest discover -s tests -t .  # test_feasible_timeline_keeps_exact_summary"
+    },
+    {
+      "id": "tests.test_corrections::test_deadline_conflict_keeps_summary_because_timeline_is_constructible",
+      "module": "tests/test_corrections.py",
+      "line": 618,
+      "expectation": "T1 独立验收修正的回归测试。",
+      "expectation_source": "module",
+      "entry": "tests/test_corrections.py:618",
+      "command": "python -m unittest discover -s tests -t .  # test_deadline_conflict_keeps_summary_because_timeline_is_constructible"
+    },
+    {
+      "id": "tests.test_validation::test_unknown_node_in_order",
+      "module": "tests/test_validation.py",
+      "line": 26,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:26",
+      "command": "python -m unittest discover -s tests -t .  # test_unknown_node_in_order"
+    },
+    {
+      "id": "tests.test_validation::test_duplicate_node_in_order",
+      "module": "tests/test_validation.py",
+      "line": 30,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:30",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_node_in_order"
+    },
+    {
+      "id": "tests.test_validation::test_order_node_not_in_candidates",
+      "module": "tests/test_validation.py",
+      "line": 36,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:36",
+      "command": "python -m unittest discover -s tests -t .  # test_order_node_not_in_candidates"
+    },
+    {
+      "id": "tests.test_validation::test_must_visit_not_in_candidates",
+      "module": "tests/test_validation.py",
+      "line": 42,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:42",
+      "command": "python -m unittest discover -s tests -t .  # test_must_visit_not_in_candidates"
+    },
+    {
+      "id": "tests.test_validation::test_duplicate_node_id_in_snapshot",
+      "module": "tests/test_validation.py",
+      "line": 50,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:50",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_node_id_in_snapshot"
+    },
+    {
+      "id": "tests.test_validation::test_disabled_attraction_in_order",
+      "module": "tests/test_validation.py",
+      "line": 55,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:55",
+      "command": "python -m unittest discover -s tests -t .  # test_disabled_attraction_in_order"
+    },
+    {
+      "id": "tests.test_validation::test_origin_kind_mismatch",
+      "module": "tests/test_validation.py",
+      "line": 60,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:60",
+      "command": "python -m unittest discover -s tests -t .  # test_origin_kind_mismatch"
+    },
+    {
+      "id": "tests.test_validation::test_duplicate_directed_leg",
+      "module": "tests/test_validation.py",
+      "line": 64,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:64",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_directed_leg"
+    },
+    {
+      "id": "tests.test_validation::test_self_loop_leg",
+      "module": "tests/test_validation.py",
+      "line": 69,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:69",
+      "command": "python -m unittest discover -s tests -t .  # test_self_loop_leg"
+    },
+    {
+      "id": "tests.test_validation::test_leg_referencing_unknown_node",
+      "module": "tests/test_validation.py",
+      "line": 74,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:74",
+      "command": "python -m unittest discover -s tests -t .  # test_leg_referencing_unknown_node"
+    },
+    {
+      "id": "tests.test_validation::test_negative_budget",
+      "module": "tests/test_validation.py",
+      "line": 79,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:79",
+      "command": "python -m unittest discover -s tests -t .  # test_negative_budget"
+    },
+    {
+      "id": "tests.test_validation::test_non_integer_depart_time",
+      "module": "tests/test_validation.py",
+      "line": 83,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:83",
+      "command": "python -m unittest discover -s tests -t .  # test_non_integer_depart_time"
+    },
+    {
+      "id": "tests.test_validation::test_depart_after_deadline",
+      "module": "tests/test_validation.py",
+      "line": 87,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:87",
+      "command": "python -m unittest discover -s tests -t .  # test_depart_after_deadline"
+    },
+    {
+      "id": "tests.test_validation::test_overlapping_rest_intervals",
+      "module": "tests/test_validation.py",
+      "line": 91,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:91",
+      "command": "python -m unittest discover -s tests -t .  # test_overlapping_rest_intervals"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_rest_interval",
+      "module": "tests/test_validation.py",
+      "line": 97,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:97",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_rest_interval"
+    },
+    {
+      "id": "tests.test_validation::test_value_status_inconsistent",
+      "module": "tests/test_validation.py",
+      "line": 101,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:101",
+      "command": "python -m unittest discover -s tests -t .  # test_value_status_inconsistent"
+    },
+    {
+      "id": "tests.test_validation::test_open_window_known_but_empty",
+      "module": "tests/test_validation.py",
+      "line": 106,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:106",
+      "command": "python -m unittest discover -s tests -t .  # test_open_window_known_but_empty"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_entry_window",
+      "module": "tests/test_validation.py",
+      "line": 111,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:111",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_entry_window"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_date",
+      "module": "tests/test_validation.py",
+      "line": 116,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:116",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_date"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_mode",
+      "module": "tests/test_validation.py",
+      "line": 121,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:121",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_mode"
+    },
+    {
+      "id": "tests.test_validation::test_initial_mode_rejects_execution_facts",
+      "module": "tests/test_validation.py",
+      "line": 128,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:128",
+      "command": "python -m unittest discover -s tests -t .  # test_initial_mode_rejects_execution_facts"
+    },
+    {
+      "id": "tests.test_validation::test_remaining_mode_requires_execution_facts",
+      "module": "tests/test_validation.py",
+      "line": 136,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:136",
+      "command": "python -m unittest discover -s tests -t .  # test_remaining_mode_requires_execution_facts"
+    },
+    {
+      "id": "tests.test_validation::test_visited_attraction_cannot_reenter_pending_order",
+      "module": "tests/test_validation.py",
+      "line": 144,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:144",
+      "command": "python -m unittest discover -s tests -t .  # test_visited_attraction_cannot_reenter_pending_order"
+    },
+    {
+      "id": "tests.test_validation::test_duplicate_visit_record_for_same_attraction",
+      "module": "tests/test_validation.py",
+      "line": 156,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:156",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_visit_record_for_same_attraction"
+    },
+    {
+      "id": "tests.test_validation::test_visit_times_out_of_order",
+      "module": "tests/test_validation.py",
+      "line": 170,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:170",
+      "command": "python -m unittest discover -s tests -t .  # test_visit_times_out_of_order"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_visit_result_value",
+      "module": "tests/test_validation.py",
+      "line": 181,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:181",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_visit_result_value"
+    },
+    {
+      "id": "tests.test_validation::test_current_activity_already_has_a_result",
+      "module": "tests/test_validation.py",
+      "line": 192,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:192",
+      "command": "python -m unittest discover -s tests -t .  # test_current_activity_already_has_a_result"
+    },
+    {
+      "id": "tests.test_validation::test_current_location_mismatch_with_current_activity",
+      "module": "tests/test_validation.py",
+      "line": 214,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:214",
+      "command": "python -m unittest discover -s tests -t .  # test_current_location_mismatch_with_current_activity"
+    },
+    {
+      "id": "tests.test_validation::test_current_activity_inconsistent_with_current_time",
+      "module": "tests/test_validation.py",
+      "line": 227,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:227",
+      "command": "python -m unittest discover -s tests -t .  # test_current_activity_inconsistent_with_current_time"
+    },
+    {
+      "id": "tests.test_validation::test_current_activity_cannot_be_in_pending_order",
+      "module": "tests/test_validation.py",
+      "line": 240,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:240",
+      "command": "python -m unittest discover -s tests -t .  # test_current_activity_cannot_be_in_pending_order"
+    },
+    {
+      "id": "tests.test_validation::test_current_location_unknown",
+      "module": "tests/test_validation.py",
+      "line": 254,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:254",
+      "command": "python -m unittest discover -s tests -t .  # test_current_location_unknown"
+    },
+    {
+      "id": "tests.test_validation::test_duplicate_payment_for_same_attraction",
+      "module": "tests/test_validation.py",
+      "line": 260,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:260",
+      "command": "python -m unittest discover -s tests -t .  # test_duplicate_payment_for_same_attraction"
+    },
+    {
+      "id": "tests.test_validation::test_payment_for_unknown_node",
+      "module": "tests/test_validation.py",
+      "line": 273,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:273",
+      "command": "python -m unittest discover -s tests -t .  # test_payment_for_unknown_node"
+    },
+    {
+      "id": "tests.test_validation::test_overlapping_completed_rests",
+      "module": "tests/test_validation.py",
+      "line": 286,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:286",
+      "command": "python -m unittest discover -s tests -t .  # test_overlapping_completed_rests"
+    },
+    {
+      "id": "tests.test_validation::test_invalid_history_deviation",
+      "module": "tests/test_validation.py",
+      "line": 297,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:297",
+      "command": "python -m unittest discover -s tests -t .  # test_invalid_history_deviation"
+    },
+    {
+      "id": "tests.test_validation::test_error_result_is_blank_and_not_silently_zero",
+      "module": "tests/test_validation.py",
+      "line": 312,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:312",
+      "command": "python -m unittest discover -s tests -t .  # test_error_result_is_blank_and_not_silently_zero"
+    },
+    {
+      "id": "tests.test_validation::test_non_request_input_raises_type_error",
+      "module": "tests/test_validation.py",
+      "line": 326,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:326",
+      "command": "python -m unittest discover -s tests -t .  # test_non_request_input_raises_type_error"
+    },
+    {
+      "id": "tests.test_validation::test_input_object_is_not_modified",
+      "module": "tests/test_validation.py",
+      "line": 332,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:332",
+      "command": "python -m unittest discover -s tests -t .  # test_input_object_is_not_modified"
+    },
+    {
+      "id": "tests.test_validation::test_input_dataclasses_are_frozen",
+      "module": "tests/test_validation.py",
+      "line": 338,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:338",
+      "command": "python -m unittest discover -s tests -t .  # test_input_dataclasses_are_frozen"
+    },
+    {
+      "id": "tests.test_validation::test_same_input_gives_identical_result",
+      "module": "tests/test_validation.py",
+      "line": 343,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:343",
+      "command": "python -m unittest discover -s tests -t .  # test_same_input_gives_identical_result"
+    },
+    {
+      "id": "tests.test_validation::test_result_is_not_shared_between_calls",
+      "module": "tests/test_validation.py",
+      "line": 347,
+      "expectation": "输入校验测试：结构化错误、无副作用、确定性。",
+      "expectation_source": "module",
+      "entry": "tests/test_validation.py:347",
+      "command": "python -m unittest discover -s tests -t .  # test_result_is_not_shared_between_calls"
+    },
+    {
+      "id": "tests.test_sample::test_dataset_shape",
+      "module": "tests/test_sample.py",
+      "line": 32,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:32",
+      "command": "python -m unittest discover -s tests -t .  # test_dataset_shape"
+    },
+    {
+      "id": "tests.test_sample::test_directed_legs_are_complete_and_have_no_self_loops",
+      "module": "tests/test_sample.py",
+      "line": 42,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:42",
+      "command": "python -m unittest discover -s tests -t .  # test_directed_legs_are_complete_and_have_no_self_loops"
+    },
+    {
+      "id": "tests.test_sample::test_helpers",
+      "module": "tests/test_sample.py",
+      "line": 52,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:52",
+      "command": "python -m unittest discover -s tests -t .  # test_helpers"
+    },
+    {
+      "id": "tests.test_sample::test_missing_reverse_transport_fixture_is_local_and_does_not_mutate_base",
+      "module": "tests/test_sample.py",
+      "line": 62,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:62",
+      "command": "python -m unittest discover -s tests -t .  # test_missing_reverse_transport_fixture_is_local_and_does_not_mutate_base"
+    },
+    {
+      "id": "tests.test_sample::test_unknown_ticket_price_fixture_keeps_zero_distinct",
+      "module": "tests/test_sample.py",
+      "line": 72,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:72",
+      "command": "python -m unittest discover -s tests -t .  # test_unknown_ticket_price_fixture_keeps_zero_distinct"
+    },
+    {
+      "id": "tests.test_sample::test_unknown_fixture_raises",
+      "module": "tests/test_sample.py",
+      "line": 80,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:80",
+      "command": "python -m unittest discover -s tests -t .  # test_unknown_fixture_raises"
+    },
+    {
+      "id": "tests.test_sample::test_hc1_normal_loop",
+      "module": "tests/test_sample.py",
+      "line": 88,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:88",
+      "command": "python -m unittest discover -s tests -t .  # test_hc1_normal_loop"
+    },
+    {
+      "id": "tests.test_sample::test_hc2_rest_does_not_split_visit",
+      "module": "tests/test_sample.py",
+      "line": 96,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:96",
+      "command": "python -m unittest discover -s tests -t .  # test_hc2_rest_does_not_split_visit"
+    },
+    {
+      "id": "tests.test_sample::test_hc3_reservation_blocks_formal_pass",
+      "module": "tests/test_sample.py",
+      "line": 111,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:111",
+      "command": "python -m unittest discover -s tests -t .  # test_hc3_reservation_blocks_formal_pass"
+    },
+    {
+      "id": "tests.test_sample::test_hc4_paid_over_budget_return_only",
+      "module": "tests/test_sample.py",
+      "line": 140,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:140",
+      "command": "python -m unittest discover -s tests -t .  # test_hc4_paid_over_budget_return_only"
+    },
+    {
+      "id": "tests.test_sample::test_hc5_missing_reverse_transport",
+      "module": "tests/test_sample.py",
+      "line": 169,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:169",
+      "command": "python -m unittest discover -s tests -t .  # test_hc5_missing_reverse_transport"
+    },
+    {
+      "id": "tests.test_sample::test_zero_price_and_unknown_price_are_different_outcomes",
+      "module": "tests/test_sample.py",
+      "line": 187,
+      "expectation": "T0 合成样例适配器与 HC-1～HC-5 手算交叉验证。",
+      "expectation_source": "module",
+      "entry": "tests/test_sample.py:187",
+      "command": "python -m unittest discover -s tests -t .  # test_zero_price_and_unknown_price_are_different_outcomes"
+    },
+    {
+      "id": "planning.tests::test_checkable_closed_loop",
+      "module": "planning/tests.py",
+      "line": 26,
+      "expectation": "A01：可逐段核对的单日闭环（3 个景点，含固定休息）。",
+      "expectation_source": "function",
+      "entry": "planning/tests.py:26",
+      "command": "python manage.py test --noinput planning  # test_checkable_closed_loop"
+    },
+    {
+      "id": "planning.tests::test_five_attractions_gives_a_specific_conflict",
+      "module": "planning/tests.py",
+      "line": 50,
+      "expectation": "A01：五景点同日排不下时给出具体冲突（哪个景点、什么原因），而不是含糊失败。",
+      "expectation_source": "function",
+      "entry": "planning/tests.py:50",
+      "command": "python manage.py test --noinput planning  # test_five_attractions_gives_a_specific_conflict"
+    },
+    {
+      "id": "planning.tests::test_deadline_overrun_is_reported_with_seconds",
+      "module": "planning/tests.py",
+      "line": 65,
+      "expectation": "A01：时间线可构造但超出截止时，给出超出的秒数。",
+      "expectation_source": "function",
+      "entry": "planning/tests.py:65",
+      "command": "python manage.py test --noinput planning  # test_deadline_overrun_is_reported_with_seconds"
+    },
+    {
+      "id": "planning.tests::test_preview_does_not_replace_current_plan",
+      "module": "planning/tests.py",
+      "line": 75,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:75",
+      "command": "python manage.py test --noinput planning  # test_preview_does_not_replace_current_plan"
+    },
+    {
+      "id": "planning.tests::test_rest_does_not_split_visit",
+      "module": "planning/tests.py",
+      "line": 91,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:91",
+      "command": "python manage.py test --noinput planning  # test_rest_does_not_split_visit"
+    },
+    {
+      "id": "planning.tests::test_new_preview_uses_the_new_version",
+      "module": "planning/tests.py",
+      "line": 126,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:126",
+      "command": "python manage.py test --noinput planning  # test_new_preview_uses_the_new_version"
+    },
+    {
+      "id": "planning.tests::test_adopting_an_old_preview_is_refused_after_catalog_update",
+      "module": "planning/tests.py",
+      "line": 137,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:137",
+      "command": "python manage.py test --noinput planning  # test_adopting_an_old_preview_is_refused_after_catalog_update"
+    },
+    {
+      "id": "planning.tests::test_start_is_refused_when_catalog_moved",
+      "module": "planning/tests.py",
+      "line": 145,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:145",
+      "command": "python manage.py test --noinput planning  # test_start_is_refused_when_catalog_moved"
+    },
+    {
+      "id": "planning.tests::test_started_trip_keeps_frozen_versions",
+      "module": "planning/tests.py",
+      "line": 154,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:154",
+      "command": "python manage.py test --noinput planning  # test_started_trip_keeps_frozen_versions"
+    },
+    {
+      "id": "planning.tests::test_unconfirmed_reservation_blocks_formal_pass",
+      "module": "planning/tests.py",
+      "line": 175,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:175",
+      "command": "python manage.py test --noinput planning  # test_unconfirmed_reservation_blocks_formal_pass"
+    },
+    {
+      "id": "planning.tests::test_unconfirmed_reservation_can_be_saved_as_conflict_draft",
+      "module": "planning/tests.py",
+      "line": 185,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:185",
+      "command": "python manage.py test --noinput planning  # test_unconfirmed_reservation_can_be_saved_as_conflict_draft"
+    },
+    {
+      "id": "planning.tests::test_confirmed_reservation_allows_formal_pass",
+      "module": "planning/tests.py",
+      "line": 192,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:192",
+      "command": "python manage.py test --noinput planning  # test_confirmed_reservation_allows_formal_pass"
+    },
+    {
+      "id": "planning.tests::test_reservation_statement_is_bound_to_trip_date",
+      "module": "planning/tests.py",
+      "line": 201,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:201",
+      "command": "python manage.py test --noinput planning  # test_reservation_statement_is_bound_to_trip_date"
+    },
+    {
+      "id": "planning.tests::test_stale_revision_is_refused",
+      "module": "planning/tests.py",
+      "line": 225,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:225",
+      "command": "python manage.py test --noinput planning  # test_stale_revision_is_refused"
+    },
+    {
+      "id": "planning.tests::test_two_pages_adopting_the_same_preview",
+      "module": "planning/tests.py",
+      "line": 238,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:238",
+      "command": "python manage.py test --noinput planning  # test_two_pages_adopting_the_same_preview"
+    },
+    {
+      "id": "planning.tests::test_repeat_request_returns_original_success",
+      "module": "planning/tests.py",
+      "line": 257,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:257",
+      "command": "python manage.py test --noinput planning  # test_repeat_request_returns_original_success"
+    },
+    {
+      "id": "planning.tests::test_same_key_with_different_payload_is_refused",
+      "module": "planning/tests.py",
+      "line": 274,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:274",
+      "command": "python manage.py test --noinput planning  # test_same_key_with_different_payload_is_refused"
+    },
+    {
+      "id": "planning.tests::test_idempotency_lookup_is_scoped_to_owner",
+      "module": "planning/tests.py",
+      "line": 294,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:294",
+      "command": "python manage.py test --noinput planning  # test_idempotency_lookup_is_scoped_to_owner"
+    },
+    {
+      "id": "planning.tests::test_condition_version_is_immutable_and_versioned",
+      "module": "planning/tests.py",
+      "line": 305,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:305",
+      "command": "python manage.py test --noinput planning  # test_condition_version_is_immutable_and_versioned"
+    },
+    {
+      "id": "planning.tests::test_condition_diff_is_shown",
+      "module": "planning/tests.py",
+      "line": 324,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:324",
+      "command": "python manage.py test --noinput planning  # test_condition_diff_is_shown"
+    },
+    {
+      "id": "planning.tests::test_must_visit_must_come_from_candidates",
+      "module": "planning/tests.py",
+      "line": 334,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:334",
+      "command": "python manage.py test --noinput planning  # test_must_visit_must_come_from_candidates"
+    },
+    {
+      "id": "planning.tests::test_delete_only_before_start",
+      "module": "planning/tests.py",
+      "line": 357,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:357",
+      "command": "python manage.py test --noinput planning  # test_delete_only_before_start"
+    },
+    {
+      "id": "planning.tests::test_started_trip_cannot_be_deleted",
+      "module": "planning/tests.py",
+      "line": 364,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:364",
+      "command": "python manage.py test --noinput planning  # test_started_trip_cannot_be_deleted"
+    },
+    {
+      "id": "planning.tests::test_archive_is_separate_from_status",
+      "module": "planning/tests.py",
+      "line": 372,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:372",
+      "command": "python manage.py test --noinput planning  # test_archive_is_separate_from_status"
+    },
+    {
+      "id": "planning.tests::test_catalog_is_idempotent_and_versioned",
+      "module": "planning/tests.py",
+      "line": 385,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:385",
+      "command": "python manage.py test --noinput planning  # test_catalog_is_idempotent_and_versioned"
+    },
+    {
+      "id": "planning.tests::test_place_version_cannot_be_modified_or_deleted",
+      "module": "planning/tests.py",
+      "line": 394,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:394",
+      "command": "python manage.py test --noinput planning  # test_place_version_cannot_be_modified_or_deleted"
+    },
+    {
+      "id": "planning.tests::test_disabled_place_is_not_usable_in_new_plans",
+      "module": "planning/tests.py",
+      "line": 423,
+      "expectation": "T2 规划流程测试：A01、A02、A06、A07、A09 与版本/幂等合同。",
+      "expectation_source": "module",
+      "entry": "planning/tests.py:423",
+      "command": "python manage.py test --noinput planning  # test_disabled_place_is_not_usable_in_new_plans"
+    },
+    {
+      "id": "planning.test_search_django::test_missing_forecast_blocks_success",
+      "module": "planning/test_search_django.py",
+      "line": 50,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:50",
+      "command": "python manage.py test --noinput planning  # test_missing_forecast_blocks_success"
+    },
+    {
+      "id": "planning.test_search_django::test_left_early_mandatory_requirement_is_not_dropped",
+      "module": "planning/test_search_django.py",
+      "line": 67,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:67",
+      "command": "python manage.py test --noinput planning  # test_left_early_mandatory_requirement_is_not_dropped"
+    },
+    {
+      "id": "planning.test_search_django::test_search_input_carries_full_must_visit_and_candidates",
+      "module": "planning/test_search_django.py",
+      "line": 83,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:83",
+      "command": "python manage.py test --noinput planning  # test_search_input_carries_full_must_visit_and_candidates"
+    },
+    {
+      "id": "planning.test_search_django::test_adapter_conflicts_are_recorded_on_the_run",
+      "module": "planning/test_search_django.py",
+      "line": 98,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:98",
+      "command": "python manage.py test --noinput planning  # test_adapter_conflicts_are_recorded_on_the_run"
+    },
+    {
+      "id": "planning.test_search_django::test_finished_trip_rejects_new_search",
+      "module": "planning/test_search_django.py",
+      "line": 114,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:114",
+      "command": "python manage.py test --noinput planning  # test_finished_trip_rejects_new_search"
+    },
+    {
+      "id": "planning.test_search_django::test_idempotent_replay_still_works_after_finish",
+      "module": "planning/test_search_django.py",
+      "line": 122,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:122",
+      "command": "python manage.py test --noinput planning  # test_idempotent_replay_still_works_after_finish"
+    },
+    {
+      "id": "planning.test_search_django::test_mixed_catalog_snapshot_cannot_produce_success",
+      "module": "planning/test_search_django.py",
+      "line": 135,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:135",
+      "command": "python manage.py test --noinput planning  # test_mixed_catalog_snapshot_cannot_produce_success"
+    },
+    {
+      "id": "planning.test_search_django::test_run_detail_is_reachable_and_consistent",
+      "module": "planning/test_search_django.py",
+      "line": 160,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:160",
+      "command": "python manage.py test --noinput planning  # test_run_detail_is_reachable_and_consistent"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_after_the_plan_is_started_returns_the_original_success",
+      "module": "planning/test_search_django.py",
+      "line": 183,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:183",
+      "command": "python manage.py test --noinput planning  # test_replay_after_the_plan_is_started_returns_the_original_success"
+    },
+    {
+      "id": "planning.test_search_django::test_same_key_on_another_trip_is_not_a_server_error",
+      "module": "planning/test_search_django.py",
+      "line": 195,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:195",
+      "command": "python manage.py test --noinput planning  # test_same_key_on_another_trip_is_not_a_server_error"
+    },
+    {
+      "id": "planning.test_search_django::test_idempotency_scope_and_unique_constraint_agree",
+      "module": "planning/test_search_django.py",
+      "line": 212,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:212",
+      "command": "python manage.py test --noinput planning  # test_idempotency_scope_and_unique_constraint_agree"
+    },
+    {
+      "id": "planning.test_search_django::test_run_persists_the_full_input_and_version_references",
+      "module": "planning/test_search_django.py",
+      "line": 234,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:234",
+      "command": "python manage.py test --noinput planning  # test_run_persists_the_full_input_and_version_references"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_reproduces_the_original_after_business_data_changes",
+      "module": "planning/test_search_django.py",
+      "line": 247,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:247",
+      "command": "python manage.py test --noinput planning  # test_replay_reproduces_the_original_after_business_data_changes"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_page_shows_the_comparison",
+      "module": "planning/test_search_django.py",
+      "line": 279,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:279",
+      "command": "python manage.py test --noinput planning  # test_replay_page_shows_the_comparison"
+    },
+    {
+      "id": "planning.test_search_django::test_legacy_run_without_snapshot_is_marked_not_replayable",
+      "module": "planning/test_search_django.py",
+      "line": 288,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:288",
+      "command": "python manage.py test --noinput planning  # test_legacy_run_without_snapshot_is_marked_not_replayable"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_is_owner_only",
+      "module": "planning/test_search_django.py",
+      "line": 302,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:302",
+      "command": "python manage.py test --noinput planning  # test_replay_is_owner_only"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_keeps_original_basis_for_failed_runs",
+      "module": "planning/test_search_django.py",
+      "line": 310,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:310",
+      "command": "python manage.py test --noinput planning  # test_replay_keeps_original_basis_for_failed_runs"
+    },
+    {
+      "id": "planning.test_search_django::test_run_detail_shows_the_adapter_block_reason",
+      "module": "planning/test_search_django.py",
+      "line": 343,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:343",
+      "command": "python manage.py test --noinput planning  # test_run_detail_shows_the_adapter_block_reason"
+    },
+    {
+      "id": "planning.test_search_django::test_formal_pass_uses_the_merged_conclusion",
+      "module": "planning/test_search_django.py",
+      "line": 357,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:357",
+      "command": "python manage.py test --noinput planning  # test_formal_pass_uses_the_merged_conclusion"
+    },
+    {
+      "id": "planning.test_search_django::test_zero_is_not_displayed_as_missing",
+      "module": "planning/test_search_django.py",
+      "line": 369,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:369",
+      "command": "python manage.py test --noinput planning  # test_zero_is_not_displayed_as_missing"
+    },
+    {
+      "id": "planning.test_search_django::test_stop_reason_has_a_chinese_label",
+      "module": "planning/test_search_django.py",
+      "line": 403,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:403",
+      "command": "python manage.py test --noinput planning  # test_stop_reason_has_a_chinese_label"
+    },
+    {
+      "id": "planning.test_search_django::test_tables_are_locally_scrollable_for_narrow_screens",
+      "module": "planning/test_search_django.py",
+      "line": 411,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:411",
+      "command": "python manage.py test --noinput planning  # test_tables_are_locally_scrollable_for_narrow_screens"
+    },
+    {
+      "id": "planning.test_search_django::test_route_is_shown_with_place_names",
+      "module": "planning/test_search_django.py",
+      "line": 423,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:423",
+      "command": "python manage.py test --noinput planning  # test_route_is_shown_with_place_names"
+    },
+    {
+      "id": "planning.test_search_django::test_initial_search_creates_a_preview_without_adopting",
+      "module": "planning/test_search_django.py",
+      "line": 447,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:447",
+      "command": "python manage.py test --noinput planning  # test_initial_search_creates_a_preview_without_adopting"
+    },
+    {
+      "id": "planning.test_search_django::test_generated_preview_can_be_compared_and_adopted",
+      "module": "planning/test_search_django.py",
+      "line": 467,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:467",
+      "command": "python manage.py test --noinput planning  # test_generated_preview_can_be_compared_and_adopted"
+    },
+    {
+      "id": "planning.test_search_django::test_initial_search_then_start_keeps_facts_unchanged",
+      "module": "planning/test_search_django.py",
+      "line": 487,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:487",
+      "command": "python manage.py test --noinput planning  # test_initial_search_then_start_keeps_facts_unchanged"
+    },
+    {
+      "id": "planning.test_search_django::test_remaining_search_uses_execution_facts_and_creates_a_preview",
+      "module": "planning/test_search_django.py",
+      "line": 507,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:507",
+      "command": "python manage.py test --noinput planning  # test_remaining_search_uses_execution_facts_and_creates_a_preview"
+    },
+    {
+      "id": "planning.test_search_django::test_remaining_search_can_be_adopted",
+      "module": "planning/test_search_django.py",
+      "line": 526,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:526",
+      "command": "python manage.py test --noinput planning  # test_remaining_search_can_be_adopted"
+    },
+    {
+      "id": "planning.test_search_django::test_replay_returns_the_original_run_without_searching_again",
+      "module": "planning/test_search_django.py",
+      "line": 542,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:542",
+      "command": "python manage.py test --noinput planning  # test_replay_returns_the_original_run_without_searching_again"
+    },
+    {
+      "id": "planning.test_search_django::test_same_key_with_different_payload_is_refused",
+      "module": "planning/test_search_django.py",
+      "line": 556,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:556",
+      "command": "python manage.py test --noinput planning  # test_same_key_with_different_payload_is_refused"
+    },
+    {
+      "id": "planning.test_search_django::test_budget_above_the_hard_cap_is_rejected",
+      "module": "planning/test_search_django.py",
+      "line": 562,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:562",
+      "command": "python manage.py test --noinput planning  # test_budget_above_the_hard_cap_is_rejected"
+    },
+    {
+      "id": "planning.test_search_django::test_invalid_parameter_ranges_are_rejected",
+      "module": "planning/test_search_django.py",
+      "line": 569,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:569",
+      "command": "python manage.py test --noinput planning  # test_invalid_parameter_ranges_are_rejected"
+    },
+    {
+      "id": "planning.test_search_django::test_missing_request_key_is_rejected",
+      "module": "planning/test_search_django.py",
+      "line": 576,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:576",
+      "command": "python manage.py test --noinput planning  # test_missing_request_key_is_rejected"
+    },
+    {
+      "id": "planning.test_search_django::test_search_without_a_condition_is_rejected",
+      "module": "planning/test_search_django.py",
+      "line": 586,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:586",
+      "command": "python manage.py test --noinput planning  # test_search_without_a_condition_is_rejected"
+    },
+    {
+      "id": "planning.test_search_django::test_run_list_and_detail_are_owner_only",
+      "module": "planning/test_search_django.py",
+      "line": 596,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:596",
+      "command": "python manage.py test --noinput planning  # test_run_list_and_detail_are_owner_only"
+    },
+    {
+      "id": "planning.test_search_django::test_get_on_the_search_endpoint_is_rejected",
+      "module": "planning/test_search_django.py",
+      "line": 616,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:616",
+      "command": "python manage.py test --noinput planning  # test_get_on_the_search_endpoint_is_rejected"
+    },
+    {
+      "id": "planning.test_search_django::test_workbench_shows_the_ga_entry",
+      "module": "planning/test_search_django.py",
+      "line": 620,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:620",
+      "command": "python manage.py test --noinput planning  # test_workbench_shows_the_ga_entry"
+    },
+    {
+      "id": "planning.test_search_django::test_stale_page_revision_is_refused_and_the_run_is_kept",
+      "module": "planning/test_search_django.py",
+      "line": 632,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:632",
+      "command": "python manage.py test --noinput planning  # test_stale_page_revision_is_refused_and_the_run_is_kept"
+    },
+    {
+      "id": "planning.test_search_django::test_catalog_change_during_search_is_recorded_and_not_overwritten",
+      "module": "planning/test_search_django.py",
+      "line": 648,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:648",
+      "command": "python manage.py test --noinput planning  # test_catalog_change_during_search_is_recorded_and_not_overwritten"
+    },
+    {
+      "id": "planning.test_search_django::test_no_feasible_run_keeps_the_record_and_offers_no_preview",
+      "module": "planning/test_search_django.py",
+      "line": 670,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:670",
+      "command": "python manage.py test --noinput planning  # test_no_feasible_run_keeps_the_record_and_offers_no_preview"
+    },
+    {
+      "id": "planning.test_search_django::test_development_source_is_recorded_separately",
+      "module": "planning/test_search_django.py",
+      "line": 684,
+      "expectation": "HTTP 入口固定为日常来源；开发/固定实验只能从受控服务入口写入。",
+      "expectation_source": "function",
+      "entry": "planning/test_search_django.py:684",
+      "command": "python manage.py test --noinput planning  # test_development_source_is_recorded_separately"
+    },
+    {
+      "id": "planning.test_search_django::test_locked_database_returns_structured_busy",
+      "module": "planning/test_search_django.py",
+      "line": 745,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:745",
+      "command": "python manage.py test --noinput planning  # test_locked_database_returns_structured_busy"
+    },
+    {
+      "id": "planning.test_search_django::test_search_succeeds_after_the_lock_is_released",
+      "module": "planning/test_search_django.py",
+      "line": 772,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:772",
+      "command": "python manage.py test --noinput planning  # test_search_succeeds_after_the_lock_is_released"
+    },
+    {
+      "id": "planning.test_search_django::test_admin_cannot_see_other_peoples_search_runs",
+      "module": "planning/test_search_django.py",
+      "line": 802,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:802",
+      "command": "python manage.py test --noinput planning  # test_admin_cannot_see_other_peoples_search_runs"
+    },
+    {
+      "id": "planning.test_search_django::test_searchable_excludes_visited_and_current_activity",
+      "module": "planning/test_search_django.py",
+      "line": 821,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:821",
+      "command": "python manage.py test --noinput planning  # test_searchable_excludes_visited_and_current_activity"
+    },
+    {
+      "id": "planning.test_search_django::test_snapshot_key_tracks_catalog_revision",
+      "module": "planning/test_search_django.py",
+      "line": 840,
+      "expectation": "遗传算法的 Django 入口测试：预览/采用/开始、幂等、越权、竞争与失败留痕。",
+      "expectation_source": "module",
+      "entry": "planning/test_search_django.py:840",
+      "command": "python manage.py test --noinput planning  # test_snapshot_key_tracks_catalog_revision"
+    },
+    {
+      "id": "planning.test_request_terminal::test_no_feasible_is_not_passed",
+      "module": "planning/test_request_terminal.py",
+      "line": 36,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:36",
+      "command": "python manage.py test --noinput planning  # test_no_feasible_is_not_passed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_failed_is_not_passed",
+      "module": "planning/test_request_terminal.py",
+      "line": 42,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:42",
+      "command": "python manage.py test --noinput planning  # test_failed_is_not_passed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_succeeded_without_preview_is_constraint_failed",
+      "module": "planning/test_request_terminal.py",
+      "line": 48,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:48",
+      "command": "python manage.py test --noinput planning  # test_succeeded_without_preview_is_constraint_failed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_succeeded_with_preview_is_passed",
+      "module": "planning/test_request_terminal.py",
+      "line": 54,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:54",
+      "command": "python manage.py test --noinput planning  # test_succeeded_with_preview_is_passed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_degraded_without_preview_is_not_passed",
+      "module": "planning/test_request_terminal.py",
+      "line": 60,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:60",
+      "command": "python manage.py test --noinput planning  # test_degraded_without_preview_is_not_passed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_success_replay_cannot_be_overwritten",
+      "module": "planning/test_request_terminal.py",
+      "line": 79,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:79",
+      "command": "python manage.py test --noinput planning  # test_success_replay_cannot_be_overwritten"
+    },
+    {
+      "id": "planning.test_request_terminal::test_failed_replay_cannot_become_passed",
+      "module": "planning/test_request_terminal.py",
+      "line": 95,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:95",
+      "command": "python manage.py test --noinput planning  # test_failed_replay_cannot_become_passed"
+    },
+    {
+      "id": "planning.test_request_terminal::test_zero_budget_no_feasible_is_recorded_as_no_feasible",
+      "module": "planning/test_request_terminal.py",
+      "line": 110,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:110",
+      "command": "python manage.py test --noinput planning  # test_zero_budget_no_feasible_is_recorded_as_no_feasible"
+    },
+    {
+      "id": "planning.test_request_terminal::test_missing_request_key_is_recorded_as_input_error",
+      "module": "planning/test_request_terminal.py",
+      "line": 120,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:120",
+      "command": "python manage.py test --noinput planning  # test_missing_request_key_is_recorded_as_input_error"
+    },
+    {
+      "id": "planning.test_request_terminal::test_finish_never_overwrites_a_terminal_record",
+      "module": "planning/test_request_terminal.py",
+      "line": 132,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:132",
+      "command": "python manage.py test --noinput planning  # test_finish_never_overwrites_a_terminal_record"
+    },
+    {
+      "id": "planning.test_request_terminal::test_ai_entry_terminal_replay_returns_original_batch",
+      "module": "planning/test_request_terminal.py",
+      "line": 145,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:145",
+      "command": "python manage.py test --noinput planning  # test_ai_entry_terminal_replay_returns_original_batch"
+    },
+    {
+      "id": "planning.test_request_terminal::test_closed_optional_candidate_does_not_block_a_good_route",
+      "module": "planning/test_request_terminal.py",
+      "line": 193,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:193",
+      "command": "python manage.py test --noinput planning  # test_closed_optional_candidate_does_not_block_a_good_route"
+    },
+    {
+      "id": "planning.test_request_terminal::test_closed_must_visit_blocks_ga_and_is_recorded",
+      "module": "planning/test_request_terminal.py",
+      "line": 205,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:205",
+      "command": "python manage.py test --noinput planning  # test_closed_must_visit_blocks_ga_and_is_recorded"
+    },
+    {
+      "id": "planning.test_request_terminal::test_unknown_rules_on_must_visit_block_ga",
+      "module": "planning/test_request_terminal.py",
+      "line": 217,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:217",
+      "command": "python manage.py test --noinput planning  # test_unknown_rules_on_must_visit_block_ga"
+    },
+    {
+      "id": "planning.test_request_terminal::test_unplannable_origin_blocks_ga_and_manual",
+      "module": "planning/test_request_terminal.py",
+      "line": 226,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:226",
+      "command": "python manage.py test --noinput planning  # test_unplannable_origin_blocks_ga_and_manual"
+    },
+    {
+      "id": "planning.test_request_terminal::test_closed_must_visit_cannot_produce_ai_green_preview",
+      "module": "planning/test_request_terminal.py",
+      "line": 241,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:241",
+      "command": "python manage.py test --noinput planning  # test_closed_must_visit_cannot_produce_ai_green_preview"
+    },
+    {
+      "id": "planning.test_request_terminal::test_snapshot_versions_are_used_for_closure_rules",
+      "module": "planning/test_request_terminal.py",
+      "line": 270,
+      "expectation": "执行中冻结 v1 时，不能用 latest v2 的闭馆规则判定。",
+      "expectation_source": "function",
+      "entry": "planning/test_request_terminal.py:270",
+      "command": "python manage.py test --noinput planning  # test_snapshot_versions_are_used_for_closure_rules"
+    },
+    {
+      "id": "planning.test_request_terminal::test_node_blocks_round_trip_and_are_part_of_the_fingerprint",
+      "module": "planning/test_request_terminal.py",
+      "line": 285,
+      "expectation": "请求终态不可改写、分类按真实结论、逐条路线的资料完备性（第22轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_request_terminal.py:285",
+      "command": "python manage.py test --noinput planning  # test_node_blocks_round_trip_and_are_part_of_the_fingerprint"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_blend_selection_matches_sorted_reference",
+      "module": "planning/test_replay_determinism.py",
+      "line": 58,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:58",
+      "command": "python manage.py test --noinput planning  # test_blend_selection_matches_sorted_reference"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_selection_trace_is_identical_across_hash_seeds",
+      "module": "planning/test_replay_determinism.py",
+      "line": 81,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:81",
+      "command": "python manage.py test --noinput planning  # test_selection_trace_is_identical_across_hash_seeds"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_stale_processing_read_cannot_overwrite_committed_terminal",
+      "module": "planning/test_replay_determinism.py",
+      "line": 94,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:94",
+      "command": "python manage.py test --noinput planning  # test_stale_processing_read_cannot_overwrite_committed_terminal"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_owner_flag_false_never_finalises",
+      "module": "planning/test_replay_determinism.py",
+      "line": 151,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:151",
+      "command": "python manage.py test --noinput planning  # test_owner_flag_false_never_finalises"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_audit_append_cannot_clobber_committed_response",
+      "module": "planning/test_replay_determinism.py",
+      "line": 180,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:180",
+      "command": "python manage.py test --noinput planning  # test_audit_append_cannot_clobber_committed_response"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_owner_commit_keeps_audit_written_after_its_first_read",
+      "module": "planning/test_replay_determinism.py",
+      "line": 239,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:239",
+      "command": "python manage.py test --noinput planning  # test_owner_commit_keeps_audit_written_after_its_first_read"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_audit_list_is_capped_and_keeps_latest",
+      "module": "planning/test_replay_determinism.py",
+      "line": 291,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:291",
+      "command": "python manage.py test --noinput planning  # test_audit_list_is_capped_and_keeps_latest"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_rejection_audit_uses_the_same_entry_and_preserves_detail",
+      "module": "planning/test_replay_determinism.py",
+      "line": 300,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:300",
+      "command": "python manage.py test --noinput planning  # test_rejection_audit_uses_the_same_entry_and_preserves_detail"
+    },
+    {
+      "id": "planning.test_replay_determinism::test_duplicate_ai_request_does_not_finalise_the_original",
+      "module": "planning/test_replay_determinism.py",
+      "line": 335,
+      "expectation": "重放确定性（跨进程）与请求终态的原子提交（第23轮）。",
+      "expectation_source": "module",
+      "entry": "planning/test_replay_determinism.py:335",
+      "command": "python manage.py test --noinput planning  # test_duplicate_ai_request_does_not_finalise_the_original"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_invalid_population_is_logged_once",
+      "module": "planning/test_t5_request_log.py",
+      "line": 50,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:50",
+      "command": "python manage.py test --noinput planning  # test_invalid_population_is_logged_once"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_invalid_expected_revision_is_logged",
+      "module": "planning/test_t5_request_log.py",
+      "line": 60,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:60",
+      "command": "python manage.py test --noinput planning  # test_invalid_expected_revision_is_logged"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_ai_entry_logs_invalid_params_too",
+      "module": "planning/test_t5_request_log.py",
+      "line": 67,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:67",
+      "command": "python manage.py test --noinput planning  # test_ai_entry_logs_invalid_params_too"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_same_key_other_payload_is_rejected_and_audited",
+      "module": "planning/test_t5_request_log.py",
+      "line": 84,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:84",
+      "command": "python manage.py test --noinput planning  # test_same_key_other_payload_is_rejected_and_audited"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_other_users_trip_is_not_logged",
+      "module": "planning/test_t5_request_log.py",
+      "line": 96,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:96",
+      "command": "python manage.py test --noinput planning  # test_other_users_trip_is_not_logged"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_anonymous_post_is_not_logged",
+      "module": "planning/test_t5_request_log.py",
+      "line": 104,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:104",
+      "command": "python manage.py test --noinput planning  # test_anonymous_post_is_not_logged"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_empty_digest_replay_is_rejected_and_audited",
+      "module": "planning/test_t5_request_log.py",
+      "line": 115,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:115",
+      "command": "python manage.py test --noinput planning  # test_empty_digest_replay_is_rejected_and_audited"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_legacy_does_not_improve_formal_rate",
+      "module": "planning/test_t5_request_log.py",
+      "line": 147,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:147",
+      "command": "python manage.py test --noinput planning  # test_legacy_does_not_improve_formal_rate"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_pure_legacy_group_is_not_applicable",
+      "module": "planning/test_t5_request_log.py",
+      "line": 165,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:165",
+      "command": "python manage.py test --noinput planning  # test_pure_legacy_group_is_not_applicable"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_version_kept_when_only_a_run_snapshot_references_it",
+      "module": "planning/test_t5_request_log.py",
+      "line": 186,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:186",
+      "command": "python manage.py test --noinput planning  # test_version_kept_when_only_a_run_snapshot_references_it"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_leg_kept_when_only_a_run_snapshot_references_it",
+      "module": "planning/test_t5_request_log.py",
+      "line": 201,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:201",
+      "command": "python manage.py test --noinput planning  # test_leg_kept_when_only_a_run_snapshot_references_it"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_version_kept_when_only_public_history_references_it",
+      "module": "planning/test_t5_request_log.py",
+      "line": 216,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:216",
+      "command": "python manage.py test --noinput planning  # test_version_kept_when_only_public_history_references_it"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_legacy_public_version_without_basis_still_protects",
+      "module": "planning/test_t5_request_log.py",
+      "line": 246,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:246",
+      "command": "python manage.py test --noinput planning  # test_legacy_public_version_without_basis_still_protects"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_public_projection_does_not_leak_private_ids",
+      "module": "planning/test_t5_request_log.py",
+      "line": 276,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:276",
+      "command": "python manage.py test --noinput planning  # test_public_projection_does_not_leak_private_ids"
+    },
+    {
+      "id": "planning.test_t5_request_log::test_admin_single_and_bulk_delete_are_both_blocked",
+      "module": "planning/test_t5_request_log.py",
+      "line": 317,
+      "expectation": "T5 审查修正回归（规划侧）：请求级留痕、来源白名单、历史口径、资料/路段引用保护。",
+      "expectation_source": "module",
+      "entry": "planning/test_t5_request_log.py:317",
+      "command": "python manage.py test --noinput planning  # test_admin_single_and_bulk_delete_are_both_blocked"
+    },
+    {
+      "id": "sharing.tests::test_failed_review_cannot_publish",
+      "module": "sharing/tests.py",
+      "line": 74,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:74",
+      "command": "python manage.py test --noinput sharing  # test_failed_review_cannot_publish"
+    },
+    {
+      "id": "sharing.tests::test_publish_preview_shows_fields_and_blocks",
+      "module": "sharing/tests.py",
+      "line": 87,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:87",
+      "command": "python manage.py test --noinput sharing  # test_publish_preview_shows_fields_and_blocks"
+    },
+    {
+      "id": "sharing.tests::test_publish_creates_immutable_version_and_projection",
+      "module": "sharing/tests.py",
+      "line": 95,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:95",
+      "command": "python manage.py test --noinput sharing  # test_publish_creates_immutable_version_and_projection"
+    },
+    {
+      "id": "sharing.tests::test_remaining_plan_cannot_be_published_directly",
+      "module": "sharing/tests.py",
+      "line": 106,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:106",
+      "command": "python manage.py test --noinput sharing  # test_remaining_plan_cannot_be_published_directly"
+    },
+    {
+      "id": "sharing.tests::test_save_remaining_as_full_draft",
+      "module": "sharing/tests.py",
+      "line": 131,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:131",
+      "command": "python manage.py test --noinput sharing  # test_save_remaining_as_full_draft"
+    },
+    {
+      "id": "sharing.tests::test_private_edit_does_not_touch_public_copy",
+      "module": "sharing/tests.py",
+      "line": 174,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:174",
+      "command": "python manage.py test --noinput sharing  # test_private_edit_does_not_touch_public_copy"
+    },
+    {
+      "id": "sharing.tests::test_publish_is_idempotent_and_cas_protected",
+      "module": "sharing/tests.py",
+      "line": 188,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:188",
+      "command": "python manage.py test --noinput sharing  # test_publish_is_idempotent_and_cas_protected"
+    },
+    {
+      "id": "sharing.tests::test_save_full_draft_via_http_requires_confirmation",
+      "module": "sharing/tests.py",
+      "line": 200,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:200",
+      "command": "python manage.py test --noinput sharing  # test_save_full_draft_via_http_requires_confirmation"
+    },
+    {
+      "id": "sharing.tests::test_update_plan_requires_confirmation_and_new_version",
+      "module": "sharing/tests.py",
+      "line": 224,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:224",
+      "command": "python manage.py test --noinput sharing  # test_update_plan_requires_confirmation_and_new_version"
+    },
+    {
+      "id": "sharing.tests::test_public_detail_uses_yuan_and_names",
+      "module": "sharing/tests.py",
+      "line": 260,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:260",
+      "command": "python manage.py test --noinput sharing  # test_public_detail_uses_yuan_and_names"
+    },
+    {
+      "id": "sharing.tests::test_publish_preview_uses_yuan_and_names",
+      "module": "sharing/tests.py",
+      "line": 274,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:274",
+      "command": "python manage.py test --noinput sharing  # test_publish_preview_uses_yuan_and_names"
+    },
+    {
+      "id": "sharing.tests::test_unknown_amounts_render_as_unknown_not_zero",
+      "module": "sharing/tests.py",
+      "line": 289,
+      "expectation": "未知金额显示「未知」而不是 0；公开版本的不可变保护仍然生效。",
+      "expectation_source": "function",
+      "entry": "sharing/tests.py:289",
+      "command": "python manage.py test --noinput sharing  # test_unknown_amounts_render_as_unknown_not_zero"
+    },
+    {
+      "id": "sharing.tests::test_no_private_field_leaks_into_public_pages_or_copy",
+      "module": "sharing/tests.py",
+      "line": 306,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:306",
+      "command": "python manage.py test --noinput sharing  # test_no_private_field_leaks_into_public_pages_or_copy"
+    },
+    {
+      "id": "sharing.tests::test_copy_does_not_inherit_private_state",
+      "module": "sharing/tests.py",
+      "line": 344,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:344",
+      "command": "python manage.py test --noinput sharing  # test_copy_does_not_inherit_private_state"
+    },
+    {
+      "id": "sharing.tests::test_copy_uses_latest_catalog_and_reports_disabled",
+      "module": "sharing/tests.py",
+      "line": 356,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:356",
+      "command": "python manage.py test --noinput sharing  # test_copy_uses_latest_catalog_and_reports_disabled"
+    },
+    {
+      "id": "sharing.tests::test_source_deletion_does_not_break_the_copy",
+      "module": "sharing/tests.py",
+      "line": 369,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:369",
+      "command": "python manage.py test --noinput sharing  # test_source_deletion_does_not_break_the_copy"
+    },
+    {
+      "id": "sharing.tests::test_active_public_route_blocks_trip_deletion",
+      "module": "sharing/tests.py",
+      "line": 382,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:382",
+      "command": "python manage.py test --noinput sharing  # test_active_public_route_blocks_trip_deletion"
+    },
+    {
+      "id": "sharing.tests::test_author_can_edit_and_delete_own_comment",
+      "module": "sharing/tests.py",
+      "line": 400,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:400",
+      "command": "python manage.py test --noinput sharing  # test_author_can_edit_and_delete_own_comment"
+    },
+    {
+      "id": "sharing.tests::test_non_author_cannot_edit",
+      "module": "sharing/tests.py",
+      "line": 412,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:412",
+      "command": "python manage.py test --noinput sharing  # test_non_author_cannot_edit"
+    },
+    {
+      "id": "sharing.tests::test_hidden_comment_cannot_be_restored_by_editing",
+      "module": "sharing/tests.py",
+      "line": 421,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:421",
+      "command": "python manage.py test --noinput sharing  # test_hidden_comment_cannot_be_restored_by_editing"
+    },
+    {
+      "id": "sharing.tests::test_invisible_route_closes_public_comments",
+      "module": "sharing/tests.py",
+      "line": 432,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:432",
+      "command": "python manage.py test --noinput sharing  # test_invisible_route_closes_public_comments"
+    },
+    {
+      "id": "sharing.tests::test_guest_and_csrf_are_rejected",
+      "module": "sharing/tests.py",
+      "line": 440,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:440",
+      "command": "python manage.py test --noinput sharing  # test_guest_and_csrf_are_rejected"
+    },
+    {
+      "id": "sharing.tests::test_user_html_is_escaped_not_rendered",
+      "module": "sharing/tests.py",
+      "line": 450,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:450",
+      "command": "python manage.py test --noinput sharing  # test_user_html_is_escaped_not_rendered"
+    },
+    {
+      "id": "sharing.tests::test_admin_takedown_does_not_rewrite_content_and_logs",
+      "module": "sharing/tests.py",
+      "line": 461,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:461",
+      "command": "python manage.py test --noinput sharing  # test_admin_takedown_does_not_rewrite_content_and_logs"
+    },
+    {
+      "id": "sharing.tests::test_hidden_route_is_not_public",
+      "module": "sharing/tests.py",
+      "line": 477,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:477",
+      "command": "python manage.py test --noinput sharing  # test_hidden_route_is_not_public"
+    },
+    {
+      "id": "sharing.tests::test_normal_user_cannot_open_admin_stats",
+      "module": "sharing/tests.py",
+      "line": 484,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:484",
+      "command": "python manage.py test --noinput sharing  # test_normal_user_cannot_open_admin_stats"
+    },
+    {
+      "id": "sharing.tests::test_catalog_version_referenced_by_public_version_cannot_be_deleted",
+      "module": "sharing/tests.py",
+      "line": 488,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:488",
+      "command": "python manage.py test --noinput sharing  # test_catalog_version_referenced_by_public_version_cannot_be_deleted"
+    },
+    {
+      "id": "sharing.tests::test_metadata_only_update_adds_immutable_version",
+      "module": "sharing/tests.py",
+      "line": 500,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:500",
+      "command": "python manage.py test --noinput sharing  # test_metadata_only_update_adds_immutable_version"
+    },
+    {
+      "id": "sharing.tests::test_metadata_update_does_not_pull_private_plan_changes",
+      "module": "sharing/tests.py",
+      "line": 539,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:539",
+      "command": "python manage.py test --noinput sharing  # test_metadata_update_does_not_pull_private_plan_changes"
+    },
+    {
+      "id": "sharing.tests::test_new_place_version_blocks_publish",
+      "module": "sharing/tests.py",
+      "line": 557,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:557",
+      "command": "python manage.py test --noinput sharing  # test_new_place_version_blocks_publish"
+    },
+    {
+      "id": "sharing.tests::test_new_place_version_blocks_plan_update",
+      "module": "sharing/tests.py",
+      "line": 569,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:569",
+      "command": "python manage.py test --noinput sharing  # test_new_place_version_blocks_plan_update"
+    },
+    {
+      "id": "sharing.tests::test_reconfirming_after_data_change_allows_publish",
+      "module": "sharing/tests.py",
+      "line": 582,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:582",
+      "command": "python manage.py test --noinput sharing  # test_reconfirming_after_data_change_allows_publish"
+    },
+    {
+      "id": "sharing.tests::test_http_publish_requires_full_confirmation",
+      "module": "sharing/tests.py",
+      "line": 603,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:603",
+      "command": "python manage.py test --noinput sharing  # test_http_publish_requires_full_confirmation"
+    },
+    {
+      "id": "sharing.tests::test_publish_preview_shows_blockers_instead_of_projection",
+      "module": "sharing/tests.py",
+      "line": 631,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:631",
+      "command": "python manage.py test --noinput sharing  # test_publish_preview_shows_blockers_instead_of_projection"
+    },
+    {
+      "id": "sharing.tests::test_new_user_can_complete_the_flow_after_copying",
+      "module": "sharing/tests.py",
+      "line": 646,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:646",
+      "command": "python manage.py test --noinput sharing  # test_new_user_can_complete_the_flow_after_copying"
+    },
+    {
+      "id": "sharing.tests::test_copy_shows_disabled_stop_everywhere",
+      "module": "sharing/tests.py",
+      "line": 687,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:687",
+      "command": "python manage.py test --noinput sharing  # test_copy_shows_disabled_stop_everywhere"
+    },
+    {
+      "id": "sharing.tests::test_input_error_request_is_recorded",
+      "module": "sharing/tests.py",
+      "line": 707,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:707",
+      "command": "python manage.py test --noinput sharing  # test_input_error_request_is_recorded"
+    },
+    {
+      "id": "sharing.tests::test_ai_and_ga_are_one_request",
+      "module": "sharing/tests.py",
+      "line": 724,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:724",
+      "command": "python manage.py test --noinput sharing  # test_ai_and_ga_are_one_request"
+    },
+    {
+      "id": "sharing.tests::test_replay_does_not_add_a_request",
+      "module": "sharing/tests.py",
+      "line": 756,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:756",
+      "command": "python manage.py test --noinput sharing  # test_replay_does_not_add_a_request"
+    },
+    {
+      "id": "sharing.tests::test_same_key_other_payload_keeps_original",
+      "module": "sharing/tests.py",
+      "line": 773,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:773",
+      "command": "python manage.py test --noinput sharing  # test_same_key_other_payload_keeps_original"
+    },
+    {
+      "id": "sharing.tests::test_zero_denominator_is_not_applicable",
+      "module": "sharing/tests.py",
+      "line": 794,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:794",
+      "command": "python manage.py test --noinput sharing  # test_zero_denominator_is_not_applicable"
+    },
+    {
+      "id": "sharing.tests::test_null_amount_is_not_summed_as_zero",
+      "module": "sharing/tests.py",
+      "line": 800,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:800",
+      "command": "python manage.py test --noinput sharing  # test_null_amount_is_not_summed_as_zero"
+    },
+    {
+      "id": "sharing.tests::test_legacy_source_is_marked",
+      "module": "sharing/tests.py",
+      "line": 824,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:824",
+      "command": "python manage.py test --noinput sharing  # test_legacy_source_is_marked"
+    },
+    {
+      "id": "sharing.tests::test_ordinary_post_cannot_forge_experiment_source",
+      "module": "sharing/tests.py",
+      "line": 833,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:833",
+      "command": "python manage.py test --noinput sharing  # test_ordinary_post_cannot_forge_experiment_source"
+    },
+    {
+      "id": "sharing.tests::test_admin_summary_does_not_expose_private_content",
+      "module": "sharing/tests.py",
+      "line": 846,
+      "expectation": "T5 分享/评论/审核/统计测试（临时库 + 屏蔽真实配置）。",
+      "expectation_source": "module",
+      "entry": "sharing/tests.py:846",
+      "command": "python manage.py test --noinput sharing  # test_admin_summary_does_not_expose_private_content"
+    },
+    {
+      "id": "catalog.tests_data::test_dry_run_writes_nothing_and_reports_missing_fields",
+      "module": "catalog/tests_data.py",
+      "line": 40,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:40",
+      "command": "python manage.py test --noinput catalog  # test_dry_run_writes_nothing_and_reports_missing_fields"
+    },
+    {
+      "id": "catalog.tests_data::test_apply_imports_pending_dataset_without_guessing",
+      "module": "catalog/tests_data.py",
+      "line": 58,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:58",
+      "command": "python manage.py test --noinput catalog  # test_apply_imports_pending_dataset_without_guessing"
+    },
+    {
+      "id": "catalog.tests_data::test_reimport_is_idempotent_and_keeps_versions",
+      "module": "catalog/tests_data.py",
+      "line": 91,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:91",
+      "command": "python manage.py test --noinput catalog  # test_reimport_is_idempotent_and_keeps_versions"
+    },
+    {
+      "id": "catalog.tests_data::test_pending_places_are_not_candidates_and_are_shown_separately",
+      "module": "catalog/tests_data.py",
+      "line": 107,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:107",
+      "command": "python manage.py test --noinput catalog  # test_pending_places_are_not_candidates_and_are_shown_separately"
+    },
+    {
+      "id": "catalog.tests_data::test_pending_place_detail_shows_source_and_completeness",
+      "module": "catalog/tests_data.py",
+      "line": 120,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:120",
+      "command": "python manage.py test --noinput catalog  # test_pending_place_detail_shows_source_and_completeness"
+    },
+    {
+      "id": "catalog.tests_data::test_file_claims_that_would_require_guessing_are_refused",
+      "module": "catalog/tests_data.py",
+      "line": 130,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:130",
+      "command": "python manage.py test --noinput catalog  # test_file_claims_that_would_require_guessing_are_refused"
+    },
+    {
+      "id": "catalog.tests_data::test_dry_run_then_apply_then_idempotent",
+      "module": "catalog/tests_data.py",
+      "line": 151,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:151",
+      "command": "python manage.py test --noinput catalog  # test_dry_run_then_apply_then_idempotent"
+    },
+    {
+      "id": "catalog.tests_data::test_reverse_direction_is_not_auto_created",
+      "module": "catalog/tests_data.py",
+      "line": 167,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:167",
+      "command": "python manage.py test --noinput catalog  # test_reverse_direction_is_not_auto_created"
+    },
+    {
+      "id": "catalog.tests_data::test_invalid_files_are_rejected_atomically",
+      "module": "catalog/tests_data.py",
+      "line": 197,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:197",
+      "command": "python manage.py test --noinput catalog  # test_invalid_files_are_rejected_atomically"
+    },
+    {
+      "id": "catalog.tests_data::test_provider_data_requires_storage_permission_reference",
+      "module": "catalog/tests_data.py",
+      "line": 225,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:225",
+      "command": "python manage.py test --noinput catalog  # test_provider_data_requires_storage_permission_reference"
+    },
+    {
+      "id": "catalog.tests_data::test_same_version_with_different_seconds_is_refused",
+      "module": "catalog/tests_data.py",
+      "line": 233,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:233",
+      "command": "python manage.py test --noinput catalog  # test_same_version_with_different_seconds_is_refused"
+    },
+    {
+      "id": "catalog.tests_data::test_older_version_is_refused",
+      "module": "catalog/tests_data.py",
+      "line": 246,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:246",
+      "command": "python manage.py test --noinput catalog  # test_older_version_is_refused"
+    },
+    {
+      "id": "catalog.tests_data::test_both_commands_dry_run_have_no_database_writes",
+      "module": "catalog/tests_data.py",
+      "line": 266,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:266",
+      "command": "python manage.py test --noinput catalog  # test_both_commands_dry_run_have_no_database_writes"
+    },
+    {
+      "id": "catalog.tests_data::test_dry_run_report_can_still_be_written",
+      "module": "catalog/tests_data.py",
+      "line": 273,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:273",
+      "command": "python manage.py test --noinput catalog  # test_dry_run_report_can_still_be_written"
+    },
+    {
+      "id": "catalog.tests_data::test_synthetic_legs_cannot_target_real_nodes",
+      "module": "catalog/tests_data.py",
+      "line": 282,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:282",
+      "command": "python manage.py test --noinput catalog  # test_synthetic_legs_cannot_target_real_nodes"
+    },
+    {
+      "id": "catalog.tests_data::test_existing_dataset_key_cannot_be_reinterpreted",
+      "module": "catalog/tests_data.py",
+      "line": 304,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:304",
+      "command": "python manage.py test --noinput catalog  # test_existing_dataset_key_cannot_be_reinterpreted"
+    },
+    {
+      "id": "catalog.tests_data::test_same_version_with_different_source_facts_is_refused",
+      "module": "catalog/tests_data.py",
+      "line": 313,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:313",
+      "command": "python manage.py test --noinput catalog  # test_same_version_with_different_source_facts_is_refused"
+    },
+    {
+      "id": "catalog.tests_data::test_exact_replay_of_the_same_source_is_idempotent",
+      "module": "catalog/tests_data.py",
+      "line": 330,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:330",
+      "command": "python manage.py test --noinput catalog  # test_exact_replay_of_the_same_source_is_idempotent"
+    },
+    {
+      "id": "catalog.tests_data::test_upgraded_real_place_is_not_downgraded_by_reimport",
+      "module": "catalog/tests_data.py",
+      "line": 341,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:341",
+      "command": "python manage.py test --noinput catalog  # test_upgraded_real_place_is_not_downgraded_by_reimport"
+    },
+    {
+      "id": "catalog.tests_data::test_real_catalog_requires_source_identity",
+      "module": "catalog/tests_data.py",
+      "line": 363,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:363",
+      "command": "python manage.py test --noinput catalog  # test_real_catalog_requires_source_identity"
+    },
+    {
+      "id": "catalog.tests_data::test_parse_closure_rules_validates",
+      "module": "catalog/tests_data.py",
+      "line": 386,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:386",
+      "command": "python manage.py test --noinput catalog  # test_parse_closure_rules_validates"
+    },
+    {
+      "id": "catalog.tests_data::test_closure_reason_matches_weekday_and_date",
+      "module": "catalog/tests_data.py",
+      "line": 400,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:400",
+      "command": "python manage.py test --noinput catalog  # test_closure_reason_matches_weekday_and_date"
+    },
+    {
+      "id": "catalog.tests_data::test_monday_closure_blocks_formal_calculation",
+      "module": "catalog/tests_data.py",
+      "line": 408,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:408",
+      "command": "python manage.py test --noinput catalog  # test_monday_closure_blocks_formal_calculation"
+    },
+    {
+      "id": "catalog.tests_data::test_pending_place_in_order_blocks_calculation",
+      "module": "catalog/tests_data.py",
+      "line": 447,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:447",
+      "command": "python manage.py test --noinput catalog  # test_pending_place_in_order_blocks_calculation"
+    },
+    {
+      "id": "catalog.tests_data::test_unknown_rules_block_calculation",
+      "module": "catalog/tests_data.py",
+      "line": 486,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:486",
+      "command": "python manage.py test --noinput catalog  # test_unknown_rules_block_calculation"
+    },
+    {
+      "id": "catalog.tests_data::test_completeness_flags_are_honest",
+      "module": "catalog/tests_data.py",
+      "line": 520,
+      "expectation": "真实资料导入、完备性阻断与路段导入流程的回归。",
+      "expectation_source": "module",
+      "entry": "catalog/tests_data.py:520",
+      "command": "python manage.py test --noinput catalog  # test_completeness_flags_are_honest"
+    },
+    {
+      "id": "maps.tests::test_missing_file_is_not_configured_and_does_not_crash",
+      "module": "maps/tests.py",
+      "line": 82,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:82",
+      "command": "python manage.py test --noinput maps  # test_missing_file_is_not_configured_and_does_not_crash"
+    },
+    {
+      "id": "maps.tests::test_invalid_json_is_handled",
+      "module": "maps/tests.py",
+      "line": 90,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:90",
+      "command": "python manage.py test --noinput maps  # test_invalid_json_is_handled"
+    },
+    {
+      "id": "maps.tests::test_private_values_never_appear_in_status_or_repr",
+      "module": "maps/tests.py",
+      "line": 101,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:101",
+      "command": "python manage.py test --noinput maps  # test_private_values_never_appear_in_status_or_repr"
+    },
+    {
+      "id": "maps.tests::test_unrecognised_fields_are_kept_but_not_rendered",
+      "module": "maps/tests.py",
+      "line": 111,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:111",
+      "command": "python manage.py test --noinput maps  # test_unrecognised_fields_are_kept_but_not_rendered"
+    },
+    {
+      "id": "maps.tests::test_storage_requires_both_switch_and_reference",
+      "module": "maps/tests.py",
+      "line": 119,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:119",
+      "command": "python manage.py test --noinput maps  # test_storage_requires_both_switch_and_reference"
+    },
+    {
+      "id": "maps.tests::test_negative_or_garbage_limit_becomes_zero",
+      "module": "maps/tests.py",
+      "line": 127,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:127",
+      "command": "python manage.py test --noinput maps  # test_negative_or_garbage_limit_becomes_zero"
+    },
+    {
+      "id": "maps.tests::test_disabled_config_never_reaches_upstream",
+      "module": "maps/tests.py",
+      "line": 145,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:145",
+      "command": "python manage.py test --noinput maps  # test_disabled_config_never_reaches_upstream"
+    },
+    {
+      "id": "maps.tests::test_path_not_in_allow_list_is_rejected",
+      "module": "maps/tests.py",
+      "line": 153,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:153",
+      "command": "python manage.py test --noinput maps  # test_path_not_in_allow_list_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_path_traversal_is_rejected",
+      "module": "maps/tests.py",
+      "line": 161,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:161",
+      "command": "python manage.py test --noinput maps  # test_path_traversal_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_client_supplied_jscode_is_rejected",
+      "module": "maps/tests.py",
+      "line": 167,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:167",
+      "command": "python manage.py test --noinput maps  # test_client_supplied_jscode_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_unknown_parameter_is_rejected",
+      "module": "maps/tests.py",
+      "line": 174,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:174",
+      "command": "python manage.py test --noinput maps  # test_unknown_parameter_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_only_get_is_allowed",
+      "module": "maps/tests.py",
+      "line": 181,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:181",
+      "command": "python manage.py test --noinput maps  # test_only_get_is_allowed"
+    },
+    {
+      "id": "maps.tests::test_happy_path_uses_server_credentials_and_no_store",
+      "module": "maps/tests.py",
+      "line": 187,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:187",
+      "command": "python manage.py test --noinput maps  # test_happy_path_uses_server_credentials_and_no_store"
+    },
+    {
+      "id": "maps.tests::test_upstream_timeout_returns_structured_error_without_leaking",
+      "module": "maps/tests.py",
+      "line": 207,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:207",
+      "command": "python manage.py test --noinput maps  # test_upstream_timeout_returns_structured_error_without_leaking"
+    },
+    {
+      "id": "maps.tests::test_invalid_upstream_body_is_structured",
+      "module": "maps/tests.py",
+      "line": 219,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:219",
+      "command": "python manage.py test --noinput maps  # test_invalid_upstream_body_is_structured"
+    },
+    {
+      "id": "maps.tests::test_daily_limit_blocks_further_calls",
+      "module": "maps/tests.py",
+      "line": 226,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:226",
+      "command": "python manage.py test --noinput maps  # test_daily_limit_blocks_further_calls"
+    },
+    {
+      "id": "maps.tests::test_allow_list_has_no_routing_or_bulk_distance_paths",
+      "module": "maps/tests.py",
+      "line": 235,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:235",
+      "command": "python manage.py test --noinput maps  # test_allow_list_has_no_routing_or_bulk_distance_paths"
+    },
+    {
+      "id": "maps.tests::test_synthetic_node_is_never_locatable",
+      "module": "maps/tests.py",
+      "line": 262,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:262",
+      "command": "python manage.py test --noinput maps  # test_synthetic_node_is_never_locatable"
+    },
+    {
+      "id": "maps.tests::test_unverified_coordinate_is_not_locatable",
+      "module": "maps/tests.py",
+      "line": 272,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:272",
+      "command": "python manage.py test --noinput maps  # test_unverified_coordinate_is_not_locatable"
+    },
+    {
+      "id": "maps.tests::test_out_of_range_coordinate_is_not_locatable",
+      "module": "maps/tests.py",
+      "line": 276,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:276",
+      "command": "python manage.py test --noinput maps  # test_out_of_range_coordinate_is_not_locatable"
+    },
+    {
+      "id": "maps.tests::test_verified_coordinate_is_locatable",
+      "module": "maps/tests.py",
+      "line": 284,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:284",
+      "command": "python manage.py test --noinput maps  # test_verified_coordinate_is_locatable"
+    },
+    {
+      "id": "maps.tests::test_payload_marks_route_display_unavailable",
+      "module": "maps/tests.py",
+      "line": 293,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:293",
+      "command": "python manage.py test --noinput maps  # test_payload_marks_route_display_unavailable"
+    },
+    {
+      "id": "maps.tests::test_disabled_map_panel_has_no_sdk_url_and_no_key",
+      "module": "maps/tests.py",
+      "line": 330,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:330",
+      "command": "python manage.py test --noinput maps  # test_disabled_map_panel_has_no_sdk_url_and_no_key"
+    },
+    {
+      "id": "maps.tests::test_enabled_map_panel_exposes_only_public_key",
+      "module": "maps/tests.py",
+      "line": 341,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:341",
+      "command": "python manage.py test --noinput maps  # test_enabled_map_panel_exposes_only_public_key"
+    },
+    {
+      "id": "maps.tests::test_status_endpoint_is_credential_free",
+      "module": "maps/tests.py",
+      "line": 354,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:354",
+      "command": "python manage.py test --noinput maps  # test_status_endpoint_is_credential_free"
+    },
+    {
+      "id": "maps.tests::test_trip_map_data_requires_ownership",
+      "module": "maps/tests.py",
+      "line": 363,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:363",
+      "command": "python manage.py test --noinput maps  # test_trip_map_data_requires_ownership"
+    },
+    {
+      "id": "maps.tests::test_public_map_data_follows_route_visibility",
+      "module": "maps/tests.py",
+      "line": 371,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:371",
+      "command": "python manage.py test --noinput maps  # test_public_map_data_follows_route_visibility"
+    },
+    {
+      "id": "maps.tests::test_appname_accepts_percent_encoded_page_url_and_forwards_verbatim",
+      "module": "maps/tests.py",
+      "line": 431,
+      "expectation": "真实 SDK 的 appname 是百分号编码的页面 URL（长度 56 附近），必须能通过并原值转发。",
+      "expectation_source": "function",
+      "entry": "maps/tests.py:431",
+      "command": "python manage.py test --noinput maps  # test_appname_accepts_percent_encoded_page_url_and_forwards_verbatim"
+    },
+    {
+      "id": "maps.tests::test_appname_accepts_plain_page_url_and_safe_token",
+      "module": "maps/tests.py",
+      "line": 448,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:448",
+      "command": "python manage.py test --noinput maps  # test_appname_accepts_plain_page_url_and_safe_token"
+    },
+    {
+      "id": "maps.tests::test_malformed_appname_is_rejected",
+      "module": "maps/tests.py",
+      "line": 460,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:460",
+      "command": "python manage.py test --noinput maps  # test_malformed_appname_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_over_long_appname_is_rejected_by_the_global_length_cap",
+      "module": "maps/tests.py",
+      "line": 480,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:480",
+      "command": "python manage.py test --noinput maps  # test_over_long_appname_is_rejected_by_the_global_length_cap"
+    },
+    {
+      "id": "maps.tests::test_appname_never_becomes_the_request_target",
+      "module": "maps/tests.py",
+      "line": 488,
+      "expectation": "appname 只作为查询参数转发：上游主机/协议不因它改变，不构成 SSRF。",
+      "expectation_source": "function",
+      "entry": "maps/tests.py:488",
+      "command": "python manage.py test --noinput maps  # test_appname_never_becomes_the_request_target"
+    },
+    {
+      "id": "maps.tests::test_real_sdk_parameter_set_is_accepted_and_forwarded",
+      "module": "maps/tests.py",
+      "line": 500,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:500",
+      "command": "python manage.py test --noinput maps  # test_real_sdk_parameter_set_is_accepted_and_forwarded"
+    },
+    {
+      "id": "maps.tests::test_jsonp_content_type_when_callback_present",
+      "module": "maps/tests.py",
+      "line": 527,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:527",
+      "command": "python manage.py test --noinput maps  # test_jsonp_content_type_when_callback_present"
+    },
+    {
+      "id": "maps.tests::test_plain_json_content_type_without_callback",
+      "module": "maps/tests.py",
+      "line": 542,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:542",
+      "command": "python manage.py test --noinput maps  # test_plain_json_content_type_without_callback"
+    },
+    {
+      "id": "maps.tests::test_nosniff_is_set_explicitly",
+      "module": "maps/tests.py",
+      "line": 551,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:551",
+      "command": "python manage.py test --noinput maps  # test_nosniff_is_set_explicitly"
+    },
+    {
+      "id": "maps.tests::test_jsonp_body_escapes_script_breaking_characters",
+      "module": "maps/tests.py",
+      "line": 561,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:561",
+      "command": "python manage.py test --noinput maps  # test_jsonp_body_escapes_script_breaking_characters"
+    },
+    {
+      "id": "maps.tests::test_dotted_callback_is_allowed",
+      "module": "maps/tests.py",
+      "line": 576,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:576",
+      "command": "python manage.py test --noinput maps  # test_dotted_callback_is_allowed"
+    },
+    {
+      "id": "maps.tests::test_malicious_callbacks_are_rejected_without_echo",
+      "module": "maps/tests.py",
+      "line": 584,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:584",
+      "command": "python manage.py test --noinput maps  # test_malicious_callbacks_are_rejected_without_echo"
+    },
+    {
+      "id": "maps.tests::test_non_js_platform_is_rejected",
+      "module": "maps/tests.py",
+      "line": 607,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:607",
+      "command": "python manage.py test --noinput maps  # test_non_js_platform_is_rejected"
+    },
+    {
+      "id": "maps.tests::test_protocol_versions_must_be_well_formed",
+      "module": "maps/tests.py",
+      "line": 616,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:616",
+      "command": "python manage.py test --noinput maps  # test_protocol_versions_must_be_well_formed"
+    },
+    {
+      "id": "maps.tests::test_telemetry_path_stays_rejected",
+      "module": "maps/tests.py",
+      "line": 633,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:633",
+      "command": "python manage.py test --noinput maps  # test_telemetry_path_stays_rejected"
+    },
+    {
+      "id": "maps.tests::test_path_traversal_still_rejected_with_sdk_params",
+      "module": "maps/tests.py",
+      "line": 641,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:641",
+      "command": "python manage.py test --noinput maps  # test_path_traversal_still_rejected_with_sdk_params"
+    },
+    {
+      "id": "maps.tests::test_client_credentials_are_still_refused_or_dropped",
+      "module": "maps/tests.py",
+      "line": 650,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:650",
+      "command": "python manage.py test --noinput maps  # test_client_credentials_are_still_refused_or_dropped"
+    },
+    {
+      "id": "maps.tests::test_daily_limit_still_guards_the_sdk_path",
+      "module": "maps/tests.py",
+      "line": 665,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:665",
+      "command": "python manage.py test --noinput maps  # test_daily_limit_still_guards_the_sdk_path"
+    },
+    {
+      "id": "maps.tests::test_upstream_failure_keeps_structured_error_for_jsonp",
+      "module": "maps/tests.py",
+      "line": 674,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:674",
+      "command": "python manage.py test --noinput maps  # test_upstream_failure_keeps_structured_error_for_jsonp"
+    },
+    {
+      "id": "maps.tests::test_non_official_host_is_refused_before_any_network",
+      "module": "maps/tests.py",
+      "line": 690,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:690",
+      "command": "python manage.py test --noinput maps  # test_non_official_host_is_refused_before_any_network"
+    },
+    {
+      "id": "maps.tests::test_redirect_handler_blocks_following",
+      "module": "maps/tests.py",
+      "line": 700,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:700",
+      "command": "python manage.py test --noinput maps  # test_redirect_handler_blocks_following"
+    },
+    {
+      "id": "maps.tests::test_final_url_outside_official_host_is_refused",
+      "module": "maps/tests.py",
+      "line": 728,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:728",
+      "command": "python manage.py test --noinput maps  # test_final_url_outside_official_host_is_refused"
+    },
+    {
+      "id": "maps.tests::test_oversized_response_is_refused",
+      "module": "maps/tests.py",
+      "line": 735,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:735",
+      "command": "python manage.py test --noinput maps  # test_oversized_response_is_refused"
+    },
+    {
+      "id": "maps.tests::test_official_host_passes",
+      "module": "maps/tests.py",
+      "line": 744,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:744",
+      "command": "python manage.py test --noinput maps  # test_official_host_passes"
+    },
+    {
+      "id": "maps.tests::test_credential_params_from_caller_are_refused",
+      "module": "maps/tests.py",
+      "line": 765,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:765",
+      "command": "python manage.py test --noinput maps  # test_credential_params_from_caller_are_refused"
+    },
+    {
+      "id": "maps.tests::test_unknown_param_is_refused",
+      "module": "maps/tests.py",
+      "line": 772,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:772",
+      "command": "python manage.py test --noinput maps  # test_unknown_param_is_refused"
+    },
+    {
+      "id": "maps.tests::test_too_many_params_and_too_long_value_are_refused",
+      "module": "maps/tests.py",
+      "line": 778,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:778",
+      "command": "python manage.py test --noinput maps  # test_too_many_params_and_too_long_value_are_refused"
+    },
+    {
+      "id": "maps.tests::test_allowed_param_is_forwarded_with_server_key",
+      "module": "maps/tests.py",
+      "line": 789,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:789",
+      "command": "python manage.py test --noinput maps  # test_allowed_param_is_forwarded_with_server_key"
+    },
+    {
+      "id": "maps.tests::test_disabled_never_calls_upstream",
+      "module": "maps/tests.py",
+      "line": 808,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:808",
+      "command": "python manage.py test --noinput maps  # test_disabled_never_calls_upstream"
+    },
+    {
+      "id": "maps.tests::test_zero_limit_never_calls_upstream",
+      "module": "maps/tests.py",
+      "line": 816,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:816",
+      "command": "python manage.py test --noinput maps  # test_zero_limit_never_calls_upstream"
+    },
+    {
+      "id": "maps.tests::test_enabled_call_uses_private_key_only_server_side",
+      "module": "maps/tests.py",
+      "line": 824,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:824",
+      "command": "python manage.py test --noinput maps  # test_enabled_call_uses_private_key_only_server_side"
+    },
+    {
+      "id": "maps.tests::test_path_outside_allow_list_is_refused",
+      "module": "maps/tests.py",
+      "line": 833,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:833",
+      "command": "python manage.py test --noinput maps  # test_path_outside_allow_list_is_refused"
+    },
+    {
+      "id": "maps.tests::test_storage_gate_needs_both_conditions",
+      "module": "maps/tests.py",
+      "line": 840,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:840",
+      "command": "python manage.py test --noinput maps  # test_storage_gate_needs_both_conditions"
+    },
+    {
+      "id": "maps.tests::test_transport_collection_is_not_implemented_and_never_calls",
+      "module": "maps/tests.py",
+      "line": 848,
+      "expectation": "地图适配测试：配置脱敏、同源代理边界、定位规则、许可闸门。",
+      "expectation_source": "module",
+      "entry": "maps/tests.py:848",
+      "command": "python manage.py test --noinput maps  # test_transport_collection_is_not_implemented_and_never_calls"
+    },
+    {
+      "id": "maps.tests::test_no_models_and_no_persistence_in_maps_app",
+      "module": "maps/tests.py",
+      "line": 857,
+      "expectation": "地图应用不写库：没有模型、没有迁移目录。",
+      "expectation_source": "function",
+      "entry": "maps/tests.py:857",
+      "command": "python manage.py test --noinput maps  # test_no_models_and_no_persistence_in_maps_app"
+    },
+    {
+      "id": "execution.tests::test_actual_payment_over_budget_is_saved_and_history_kept",
+      "module": "execution/tests.py",
+      "line": 42,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:42",
+      "command": "python manage.py test --noinput execution  # test_actual_payment_over_budget_is_saved_and_history_kept"
+    },
+    {
+      "id": "execution.tests::test_raising_budget_passes_new_condition_but_keeps_old_failure",
+      "module": "execution/tests.py",
+      "line": 58,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:58",
+      "command": "python manage.py test --noinput execution  # test_raising_budget_passes_new_condition_but_keeps_old_failure"
+    },
+    {
+      "id": "execution.tests::test_return_only_requires_confirmed_completion_and_budget",
+      "module": "execution/tests.py",
+      "line": 72,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:72",
+      "command": "python manage.py test --noinput execution  # test_return_only_requires_confirmed_completion_and_budget"
+    },
+    {
+      "id": "execution.tests::test_actual_leave_invalidates_prediction_preview",
+      "module": "execution/tests.py",
+      "line": 81,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:81",
+      "command": "python manage.py test --noinput execution  # test_actual_leave_invalidates_prediction_preview"
+    },
+    {
+      "id": "execution.tests::test_confirmed_completion_satisfies_must_visit_despite_short_stay",
+      "module": "execution/tests.py",
+      "line": 135,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:135",
+      "command": "python manage.py test --noinput execution  # test_confirmed_completion_satisfies_must_visit_despite_short_stay"
+    },
+    {
+      "id": "execution.tests::test_left_early_leaves_must_visit_unmet",
+      "module": "execution/tests.py",
+      "line": 142,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:142",
+      "command": "python manage.py test --noinput execution  # test_left_early_leaves_must_visit_unmet"
+    },
+    {
+      "id": "execution.tests::test_same_times_different_results",
+      "module": "execution/tests.py",
+      "line": 147,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:147",
+      "command": "python manage.py test --noinput execution  # test_same_times_different_results"
+    },
+    {
+      "id": "execution.tests::test_actual_time_after_current_is_refused",
+      "module": "execution/tests.py",
+      "line": 162,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:162",
+      "command": "python manage.py test --noinput execution  # test_actual_time_after_current_is_refused"
+    },
+    {
+      "id": "execution.tests::test_origin_cannot_be_reported_as_a_visit",
+      "module": "execution/tests.py",
+      "line": 168,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:168",
+      "command": "python manage.py test --noinput execution  # test_origin_cannot_be_reported_as_a_visit"
+    },
+    {
+      "id": "execution.tests::test_leave_ends_current_activity",
+      "module": "execution/tests.py",
+      "line": 173,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:173",
+      "command": "python manage.py test --noinput execution  # test_leave_ends_current_activity"
+    },
+    {
+      "id": "execution.tests::test_payment_unknown_differs_from_zero",
+      "module": "execution/tests.py",
+      "line": 190,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:190",
+      "command": "python manage.py test --noinput execution  # test_payment_unknown_differs_from_zero"
+    },
+    {
+      "id": "execution.tests::test_rest_fact_must_be_in_the_past",
+      "module": "execution/tests.py",
+      "line": 217,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:217",
+      "command": "python manage.py test --noinput execution  # test_rest_fact_must_be_in_the_past"
+    },
+    {
+      "id": "execution.tests::test_report_requires_request_key",
+      "module": "execution/tests.py",
+      "line": 228,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:228",
+      "command": "python manage.py test --noinput execution  # test_report_requires_request_key"
+    },
+    {
+      "id": "execution.tests::test_stale_revision_on_report_is_refused",
+      "module": "execution/tests.py",
+      "line": 237,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:237",
+      "command": "python manage.py test --noinput execution  # test_stale_revision_on_report_is_refused"
+    },
+    {
+      "id": "execution.tests::test_report_failure_does_not_undo_saved_facts",
+      "module": "execution/tests.py",
+      "line": 248,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:248",
+      "command": "python manage.py test --noinput execution  # test_report_failure_does_not_undo_saved_facts"
+    },
+    {
+      "id": "execution.tests::test_correction_keeps_old_and_new_values",
+      "module": "execution/tests.py",
+      "line": 272,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:272",
+      "command": "python manage.py test --noinput execution  # test_correction_keeps_old_and_new_values"
+    },
+    {
+      "id": "execution.tests::test_correction_requires_reason",
+      "module": "execution/tests.py",
+      "line": 291,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:291",
+      "command": "python manage.py test --noinput execution  # test_correction_requires_reason"
+    },
+    {
+      "id": "execution.tests::test_correction_invalidates_previews",
+      "module": "execution/tests.py",
+      "line": 305,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:305",
+      "command": "python manage.py test --noinput execution  # test_correction_invalidates_previews"
+    },
+    {
+      "id": "execution.tests::test_correction_of_other_users_record_is_not_found",
+      "module": "execution/tests.py",
+      "line": 322,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:322",
+      "command": "python manage.py test --noinput execution  # test_correction_of_other_users_record_is_not_found"
+    },
+    {
+      "id": "execution.tests::test_finish_requires_in_progress_and_records_fact",
+      "module": "execution/tests.py",
+      "line": 337,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:337",
+      "command": "python manage.py test --noinput execution  # test_finish_requires_in_progress_and_records_fact"
+    },
+    {
+      "id": "execution.tests::test_finished_trip_rejects_further_writes",
+      "module": "execution/tests.py",
+      "line": 345,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:345",
+      "command": "python manage.py test --noinput execution  # test_finished_trip_rejects_further_writes"
+    },
+    {
+      "id": "execution.tests::test_finish_is_idempotent_by_request_key",
+      "module": "execution/tests.py",
+      "line": 354,
+      "expectation": "T2 执行流程测试：A03、A04、A05 与报告/纠错/结束合同。",
+      "expectation_source": "module",
+      "entry": "execution/tests.py:354",
+      "command": "python manage.py test --noinput execution  # test_finish_is_idempotent_by_request_key"
+    },
+    {
+      "id": "config.tests_frontend::test_home_has_entries_and_no_stale_copy",
+      "module": "config/tests_frontend.py",
+      "line": 46,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:46",
+      "command": "python manage.py test --noinput config  # test_home_has_entries_and_no_stale_copy"
+    },
+    {
+      "id": "config.tests_frontend::test_home_states_ai_share_and_map_truthfully",
+      "module": "config/tests_frontend.py",
+      "line": 55,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:55",
+      "command": "python manage.py test --noinput config  # test_home_states_ai_share_and_map_truthfully"
+    },
+    {
+      "id": "config.tests_frontend::test_home_lists_six_steps",
+      "module": "config/tests_frontend.py",
+      "line": 62,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:62",
+      "command": "python manage.py test --noinput config  # test_home_lists_six_steps"
+    },
+    {
+      "id": "config.tests_frontend::test_guest_nav_offers_guide_and_login",
+      "module": "config/tests_frontend.py",
+      "line": 67,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:67",
+      "command": "python manage.py test --noinput config  # test_guest_nav_offers_guide_and_login"
+    },
+    {
+      "id": "config.tests_frontend::test_guide_is_public_and_has_the_copyable_example",
+      "module": "config/tests_frontend.py",
+      "line": 72,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:72",
+      "command": "python manage.py test --noinput config  # test_guide_is_public_and_has_the_copyable_example"
+    },
+    {
+      "id": "config.tests_frontend::test_guide_warns_that_generation_is_not_adoption",
+      "module": "config/tests_frontend.py",
+      "line": 92,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:92",
+      "command": "python manage.py test --noinput config  # test_guide_warns_that_generation_is_not_adoption"
+    },
+    {
+      "id": "config.tests_frontend::test_workbench_guides_the_next_step_with_anchors",
+      "module": "config/tests_frontend.py",
+      "line": 110,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:110",
+      "command": "python manage.py test --noinput config  # test_workbench_guides_the_next_step_with_anchors"
+    },
+    {
+      "id": "config.tests_frontend::test_algorithm_params_are_collapsed",
+      "module": "config/tests_frontend.py",
+      "line": 117,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:117",
+      "command": "python manage.py test --noinput config  # test_algorithm_params_are_collapsed"
+    },
+    {
+      "id": "config.tests_frontend::test_revision_and_snapshot_live_in_technical_details",
+      "module": "config/tests_frontend.py",
+      "line": 126,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:126",
+      "command": "python manage.py test --noinput config  # test_revision_and_snapshot_live_in_technical_details"
+    },
+    {
+      "id": "config.tests_frontend::test_visible_units_are_names_hours_minutes_and_yuan",
+      "module": "config/tests_frontend.py",
+      "line": 133,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:133",
+      "command": "python manage.py test --noinput config  # test_visible_units_are_names_hours_minutes_and_yuan"
+    },
+    {
+      "id": "config.tests_frontend::test_generation_forms_carry_waiting_feedback",
+      "module": "config/tests_frontend.py",
+      "line": 140,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:140",
+      "command": "python manage.py test --noinput config  # test_generation_forms_carry_waiting_feedback"
+    },
+    {
+      "id": "config.tests_frontend::test_app_js_defers_disabling_until_after_submit",
+      "module": "config/tests_frontend.py",
+      "line": 154,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:154",
+      "command": "python manage.py test --noinput config  # test_app_js_defers_disabling_until_after_submit"
+    },
+    {
+      "id": "config.tests_frontend::test_candidates_page_guides_and_uses_names",
+      "module": "config/tests_frontend.py",
+      "line": 161,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:161",
+      "command": "python manage.py test --noinput config  # test_candidates_page_guides_and_uses_names"
+    },
+    {
+      "id": "config.tests_frontend::test_empty_candidate_list_points_at_the_example",
+      "module": "config/tests_frontend.py",
+      "line": 168,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:168",
+      "command": "python manage.py test --noinput config  # test_empty_candidate_list_points_at_the_example"
+    },
+    {
+      "id": "config.tests_frontend::test_trip_list_points_at_creating_a_trip",
+      "module": "config/tests_frontend.py",
+      "line": 176,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:176",
+      "command": "python manage.py test --noinput config  # test_trip_list_points_at_creating_a_trip"
+    },
+    {
+      "id": "config.tests_frontend::test_compare_page_shows_names_and_keeps_codes_in_details",
+      "module": "config/tests_frontend.py",
+      "line": 181,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:181",
+      "command": "python manage.py test --noinput config  # test_compare_page_shows_names_and_keeps_codes_in_details"
+    },
+    {
+      "id": "config.tests_frontend::test_result_block_shows_minutes_and_hides_seconds",
+      "module": "config/tests_frontend.py",
+      "line": 191,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:191",
+      "command": "python manage.py test --noinput config  # test_result_block_shows_minutes_and_hides_seconds"
+    },
+    {
+      "id": "config.tests_frontend::test_map_block_explains_manual_load_and_no_real_route",
+      "module": "config/tests_frontend.py",
+      "line": 198,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:198",
+      "command": "python manage.py test --noinput config  # test_map_block_explains_manual_load_and_no_real_route"
+    },
+    {
+      "id": "config.tests_frontend::test_execution_page_before_start_points_back_to_workbench",
+      "module": "config/tests_frontend.py",
+      "line": 214,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:214",
+      "command": "python manage.py test --noinput config  # test_execution_page_before_start_points_back_to_workbench"
+    },
+    {
+      "id": "config.tests_frontend::test_execution_context_provides_the_shared_name_map",
+      "module": "config/tests_frontend.py",
+      "line": 248,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:248",
+      "command": "python manage.py test --noinput config  # test_execution_context_provides_the_shared_name_map"
+    },
+    {
+      "id": "config.tests_frontend::test_execution_page_shows_names_and_keeps_codes_in_details",
+      "module": "config/tests_frontend.py",
+      "line": 257,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:257",
+      "command": "python manage.py test --noinput config  # test_execution_page_shows_names_and_keeps_codes_in_details"
+    },
+    {
+      "id": "config.tests_frontend::test_shared_result_block_uses_names_on_execution_page",
+      "module": "config/tests_frontend.py",
+      "line": 267,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:267",
+      "command": "python manage.py test --noinput config  # test_shared_result_block_uses_names_on_execution_page"
+    },
+    {
+      "id": "config.tests_frontend::test_main_view_prioritises_conclusion_and_next_step",
+      "module": "config/tests_frontend.py",
+      "line": 298,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:298",
+      "command": "python manage.py test --noinput config  # test_main_view_prioritises_conclusion_and_next_step"
+    },
+    {
+      "id": "config.tests_frontend::test_raw_parameters_counts_versions_are_folded_away",
+      "module": "config/tests_frontend.py",
+      "line": 308,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:308",
+      "command": "python manage.py test --noinput config  # test_raw_parameters_counts_versions_are_folded_away"
+    },
+    {
+      "id": "config.tests_frontend::test_technical_details_keep_everything_accessible",
+      "module": "config/tests_frontend.py",
+      "line": 315,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:315",
+      "command": "python manage.py test --noinput config  # test_technical_details_keep_everything_accessible"
+    },
+    {
+      "id": "config.tests_frontend::test_replay_form_semantics_are_preserved",
+      "module": "config/tests_frontend.py",
+      "line": 322,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:322",
+      "command": "python manage.py test --noinput config  # test_replay_form_semantics_are_preserved"
+    },
+    {
+      "id": "config.tests_frontend::test_legacy_run_without_replay_basis_still_states_the_limit",
+      "module": "config/tests_frontend.py",
+      "line": 332,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:332",
+      "command": "python manage.py test --noinput config  # test_legacy_run_without_replay_basis_still_states_the_limit"
+    },
+    {
+      "id": "config.tests_frontend::test_unit_filters_keep_unknown_and_zero_distinct",
+      "module": "config/tests_frontend.py",
+      "line": 337,
+      "expectation": "展示层回归：首页/指南/工作台/候选/比较的文案、用户单位、折叠详情与等待反馈。",
+      "expectation_source": "module",
+      "entry": "config/tests_frontend.py:337",
+      "command": "python manage.py test --noinput config  # test_unit_filters_keep_unknown_and_zero_distinct"
+    }
+  ],
+  "a_codes": [
+    {
+      "code": "A01",
+      "title": "五景点完整单日规划",
+      "match_kind": "literal",
+      "evidence": [
+        "planning/tests.py:1",
+        "planning/tests.py:27",
+        "planning/tests.py:51",
+        "planning/tests.py:66"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A02",
+      "title": "休息不拆游览、休息地点合法",
+      "match_kind": "literal",
+      "evidence": [
+        "tests/test_timeline.py:89",
+        "planning/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A03",
+      "title": "已付超预算、仅返程与保留原失败",
+      "match_kind": "literal",
+      "evidence": [
+        "tests/test_remaining.py:39",
+        "execution/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A04",
+      "title": "预计离开不是事实、旧预览失效",
+      "match_kind": "literal",
+      "evidence": [
+        "execution/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A05",
+      "title": "完成与中途离开产生不同必去结果",
+      "match_kind": "literal",
+      "evidence": [
+        "execution/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A06",
+      "title": "资料更新与冻结口径",
+      "match_kind": "literal",
+      "evidence": [
+        "planning/tests.py:1",
+        "planning/tests.py:120"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A07",
+      "title": "预约未确认不能正式通过",
+      "match_kind": "literal",
+      "evidence": [
+        "planning/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A08",
+      "title": "AI 超时/非法ID/重复ID 与纯 GA 兜底",
+      "match_kind": "keyword",
+      "evidence": [
+        "planning/test_search_django.py:751",
+        "planning/test_search_django.py:752",
+        "planning/test_search_django.py:764",
+        "planning/test_search_django.py:776",
+        "planning/test_search_django.py:777",
+        "planning/test_search_django.py:787",
+        "planning/test_request_terminal.py:145",
+        "planning/test_request_terminal.py:149"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A09",
+      "title": "重复采用与过期请求",
+      "match_kind": "literal",
+      "evidence": [
+        "planning/tests.py:1"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A10",
+      "title": "越权访问被后端拒绝",
+      "match_kind": "keyword",
+      "evidence": [
+        "tests/test_corrections.py:364",
+        "planning/test_search_django.py:1",
+        "planning/test_search_django.py:195",
+        "planning/test_search_django.py:306",
+        "planning/test_search_django.py:307",
+        "planning/test_search_django.py:308",
+        "planning/test_search_django.py:607",
+        "planning/test_search_django.py:608"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A11",
+      "title": "公开副本不同步、删除后入口关闭",
+      "match_kind": "keyword",
+      "evidence": [
+        "tests/test_timeline.py:422",
+        "tests/test_corrections.py:3",
+        "tests/test_corrections.py:525",
+        "tests/test_sample.py:188",
+        "tests/test_sample.py:191",
+        "tests/test_sample.py:192",
+        "tests/test_sample.py:193",
+        "tests/test_sample.py:196"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A12",
+      "title": "断网降级与本地可用",
+      "match_kind": "keyword",
+      "evidence": [
+        "planning/test_request_terminal.py:60",
+        "planning/test_request_terminal.py:62",
+        "planning/test_replay_determinism.py:225",
+        "planning/test_replay_determinism.py:236",
+        "catalog/tests_data.py:255",
+        "maps/tests.py:330"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A13",
+      "title": "一批候选参与多种子且来源可回查",
+      "match_kind": "keyword",
+      "evidence": [
+        "tests/test_timeline.py:94",
+        "tests/test_timeline.py:119",
+        "tests/test_timeline.py:138",
+        "tests/test_timeline.py:171",
+        "tests/test_timeline.py:175",
+        "tests/test_timeline.py:217",
+        "tests/test_timeline.py:232",
+        "tests/test_timeline.py:256"
+      ],
+      "note": ""
+    },
+    {
+      "code": "A14",
+      "title": "缓存命中直至评价预算耗尽",
+      "match_kind": "keyword",
+      "evidence": [
+        "planning/test_search_django.py:32",
+        "planning/test_search_django.py:276",
+        "planning/test_search_django.py:330",
+        "planning/test_search_django.py:378",
+        "planning/test_search_django.py:460",
+        "planning/test_search_django.py:461",
+        "planning/test_search_django.py:564",
+        "planning/test_request_terminal.py:16"
+      ],
+      "note": ""
+    }
+  ],
+  "small_cases": [
+    {
+      "id": "案例1 初始选点与排序",
+      "entry": "tools/check_search_cases.py:350",
+      "command": "python tools/check_search_cases.py",
+      "expectation": "独立枚举 + 手算规则与 GA 结果对照（不依赖核算器输出反推）"
+    },
+    {
+      "id": "案例2 时间窗与固定休息",
+      "entry": "tools/check_search_cases.py:390",
+      "command": "python tools/check_search_cases.py",
+      "expectation": "独立枚举 + 手算规则与 GA 结果对照（不依赖核算器输出反推）"
+    },
+    {
+      "id": "案例3 剩余事实与当前活动",
+      "entry": "tools/check_search_cases.py:448",
+      "command": "python tools/check_search_cases.py",
+      "expectation": "独立枚举 + 手算规则与 GA 结果对照（不依赖核算器输出反推）"
+    },
+    {
+      "id": "案例4 不可行与仅返程边界",
+      "entry": "tools/check_search_cases.py:480",
+      "command": "python tools/check_search_cases.py",
+      "expectation": "独立枚举 + 手算规则与 GA 结果对照（不依赖核算器输出反推）"
+    },
+    {
+      "id": "第5案例-仅返程扩展",
+      "entry": "tools/check_search_cases.py:488",
+      "command": "python tools/check_search_cases.py",
+      "expectation": "全部景点已完成、无当前活动时，空路线即仅返程且正式通过（与独立枚举一致）"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "35 组 79 轮离线脚本",
+      "path": "tools/check_ai_scripts.py",
+      "exists": true,
+      "command": "python tools/check_ai_scripts.py",
+      "note": "每组 ≥2 真实步骤，共 79 轮；覆盖引导→确认→采用→执行链路"
+    },
+    {
+      "id": "四基线小案例",
+      "path": "tools/check_search_cases.py",
+      "exists": true,
+      "command": "python tools/check_search_cases.py",
+      "note": "独立枚举 + 手算对照"
+    },
+    {
+      "id": "T0 样例与独立手算交叉",
+      "path": "tools/check_synthetic_sample.py",
+      "exists": true,
+      "command": "python tools/check_synthetic_sample.py",
+      "note": "HC-1～HC-5 手算与样例适配交叉核对"
+    },
+    {
+      "id": "T1 全量核算回归",
+      "path": ".",
+      "exists": true,
+      "command": "python -m unittest discover -s tests -t .",
+      "note": "核算规则与边界"
+    }
+  ],
+  "probes": [
+    {
+      "id": "T1-独立探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T1-独立探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "t2-browser-server",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\t2-browser-server.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T2-尾项探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T2-尾项探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T2-独立探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T2-独立探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "t3-browser-server",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\t3-browser-server.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T3-全量回归",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-全量回归.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T3-本机启动准备",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-本机启动准备.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T3-独立业务探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-独立业务探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T3-独立核心核验",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-独立核心核验.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T3-阶段检查",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-阶段检查.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "t4-browser-server",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\t4-browser-server.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-全量回归",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-全量回归.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-同步验证批次计时",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-同步验证批次计时.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-本机启动准备",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-本机启动准备.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-独立业务探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-独立业务探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-独立并发探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-独立并发探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-独立适配器探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-独立适配器探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-独立预算探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-独立预算探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-真实连通核验",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-真实连通核验.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T4-阶段检查",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T4-阶段检查.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "t5-browser-server",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\t5-browser-server.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-全量回归",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-全量回归.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-公开版本一致性探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-公开版本一致性探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-历史快照兼容核验",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-历史快照兼容核验.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-地图启用准备",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-地图启用准备.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-完整草稿转换探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-完整草稿转换探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-审计并发探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-审计并发探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-本机启动准备",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-本机启动准备.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-独立业务探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-独立业务探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-独立引用探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-独立引用探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-请求终态并发探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-请求终态并发探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-请求终态探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-请求终态探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-资料接入边界探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-资料接入边界探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-跨进程确定性探针",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-跨进程确定性探针.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-阶段检查",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-阶段检查.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T5-高德最小连通",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-高德最小连通.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    },
+    {
+      "id": "T6-离线边界启动器",
+      "path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T6-离线边界启动器.py",
+      "kind": "独立探针（编排侧，实现仓未改）"
+    }
+  ]
+}

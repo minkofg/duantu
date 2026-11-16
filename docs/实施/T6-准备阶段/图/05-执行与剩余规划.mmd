@@ -1,0 +1,36 @@
+%% T6 准备阶段 · 图5：执行与剩余规划（按 execution/services.py 与 calc_adapter 绘制）
+%% 说明：剩余模式只把「尚未执行的景点」作为可变基因；已完成景点进入执行事实，不重新作为可选项。
+stateDiagram-v2
+    [*] --> not_started: 创建行程 + 确认条件
+    not_started --> in_progress: 开始执行<br/>（先检查资料更新与当前条件）
+    note right of in_progress
+      开始后：本次计划引用的资料被冻结
+      （frozen_versions 记录精确版本）
+    end note
+
+    in_progress --> in_progress: 分步报告<br/>到达 / 游览开始 / 预计离开 / 实际离开 / 游览结果<br/>已付门票 / 休息事实
+    in_progress --> in_progress: 纠错（保留前后值，先校验完整新状态再写）
+    in_progress --> in_progress: 剩余核算<br/>MODE_REMAINING
+    in_progress --> finished: 结束行程
+    finished --> [*]
+
+    state "剩余核算（MODE_REMAINING）" as remain {
+        [*] --> collect
+        collect: 收集执行截面 ExecutionSnapshot<br/>current_sod / current_location_id<br/>visits（result=completed/left_early）<br/>payments（实际金额）<br/>current_activity（visit_start + estimated_leave）<br/>rests_done / rests_missed / history_deviations
+        collect --> genes
+        genes: 可变基因 = 尚未执行的候选景点<br/>已完成景点不进顺序（否则 VISITED_NODE_IN_ORDER）
+        genes --> calc
+        calc: 统一核算 tripcalc.calculate<br/>费用 = 已付实际金额 + 将来未付入园费用<br/>未知金额阻止完整核算；不得按 0 计
+        calc --> judge
+        judge: 判定：可完整核算 / 时间轴可行 / 未来硬约束通过 / 累计预算通过 / 正式通过
+        judge --> onlyreturn
+        onlyreturn: 仅返程：至少一个已完成景点、无当前活动、<br/>无未完成必去、累计预算通过
+        onlyreturn --> [*]
+    }
+
+    state "当前活动（仍在游览）" as activity {
+        [*] --> active
+        active: 固定保留，使用实际游览开始 + 预计离开
+        active --> conflict: 缺少预计离开 → 适配层阻断<br/>CURRENT_ACTIVITY_NEEDS_FORECAST
+        active --> done: 报告实际离开 + 游览结果（预测不写成事实）
+    }

@@ -1,0 +1,82 @@
+===== T4 收尾证据 4：总复跑 =====
+采集时间(本机): 2026-10-26T14:10:27+08:00
+演示库保留且未新增账号/行程；未打印密码、密钥或私人会话；系统内模型与地图调用 0。
+
+[1] Django 全量业务测试（T2 + T3 + T4）
+Ran 293 tests in 88.640s
+OK
+
+[2] T4 适配器与入口测试
+Ran 87 tests in 16.793s
+OK
+
+[3] 原 141 项 tripcalc 回归
+Ran 141 tests in 0.021s
+OK
+
+[4] T2 独立探针（10）+ 尾项（9）
+Ran 10 tests in 1.787s
+OK
+Ran 9 tests in 2.289s
+OK
+
+[5] T3 独立业务探针 + 核心核验
+Ran 10 tests in 1.739s
+OK
+Ran 8 tests in 0.228s
+OK
+
+[6] 四个小案例独立枚举对照
+汇总：0 个案例未命中
+
+[7] check / makemigrations --check / 干净临时库 / T0 样例 / pip check
+System check identified no issues (0 silenced).
+No changes detected
+临时库路径: D:\ai\deepseek\毕业设计\t2_clean_ciclcpy9.sqlite3
+演示库仍保留: True
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+  Applying planning.0006_ailedger_remove_aibudget_budget_cents_and_more... OK
+  Applying planning.0007_remove_aicall_actual_cents_and_more... OK
+  Applying sessions.0001_initial... OK
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+临时库结果: 景点 6 资料版本 6 路段 30 catalog revision 2
+临时库已清理
+VERDICT: PASS
+No broken requirements found.
+
+[8] 依赖清单（确认未新增第三方包）
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+
+[9] 演示库数据（未新增账号/行程）
+用户 7 行程 6 GA运行 3 AI批次 1

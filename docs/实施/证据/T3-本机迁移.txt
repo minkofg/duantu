@@ -1,0 +1,5 @@
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Running migrations:
+  No migrations to apply.
+{"backup": "D:\\ai\\deepseek\\毕业设计\\backups\\T3-before-migrate-20261025-205335.sqlite3", "before": {"users": 6, "trips": 5}, "after": {"users": 6, "trips": 5}}

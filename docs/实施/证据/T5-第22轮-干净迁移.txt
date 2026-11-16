@@ -1,0 +1,43 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "tools/check_clean_migrate.py"]
+临时库路径: D:\ai\deepseek\毕业设计\t2_clean_w1ssxq8x.sqlite3
+演示库仍保留: True
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions, sharing
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying catalog.0002_catalogdataset_place_coordinate_source_date_and_more... OK
+  Applying catalog.0003_backfill_completeness... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+  Applying planning.0006_ailedger_remove_aibudget_budget_cents_and_more... OK
+  Applying planning.0007_remove_aicall_actual_cents_and_more... OK
+  Applying planning.0008_generationrequest... OK
+  Applying planning.0009_trip_reference_order... OK
+  Applying sessions.0001_initial... OK
+  Applying sharing.0001_initial... OK
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+临时库结果: 景点 6 资料版本 6 路段 30 catalog revision 2
+临时库已清理

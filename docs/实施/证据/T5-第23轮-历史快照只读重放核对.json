@@ -1,0 +1,219 @@
+{
+  "note": "只读重放：先复制演示库再重放，原库零改动；不改旧记录、不重算旧成绩。",
+  "current_algorithm_version": "ga-1.1.0",
+  "demo_db": "D:\\ai\\deepseek\\毕业设计\\db.sqlite3",
+  "runs": [
+    {
+      "run_id": 4,
+      "trip_id": 17,
+      "status": "succeeded",
+      "algorithm_version": "ga-1.0.0",
+      "best_order": [
+        "SYN-A",
+        "SYN-C",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 244,
+        "calculations": 33,
+        "cache_hits": 211,
+        "elite_reused": 20,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "has_replay_basis": true,
+      "replay": {
+        "status": "succeeded",
+        "best_order": [
+          "SYN-A",
+          "SYN-C",
+          "SYN-B"
+        ],
+        "counts": {
+          "submissions": 244,
+          "calculations": 33,
+          "cache_hits": 211,
+          "elite_reused": 20,
+          "elite_evaluated": 0,
+          "final_verifications": 1,
+          "errors": 0
+        },
+        "matches_route": true,
+        "matches_status": true,
+        "counts_match": {
+          "submissions": true,
+          "calculations": true,
+          "cache_hits": true,
+          "elite_reused": true,
+          "final_verifications": true
+        },
+        "wall_clock_triggered": false,
+        "original_algorithm_version": "ga-1.0.0",
+        "replay_algorithm_version": "ga-1.1.0",
+        "algorithm_version_matches": false,
+        "exact_reproduction_claimed": false,
+        "determinism_note": "旧版本的选择位随机数按集合迭代顺序绑定，受 PYTHONHASHSEED 影响，跨进程不可复现；当年未记录 hash seed，无法精确复原该批记录，只能做实际重放对比。",
+        "note": "原记录是旧算法版本，本次用当前版本重放：这是**实际重放对比**，路线/计数差异不当作错误，也不承诺与当年逐位一致。"
+      }
+    },
+    {
+      "run_id": 5,
+      "trip_id": 17,
+      "status": "no_feasible",
+      "algorithm_version": "ga-1.0.0",
+      "best_order": [],
+      "counts": {
+        "submissions": 110,
+        "calculations": 11,
+        "cache_hits": 99,
+        "elite_reused": 10,
+        "elite_evaluated": 0,
+        "final_verifications": 0,
+        "errors": 0
+      },
+      "has_replay_basis": true,
+      "replay": {
+        "status": "no_feasible",
+        "best_order": [],
+        "counts": {
+          "submissions": 110,
+          "calculations": 11,
+          "cache_hits": 99,
+          "elite_reused": 10,
+          "elite_evaluated": 0,
+          "final_verifications": 0,
+          "errors": 0
+        },
+        "matches_route": true,
+        "matches_status": true,
+        "counts_match": {
+          "submissions": true,
+          "calculations": true,
+          "cache_hits": true,
+          "elite_reused": true,
+          "final_verifications": true
+        },
+        "wall_clock_triggered": false,
+        "original_algorithm_version": "ga-1.0.0",
+        "replay_algorithm_version": "ga-1.1.0",
+        "algorithm_version_matches": false,
+        "exact_reproduction_claimed": false,
+        "determinism_note": "旧版本的选择位随机数按集合迭代顺序绑定，受 PYTHONHASHSEED 影响，跨进程不可复现；当年未记录 hash seed，无法精确复原该批记录，只能做实际重放对比。",
+        "note": "原记录是旧算法版本，本次用当前版本重放：这是**实际重放对比**，路线/计数差异不当作错误，也不承诺与当年逐位一致。"
+      }
+    },
+    {
+      "run_id": 8,
+      "trip_id": 20,
+      "status": "succeeded",
+      "algorithm_version": "ga-1.0.0",
+      "best_order": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 100,
+        "calculations": 5,
+        "cache_hits": 95,
+        "elite_reused": 12,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "has_replay_basis": true,
+      "replay": {
+        "status": "succeeded",
+        "best_order": [
+          "SYN-A",
+          "SYN-B"
+        ],
+        "counts": {
+          "submissions": 100,
+          "calculations": 5,
+          "cache_hits": 95,
+          "elite_reused": 12,
+          "elite_evaluated": 0,
+          "final_verifications": 1,
+          "errors": 0
+        },
+        "matches_route": true,
+        "matches_status": true,
+        "counts_match": {
+          "submissions": true,
+          "calculations": true,
+          "cache_hits": true,
+          "elite_reused": true,
+          "final_verifications": true
+        },
+        "wall_clock_triggered": false,
+        "original_algorithm_version": "ga-1.0.0",
+        "replay_algorithm_version": "ga-1.1.0",
+        "algorithm_version_matches": false,
+        "exact_reproduction_claimed": false,
+        "determinism_note": "旧版本的选择位随机数按集合迭代顺序绑定，受 PYTHONHASHSEED 影响，跨进程不可复现；当年未记录 hash seed，无法精确复原该批记录，只能做实际重放对比。",
+        "note": "原记录是旧算法版本，本次用当前版本重放：这是**实际重放对比**，路线/计数差异不当作错误，也不承诺与当年逐位一致。"
+      }
+    },
+    {
+      "run_id": 9,
+      "trip_id": 21,
+      "status": "succeeded",
+      "algorithm_version": "ga-1.0.0",
+      "best_order": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 4000,
+        "calculations": 3,
+        "cache_hits": 3997,
+        "elite_reused": 102,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "has_replay_basis": true,
+      "replay": {
+        "status": "succeeded",
+        "best_order": [
+          "SYN-A",
+          "SYN-B"
+        ],
+        "counts": {
+          "submissions": 4000,
+          "calculations": 3,
+          "cache_hits": 3997,
+          "elite_reused": 102,
+          "elite_evaluated": 0,
+          "final_verifications": 1,
+          "errors": 0
+        },
+        "matches_route": true,
+        "matches_status": true,
+        "counts_match": {
+          "submissions": true,
+          "calculations": true,
+          "cache_hits": true,
+          "elite_reused": true,
+          "final_verifications": true
+        },
+        "wall_clock_triggered": false,
+        "original_algorithm_version": "ga-1.0.0",
+        "replay_algorithm_version": "ga-1.1.0",
+        "algorithm_version_matches": false,
+        "exact_reproduction_claimed": false,
+        "determinism_note": "旧版本的选择位随机数按集合迭代顺序绑定，受 PYTHONHASHSEED 影响，跨进程不可复现；当年未记录 hash seed，无法精确复原该批记录，只能做实际重放对比。",
+        "note": "原记录是旧算法版本，本次用当前版本重放：这是**实际重放对比**，路线/计数差异不当作错误，也不承诺与当年逐位一致。"
+      }
+    }
+  ],
+  "summary": {
+    "runs": 4,
+    "same_algorithm_version": 0,
+    "legacy_algorithm_version": 4,
+    "route_matches": 4,
+    "status_matches": 4,
+    "exact_reproduction_claimed": 0
+  }
+}

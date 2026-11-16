@@ -1,0 +1,13 @@
+run_key,task_id,stratum,group,seed,kind,status,category,fault_injected,injected,candidate_batch_ref,candidate_ai_passed,candidate_attempts,quality_interest_score,quality_planned_count,quality_drive_seconds,search_ms,first_end_to_end_ms,stop_reason
+T01-initial-baseline|random|20261025,T01-initial-baseline,initial_normal,random,20261025,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|random|20261025,T01-initial-baseline,initial_normal,random,20261025,complete,succeeded,succeeded,False,False,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,90.29,90.69,budget_exhausted
+T01-initial-baseline|fixture|20261025,T01-initial-baseline,initial_normal,fixture,20261025,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|fixture|20261025,T01-initial-baseline,initial_normal,fixture,20261025,complete,succeeded,succeeded,False,True,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,86.331,86.951,budget_exhausted
+T01-initial-baseline|random|20261026,T01-initial-baseline,initial_normal,random,20261026,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|random|20261026,T01-initial-baseline,initial_normal,random,20261026,complete,succeeded,succeeded,False,False,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,86.909,87.391,budget_exhausted
+T01-initial-baseline|fixture|20261026,T01-initial-baseline,initial_normal,fixture,20261026,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|fixture|20261026,T01-initial-baseline,initial_normal,fixture,20261026,complete,succeeded,succeeded,False,True,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,86.69,87.277,budget_exhausted
+T01-initial-baseline|random|20261027,T01-initial-baseline,initial_normal,random,20261027,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|random|20261027,T01-initial-baseline,initial_normal,random,20261027,complete,succeeded,succeeded,False,False,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,89.408,89.957,budget_exhausted
+T01-initial-baseline|fixture|20261027,T01-initial-baseline,initial_normal,fixture,20261027,start,,interrupted,,,,,,,,,,,
+T01-initial-baseline|fixture|20261027,T01-initial-baseline,initial_normal,fixture,20261027,complete,succeeded,succeeded,False,True,formal-selfcheck-20261029T212243-a4242d:T01-initial-baseline,False,1,3,3,3420,86.585,87.195,budget_exhausted

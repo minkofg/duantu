@@ -1,0 +1,57 @@
+{
+  "time_utc": "2026-10-27T03:07:09.140252+00:00",
+  "backup": "D:\\ai\\deepseek\\毕业设计\\backups\\T5-before-local-start-20261027-030708-UTC.sqlite3",
+  "before": {
+    "auth_user": 7,
+    "planning_trip": 7,
+    "planning_conditionversion": 10,
+    "planning_planversion": 6,
+    "planning_preview": 8,
+    "planning_aibatch": 4,
+    "planning_aicall": 3,
+    "planning_searchrun": 4,
+    "planning_ailedger": 3,
+    "sharing_publicroute": 0,
+    "sharing_publicrouteversion": 0,
+    "sharing_publicroutecomment": 0,
+    "sharing_reviewlog": 0,
+    "execution_correction": 1,
+    "execution_tripdeviation": 1,
+    "execution_trippayment": 2,
+    "execution_triprestfact": 1,
+    "execution_tripvisit": 2
+  },
+  "after": {
+    "auth_user": 7,
+    "planning_trip": 7,
+    "planning_conditionversion": 10,
+    "planning_planversion": 6,
+    "planning_preview": 8,
+    "planning_aibatch": 4,
+    "planning_aicall": 3,
+    "planning_searchrun": 4,
+    "planning_ailedger": 3,
+    "sharing_publicroute": 0,
+    "sharing_publicrouteversion": 0,
+    "sharing_publicroutecomment": 0,
+    "sharing_reviewlog": 0,
+    "execution_correction": 1,
+    "execution_tripdeviation": 1,
+    "execution_trippayment": 2,
+    "execution_triprestfact": 1,
+    "execution_tripvisit": 2
+  },
+  "budget_before": [
+    10000000,
+    0,
+    60676
+  ],
+  "budget_after": [
+    10000000,
+    0,
+    60676
+  ],
+  "business_unchanged": true,
+  "real_model_calls_by_this_check": 0,
+  "real_map_calls_by_this_check": 0
+}

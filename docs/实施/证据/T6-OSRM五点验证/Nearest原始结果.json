@@ -1,0 +1,92 @@
+{
+  "CS-REAL-01": {
+    "code": "Ok",
+    "waypoints": [
+      {
+        "nodes": [
+          4741580753,
+          4741580752
+        ],
+        "hint": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "location": [
+          113.050236,
+          28.237944
+        ],
+        "name": "",
+        "distance": 261.1454027
+      }
+    ]
+  },
+  "CS-REAL-02": {
+    "code": "Ok",
+    "waypoints": [
+      {
+        "nodes": [
+          1958621531,
+          1958621531
+        ],
+        "hint": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "location": [
+          113.049743,
+          28.234283
+        ],
+        "name": "",
+        "distance": 123.1610257
+      }
+    ]
+  },
+  "CS-REAL-03": {
+    "code": "Ok",
+    "waypoints": [
+      {
+        "nodes": [
+          13921195141,
+          13921195141
+        ],
+        "hint": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "location": [
+          112.976103,
+          28.186778
+        ],
+        "name": "",
+        "distance": 48.29382309
+      }
+    ]
+  },
+  "CS-REAL-04": {
+    "code": "Ok",
+    "waypoints": [
+      {
+        "nodes": [
+          11593563897,
+          11593563897
+        ],
+        "hint": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "location": [
+          112.988218,
+          28.216504
+        ],
+        "name": "德雅路",
+        "distance": 130.2350334
+      }
+    ]
+  },
+  "CS-REAL-05": {
+    "code": "Ok",
+    "waypoints": [
+      {
+        "nodes": [
+          3928654343,
+          6140691789
+        ],
+        "hint": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "location": [
+          112.838043,
+          28.206714
+        ],
+        "name": "雷高路辅路",
+        "distance": 170.9400122
+      }
+    ]
+  }
+}

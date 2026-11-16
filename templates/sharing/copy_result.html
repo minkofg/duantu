@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}复制结果 · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">已复制为你的行程草稿</h1>
+    <div class="small text-muted">
+      {{ trip.name }} · {{ trip.get_status_display }} · 行程日期 {{ trip.trip_date }}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:public_list' %}">返回公开路线</a>
+    <a class="btn btn-sm btn-primary" href="{% url 'planning:guided_edit' trip.pk %}">继续规划</a>
+  </div>
+</div>
+
+{% if missing_or_disabled %}
+  <div class="alert alert-warning py-2">
+    <strong>以下景点当前已停用或缺少资料，不能直接排进行程：</strong>
+    <span class="mono">{{ missing_or_disabled|join:"、" }}</span>
+    <div class="small mt-1">可在规划页选择其他景点。</div>
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel">
+      <h2>参考顺序（来自公开路线）</h2>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>#</th><th>景点</th><th>编码</th><th>当前状态</th><th>已加入候选</th></tr></thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ row.name }}</td>
+                <td class="mono">{{ row.code }}</td>
+                <td>{% if row.available %}可用{% else %}<span class="text-danger">已停用或缺少资料</span>{% endif %}</td>
+                <td>{% if row.is_candidate %}是{% else %}否{% endif %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-muted">这条复制行程没有参考顺序。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="form-text mb-0">
+        参考顺序只是起点：它是<strong>公开路线的顺序</strong>，不是你的计划。
+      </p>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel">
+      <h2>下一步</h2>
+      <p class="small mb-0">继续规划，确认你的出游日期、时间和门票预算。</p>
+      {% if has_draft %}
+        <p class="small text-muted mb-0 mt-2">你已经在这份行程里保存过草稿。</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

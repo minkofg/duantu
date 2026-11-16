@@ -1,0 +1,88 @@
+{
+  "label": "development GA smoke only; not formal T01-T10 results",
+  "development_case_count": 2,
+  "formal_task_count_changed": false,
+  "formal_denominator_changed": false,
+  "candidate_model_requests": 0,
+  "formal_runs_executed": 0,
+  "parameters": {
+    "population": 80,
+    "elites": 2,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "max_generations": 60,
+    "max_submissions": 4000,
+    "wall_clock_limit_seconds": 5.0
+  },
+  "results": [
+    {
+      "case_id": "DEV-REAL-01-single-park",
+      "label": "development GA smoke only; not T01-T10 and not a formal result",
+      "date": "2026-10-31",
+      "seed": 39001,
+      "manual_reference_order": [
+        "CS-REAL-32"
+      ],
+      "search_params": {
+        "population": 80,
+        "elites": 2,
+        "tournament_size": 3,
+        "crossover_rate": 0.8,
+        "mutation_rate": 0.2,
+        "max_generations": 60,
+        "max_submissions": 4000,
+        "wall_clock_limit_seconds": 5.0
+      },
+      "status": "succeeded",
+      "formally_passed": true,
+      "stop_reason": "budget_exhausted",
+      "best_order": [
+        "CS-REAL-32"
+      ],
+      "best_calculation_passed": true,
+      "counts": {
+        "submissions": 4000,
+        "calculations": 1,
+        "cache_hits": 3999,
+        "elite_reused": 102,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "duration_ms": 49
+    },
+    {
+      "case_id": "DEV-REAL-02-return-only",
+      "label": "development GA smoke only; not T01-T10 and not a formal result",
+      "date": "2026-10-31",
+      "seed": 39002,
+      "manual_reference_order": [],
+      "search_params": {
+        "population": 80,
+        "elites": 2,
+        "tournament_size": 3,
+        "crossover_rate": 0.8,
+        "mutation_rate": 0.2,
+        "max_generations": 60,
+        "max_submissions": 4000,
+        "wall_clock_limit_seconds": 5.0
+      },
+      "status": "succeeded",
+      "formally_passed": true,
+      "stop_reason": "budget_exhausted",
+      "best_order": [],
+      "best_calculation_passed": true,
+      "counts": {
+        "submissions": 4000,
+        "calculations": 1,
+        "cache_hits": 3999,
+        "elite_reused": 103,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "duration_ms": 44
+    }
+  ]
+}

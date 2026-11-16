@@ -1,0 +1,31 @@
+﻿===== T2 证据 22：原 141 项 T1 回归、T0 样例检查与依赖检查 =====
+采集时间(本机): 2026-10-25T12:27:04+08:00
+
+[1] T1 回归：python -m unittest discover -s tests -t .
+exit=0
+----------------------------------------------------------------------
+Ran 141 tests in 0.019s
+
+OK
+
+[2] T0 样例检查
+exit=0
+}
+
+VERDICT: PASS
+
+[3] T1 公开入口演示
+exit=0
+正式通过             : True
+正式通过             : False
+正式通过             : False
+正式通过             : True
+正式通过             : False
+
+[4] pip check / pip freeze
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+No broken requirements found.
+pip_check_exit=0

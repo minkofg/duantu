@@ -1,0 +1,27 @@
+[
+  {
+    "name": "地图全部测试",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第25轮-地图全部测试.txt"
+  },
+  {
+    "name": "SDK协议测试",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第25轮-SDK协议测试.txt"
+  },
+  {
+    "name": "地图面板假SDK",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第25轮-地图面板假SDK.txt"
+  },
+  {
+    "name": "真实HTTP流程核验",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第25轮-真实HTTP流程核验.txt"
+  },
+  {
+    "name": "配置",
+    "exit_code": 0,
+    "log": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T5-第25轮-配置.txt"
+  }
+]

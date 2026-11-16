@@ -1,0 +1,23 @@
+===== T4 价格快照修正：针对性检查 =====
+命令: tools\_snapshot_probe.py（屏蔽真实配置 + 人工 usage + 独立临时库 review_t4_snapshot.sqlite3）
+采集时间(本机): 2026-10-26T15:21:55+08:00
+未读取真实 Key、未联网模型、未重发首条真实请求、未回填旧账。
+
+1) 环境屏蔽检查
+   has_key=False（必须 False）
+   数据库价表 configured=False（本次为空）
+   文件价表 configured=True（本次生效）
+2) 预留：价表来自 Reservation 捕获
+   预留 6000 微元；Reservation 价表版本=DeepSeek-V4.1-Flash-1017
+   账项快照：版本=DeepSeek-V4.1-Flash-1017 日期=2026-10-26 输入=2000000 命中=40000 输出=8000000
+   账项快照完整=True
+3) 结算：真实 usage（360/0/360/40，总 400，known+consistent）
+   估算 = 1040 微元（360×2 + 0×0.04 + 40×8 = 1040）
+   口径=estimate 账项 settled=1040 预算 spent=1040 reserved=0
+4) 全局价表改动不影响既有账项
+   改动后重算 = 1040（应与 1040 一致）
+5) 未知 usage 仍保守占用
+   未知 usage 估算 = None（应为 None）
+   口径=reserved（应为 reserved）扣=6000
+6) 顶层价格状态反映实际生效配置
+   price_configured=True blockers=['未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）']

@@ -1,0 +1,20 @@
+<dialog id="rest-dialog" class="trip-dialog" aria-labelledby="rest-title" {% if form_error and form_values.rest_kind %}data-open-on-load{% endif %}>
+  <div class="dialog-heading">
+    <h2 id="rest-title">记录休息</h2>
+    <button type="button" class="dialog-close" data-dialog-close aria-label="关闭休息记录">×</button>
+  </div>
+  {% if form_error and form_values.rest_kind %}<p class="alert alert-danger" role="alert">{{ form_error.message }}</p>{% endif %}
+  <form method="post" action="{% url 'execution:report' trip.pk %}" class="compact-report" data-busy-form>
+    {% csrf_token %}
+    <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+    <input type="hidden" name="request_key" value="{{ request_key }}-rest">
+    <input type="hidden" name="compact_report" value="1">
+    {% if historical_date %}<label>当前时间<input class="form-control" type="time" name="current" value="{{ form_values.current }}" required></label>{% endif %}
+    <div class="guided-times">
+      <label>开始<input class="form-control" type="time" name="rest_start" value="{{ form_values.rest_start }}" required></label>
+      <label>结束<input class="form-control" type="time" name="rest_end" value="{{ form_values.rest_end }}" required></label>
+    </div>
+    <label>结果<select class="form-select" name="rest_kind"><option value="done">已完成休息</option><option value="missed" {% if form_values.rest_kind == 'missed' %}selected{% endif %}>已错过休息</option></select></label>
+    <button class="btn btn-primary" type="submit">保存休息</button>
+  </form>
+</dialog>

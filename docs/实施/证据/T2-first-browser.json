@@ -1,0 +1,47 @@
+{
+  "user": "review_t2_1792903106897",
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/3/",
+  "registration": "completed through browser",
+  "rests": [
+    {
+      "name": "rest_start",
+      "value": "12:00"
+    },
+    {
+      "name": "rest_end",
+      "value": "13:00"
+    },
+    {
+      "name": "rest_start",
+      "value": "12:00"
+    },
+    {
+      "name": "rest_end",
+      "value": "13:00"
+    }
+  ],
+  "desktop": [
+    {
+      "x": 12,
+      "y": 251.796875,
+      "width": 432.5
+    },
+    {
+      "x": 460.5,
+      "y": 251.796875,
+      "width": 562.25
+    },
+    {
+      "x": 1038.75,
+      "y": 251.796875,
+      "width": 389.25
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "restResubmitStatus": 400,
+  "restResubmitError": "本阶段全部使用 T0 合成测试数据（SYN-DS-T0/1.0.0）；不是真实景点资料。 地图未接入，聊天与遗传算法入口在后续阶段实现。\n请求被拒绝\n\nINVALID_INPUT\n\n固定休息区间不能重叠。\n\n返回上一页",
+  "errors": []
+}

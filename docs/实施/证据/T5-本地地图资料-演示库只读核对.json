@@ -1,0 +1,98 @@
+{
+  "db": "D:\\ai\\deepseek\\毕业设计\\db.sqlite3",
+  "counts": {
+    "auth_user": 7,
+    "planning_trip": 8,
+    "planning_conditionversion": 10,
+    "planning_planversion": 6,
+    "planning_preview": 8,
+    "planning_searchrun": 4,
+    "planning_aibatch": 4,
+    "planning_aicall": 3,
+    "planning_generationrequest": 0,
+    "sharing_publicroute": 0,
+    "sharing_publicrouteversion": 0,
+    "sharing_publicroutecomment": 0,
+    "sharing_reviewlog": 0,
+    "catalog_place": 26,
+    "catalog_placeversion": 26,
+    "catalog_transportleg": 30,
+    "catalog_catalogdataset": 2
+  },
+  "budget": [
+    [
+      1,
+      10000000,
+      0,
+      60676,
+      ""
+    ]
+  ],
+  "ledger": [
+    3,
+    60676,
+    171648
+  ],
+  "live_calls": 3,
+  "catalog_revision": 4,
+  "datasets": [
+    [
+      "CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1",
+      0,
+      0,
+      "2024-12-23",
+      "2026-10-26"
+    ],
+    [
+      "SYN-DS-T0/1.0.0",
+      1,
+      1,
+      null,
+      null
+    ]
+  ],
+  "place_verification": [
+    [
+      "pending_verification",
+      0,
+      0,
+      20
+    ],
+    [
+      "synthetic_fixture",
+      1,
+      1,
+      6
+    ]
+  ],
+  "place_coordinate_status": [
+    [
+      "unknown",
+      26
+    ]
+  ],
+  "version_rule_status": [
+    [
+      "known",
+      "known",
+      "engineering_parameter",
+      5
+    ],
+    [
+      "not_applicable",
+      "not_applicable",
+      "engineering_parameter",
+      1
+    ],
+    [
+      "unknown",
+      "unknown",
+      "unknown",
+      20
+    ]
+  ],
+  "transport_legs": [
+    30,
+    1
+  ]
+}

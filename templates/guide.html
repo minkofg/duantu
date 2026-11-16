@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}使用帮助 · 短途旅行规划{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>从想去，到出发</h1></div>
+<div class="help-grid">
+  <article class="panel"><span class="step-number">01</span><h2>选景点，填好要求</h2><p>点击“开始规划”，说出你的出游需求，核对条件后生成路线。</p><a href="{% url 'planning:assistant' %}">开始规划 →</a></article>
+  <article class="panel"><span class="step-number">02</span><h2>选好路线，随时查看</h2><p>查看时间和门票安排，点击“使用这条路线”保存。之后从“我的行程”打开当天路线。</p><a href="{% url 'planning:trip_list' %}">我的行程 →</a></article>
+  <article class="panel"><span class="step-number">03</span><h2>有变化，再调整</h2><p>出发后可直接查看安排。需要变更时点击“调整路线”，或在景点旁点“跳过这里”，预览后选择新路线。游览和支出记录按需填写。</p></article>
+</div>
+{% endblock %}

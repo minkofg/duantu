@@ -1,0 +1,652 @@
+"""Itinerary assistant pages and the explicit confirmation boundary."""
+
+from types import SimpleNamespace
+from datetime import date
+from copy import deepcopy
+from uuid import uuid4
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db.models import Q
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods
+
+from catalog.models import CatalogState, Tag
+from catalog.reservations import reservation_entry
+from maps.panels import panel_context
+from sharing.services import publishable_plan
+
+from . import assistant_plans as plans, assistant_tools as tools, multiday_views, services, saved_places
+from .assistant_turn import saved_required_all
+from .errors import CatalogUpdated, DomainError, InvalidInput
+from .guided_views import _map_payload
+from .models import Trip, TripStatus
+from .presentation import route_cards, route_feedback
+from .shortcuts import handle_domain_errors, hhmm_field
+
+
+def _session_key(trip):
+    return f"itinerary_assistant_{trip.pk if trip else 'new'}"
+
+
+def _state(request, trip):
+    state = request.session.get(_session_key(trip))
+    revision = trip.revision if trip else None
+    if state is None or state["revision"] != revision:
+        state = {
+            "values": tools.trip_values(trip), "revision": revision, "key": uuid4().hex,
+            "show_conditions": bool(trip and trip.status == TripStatus.NOT_STARTED),
+        }
+        request.session[_session_key(trip)] = state
+    return state
+
+
+def _read_form(post, state, catalog, *, confirm=False):
+    values = state["values"]
+    if not state["show_conditions"]:
+        return values
+    submitted = {key: post.get(key, "") for key in tools.REQUIRED if key != "candidate_codes"}
+    submitted.update({key: post.getlist(key) for key in
+                      ("candidate_codes", "must_visit_codes", "interest_tags", "reservation_codes")})
+    patch = tools.clean_fields(submitted, catalog)
+    updated = tools.merge_values(values, patch)
+    if post.get("reservation_date") == updated["trip_date"]:
+        updated["reservation_codes"] = patch["reservation_codes"]
+    selected = set(updated["candidate_codes"])
+    updated["reservation_codes"] = [code for code in updated["reservation_codes"] if code in selected]
+    updated["rest_node_codes"] = [
+        code for code in values.get("rest_node_codes", []) if code in selected or code == updated["origin_code"]
+    ]
+    slots = [(start, end) for start, end in zip(post.getlist("rest_start"), post.getlist("rest_end"))
+             if start or end]
+    old_slots = [(tools.clock(start), tools.clock(end)) for start, end, _ in values.get("rest_intervals", [])]
+    if not confirm:
+        updated["rest_slots"] = slots
+        return updated
+    rests = []
+    for index, (start, end) in enumerate(slots):
+        if not (start or end):
+            continue
+        before = values.get("rest_intervals", [])
+        label = before[index][2] if index < len(before) and slots[index] == old_slots[index] else "固定休息"
+        rests.append([hhmm_field({"time": start}, "time", "休息开始时间"),
+                      hhmm_field({"time": end}, "time", "休息结束时间"), label])
+    updated["rest_intervals"] = rests
+    if not rests:
+        updated["rest_node_codes"] = []
+    updated.pop("rest_slots", None)
+    return updated
+
+
+def _trip_matches(user, arguments):
+    query = arguments.get("query", "")
+    if not isinstance(query, str) or len(query) > 80:
+        raise InvalidInput("请确认要查找的行程名称。")
+    trips = Trip.objects.filter(owner=user).select_related("adopted_plan", "current_condition")
+    if query.strip():
+        trips = trips.filter(Q(name__icontains=query.strip()) | Q(trip_date__icontains=query.strip()))
+    return trips.order_by("-trip_date", "-pk")[:8]
+
+
+def _adjust_context(request, trip, arguments):
+    from execution.views import _context
+
+    if not trip or trip.status != TripStatus.IN_PROGRESS:
+        raise InvalidInput("请先打开正在进行的行程，再调整剩余路线。")
+    context = _context(request, trip)
+    position = arguments.get("location_code", "")
+    if not isinstance(position, str) or (position and position not in {
+        place.code for place in context["position_choices"]
+    }):
+        raise InvalidInput("请选择目前所在的景点或出发地点。")
+    values = {"location_code": position}
+    for field, label in (("adjust_time", "当前时间"), ("adjust_leave", "预计离开时间")):
+        value = arguments.get(field)
+        if value:
+            values[field] = tools.clock(hhmm_field(arguments, field, label))
+    optional = {stop["code"] for stop in context["route_stops"] if not stop["must"]}
+    requested = arguments.get("skip_codes", [])
+    if isinstance(requested, list) and all(isinstance(code, str) for code in requested):
+        completed = [visit.place.name for visit in context["visits"]
+                     if visit.place.code in requested and visit.result == "completed"]
+        if completed:
+            raise InvalidInput("已完成的景点不能再跳过：" + "、".join(completed) + "。请核对剩余景点或返程安排。")
+    context.update(form_values=values, skip_codes=tools._choice_list(
+        arguments.get("skip_codes", []), optional & set(context["remaining_order"]), "要跳过的景点"
+    ))
+    return context
+
+
+def _dispatch(request, trip, state, catalog, tool, arguments, context):
+    if tool == "batch":
+        for call in arguments["calls"]:
+            _dispatch(request, trip, state, catalog, call["tool"], call["arguments"], context)
+        if any(call["tool"] in ("plan_trip", "revise_trip", "explain_multiday_request", "use_saved_places") for call in arguments["calls"]):
+            context["batch_reply"] = tools.planning_reply(state, catalog)
+        return
+    for notice in arguments.get("_notices", []):
+        if notice not in context.setdefault("turn_notices", []):
+            context["turn_notices"].append(notice)
+    if tool in ("chat", "plan_trip", "revise_trip", "explain_multiday_request"):
+        if arguments.get("trip_mode") == "single":
+            tool = "revise_trip" if trip else "plan_trip"
+            arguments = {**arguments, "trip_date": arguments.get("trip_date") or
+                         arguments.get("departure_date") or state["values"].get("trip_date", "")}
+        elif tool in ("plan_trip", "revise_trip") and (
+            arguments.get("trip_mode") == "multiday" or arguments.get("lodging_code") or arguments.get("return_date")
+        ):
+            tool = "explain_multiday_request"
+    if tool == "chat":
+        reply = arguments.get("reply", "")
+        if not isinstance(reply, str) or not reply.strip():
+            raise InvalidInput("这次回复为空，请再发一次。")
+        updates = {key: value for key, value in arguments.items() if key != "reply"}
+        if updates:
+            if state.get("multiday") or any(updates.get(key) for key in ("departure_date", "return_date", "lodging_code")):
+                _dispatch(request, trip, state, catalog, "explain_multiday_request", updates, context)
+            else:
+                _dispatch(request, trip, state, catalog, "plan_trip", updates, context)
+        context["chat_reply"] = reply.strip()
+    elif tool == "explain_multiday_request":
+        if trip:
+            raise InvalidInput("请从「开始规划」创建新的跨日行程。")
+        old = state.get("multiday", {})
+        locations = {place.code for key in ("origins", "attractions") for place in catalog.get(key, [])}
+        uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
+        departure = arguments.get("departure_date", old.get("departure_date") or state["values"].get("trip_date"))
+        if "trip_date" in uncertain or "departure_date" in uncertain:
+            departure = old.get("departure_date") or state["values"].get("trip_date")
+        dates = tools.multiday_dates({
+            "departure_date": departure,
+            "return_date": old.get("return_date") if "return_date" in uncertain else
+                           arguments.get("return_date", old.get("return_date")),
+        })
+        if (departure and dates["return_date"] and departure < dates["return_date"]
+                and arguments.get("departure_date") == dates["return_date"]):
+            # The model confused an explicit return date with the accepted departure.
+            uncertain = [key for key in uncertain if key not in ("trip_date", "departure_date")]
+            arguments = {**arguments, "uncertain_fields": uncertain}
+        lodging = old.get("lodging_code") if "lodging_code" in uncertain else arguments.get("lodging_code", old.get("lodging_code"))
+        if lodging in locations:
+            dates["lodging_code"] = lodging
+        daily = {"daily_depart": "depart", "daily_deadline": "deadline"}
+        cleaned = tools.clean_fields({field: arguments[key] for key, field in daily.items()
+                                      if key in arguments and key not in uncertain}, catalog)
+        for key, field in daily.items():
+            value = cleaned.get(field, old.get(key))
+            if value:
+                dates[key] = value
+        if "reservation_lines" in arguments:
+            dates["reservation_lines"] = arguments["reservation_lines"]
+        elif all(dates[key] == old.get(key) for key in ("departure_date", "return_date")) and old.get("reservation_lines"):
+            dates["reservation_lines"] = old["reservation_lines"]
+        elif not old and dates["departure_date"] == state["values"].get("trip_date"):
+            dates["reservation_lines"] = [
+                f"{dates['departure_date']} {code}" for code in state["values"].get("reservation_codes", ())
+            ]
+        common_arguments = {
+            **arguments, "trip_date": dates["departure_date"],
+            "uncertain_fields": [key for key in uncertain if key not in ("lodging_code", "trip_date")],
+        }
+        state["values"] = tools.plan_suggestion(common_arguments, state["values"], catalog)
+        tools.remember_uncertainty(state, arguments)
+        state.update(multiday=dates, show_conditions=True, assisted=True)
+        state.pop("pending", None)
+
+    elif tool == "use_saved_places":
+        if trip:
+            plans.check_editable(trip, state["revision"])
+        explicit_required = arguments.get("require_all") == "yes" and saved_required_all(request.POST.get("message", ""))
+        context.setdefault("turn_notices", []).extend(saved_places.use_saved_places(
+            owner=request.user, state=state, catalog=catalog, mode=arguments.get("mode", "append"),
+            require_all=explicit_required))
+    elif tool == "find_places":
+        rows = tools.find_places(arguments)
+        context["place_results"] = [*context.get("place_results", []), *rows]
+        context["query_empty"] = "" if context["place_results"] else "没有找到这个景点。"
+    elif tool == "find_trips":
+        rows = list(_trip_matches(request.user, arguments))
+        context.update(trip_results=rows, query_empty="" if rows else "没有找到匹配的行程。")
+    elif tool == "adjust_remaining":
+        if not trip:
+            context["trip_results"] = list(
+                Trip.objects.filter(owner=request.user, status=TripStatus.IN_PROGRESS)[:8]
+            )
+            context["query_empty"] = "" if context["trip_results"] else "你目前没有正在进行的行程。"
+        else:
+            context["adjustment"] = _adjust_context(request, trip, arguments)
+            state["adjust"] = {key: arguments[key] for key in
+                               ("location_code", "adjust_time", "adjust_leave", "skip_codes") if key in arguments}
+    elif tool == "open_publish_preview":
+        if not trip:
+            rows = list(_trip_matches(request.user, {}))
+            context.update(trip_results=rows, query_empty="" if rows else "请先生成并采用一条路线。")
+            return
+        if trip.multiday_id:
+            context["query_empty"] = "跨日行程暂不支持公开分享。"
+            return
+        try:
+            plan = publishable_plan(trip)
+        except InvalidInput:
+            if trip.current_condition_id:
+                context["next_url"] = reverse("planning:guided_result", args=[trip.pk])
+                context["next_label"] = "查看并采用路线"
+            else:
+                context["query_empty"] = "请先生成并采用一条路线。"
+            return
+        context["next_url"] = reverse("sharing:publish_preview", args=[trip.pk]) + f"?plan_id={plan.pk}"
+        context["next_label"] = "打开发布预览"
+    elif tool in ("plan_trip", "revise_trip"):
+        if trip:
+            plans.check_editable(trip, state["revision"])
+        before = state["values"]
+        updated = tools.plan_suggestion(arguments, before, catalog)
+        uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
+        if "trip_date" in uncertain and before.get("trip_date"):
+            state["date_before_clarification"] = before["trip_date"]
+        elif updated.get("trip_date"):
+            state.pop("date_before_clarification", None)
+            if arguments.get("trip_date"):
+                state.pop("multiday", None)
+        if arguments.get("trip_mode") == "single":
+            state.pop("multiday", None)
+        state["suggested"] = [key for key in tools.PLAN_FIELDS if updated.get(key) and (
+            before.get(key) != updated.get(key) or key in state.get("suggested", [])
+        )]
+        state["values"] = updated
+        tools.remember_uncertainty(state, {**arguments, **({"trip_mode": "single"} if not state.get("multiday") else {})})
+        state.update(show_conditions=True, assisted=True)
+        state.pop("pending", None)
+
+    if tool in ("plan_trip", "revise_trip", "explain_multiday_request"):
+        context.setdefault("turn_notices", []).extend(tools.apply_recommendations(
+            state, catalog, arguments.get("recommendation_action")))
+
+
+def _display_conditions(context, state, catalog):
+    values = state["values"]
+    chat_missing = [*tools.missing_conditions(tools.chat_values(values)), *tools.pending_labels(state)]
+    places = catalog.get("attractions", [])
+    _, reservation_blocked = tools.reservation_review(values, places)
+    dates = state.get("multiday")
+    assisted = state.get("assisted", False) or bool(dates)
+    if dates:
+        chat_missing, _, reservation_blocked = tools.multiday_status(state, places)
+        if not context.get("multiday_form"):
+            context["multiday_form"] = multiday_views.MultiDayForm(
+                catalog=catalog, initial={**multiday_views.assistant_initial(state, catalog), "request_key": state["key"]},
+            )
+    context.update(
+        values=values, form_key=state["key"], show_conditions=state["show_conditions"],
+        missing=list(dict.fromkeys([*tools.missing_conditions(values), *tools.pending_labels(state)])),
+        missing_keys=[key for key in tools.REQUIRED if not values.get(key) or key in state.get("uncertain_fields", [])],
+        suggested=state.get("suggested", []), assisted=assisted,
+        chat_turns=state.get("chat_turns", []),
+        multiday=dates,
+        can_generate=assisted and not chat_missing and not reservation_blocked,
+        origins=catalog.get("origins", []), tags=Tag.objects.filter(is_active=True),
+        rest_slots=values.get("rest_slots", [
+            (tools.clock(start), tools.clock(end)) for start, end, _ in values.get("rest_intervals", [])
+        ]) + [("", "")],
+    )
+    context["places"] = places
+    context["recommendations"] = [p.name for p in places if p.code in values.get("recommended_codes", [])]
+    if assisted and context["editable"]:
+        context["plan_card"] = _plan_card(values, catalog, places, dates)
+        context["plan_reply"] = tools.planning_reply(state, catalog)
+        if context["chat_turns"]:
+            last = context["chat_turns"][-1]
+            if not last.get("explanation") and (last.get("tool") in ("plan_trip", "revise_trip", "explain_multiday_request", "batch", "use_saved_places") or (
+                not last.get("tool") and any(marker in last["reply"] for marker in ("还需要", "条件齐了"))
+            )):
+                reply = "\n".join(value for value in (last.get("changes"), *last.get("notices", []), context["plan_reply"], last.get("query_reply")) if value)
+                context["chat_turns"] = [*context["chat_turns"][:-1], {**last, "reply": reply}]
+
+
+def _plan_card(values, catalog, places, dates=None):
+    origin_names = {p.code: p.name for p in catalog.get("origins", [])}
+    origin_names["CS-START-PRESET-01"] = "五一广场附近"
+    depart, deadline = (values.get(key, "") for key in ("depart", "deadline"))
+    depart = depart.removesuffix(":00") if len(depart) == 8 else depart
+    deadline = deadline.removesuffix(":00") if len(deadline) == 8 else deadline
+    facts = [
+        ("出游日期", values.get("trip_date")),
+        ("出发地点", origin_names.get(values.get("origin_code"))),
+    ]
+    if dates:
+        effective, _ = tools.effective_multiday(dates)
+        facts[0] = ("出游日期", f"{dates['departure_date'] or '待确认'} 至 {dates['return_date'] or '待确认'}")
+        lodging_names = {**{place.code: place.name for place in places}, **origin_names}
+        facts.extend([
+            ("住宿附近", lodging_names.get(dates.get("lodging_code"))),
+            ("首日出发", depart), ("返程日最晚返回", deadline),
+            ("住宿地每日时间", f"{effective['daily_depart'][:5]}–{effective['daily_deadline'][:5]}"),
+        ])
+    elif depart and deadline:
+        facts.append(("出发至最晚返回", f"{depart}–{deadline}"))
+    else:
+        facts.extend([("出发时间", depart), ("最晚返回", deadline)])
+    budget = values.get("budget_yuan")
+    if budget:
+        facts.append(("全程单人门票预算" if dates else "单人门票预算", budget + " 元"))
+    facts = [(label, value) for label, value in facts if value]
+    by_code = {p.code: p for p in places}
+    rows = []
+    candidates = tools.chat_values(values).get("candidate_codes", [])
+    bookings = tools.multiday_bookings(dates, candidates) if dates else {}
+    for code in candidates:
+        place = by_code.get(code)
+        if place and (not dates or code != dates.get("lodging_code")):
+            rows.append({
+                "place": place,
+                "recommended": code in values.get("recommended_codes", []),
+                "must": code in values.get("must_visit_codes", []),
+                "reserved": code in bookings if dates else code in values.get("reservation_codes", []),
+                "booked_dates": bookings.get(code),
+                "reservation": tools.reservation_requirement(place.version),
+                "reservation_entry": reservation_entry(place),
+                "ticket": tools.catalog_ticket(place.version),
+            })
+    tags = list(values.get("interest_tags", []))
+    if values.get("reservation_preference") == "not_required":
+        tags.append("免预约")
+    return {"facts": facts, "places": rows, "tags": tags,
+            "all_recommended": bool(rows) and all(row["recommended"] for row in rows)} if facts or rows else None
+
+
+def _query_reply(context):
+    if context.get("place_results"):
+        places = []
+        for row in context["place_results"]:
+            ticket = row.get("ticket")
+            price = f"成人门票 {ticket / 100:.2f} 元" if ticket is not None else "门票待核实"
+            applicable = f"（{row['day'].isoformat()}）" if row.get("day") else ""
+            places.append(row["place"].name + applicable + "：" + price)
+        return "。".join(places) + "。"
+    return context.get("query_empty", "")
+
+
+def _chat_reply(tool, context, state, catalog):
+    if context.get("draft_explanation"):
+        return context["draft_explanation"]
+    if tool == "batch" and context.get("batch_reply"):
+        return "\n".join(value for value in (context["batch_reply"], _query_reply(context)) if value)
+    if tool == "chat":
+        return context.get("chat_reply") or tools.planning_reply(state, catalog)
+    if tool == "use_saved_places":
+        return tools.planning_reply(state, catalog) if state.get("assisted") else ""
+    if tool in ("plan_trip", "revise_trip", "explain_multiday_request"):
+        return tools.planning_reply(state, catalog)
+    if context.get("query_empty"):
+        return context["query_empty"]
+    if context.get("place_results"):
+        return _query_reply(context)
+    if context.get("trip_results"):
+        return "找到" + str(len(context["trip_results"])) + "条行程。"
+    if context.get("next_label"):
+        return context["next_label"] + "。"
+    return "我把调整内容带到了核对区。"
+
+
+@login_required
+@handle_domain_errors
+@require_http_methods(["GET", "POST"])
+def assistant(request, pk=None):
+    trip = services.get_own_trip(request.user, pk) if pk else None
+    state = _state(request, trip)
+    catalog = tools.catalog_for(trip)
+    places = catalog.get("attractions", [])
+    for place in places:
+        place.version = place.latest_version()
+    editable = not trip or trip.status == TripStatus.NOT_STARTED
+    context = {"trip": trip, "editable": editable, "provider_available": tools.provider_available(),
+               "manual_open": request.method == "GET" and request.GET.get("local") == "1"}
+    if request.method == "GET" and editable:
+        if request.GET.get("local") == "1":
+            state["show_conditions"] = True
+        elif not trip and not any(state["values"].values()):
+            state["show_conditions"] = False
+    if request.method == "POST":
+        action = request.POST.get("action")
+        message = request.POST.get("message", "").strip()
+        if action == "use_saved":
+            message = "按我收藏的景点安排。"
+        context["message_text"] = message
+        posted_key = request.POST.get("request_key")
+        if posted_key and posted_key == state.get("last_generation_key"):
+            if state.get("result_multiday_id"):
+                return redirect("planning:multiday_detail", pk=state["result_multiday_id"])
+            return redirect("planning:guided_result", pk=state["result_trip_id"])
+        if trip and action == "generate" and posted_key and posted_key == state.get("pending", {}).get("key"):
+            return redirect("planning:assistant_preview", pk=pk)
+        try:
+            if posted_key != state["key"]:
+                raise InvalidInput("页面已更新，请核对后再提交。")
+            if action == "reset" and not trip:
+                request.session.pop(_session_key(None), None)
+                return redirect("planning:assistant")
+            if action == "generate" and tools.blocking_fields(state) and not any(
+                key in request.POST for key in ("condition_form", "multiday_form")
+            ):
+                raise InvalidInput("请先确认" + "、".join(tools.pending_labels(state)) + "。")
+            if action == "generate" and not trip and state.get("multiday"):
+                manual = "multiday_form" in request.POST
+                if not manual:
+                    missing, _, blocked = tools.multiday_status(state, places)
+                    if missing or blocked:
+                        raise InvalidInput(tools.multiday_reply(state, catalog))
+                data = request.POST if manual else {
+                    **multiday_views.assistant_initial(state, catalog), "request_key": posted_key,
+                }
+                form = multiday_views.MultiDayForm(data, catalog=catalog)
+                if manual:
+                    context.update(multiday_form=form, manual_open=True)
+                if not form.is_valid():
+                    raise InvalidInput("请核对" + "、".join(form.fields[key].label for key in form.errors if key in form.fields) + "。")
+                plan = multiday_views.generate_from_form(user=request.user, form=form, values=state["values"])
+                request.session[_session_key(None)] = {
+                    "values": {}, "revision": None, "show_conditions": False, "key": uuid4().hex,
+                    "last_generation_key": posted_key, "result_multiday_id": plan.pk,
+                }
+                return redirect("planning:multiday_detail", pk=plan.pk)
+            values = state["values"]
+            if editable and "condition_form" in request.POST:
+                context["manual_open"] = action != "message"
+                values = _read_form(request.POST, state, catalog, confirm=action == "generate")
+                state["suggested"] = [key for key in state.get("suggested", [])
+                                      if values.get(key) == state["values"].get(key)]
+                state["values"] = values
+                if action == "generate":
+                    state["uncertain_fields"] = []
+                return_date = request.POST.get("return_date", "")
+                context["manual_return_date"] = return_date
+                if action == "generate" and not trip and return_date and return_date != values.get("trip_date"):
+                    _dispatch(request, trip, state, catalog, "explain_multiday_request", {
+                        "departure_date": values.get("trip_date"), "return_date": return_date,
+                    }, context)
+                    return _render(request, trip, state, catalog, context, rotate_key=True)
+            if action in ("message", "use_saved"):
+                if not 1 <= len(message) <= 1000:
+                    raise InvalidInput("请输入 1 至 1000 字的需求。")
+                confirmed = tools.confirm_required_reservations(message, values, places) if editable and not state.get("multiday") else None
+                if action == "use_saved":
+                    tool, arguments = "use_saved_places", {}
+                elif confirmed is not None:
+                    tool, arguments = "plan_trip", {"reservation_codes": confirmed}
+                else:
+                    tool, arguments = tools.interpret(
+                        user=request.user, trip=trip, message=message, values=values,
+                        catalog=catalog, request_key=posted_key, recent_messages=state.get("recent_messages", []),
+                        date_before_clarification=state.get("date_before_clarification", ""),
+                        multiday=state.get("multiday"),
+                        chat_turns=state.get("chat_turns", []),
+                        pending_fields=tools.blocking_fields(state),
+                    )
+                before_values = dict(state["values"])
+                before_dates = dict(state.get("multiday") or {})
+                trial_state, trial_context = deepcopy(state), dict(context)
+                _dispatch(request, trip, trial_state, catalog, tool, arguments, trial_context)
+                state, context = trial_state, trial_context
+                if not trip and state.get("assisted") and tools.wants_draft_explanation(message):
+                    context["draft_explanation"] = tools.explain_draft(state, query_reply=_query_reply(context) or None)
+                state["recent_messages"] = [*state.get("recent_messages", []), message][-2:]
+                changes = tools.change_summary(before_values, state["values"], before_dates, state.get("multiday") or {})
+                reply = "\n".join(value for value in (changes, *context.get("turn_notices", []), _chat_reply(tool, context, state, catalog)) if value)
+                turn = {"user": message, "reply": reply, "tool": tool, "changes": changes,
+                        "notices": context.get("turn_notices", []), "query_reply": _query_reply(context),
+                        "explanation": bool(context.get("draft_explanation"))}
+                context["latest_changes"] = changes
+                state["chat_turns"] = [*state.get("chat_turns", []), turn][-12:]
+                context["latest_reply_has_card"] = any(context.get(key) for key in
+                                                       ("place_results", "trip_results", "next_url", "adjustment"))
+                context["message_text"] = ""
+            elif action == "recommend" and editable:
+                suggested = values.get("recommended_codes", [])
+                if tools.provider_available() and not suggested:
+                    tool, arguments = tools.interpret(
+                        user=request.user, trip=trip,
+                        message="请按现有条件推荐候选景点。只给出 recommended_codes 和可选 seed_order。",
+                        values=values, catalog=catalog, request_key=posted_key,
+                        chat_turns=state.get("chat_turns", []),
+                    )
+                    if tool not in ("plan_trip", "revise_trip") or not arguments.get("recommended_codes"):
+                        raise InvalidInput("这次没有合适的推荐，请选择想去的景点。")
+                    recommendation = {key: arguments[key] for key in ("recommended_codes", "seed_order")
+                                      if key in arguments}
+                    _dispatch(request, trip, state, catalog, tool, recommendation, context)
+                    return _render(request, trip, state, catalog, context, rotate_key=True)
+                interests = set(values.get("interest_tags", []))
+                preferred = [p.code for p in catalog.get("attractions", []) if interests.intersection(
+                    tag.name for tag in p.tags.all()
+                )]
+                values["candidate_codes"] = list(dict.fromkeys([
+                    *values.get("candidate_codes", []), *(suggested or preferred or [
+                        p.code for p in catalog.get("attractions", [])
+                    ]),
+                ]))
+                state["show_conditions"] = True
+                state.pop("pending", None)
+            elif action == "generate" and editable:
+                if "condition_form" not in request.POST:
+                    if not state.get("assisted"):
+                        raise InvalidInput("请先告诉我你的出游需求。")
+                    values = tools.chat_values(values)
+                    if tools.reservation_review(values, places)[1]:
+                        raise InvalidInput("请先确认预约，或换成无需预约的景点。")
+                state["show_conditions"] = True
+                if trip:
+                    state.pop("pending", None)
+                    state["pending"] = plans.stage_preview(
+                        trip=trip, values=values, key=posted_key, assisted=state.get("assisted", False),
+                        revision=state["revision"],
+                    )
+                    state["key"] = uuid4().hex
+                    request.session[_session_key(trip)] = state
+                    return redirect("planning:assistant_preview", pk=pk)
+                new_pk, search_error = plans.create_new_preview(
+                    user=request.user, values=values, key=posted_key, assisted=state.get("assisted", False)
+                )
+                if search_error:
+                    messages.warning(request, search_error)
+                request.session[_session_key(None)] = {
+                    "values": {}, "revision": None, "show_conditions": False, "key": uuid4().hex,
+                    "last_generation_key": posted_key, "result_trip_id": new_pk,
+                }
+                return redirect("planning:guided_result", pk=new_pk)
+            else:
+                raise InvalidInput("请选择当前行程可用的操作。")
+        except tools.AssistantUnavailable:
+            context["error"] = ("助手暂不可用。你可以继续填写条件，用本地算法规划。" if editable else
+                                "助手暂不可用。可以返回行程，手动操作。")
+            state["show_conditions"] = editable
+        except DomainError as exc:
+            context["error"] = exc.message
+    return _render(request, trip, state, catalog, context, rotate_key=request.method == "POST")
+
+
+def _render(request, trip, state, catalog, context, *, rotate_key):
+    if rotate_key:
+        state["key"] = uuid4().hex
+    if trip and "adjust" in state and "adjustment" not in context and trip.status == TripStatus.IN_PROGRESS:
+        context["adjustment"] = _adjust_context(request, trip, state["adjust"])
+    if "place_results" in context:
+        state["query_results"] = [{
+            "place": {"code": row["place"].code, "name": row["place"].name},
+            **{key: row.get(key) for key in ("ticket", "hours", "reservation", "reservation_entry")},
+            **{key: row[key].isoformat() if row.get(key) else None for key in ("day", "source_date")},
+        } for row in context["place_results"]]
+    elif state.get("query_results"):
+        context["place_results"] = [{
+            **row, **{key: date.fromisoformat(row[key]) if row.get(key) else None for key in ("day", "source_date")},
+        } for row in state["query_results"]]
+    if trip and trip.status == TripStatus.IN_PROGRESS:
+        facts = tools.execution_context(trip)
+        context["execution_summary"] = f"已完成 {len(facts['completed_codes'])} 处景点，尚未访问 {len(facts['remaining_order'])} 处。"
+        if facts["reported_location_code"]:
+            name = next((place["name"] for place in facts["position_choices"]
+                         if place["code"] == facts["reported_location_code"]), facts["reported_location_code"])
+            context["execution_summary"] += f"上次确认的位置：{name}。"
+        context["execution_summary"] += "可以告诉我要调整哪处景点或返程安排。"
+    _display_conditions(context, state, catalog)
+    request.session[_session_key(trip)] = state
+    return render(request, "planning/assistant.html", context)
+
+
+def _pending(request, trip):
+    return request.session.get(_session_key(trip), {}).get("pending")
+
+
+@login_required
+@handle_domain_errors
+@require_http_methods(["GET", "POST"])
+def staged_result(request, pk):
+    trip = services.get_own_trip(request.user, pk)
+    pending = _pending(request, trip)
+    if request.method == "POST":
+        key = request.POST.get("preview_key", "")
+        if len(key) != 32:
+            raise InvalidInput("这份预览已失效，请重新生成。")
+        plans.adopt_stage(user=request.user, trip=trip, key=key, pending=pending)
+        return redirect("planning:guided_result", pk=pk)
+    if not pending:
+        return redirect("planning:assistant_trip", pk=pk)
+    plans.check_editable(trip, pending["revision"])
+    if pending["catalog_revision"] != CatalogState.current():
+        raise CatalogUpdated("景点资料已更新，请返回助手重新生成。")
+    preview = plans.preview_from_stage(trip, pending)
+    condition = preview.condition_version
+    previous = trip.adopted_plan
+    names = services.place_name_map()
+    omitted, conflicts = route_feedback(condition, preview.result_snapshot, preview.order,
+                                        SimpleNamespace(input_snapshot=pending["feedback"]), names)
+    context = {
+        "trip": trip, "condition": condition, "is_route_preview": True, "staged_key": pending["key"],
+        "display_day": condition.trip_date, "latest_result": preview.result_snapshot,
+        "route_stop_count": len(preview.order), "omitted_places": omitted, "planning_conflicts": conflicts,
+        "route_rows": route_cards(trip, preview),
+        "origin_label": "五一广场附近" if condition.origin.code == "CS-START-PRESET-01" else condition.origin.name,
+    }
+    if previous:
+        context["previous_result"] = previous.result_snapshot
+        context["previous_names"] = [names.get(code, code) for code in previous.order]
+        context["proposed_names"] = [names.get(code, code) for code in preview.order]
+    if preview.order:
+        data_url = reverse("planning:assistant_map", args=[pk]) + f"?preview={pending['key']}"
+        context.update(panel_context(payload=_map_payload(trip, preview.order, plan=preview), data_url=data_url))
+    return render(request, "planning/guided_result.html", context)
+
+
+@login_required
+@handle_domain_errors
+@require_http_methods(["GET"])
+def staged_map(request, pk):
+    trip = services.get_own_trip(request.user, pk)
+    pending = _pending(request, trip)
+    if (not pending or request.GET.get("preview") != pending["key"]
+            or pending["catalog_revision"] != CatalogState.current()):
+        raise InvalidInput("这份预览已失效，请重新生成。")
+    plans.check_editable(trip, pending["revision"])
+    preview = plans.preview_from_stage(trip, pending)
+    return JsonResponse({"ok": True, "payload": _map_payload(trip, preview.order, plan=preview)})

@@ -1,0 +1,313 @@
+{
+  "scope": "隔离临时库 + 真实 HTTP（urllib 会话/CSRF）；未调用真实 AI/地图",
+  "checks": 61,
+  "failed": 0,
+  "verdict": "PASS",
+  "items": [
+    {
+      "name": "访客首页 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "首页有入口「开始规划」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页有入口「查看我的行程」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页有入口「如何试用」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页不再说「尚未开放」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页写明 AI 与分享已实现",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页说明地图可手动加载且合成点无真实路线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页有六步流程",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南页访客可见",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "指南含示例要素「合成甲景点」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「合成乙景点」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「09:00」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「18:00」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「100 元」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「历史」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南含示例要素「自然」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南说明不会自动定位/预约",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指南说明 AI 是可选且有成本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "注册提交成功（跳转）",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "注册后进入已登录页面",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "候选页 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "候选页说明这是全局清单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "加入候选 SYN-A",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "加入候选 SYN-B",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "候选清单计数为 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "候选清单已含甲、乙",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "甲已标记为必去",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "创建行程成功（跳转工作台）",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "跳转到工作台路径",
+      "ok": true,
+      "detail": "/planning/trips/1/"
+    },
+    {
+      "name": "工作台 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "工作台有当前状态/下一步提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台有页内锚点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台把算法参数收进高级参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台主按钮为「使用默认参数生成」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台不再说「地图功能尚未开放」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "条件确认卡 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "确认卡给出新旧对照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "确认条件成功",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "确认后工作台显示条件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "下一步变为第 4 步（生成方案）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "页面预填了 GA 默认参数",
+      "ok": true,
+      "detail": "{\"seed\": \"20261025\", \"population\": \"80\", \"elites\": \"2\", \"tournament_size\": \"3\", \"crossover_rate\": \"0.8\", \"mutation_rate\": \"0.2\", \"max_generations\": \"60\", \"max_submissions\": \"4000\", \"wall_clock_limit_seconds\": \"5.0\"}"
+    },
+    {
+      "name": "默认参数生成成功",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "生成后跳转到结果页",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "生成后工作台 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "生成后出现预览记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预览顺序显示景点名而不是编码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "时间线时长用分钟展示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "下一步变为第 5 步（比较采用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台给出比较链接",
+      "ok": true,
+      "detail": "/planning/trips/1/compare/1/"
+    },
+    {
+      "name": "比较页 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "比较页显示变化对比",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "比较页给出采用按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "采用成功（跳回工作台）",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "采用后显示当前有效计划",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "下一步变为第 6 步（开始执行）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "开始执行成功",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "执行页 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "执行页进入执行中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "执行页有六步导航",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台未显示 AI 就绪（无 Key 时降级）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地图面板默认未加载",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

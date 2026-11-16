@@ -1,0 +1,6 @@
+["node", "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\验证\\T5-地图面板假SDK核验.mjs"]
+{
+  "checks": 27,
+  "failures": [],
+  "verdict": "PASS"
+}

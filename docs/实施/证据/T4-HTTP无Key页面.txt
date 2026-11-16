@@ -1,0 +1,23 @@
+===== T4 证据：真实 HTTP 无 Key 页面与降级（未联网、未调用模型）=====
+命令: manage.py runserver 127.0.0.1:8737 --noreload 后运行 tools\check_http_ai_flow.py
+采集时间(本机): 2026-10-26T09:59:16+08:00
+未打印任何密码、密钥或私人会话。
+
+登录: 200
+建行程: 200
+工作台含 AI 区块: True
+工作台显示当前不可用: True
+工作台含无 Key 说明: True
+工作台含不影响纯 GA 说明: True
+工作台含 AI 生成入口: True
+工作台含独立建议入口: True
+工作台含纯 GA 入口: True
+地图仍未接入: True
+批次详情 HTTP: 200
+详情含退化说明: True
+详情含调用留痕区块: True
+批次状态: degraded 调用数: 0 GA 运行: 6
+无 Key 时模型调用为 0: True
+结论: 通过
+exit=0
+（服务器已停止）

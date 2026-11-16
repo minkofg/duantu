@@ -1,0 +1,54 @@
+Creating test database for alias 'default'...
+
+Destroying old test database for alias 'default'...
+
+F
+======================================================================
+FAIL: test_edge_browser_user_flow_today_from_login_to_adoption (planning.test_realdata_business_v7.RealDataV7BrowserTests.test_edge_browser_user_flow_today_from_login_to_adoption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\planning\test_realdata_business_v7.py", line 337, in test_edge_browser_user_flow_today_from_login_to_adoption
+    self.assertEqual(result.returncode, 0, result.stdout + "\n" + (result.stderr or ""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+[v7-browser] Edge target: about:blank; websocket=ws://127.0.0.1:9333/devtools/page/1D863D328C9AFBA5015C26E667AC5B12
+[v7-browser] Edge DevTools websocket connected
+Error: CDP timeout: Page.enable
+    at Timeout._onTimeout (D:\ai\gpt-code\��ҵ���\docs\ʵʩ\T6-׼���׶�\v7_browser_flow.js:37:16)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+[v7-browser] browser process exit code=null signal=SIGTERM
+[v7-browser] DevTools websocket closed code=1000 reason=
+
+
+----------------------------------------------------------------------
+Ran 1 test in 23.352s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+
+Found 1 test(s).
+System check identified no issues (0 silenced).
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}

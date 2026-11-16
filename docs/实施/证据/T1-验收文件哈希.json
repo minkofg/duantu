@@ -1,0 +1,87 @@
+[
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\__init__.py",
+    "Algorithm": "SHA256",
+    "Hash": "D3F8A058EB409585517A943C5F960A21341C8986BCB949CE34FECB9902ACC420"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\calculator.py",
+    "Algorithm": "SHA256",
+    "Hash": "C34850044C49C90F87DE3ED1B71EE871BFEEC16FC05BB98D42BE8FD6699C98D8"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\codes.py",
+    "Algorithm": "SHA256",
+    "Hash": "DEB35991B0020F0994BBB7198AF5F891BE551F3AAF63A72B03B4D3055E8E672B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\model.py",
+    "Algorithm": "SHA256",
+    "Hash": "0350C5AD0583F2DAE4DE02C4CD982BA00339B5E354210A04350BCC6F23257193"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\sample.py",
+    "Algorithm": "SHA256",
+    "Hash": "ABFC903C589FDDB75657025084BCB3E2BB8B2BAAB3658BB54BF5BEBBDAE95C4B"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\validate.py",
+    "Algorithm": "SHA256",
+    "Hash": "3055868B5912839046525AB20778051469345DD6BCFAA29184F335BAFEF3F635"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\__init__.py",
+    "Algorithm": "SHA256",
+    "Hash": "85F870E87AD0CBA52865E8FD7878933DCECC29AE77D51FC9F128F16DBE3D7A8F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\fixtures.py",
+    "Algorithm": "SHA256",
+    "Hash": "330BACE42BCF49827FA98897CDBD329B4CFC43097EA288471284DEBB1039ED7A"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_corrections.py",
+    "Algorithm": "SHA256",
+    "Hash": "5F638D3DCE5AD398792E1289B6C943EF70B48217D7E0B6661E5E083199E84217"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_remaining.py",
+    "Algorithm": "SHA256",
+    "Hash": "F6E3B540EF8083B188825820CB37DE1539B64D8D4ABD37A403D20D09D1517A50"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_sample.py",
+    "Algorithm": "SHA256",
+    "Hash": "C5032BADAA81739D5CB207BEC5E91EDE6002464A3A1BC934DDB0C11CBD50F430"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_timeline.py",
+    "Algorithm": "SHA256",
+    "Hash": "796791E8C023E10B5FE16F3E521AE50CFEE348C5B3AF76CD5EBFBBCB5705916F"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tests\\test_validation.py",
+    "Algorithm": "SHA256",
+    "Hash": "A78A986CC9243E592A0DFBA81E64DD6065027F63B9E57A0E0CA469DCF7F129AC"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\data\\synthetic\\SYN-DS-T0-v1.json",
+    "Algorithm": "SHA256",
+    "Hash": "78D450089B9C7F363D7D69D357B82EE2248CC0353D8DF832CD79BE769EEA91B8"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\requirements.txt",
+    "Algorithm": "SHA256",
+    "Hash": "52DEEEF4DCFD3AD1404CF5321A6FED31AD7E0AE3E56C2E111B72C0FA7080CDFA"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\requirements.lock.txt",
+    "Algorithm": "SHA256",
+    "Hash": "E4279CE790625F25252F88D239747EA120C36846AA996381087499C698AD796C"
+  },
+  {
+    "Path": "D:\\ai\\deepseek\\毕业设计\\tools\\demo_calculate.py",
+    "Algorithm": "SHA256",
+    "Hash": "038E9FC8AB0713D13D9AD285380BFB9C2B30A2A8F76459396A39BD4A128377B0"
+  }
+]

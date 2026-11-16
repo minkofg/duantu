@@ -1,0 +1,49 @@
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Running migrations:
+  No migrations to apply.
+{
+  "time_utc": "2026-10-26T06:31:44.361543+00:00",
+  "database": "D:\\ai\\deepseek\\毕业设计\\db.sqlite3",
+  "backup": "D:\\ai\\deepseek\\毕业设计\\backups\\T4-before-final-start-20261026-063143-UTC.sqlite3",
+  "before": {
+    "auth_user": 7,
+    "planning_trip": 6,
+    "planning_conditionversion": 8,
+    "planning_planversion": 6,
+    "planning_preview": 7,
+    "planning_aibatch": 1,
+    "planning_aicall": 0,
+    "planning_searchrun": 3,
+    "planning_ailedger": 0,
+    "execution_correction": 1,
+    "execution_tripdeviation": 1,
+    "execution_trippayment": 2,
+    "execution_triprestfact": 1,
+    "execution_tripvisit": 2
+  },
+  "after": {
+    "auth_user": 7,
+    "planning_trip": 6,
+    "planning_conditionversion": 8,
+    "planning_planversion": 6,
+    "planning_preview": 7,
+    "planning_aibatch": 1,
+    "planning_aicall": 0,
+    "planning_searchrun": 3,
+    "planning_ailedger": 0,
+    "execution_correction": 1,
+    "execution_tripdeviation": 1,
+    "execution_trippayment": 2,
+    "execution_triprestfact": 1,
+    "execution_tripvisit": 2
+  },
+  "counts_unchanged": true,
+  "recorded_live_calls": 0,
+  "budget_micros": [
+    10000000,
+    0,
+    0
+  ],
+  "real_model_calls_by_orchestrator": 0
+}

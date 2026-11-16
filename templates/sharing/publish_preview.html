@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}发布公开路线{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">发布公开路线</h1>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% if trip.status == 'in_progress' %}{% url 'execution:detail' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">返回行程</a>
+</div>
+
+{% if blockers %}
+  <div class="alert alert-warning py-2">
+    <strong>当前不能发布：</strong>
+    <ul class="mb-0 small">{% for item in blockers %}<li>{{ item }}</li>{% endfor %}</ul>
+    <div class="small mt-1">
+      请先按最新有效资料重新确认条件、重新核算，再回到本页确认发布。
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-success py-2">重新核算已完整通过，可以发布。</div>
+{% endif %}
+
+<div class="row g-4 snapshot-layout">
+  <div class="col-lg-7">
+    <div class="panel">
+      <h2>将要公开的字段</h2>
+      {% if projection %}
+        <dl class="snapshot-grid">
+          <div><dt>标题</dt><dd>{{ projection.title }}</dd></div>
+          <div><dt>作者公开昵称</dt><dd>{{ projection.author_nickname }}</dd></div>
+          <div><dt>出发 / 返程截止</dt><dd>{{ projection.depart }}–{{ projection.deadline }}</dd></div>
+          <div><dt>标准门票合计</dt><dd class="visit-price">{{ projection.standard_ticket_cents|cents }}</dd></div>
+        </dl>
+        <h3 class="snapshot-heading">景点顺序</h3>
+        <ol class="snapshot-stops">
+          {% for stop in projection.stops %}<li><span><b aria-hidden="true">{{ forloop.counter }}</b>{{ stop.name }}</span></li>{% endfor %}
+        </ol>
+        <div class="snapshot-note">
+          <p>起点：{{ projection.origin_name }}</p>
+          <p>资料日期：{{ projection.version_date|dash }}</p>
+          <p>数据来源：{{ projection.source_note }}</p>
+        </div>
+        <details class="tech">
+          <summary>技术详情：内部编号与资料溯源</summary>
+          <div class="tech-body">
+            <div>起点编码：<span class="mono">{{ projection.origin_code }}</span></div>
+            <div>标准门票合计（分）：<span class="mono">{{ projection.standard_ticket_cents|dash }}</span></div>
+            <div class="table-responsive mt-2">
+              <table class="table table-compact mb-0">
+                <thead><tr><th>景点</th><th>编码</th><th>资料版本</th><th>来源</th></tr></thead>
+                <tbody>
+                  {% for stop in projection.stops %}
+                    <tr>
+                      <td>{{ stop.name }}</td>
+                      <td class="mono">{{ stop.code }}</td>
+                      <td class="mono">{{ stop.version_no|dash }}</td>
+                      <td>{{ stop.source_name|dash }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      {% else %}
+        <p class="small text-muted mb-0">当前有阻断项，尚无可公开的字段清单。</p>
+      {% endif %}
+      <p class="form-text mb-0 snapshot-note">
+        公开内容<strong>不含</strong>实际进度与实际时间、实际付款、预计离开、聊天与 AI 原响应、
+        未选候选、预算偏好与任何私有链接。私人编辑与实际报告也不会自动同步到公开副本。
+      </p>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel">
+      <h2>填写并确认</h2>
+      <form method="post" action="{% url 'sharing:publish' trip.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <input type="hidden" name="plan_id" value="{{ plan.pk }}">
+        <div class="mb-2">
+          <label class="form-label" for="pub-title">公开标题</label>
+          <input class="form-control form-control-sm" id="pub-title" name="title" maxlength="80" value="{% if projection %}{{ projection.title }}{% else %}{{ trip.name }}{% endif %}">
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="pub-summary">介绍（可选）</label>
+          <textarea class="form-control form-control-sm" id="pub-summary" name="summary" rows="3" maxlength="2000"></textarea>
+        </div>
+        {% for item in confirmations %}
+          <div class="form-check mb-2 snapshot-confirm">
+            <input class="form-check-input" type="checkbox" name="confirmed_field" value="{{ item.code }}" id="cf-{{ item.code }}" required>
+            <label class="form-check-label small" for="cf-{{ item.code }}">{{ item.label }}</label>
+          </div>
+        {% endfor %}
+        <button class="btn btn-primary w-100 snapshot-publish" type="submit" {% if blockers %}disabled{% endif %}>确认发布</button>
+      </form>
+      <p class="form-text mb-0">
+        发布依据：计划版本 v{{ plan.version_no }}、条件版本 #{{ plan.condition_version_id }}、
+        资料修订号 {% if basis %}{{ basis.catalog_revision }}{% else %}—{% endif %}。
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

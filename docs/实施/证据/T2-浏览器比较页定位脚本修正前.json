@@ -1,0 +1,34 @@
+{
+  "runId": 1792910742720,
+  "database": "browser_review_1792910742720.sqlite3",
+  "steps": [
+    {
+      "name": "注册并登录"
+    },
+    {
+      "name": "五景点候选及甲景点必去"
+    },
+    {
+      "name": "确认卡取消未写入条件"
+    },
+    {
+      "name": "一段休息回填且只改预算可再次确认",
+      "rests": [
+        "12:00:00",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "修改日期后重新确认预约"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "user": "t2_final_1792910742720",
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/1/",
+  "passed": false,
+  "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.workbench>.panel').nth(1).locator('.flag-list dt').filter({ hasText: /^正式通过$/ }).locator('xpath=following-sibling::dd[1]').first()\u001b[22m\n"
+}

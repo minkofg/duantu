@@ -1,0 +1,1063 @@
+{
+  "base": "http://127.0.0.1:8745",
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "alice 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "bob 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/catalog/",
+      "note": "浏览景点资料"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/place/CS-REAL-01/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/catalog/place/CS-REAL-01/",
+      "note": "待核实景点详情"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/candidates/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/candidates/",
+      "note": "候选清单"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/new/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 新建行程"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "打开工作台"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/status/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/maps/status/",
+      "note": "地图状态接口"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/trips/1/data/",
+      "first_status": 404,
+      "status": 404,
+      "redirects": [],
+      "final": "/maps/trips/1/data/",
+      "note": "他人行程地图数据（应 404）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/trips/1/data/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/maps/trips/1/data/",
+      "note": "本人行程地图数据"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/geocode/regeo?location=1,2",
+      "first_status": 503,
+      "status": 503,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo?location=1,2",
+      "note": "代理（合法路径）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/direction/driving?origin=1,2&destination=3,4",
+      "first_status": 503,
+      "status": 503,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/direction/driving?origin=1,2&destination=3,4",
+      "note": "代理（未开放路径）"
+    },
+    {
+      "method": "POST",
+      "path": "/maps/_AMapService/v3/geocode/regeo",
+      "first_status": 403,
+      "status": 403,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo",
+      "note": "代理（POST）"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/conditions/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 确认条件"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/draft/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "保存草稿"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "复查工作台（已保存草稿）"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/preview/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/compare/1/"
+        }
+      ],
+      "final": "/planning/trips/1/compare/1/",
+      "note": "核算预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "发布预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/trips/1/publish/confirm/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/mine/routes/1/"
+        }
+      ],
+      "final": "/share/mine/routes/1/",
+      "note": "发布"
+    },
+    {
+      "method": "GET",
+      "path": "/share/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/",
+      "note": "公开列表"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/routes/1/copy/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/copies/2/"
+        }
+      ],
+      "final": "/share/copies/2/",
+      "note": "bob 复制"
+    },
+    {
+      "method": "GET",
+      "path": "/share/copies/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/copies/2/",
+      "note": "复制落地页"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/routes/1/comment/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/routes/1/"
+        }
+      ],
+      "final": "/share/routes/1/",
+      "note": "发表评论"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "复查公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "alice 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/stats/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/admin/login/?next=/planning/stats/"
+        }
+      ],
+      "final": "/admin/login/?next=/planning/stats/",
+      "note": "统计页（非 staff）"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "alice 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "bob 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/catalog/",
+      "note": "浏览景点资料"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/place/CS-REAL-01/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/catalog/place/CS-REAL-01/",
+      "note": "待核实景点详情"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/candidates/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/candidates/",
+      "note": "候选清单"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/new/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 新建行程"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "打开工作台"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/status/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/maps/status/",
+      "note": "地图状态接口"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/trips/1/data/",
+      "first_status": 404,
+      "status": 404,
+      "redirects": [],
+      "final": "/maps/trips/1/data/",
+      "note": "他人行程地图数据（应 404）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/trips/1/data/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/maps/trips/1/data/",
+      "note": "本人行程地图数据"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/geocode/regeo?location=1,2",
+      "first_status": 504,
+      "status": 504,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo?location=1,2",
+      "note": "代理（合法路径）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/direction/driving?origin=1,2&destination=3,4",
+      "first_status": 403,
+      "status": 403,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/direction/driving?origin=1,2&destination=3,4",
+      "note": "代理（未开放路径）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/geocode/regeo?location=1,2&jscode=attacker",
+      "first_status": 400,
+      "status": 400,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo?location=1,2&jscode=attacker",
+      "note": "代理（客户端自带 jscode）"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/_AMapService/v3/geocode/regeo?target=http://evil.example",
+      "first_status": 400,
+      "status": 400,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo?target=http://evil.example",
+      "note": "代理（不支持参数）"
+    },
+    {
+      "method": "POST",
+      "path": "/maps/_AMapService/v3/geocode/regeo",
+      "first_status": 403,
+      "status": 403,
+      "redirects": [],
+      "final": "/maps/_AMapService/v3/geocode/regeo",
+      "note": "代理（POST）"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/conditions/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "alice 确认条件"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": ""
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/draft/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/"
+        }
+      ],
+      "final": "/planning/trips/1/",
+      "note": "保存草稿"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "复查工作台（已保存草稿）"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/trips/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/planning/trips/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/planning/trips/1/preview/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/1/compare/1/"
+        }
+      ],
+      "final": "/planning/trips/1/compare/1/",
+      "note": "核算预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "发布预览"
+    },
+    {
+      "method": "GET",
+      "path": "/share/trips/1/publish/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/trips/1/publish/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/trips/1/publish/confirm/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/mine/routes/1/"
+        }
+      ],
+      "final": "/share/mine/routes/1/",
+      "note": "发布"
+    },
+    {
+      "method": "GET",
+      "path": "/share/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/",
+      "note": "公开列表"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/routes/1/copy/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/copies/2/"
+        }
+      ],
+      "final": "/share/copies/2/",
+      "note": "bob 复制"
+    },
+    {
+      "method": "GET",
+      "path": "/share/copies/2/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/copies/2/",
+      "note": "复制落地页"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/share/routes/1/comment/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/share/routes/1/"
+        }
+      ],
+      "final": "/share/routes/1/",
+      "note": "发表评论"
+    },
+    {
+      "method": "GET",
+      "path": "/share/routes/1/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/share/routes/1/",
+      "note": "复查公开详情"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/login/",
+      "first_status": 200,
+      "status": 200,
+      "redirects": [],
+      "final": "/accounts/login/",
+      "note": "取 CSRF 令牌"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/login/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/planning/trips/"
+        }
+      ],
+      "final": "/planning/trips/",
+      "note": "alice 登录"
+    },
+    {
+      "method": "GET",
+      "path": "/planning/stats/",
+      "first_status": 302,
+      "status": 200,
+      "redirects": [
+        {
+          "code": 302,
+          "location": "/admin/login/?next=/planning/stats/"
+        }
+      ],
+      "final": "/admin/login/?next=/planning/stats/",
+      "note": "统计页（非 staff）"
+    }
+  ],
+  "checks": [
+    {
+      "mode": "disabled",
+      "check": "--- 地图配置模式 ---",
+      "ok": true
+    },
+    {
+      "check": "景点资料页分区展示待核实真实名录",
+      "ok": true
+    },
+    {
+      "check": "待核实详情显示来源链接/核验日期/坐标未核实",
+      "ok": true
+    },
+    {
+      "check": "待核实景点不进入候选清单",
+      "ok": true
+    },
+    {
+      "check": "工作台有真实地图容器与手动加载按钮",
+      "ok": true
+    },
+    {
+      "check": "地图状态属性与配置一致",
+      "ok": true
+    },
+    {
+      "check": "SDK 地址只在启用时出现，且只含公开 JS Key",
+      "ok": true
+    },
+    {
+      "check": "私有 Web Service Key 与安全密钥不出现在页面",
+      "ok": true
+    },
+    {
+      "check": "同源代理挂载点已声明（启用时）",
+      "ok": true
+    },
+    {
+      "check": "内联载荷标明路线展示不可用且合成节点不定位",
+      "ok": true
+    },
+    {
+      "check": "状态接口不含私有凭据",
+      "ok": true
+    },
+    {
+      "check": "越权取他人行程地图数据被拒",
+      "ok": true
+    },
+    {
+      "check": "本人行程地图数据可读且无私有凭据",
+      "ok": true
+    },
+    {
+      "check": "未启用时代理返回 503 且不发上游请求",
+      "ok": true
+    },
+    {
+      "check": "代理响应不泄露私有凭据",
+      "ok": true
+    },
+    {
+      "check": "未启用时未开放路径同样不发请求（503）",
+      "ok": true
+    },
+    {
+      "check": "代理不接受 POST（403/405）",
+      "ok": true
+    },
+    {
+      "check": "顺序项带有地图联动属性",
+      "ok": true
+    },
+    {
+      "check": "载荷列出不可定位的合成节点（含起点）",
+      "ok": true
+    },
+    {
+      "check": "发布成功(302)",
+      "ok": true
+    },
+    {
+      "check": "公开页有地图容器与联动属性",
+      "ok": true
+    },
+    {
+      "check": "公开页地图载荷只来自公开投影且合成节点不可定位",
+      "ok": true
+    },
+    {
+      "check": "公开页不泄露私有凭据",
+      "ok": true
+    },
+    {
+      "check": "复制流程仍可用",
+      "ok": true
+    },
+    {
+      "check": "评论仍转义且公开页仍可用",
+      "ok": true
+    },
+    {
+      "check": "普通用户不能打开统计页",
+      "ok": true
+    },
+    {
+      "mode": "full",
+      "check": "--- 地图配置模式 ---",
+      "ok": true
+    },
+    {
+      "check": "景点资料页分区展示待核实真实名录",
+      "ok": true
+    },
+    {
+      "check": "待核实详情显示来源链接/核验日期/坐标未核实",
+      "ok": true
+    },
+    {
+      "check": "待核实景点不进入候选清单",
+      "ok": true
+    },
+    {
+      "check": "工作台有真实地图容器与手动加载按钮",
+      "ok": true
+    },
+    {
+      "check": "地图状态属性与配置一致",
+      "ok": true
+    },
+    {
+      "check": "SDK 地址只在启用时出现，且只含公开 JS Key",
+      "ok": true
+    },
+    {
+      "check": "私有 Web Service Key 与安全密钥不出现在页面",
+      "ok": true
+    },
+    {
+      "check": "同源代理挂载点已声明（启用时）",
+      "ok": true
+    },
+    {
+      "check": "内联载荷标明路线展示不可用且合成节点不定位",
+      "ok": true
+    },
+    {
+      "check": "状态接口不含私有凭据",
+      "ok": true
+    },
+    {
+      "check": "越权取他人行程地图数据被拒",
+      "ok": true
+    },
+    {
+      "check": "本人行程地图数据可读且无私有凭据",
+      "ok": true
+    },
+    {
+      "check": "启用时代理不发真实上游请求（隔离环境拒绝出网）",
+      "ok": true
+    },
+    {
+      "check": "代理响应不泄露私有凭据",
+      "ok": true
+    },
+    {
+      "check": "未开放的官方路径被拒（403）",
+      "ok": true
+    },
+    {
+      "check": "客户端自带 jscode 被拒（400）",
+      "ok": true
+    },
+    {
+      "check": "不支持的参数被拒（400）",
+      "ok": true
+    },
+    {
+      "check": "代理不接受 POST（403/405）",
+      "ok": true
+    },
+    {
+      "check": "顺序项带有地图联动属性",
+      "ok": true
+    },
+    {
+      "check": "载荷列出不可定位的合成节点（含起点）",
+      "ok": true
+    },
+    {
+      "check": "发布成功(302)",
+      "ok": true
+    },
+    {
+      "check": "公开页有地图容器与联动属性",
+      "ok": true
+    },
+    {
+      "check": "公开页地图载荷只来自公开投影且合成节点不可定位",
+      "ok": true
+    },
+    {
+      "check": "公开页不泄露私有凭据",
+      "ok": true
+    },
+    {
+      "check": "复制流程仍可用",
+      "ok": true
+    },
+    {
+      "check": "评论仍转义且公开页仍可用",
+      "ok": true
+    },
+    {
+      "check": "普通用户不能打开统计页",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "notes": [
+    "真实 HTTP（urllib + cookie 会话），不是 Django 测试客户端。",
+    "两种地图配置各跑一遍：disabled（未启用）与 full（假凭据 + 服务端禁止真实出网）。",
+    "隔离服务器已把 maps.http.request_bytes 替换成拒绝出网，因此没有任何真实地图调用。",
+    "浏览器渲染与 390px 布局由 Codex 用隔离服务器脚本另行验证。"
+  ]
+}

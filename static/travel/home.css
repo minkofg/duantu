@@ -1,0 +1,167 @@
+.home-intro {
+  display: flex;
+  min-height: 440px;
+  align-items: center;
+  padding: clamp(1.6rem, 5vw, 4.5rem);
+  border-radius: 24px;
+  background: linear-gradient(105deg, rgba(15, 23, 42, .92), rgba(15, 23, 42, .65) 55%, rgba(15, 23, 42, .2)),
+              url("changsha.jpg") center 54% / cover;
+  color: white;
+}
+
+.home-intro h1 {
+  margin: 0;
+  color: white;
+  font-size: clamp(2rem, 5.3vw, 4.55rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+}
+
+.home-intro p {
+  margin: 1rem 0 0;
+  color: #F1F5F9;
+  font-size: clamp(.96rem, 1.6vw, 1.15rem);
+  line-height: 1.66;
+}
+
+.home-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+.home-actions .btn,
+.home-search .btn {
+  display: inline-flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+  font-weight: 720;
+}
+
+.home-actions .home-start {
+  background: white;
+  border-color: white;
+  color: var(--brand-dark);
+}
+
+.home-actions .home-start:hover { background: var(--brand-primary-soft); }
+.home-actions .home-secondary {
+  border-color: #FFFFFF55;
+  background: #FFFFFF26;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.home-actions .home-secondary:hover { background: #FFFFFF3D; }
+.home-actions .btn:focus-visible { outline-color: white; }
+
+.home-actions svg, .home-search .btn svg, .home-text-link svg { width: 16px; height: 16px; }
+
+.home-command {
+  position: relative;
+  display: grid;
+  gap: .55rem;
+  max-width: 840px;
+  margin: -33px auto 0;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-float);
+}
+
+.home-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .65rem;
+}
+
+.home-query {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .55rem;
+  padding: 0 .85rem;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  background: var(--bg-app);
+}
+
+.home-query svg { flex: none; width: 20px; height: 20px; color: var(--brand-primary); }
+.home-query input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .45rem .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+}
+.home-query input::placeholder { color: var(--text-secondary); }
+.home-query:focus-within { border-color: var(--brand-primary); }
+.home-query input:focus-visible { outline: none; }
+
+.home-quick { display: flex; flex-wrap: wrap; gap: .45rem; }
+.home-quick a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: .2rem .75rem;
+  border-radius: 999px;
+  background: var(--brand-primary-soft);
+  color: #3730A3;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.home-discover { margin-top: clamp(1.5rem, 4.5vw, 3rem); }
+.home-discover-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.home-discover-head h2, .home-next h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 770;
+  letter-spacing: -.02em;
+}
+.home-discover-head p, .home-next p, .home-empty { margin: .35rem 0 0; color: var(--text-secondary); }
+
+.home-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .35rem;
+  color: var(--brand-primary);
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-next section {
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+@media (max-width: 620px) {
+  .home-intro { min-height: 365px; align-items: start; padding-top: 2.15rem; }
+  .home-command { margin: -25px .6rem 0; padding: .75rem; }
+  .home-search { grid-template-columns: minmax(0, 1fr); }
+  .home-search .btn { justify-self: stretch; }
+  .home-quick a { min-height: 40px; }
+  .home-discover-head { align-items: start; flex-direction: column; }
+  .home-next { grid-template-columns: minmax(0, 1fr); }
+}

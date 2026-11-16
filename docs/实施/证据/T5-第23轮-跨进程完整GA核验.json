@@ -1,0 +1,107 @@
+{
+  "case": "完整 GA：同输入同 seed，三个不同 PYTHONHASHSEED 的独立子进程",
+  "params": {
+    "seed": "197",
+    "population": "24",
+    "max_generations": "4",
+    "max_submissions": "200"
+  },
+  "order": "SYN-A,SYN-B,SYN-C",
+  "compared_fields": [
+    "algorithm_version",
+    "snapshot_key",
+    "search_run_status",
+    "stop_reason",
+    "best_order",
+    "counts",
+    "request_status",
+    "preview_present",
+    "response_ok"
+  ],
+  "same_snapshot_key": true,
+  "digests": [
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e",
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e",
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e"
+  ],
+  "results": [
+    {
+      "python_hash_seed": "1",
+      "algorithm_version": "ga-1.1.0",
+      "snapshot_key": "22e1ce994a484423bd2a9e986824fe32f21cdfc69d18403e7209b4e3d438951d",
+      "catalog_revision": 2,
+      "search_run_status": "succeeded",
+      "stop_reason": "generations_exhausted",
+      "best_order": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 112,
+        "calculations": 38,
+        "cache_hits": 74,
+        "elite_reused": 8,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "request_status": "passed",
+      "preview_present": true,
+      "response_ok": true,
+      "search_runs": 1
+    },
+    {
+      "python_hash_seed": "2",
+      "algorithm_version": "ga-1.1.0",
+      "snapshot_key": "22e1ce994a484423bd2a9e986824fe32f21cdfc69d18403e7209b4e3d438951d",
+      "catalog_revision": 2,
+      "search_run_status": "succeeded",
+      "stop_reason": "generations_exhausted",
+      "best_order": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 112,
+        "calculations": 38,
+        "cache_hits": 74,
+        "elite_reused": 8,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "request_status": "passed",
+      "preview_present": true,
+      "response_ok": true,
+      "search_runs": 1
+    },
+    {
+      "python_hash_seed": "7",
+      "algorithm_version": "ga-1.1.0",
+      "snapshot_key": "22e1ce994a484423bd2a9e986824fe32f21cdfc69d18403e7209b4e3d438951d",
+      "catalog_revision": 2,
+      "search_run_status": "succeeded",
+      "stop_reason": "generations_exhausted",
+      "best_order": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "counts": {
+        "submissions": 112,
+        "calculations": 38,
+        "cache_hits": 74,
+        "elite_reused": 8,
+        "elite_evaluated": 0,
+        "final_verifications": 1,
+        "errors": 0
+      },
+      "request_status": "passed",
+      "preview_present": true,
+      "response_ok": true,
+      "search_runs": 1
+    }
+  ],
+  "passed": true,
+  "database": "每个子进程各自的临时库（已清理）",
+  "network": "无真实模型/地图调用"
+}

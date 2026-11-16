@@ -1,0 +1,69 @@
+{
+  "trip_id": 21,
+  "before": [
+    {
+      "id": 4,
+      "kind": "clarify",
+      "duration_ms": 0,
+      "timing": {
+        "model_ms": 654,
+        "total_ms": 667
+      }
+    },
+    {
+      "id": 5,
+      "kind": "initial",
+      "duration_ms": 1346,
+      "timing": {
+        "model_ms": 1223,
+        "candidate_calc_ms": 1,
+        "ga_ms": 62,
+        "total_ms": 1346
+      }
+    },
+    {
+      "id": 6,
+      "kind": "suggestion",
+      "duration_ms": 0,
+      "timing": {
+        "model_ms": 2107,
+        "candidate_calc_ms": 1,
+        "total_ms": 2118
+      }
+    }
+  ],
+  "after": [
+    {
+      "id": 4,
+      "kind": "clarify",
+      "duration_ms": 667,
+      "timing": {
+        "model_ms": 654,
+        "total_ms": 667
+      }
+    },
+    {
+      "id": 5,
+      "kind": "initial",
+      "duration_ms": 1346,
+      "timing": {
+        "model_ms": 1223,
+        "candidate_calc_ms": 1,
+        "ga_ms": 62,
+        "total_ms": 1346
+      }
+    },
+    {
+      "id": 6,
+      "kind": "suggestion",
+      "duration_ms": 2118,
+      "timing": {
+        "model_ms": 2107,
+        "candidate_calc_ms": 1,
+        "total_ms": 2118
+      }
+    }
+  ],
+  "budget_and_calls_unchanged": true,
+  "model_calls_added": 0
+}

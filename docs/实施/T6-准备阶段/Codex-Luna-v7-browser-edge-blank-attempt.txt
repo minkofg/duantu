@@ -1,0 +1,96 @@
+Creating test database for alias 'default' ('D:\ai\deepseek\��ҵ���\test_db.sqlite3')...
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\��ҵ���\test_db.sqlite3')...
+
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, maps, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions, sharing
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying catalog.0002_catalogdataset_place_coordinate_source_date_and_more... OK
+  Applying catalog.0003_backfill_completeness... OK
+  Applying catalog.0004_preserve_real_catalog_source_fields... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+  Applying planning.0006_ailedger_remove_aibudget_budget_cents_and_more... OK
+  Applying planning.0007_remove_aicall_actual_cents_and_more... OK
+  Applying planning.0008_generationrequest... OK
+  Applying planning.0009_trip_reference_order... OK
+  Applying planning.0010_conditionversion_rest_node_codes... OK
+  Applying sessions.0001_initial... OK
+test_edge_browser_user_flow_today_from_login_to_adoption (planning.test_realdata_business_v7.RealDataV7BrowserTests.test_edge_browser_user_flow_today_from_login_to_adoption) ... FAIL
+
+======================================================================
+FAIL: test_edge_browser_user_flow_today_from_login_to_adoption (planning.test_realdata_business_v7.RealDataV7BrowserTests.test_edge_browser_user_flow_today_from_login_to_adoption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\deepseek\��ҵ���\planning\test_realdata_business_v7.py", line 337, in test_edge_browser_user_flow_today_from_login_to_adoption
+    self.assertEqual(result.returncode, 0, result.stdout + "\n" + (result.stderr or ""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+[v7-browser] Edge target: about:blank
+[v7-browser] Edge DevTools websocket connected
+Error: CDP timeout: Page.enable
+    at Timeout._onTimeout (D:\ai\gpt-code\��ҵ���\docs\ʵʩ\T6-׼���׶�\v7_browser_flow.js:37:16)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+[v7-browser] browser process exit code=null signal=SIGTERM
+
+
+----------------------------------------------------------------------
+Ran 1 test in 47.882s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('D:\ai\deepseek\��ҵ���\test_db.sqlite3')...
+
+  Applying sharing.0001_initial... OK
+System check identified no issues (0 silenced).
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}

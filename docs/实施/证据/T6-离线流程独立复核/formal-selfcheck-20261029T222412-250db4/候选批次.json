@@ -1,0 +1,729 @@
+{
+  "T01-initial-baseline": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T01-initial-baseline",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-B\", \"SYN-C\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A",
+          "SYN-B",
+          "SYN-C"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 3,
+          "planned_count": 3,
+          "drive_seconds": 3600,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-A",
+      "SYN-B",
+      "SYN-C"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-A",
+      "SYN-B",
+      "SYN-C"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.642691,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.015,
+    "candidate_calculation_ms": 0.622,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A",
+      "SYN-B",
+      "SYN-C"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": 107.054,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T01-initial-baseline|fixture|20261025"
+  },
+  "T02-initial-must-visit-c": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T02-initial-must-visit-c",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-B\"], \"reason\": \"手写：缺必去（应触发反馈）\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "status": "rejected",
+        "error_code": "MUST_VISIT_MISSING",
+        "message": "必去景点未包含：SYN-C",
+        "order": [
+          "SYN-A",
+          "SYN-B"
+        ]
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-C\"], \"reason\": \"手写：补上必去\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A",
+          "SYN-C"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 2,
+          "planned_count": 2,
+          "drive_seconds": 3240,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 2,
+    "raw_candidate": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-A",
+      "SYN-C"
+    ],
+    "derived_seed_route": {
+      "attempt": 1,
+      "order": [
+        "SYN-C",
+        "SYN-A",
+        "SYN-B"
+      ],
+      "added_must_visit": [
+        "SYN-C"
+      ],
+      "note": "补必去后的派生个体；原候选失败结论保留不改写",
+      "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T02-initial-must-visit-c"
+    },
+    "feedback_rounds_used": 1,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.645673,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.024,
+    "candidate_calculation_ms": 0.19,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A",
+      "SYN-C"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T03-initial-tight-budget": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T03-initial-tight-budget",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-A\"], \"reason\": \"手写：刻意重复编码（应被拒绝）\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现重复项。",
+        "order": [
+          "SYN-A",
+          "SYN-A"
+        ]
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"SYN-A\"], \"reason\": \"手写：合法候选\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1860,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 2,
+    "raw_candidate": [
+      "SYN-A",
+      "SYN-A"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-A"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 1,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.6497766,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.025,
+    "candidate_calculation_ms": 0.128,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T04-initial-tight-time": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T04-initial-tight-time",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-B\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-B"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 2340,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 63540 超过截止时刻 63000"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-B"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": false,
+    "provider_error": "script_exhausted: 脚本没有为 T04-initial-tight-time 第 2 次准备响应，未发出请求。",
+    "not_requested_reason": "script_exhausted",
+    "request_started_at": 47034.6531933,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.007,
+    "candidate_calculation_ms": 0.145,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-B"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T05-initial-rest-noon": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T05-initial-rest-noon",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-B\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A",
+          "SYN-B"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 2,
+          "planned_count": 2,
+          "drive_seconds": 2640,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.6549208,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.006,
+    "candidate_calculation_ms": 0.157,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T06-initial-reservation": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T06-initial-reservation",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-C\", \"SYN-D\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-C",
+          "SYN-D"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 1,
+          "planned_count": 2,
+          "drive_seconds": 3960,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-C",
+      "SYN-D"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-C",
+      "SYN-D"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.6568377,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.014,
+    "candidate_calculation_ms": 0.191,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-C",
+      "SYN-D"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T07-remaining-normal": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T07-remaining-normal",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\", \"SYN-B\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A",
+          "SYN-B"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 2,
+          "planned_count": 2,
+          "drive_seconds": 2580,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.6588909,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.014,
+    "candidate_calculation_ms": 0.178,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A",
+      "SYN-B"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T08-remaining-return-only": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T08-remaining-return-only",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [], \"reason\": \"手写：仅返程任务，合法空路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 1140,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": null,
+    "raw_candidate_legal": true,
+    "passed_order": [],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 47034.6612273,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.008,
+    "candidate_calculation_ms": 0.147,
+    "inject_kind": "legal_empty_route",
+    "inject_note": "",
+    "injection_route": [],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T09-initial-missing-transport": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T09-initial-missing-transport",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-A\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-A"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": false,
+          "interest_score": 2,
+          "planned_count": 2,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "MISSING_DIRECTED_TRANSPORT"
+          ],
+          "conflict_messages": [
+            "缺少有向路段 SYN-C -> SYN-A，不能按 0 秒、反向耗时或直线距离代替"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "MISSING_DIRECTED_TRANSPORT"
+        ],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-A"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": false,
+    "provider_error": "script_exhausted: 脚本没有为 T09-initial-missing-transport 第 2 次准备响应，未发出请求。",
+    "not_requested_reason": "script_exhausted",
+    "request_started_at": 47034.6634846,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.008,
+    "candidate_calculation_ms": 0.116,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-A"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  },
+  "T10-initial-unknown-price": {
+    "candidate_batch_ref": "formal-selfcheck-20261029T222412-250db4:T10-initial-unknown-price",
+    "requested_model": "independent-request-model",
+    "generation_params": {
+      "temperature": 0.37,
+      "max_tokens": 123
+    },
+    "served_model": "independent-served-model",
+    "usage": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"SYN-D\", \"SYN-E\"], \"reason\": \"手写夹具路线\"}",
+        "requested_model": "independent-request-model",
+        "generation_params": {
+          "temperature": 0.37,
+          "max_tokens": 123
+        },
+        "served_model": "independent-served-model",
+        "usage": null,
+        "source": "mock",
+        "order": [
+          "SYN-D",
+          "SYN-E"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": false,
+          "interest_score": null,
+          "planned_count": null,
+          "drive_seconds": null,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "SYN-D",
+      "SYN-E"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": false,
+    "provider_error": "script_exhausted: 脚本没有为 T10-initial-unknown-price 第 2 次准备响应，未发出请求。",
+    "not_requested_reason": "script_exhausted",
+    "request_started_at": 47034.6652639,
+    "request_started_process": 14144,
+    "model_generation_ms": 0.006,
+    "candidate_calculation_ms": 0.11,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "SYN-D",
+      "SYN-E"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "first_end_to_end_ms": null,
+    "first_end_to_end_note": "尚未执行该任务的 GA：首次端到端只在首个 GA 结果后按同进程实测记录"
+  }
+}

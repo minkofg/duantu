@@ -1,0 +1,106 @@
+{% extends "base.html" %}{% load ui static %}
+{% block title %}AI 行程助手{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'travel/assistant.css' %}?v=5">{% endblock %}
+{% block content %}
+<div class="assistant-layout">
+<header class="assistant-heading">
+  <div>
+    {% if trip %}<a class="planner-back" href="{% if trip.adopted_plan %}{% url 'execution:detail' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">← {{ trip.name }}</a>
+    {% else %}<a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a>{% endif %}
+    <h1>AI 行程助手</h1>
+  </div>
+  <div class="assistant-heading-actions">
+    <span class="assistant-scope"><span aria-hidden="true"></span>长沙 · 自驾规划</span>
+    {% if not trip %}{% if chat_turns or values %}
+      <form method="post" action="{% url 'planning:assistant' %}" data-assistant-reset>
+        {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+        <button type="submit" name="action" value="reset" class="btn btn-sm btn-outline-secondary">重新开始</button>
+      </form>
+    {% endif %}{% endif %}
+  </div>
+</header>
+<section class="assistant-chat{% if plan_card %} assistant-chat-split{% endif %}" aria-label="行程对话">
+<div class="assistant-transcript" data-assistant-transcript role="log" aria-label="对话记录">
+{% for turn in chat_turns %}
+  <p class="assistant-bubble assistant-bubble-user"><span class="visually-hidden">你：</span>{{ turn.user }}</p>
+    <div class="assistant-reply">
+      <span class="assistant-mark" aria-hidden="true">✦</span>
+      <div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ turn.reply }}</p></div>
+    </div>
+{% empty %}
+  {% if plan_reply %}<div class="assistant-reply"><span class="assistant-mark" aria-hidden="true">✦</span><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ plan_reply }}</p></div></div>
+  {% elif provider_available and not trip %}
+    <div class="assistant-welcome" data-assistant-welcome>
+      <div class="assistant-cover">
+        <img src="{% static 'travel/changsha.jpg' %}" alt="">
+        <div><h2>这趟想去哪儿？</h2><p>告诉我你的时间、预算，或者想去的地方。</p></div>
+      </div>
+      <div class="assistant-starters">
+        <button type="button" data-prompt="周六想带孩子在长沙玩，帮我推荐景点。"><span aria-hidden="true">✦</span>安排亲子游</button>
+        <button type="button" data-prompt="长沙世界之窗的成人门票多少钱？"><span aria-hidden="true">¥</span>查景点门票</button>
+        <button type="button" data-prompt="想从五一广场出发，预算100元，帮我推荐一日游。"><span aria-hidden="true">↗</span>按预算规划</button>
+      </div>
+    </div>
+  {% elif provider_available %}
+    <div class="assistant-reply"><span class="assistant-mark" aria-hidden="true">✦</span><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{% if execution_summary %}{{ execution_summary }}{% else %}这趟行程想改哪些安排？{% endif %}</p></div></div>
+  {% endif %}
+{% endfor %}
+{% if place_results %}
+<section class="assistant-attachment" aria-labelledby="assistant-place-title">
+  <h2 class="h5" id="assistant-place-title">查到的景点</h2>
+  <div class="assistant-grid">
+    {% for row in place_results %}
+    <article class="assistant-place">
+      <h3 class="h6"><a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a></h3>
+      {% if row.hours %}<dl>
+        <div><dt>成人门票</dt><dd>{{ row.ticket|cents }}</dd></div>
+        <div><dt>{% if row.day %}{{ row.day|date:'m月d日' }}{% endif %}开放时间</dt><dd>{{ row.hours }}</dd></div>
+        <div><dt>预约</dt><dd>{{ row.reservation }}</dd></div>
+        {% if row.source_date %}<div><dt>资料日期</dt><dd>{{ row.source_date|date:'Y-m-d' }}</dd></div>{% endif %}
+      </dl>{% else %}<p>门票与开放时间待核实。</p>{% endif %}
+      {% if row.reservation != '无需预约' %}{% include "catalog/_reservation_entry.html" with entry=row.reservation_entry %}{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if trip_results %}
+<section class="assistant-attachment" aria-labelledby="assistant-trips-title">
+  <h2 class="h5" id="assistant-trips-title">我的行程</h2>
+  <ul class="list-unstyled mb-0">{% for item in trip_results %}
+    <li class="assistant-trip-row"><strong>{{ item.name }}</strong>
+      <span>{{ item.trip_date|date:'Y-m-d' }} · {{ item.get_status_display }}{% if item.adopted_plan %} · {{ item.adopted_plan.order|length }} 处景点{% endif %}</span>
+      <a href="{% url 'planning:assistant_trip' item.pk %}">在助手中打开</a>
+      <a href="{% if item.adopted_plan %}{% url 'execution:detail' item.pk %}{% else %}{% url 'planning:guided_result' item.pk %}{% endif %}">查看行程</a>
+    </li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if next_url %}<div class="assistant-attachment"><a class="btn btn-primary" href="{{ next_url }}">{{ next_label }}</a></div>{% endif %}
+{% if adjustment %}
+  <section class="assistant-attachment" aria-labelledby="assistant-adjust-title">
+    <h2 class="h5" id="assistant-adjust-title">核对当前位置和时间</h2>
+    {% include "execution/_adjust_route.html" with trip=adjustment.trip condition=adjustment.condition origin_label=adjustment.origin_label request_key=adjustment.request_key form_values=adjustment.form_values historical_date=adjustment.historical_date position_choices=adjustment.position_choices remaining_order=adjustment.remaining_order route_stops=adjustment.route_stops skip_codes=adjustment.skip_codes show_adjust_time=True %}
+  </section>
+{% endif %}
+{% if error %}<p class="assistant-bubble assistant-bubble-error" role="alert">{{ error }}</p>{% elif not provider_available %}<p class="assistant-bubble assistant-bubble-error" role="status">助手暂不可用</p>{% endif %}
+</div>
+{% if provider_available %}
+<div class="assistant-dock">
+<form method="post" class="assistant-composer" data-assistant-composer>
+  {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+  <label for="assistant-message" class="visually-hidden">发消息给行程助手</label>
+  <textarea id="assistant-message" name="message" maxlength="1000" rows="2" required placeholder="{% if chat_turns %}继续补充，或说说想改什么{% elif trip.status == 'in_progress' %}例如：我还在动物园，预计 14:30 离开{% elif trip %}例如：预算改成 100 元{% else %}说说你想怎么安排这趟旅行…{% endif %}">{{ message_text }}</textarea>
+  <button type="submit" name="action" value="message" aria-label="发送给助手">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</form>
+</div>
+{% endif %}
+{% if plan_card %}
+  {% include "planning/_assistant_plan_card.html" %}
+{% endif %}
+</section>
+
+</div>
+<script src="{% static 'travel/assistant.js' %}?v=4" defer></script>
+{% endblock %}

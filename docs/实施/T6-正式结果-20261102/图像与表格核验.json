@@ -1,0 +1,71 @@
+﻿{
+  "images": {
+    "图1-分层核算结果.png": {
+      "size": [
+        1800,
+        1100
+      ],
+      "content_bbox": [
+        72,
+        41,
+        1737,
+        1060
+      ],
+      "outer_margin_pixels": [
+        72,
+        41,
+        63,
+        40
+      ]
+    },
+    "图2-正常配对质量.png": {
+      "size": [
+        1800,
+        1100
+      ],
+      "content_bbox": [
+        75,
+        41,
+        1737,
+        1061
+      ],
+      "outer_margin_pixels": [
+        75,
+        41,
+        63,
+        39
+      ]
+    },
+    "图3-AI候选通过.png": {
+      "size": [
+        1800,
+        1100
+      ],
+      "content_bbox": [
+        75,
+        41,
+        1737,
+        1060
+      ],
+      "outer_margin_pixels": [
+        75,
+        41,
+        63,
+        40
+      ]
+    }
+  },
+  "csv_rows": {
+    "AI任务.csv": 10,
+    "AI尝试.csv": 22,
+    "任务AB结果.csv": 20,
+    "任务计时.csv": 10,
+    "搜索描述统计.csv": 20,
+    "费用口径.csv": 4,
+    "费用逐次.csv": 22,
+    "逐条运行后处理.csv": 200,
+    "配对质量.csv": 100
+  },
+  "visual_review": "view_image逐张检查三图标题/轴/图注，无裁切",
+  "checks_passed": true
+}

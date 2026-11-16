@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}登录 · 短途旅游路线规划系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5">
+    <div class="panel account-form-card">
+      <h2>登录</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.username.id_for_label }}">用户名</label>
+          <input class="form-control" type="text" name="username" id="{{ form.username.id_for_label }}" autocomplete="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.password.id_for_label }}">密码</label>
+          <input class="form-control" type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary" type="submit">登录</button>
+      </form>
+      <p class="mt-3 mb-0">还没有账号？<a href="{% url 'accounts:register' %}">去注册</a></p>
+      <p class="mt-2 mb-0 small text-muted">
+        第一次使用？先看 <a href="{% url 'guide' %}">如何试用</a>：了解如何挑选景点和规划行程。
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

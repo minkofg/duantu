@@ -1,0 +1,43 @@
+{
+  "status": "succeeded",
+  "calls": 1,
+  "actual_supplier_charge_micros": null,
+  "response": {
+    "requested_model": "deepseek-flash",
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 51,
+      "cached_tokens": 0,
+      "miss_tokens": 51,
+      "completion_tokens": 14,
+      "total_tokens": 65,
+      "known": true,
+      "consistent": true
+    },
+    "source": "live",
+    "error": "",
+    "raw_text": "{\"order\":[\"SYN-A\"],\"reason\":\"连通检查\"}"
+  },
+  "budget_before": {
+    "budget_micros": 10000000,
+    "spent_micros": 60676,
+    "reserved_micros": 0
+  },
+  "budget_after": {
+    "budget_micros": 10000000,
+    "spent_micros": 60890,
+    "reserved_micros": 0
+  },
+  "recorded_at_utc": "2026-10-30T00:48:51.133373+00:00",
+  "formal_experiment": false,
+  "own_ledger_entry": [
+    {
+      "id": 15,
+      "stage": "experiment_probe",
+      "status": "settled",
+      "reserved_micros": 49536,
+      "settled_micros": 214,
+      "price_version": "DeepSeek-V4.1-Flash-1017"
+    }
+  ]
+}

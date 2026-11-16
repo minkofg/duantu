@@ -1,0 +1,144 @@
+{
+  "mode": "MOCK_SDK",
+  "note": "假 SDK / 假 DOM：只验证本仓库的前端状态机与点集同步；不代表真实高德 SDK，也不替代浏览器与 390px 布局验证。",
+  "script": "D:\\ai\\deepseek\\毕业设计\\static\\maps\\panel.js",
+  "checks": [
+    {
+      "check": "未点击前不注入任何 SDK 脚本",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "未点击前状态保持服务端给定值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "未点击前加载按钮可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "加载中状态先出现",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "点击后注入一个 SDK 脚本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "脚本地址是官方 SDK 且只带公开 JS Key",
+      "ok": true,
+      "detail": "https://webapi.amap.com/maps?v=2.0&key=FAKE-JS-API-KEY-public-ok"
+    },
+    {
+      "check": "安全配置在 SDK 脚本之前设置",
+      "ok": true,
+      "detail": "{\"serviceHost\":\"/maps/_AMapService\"}"
+    },
+    {
+      "check": "脚本尚未 complete 时不显示已加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "建图后仍未标记已加载（等待 complete）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "点集已按载荷渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "已创建地图实例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "complete 之后才显示已加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新按钮在就绪后出现",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "就绪超时进入失败状态",
+      "ok": true,
+      "detail": "failed"
+    },
+    {
+      "check": "超时后恢复手动重试按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "失败文案明确不自动重试",
+      "ok": true,
+      "detail": "地图加载失败：MAP_READY_TIMEOUT。不会自动重试；确认网络与配置后可手动再点一次「加载地图」。"
+    },
+    {
+      "check": "SDK 加载失败进入失败状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "SDK 失败后恢复手动重试按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "初始化抛错进入失败状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "初始化失败后恢复手动重试按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新后状态为已加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新后点数同步为新载荷",
+      "ok": true,
+      "detail": "before=1 after=2"
+    },
+    {
+      "check": "刷新后不可定位清单同步清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新后联动仍然生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新缺载荷时判失败",
+      "ok": true,
+      "detail": "failed"
+    },
+    {
+      "check": "刷新缺载荷时恢复刷新按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "刷新结构错误时判失败",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,134 @@
+{
+  "version": "REAL-DS-CS/2026-10-30.6-review",
+  "applicable_date": "2026-10-30",
+  "counts": {
+    "attractions": 30,
+    "total_nodes_including_origin": 31,
+    "attractions_with_known_position": 28,
+    "road_anchors_including_origin": 29,
+    "matrix_expected_pairs": 812,
+    "matrix_known_pairs": 812,
+    "matrix_unknown_pairs": 0,
+    "field_calculable_members": 20,
+    "reservation_confirmations_needed_among_calculable": 17,
+    "reservation_requirement_unknown_among_calculable": 9
+  },
+  "field_calculable_codes": [
+    "CS-REAL-01",
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-08",
+    "CS-REAL-10",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-29",
+    "CS-REAL-30"
+  ],
+  "reservation_confirmations_needed_codes": [
+    "CS-REAL-04",
+    "CS-REAL-05",
+    "CS-REAL-07",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-21",
+    "CS-REAL-22",
+    "CS-REAL-23",
+    "CS-REAL-24",
+    "CS-REAL-25",
+    "CS-REAL-26",
+    "CS-REAL-27",
+    "CS-REAL-28",
+    "CS-REAL-29",
+    "CS-REAL-30"
+  ],
+  "reservation_requirement_unknown_codes": [
+    "CS-REAL-05",
+    "CS-REAL-14",
+    "CS-REAL-16",
+    "CS-REAL-18",
+    "CS-REAL-20",
+    "CS-REAL-23",
+    "CS-REAL-25",
+    "CS-REAL-27",
+    "CS-REAL-28"
+  ],
+  "missing_positions": [
+    {
+      "code": "CS-REAL-13",
+      "name": "长沙市宁乡紫龙湾旅游区",
+      "reason": "仅有可回查地址；本地PBF/Wikidata无身份吻合的景区对象或准确开放坐标，未用商业地图POI/镇中心代替。"
+    },
+    {
+      "code": "CS-REAL-19",
+      "name": "长沙市浏阳秋收起义纪念园",
+      "reason": "人民路34号对应旧址地址可查，但公开旧址坐标互相冲突且与全园/历史陈列馆范围不一致；未用单一旧址坐标冒充全园。"
+    }
+  ],
+  "per_node_exclusions": [
+    {
+      "code": "CS-REAL-02",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-03",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-06",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-09",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-11",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-12",
+      "reason": "票价未知"
+    },
+    {
+      "code": "CS-REAL-13",
+      "reason": "缺可回查位置；缺道路落点；票价未知；时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-15",
+      "reason": "时窗未定（pending_source）；入园截止待确认"
+    },
+    {
+      "code": "CS-REAL-17",
+      "reason": "时窗未定（unknown）"
+    },
+    {
+      "code": "CS-REAL-19",
+      "reason": "缺可回查位置；缺道路落点"
+    }
+  ],
+  "adapter_conflicts": [],
+  "anchor_failures": [],
+  "matrix_unknown_pairs": [],
+  "notes": [
+    "planning_ready remains false; v6 is candidate-only.",
+    "Six new source-linked members CS-REAL-25..30 preserve the original 20 IDs and v5 review history.",
+    "New weekly windows are scoped to 2026-10-30; they are not promoted to annual validity.",
+    "CS-REAL-30 last-entry time is not published by the checked schedule reference and remains unknown.",
+    "Orange Isle national-holiday and ordinary-day cutoff sources differ; 2026-10-30 uses the current ordinary-day schedule, while holiday hours remain separately sourced.",
+    "Reservation confirmations are user inputs; unknown source states remain unknown.",
+    "No straight-line or fixed-speed fallback; all unavailable OSRM directions stay unknown."
+  ]
+}

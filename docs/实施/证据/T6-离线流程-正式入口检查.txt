@@ -1,0 +1,1 @@
+[边界拒绝] 正式实验模式未就绪：真实景点资料、真实交通矩阵、数据保存许可与真实模型调用均未齐备。注意：这只拒绝「启动正式实验」；离线流程自检已实现，见 `python -m experiments formal-selfcheck`。自检结果不能通过改标签变成正式论文结果。缺失依赖见 experiments.formal.FORMAL_DEPENDENCIES 与《正式实验待办》。

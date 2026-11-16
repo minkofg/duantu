@@ -1,0 +1,56 @@
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t3_independent.sqlite3')...
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t3_independent.sqlite3')...
+
+Found 10 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+test_catalog_changes_during_snapshot_cannot_produce_success (__main__.SearchBusinessProbes.test_catalog_changes_during_snapshot_cannot_produce_success) ... ok
+test_finished_trip_rejects_search (__main__.SearchBusinessProbes.test_finished_trip_rejects_search) ... ok
+test_initial_preview_then_adopt_and_idempotency (__main__.SearchBusinessProbes.test_initial_preview_then_adopt_and_idempotency) ... ok
+test_left_early_mandatory_is_not_dropped (__main__.SearchBusinessProbes.test_left_early_mandatory_is_not_dropped) ... ok
+test_no_forecast_does_not_claim_success (__main__.SearchBusinessProbes.test_no_forecast_does_not_claim_success) ... ok
+test_other_user_cannot_search_or_read_runs (__main__.SearchBusinessProbes.test_other_user_cannot_search_or_read_runs) ... ok
+test_persisted_remaining_input_survives_fact_and_catalog_changes (__main__.SearchBusinessProbes.test_persisted_remaining_input_survives_fact_and_catalog_changes) ... ok
+test_replay_after_initial_plan_is_started_returns_original_success (__main__.SearchBusinessProbes.test_replay_after_initial_plan_is_started_returns_original_success) ... ok
+test_same_key_different_trip_never_causes_server_error (__main__.SearchBusinessProbes.test_same_key_different_trip_never_causes_server_error) ... ok
+test_unstarted_trip_with_search_record_can_still_be_deleted (__main__.SearchBusinessProbes.test_unstarted_trip_with_search_record_can_still_be_deleted) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.675s
+
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t3_independent.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

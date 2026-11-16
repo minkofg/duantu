@@ -1,0 +1,26 @@
+﻿===== T2 证据 20：Django 检查、迁移一致性与干净库迁移 =====
+采集时间(本机): 2026-10-25T12:26:10+08:00
+
+[1] manage.py check
+System check identified no issues (0 silenced).
+exit=0
+
+[2] makemigrations --check --dry-run（无遗漏迁移）
+No changes detected
+exit=0
+
+[3] 干净演示库迁移（先删除 db.sqlite3）
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying sessions.0001_initial... OK
+exit=0
+
+[4] 合成资料导入（第一次）
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+[5] 合成资料导入（第二次，应无变化）
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2

@@ -1,0 +1,22 @@
+﻿task_id,title,stratum,fault_injected,arm,group_label,planned,recorded,passed,failed,injected,ai_degraded,injection_kinds,failure_statuses,diagnostic_fully_calculable
+T01-initial-baseline,真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T01-initial-baseline,真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""legal_candidate_calc_failed"": 10}",{},[]
+T02-initial-must-visit-c,真实兴趣与必去：红色文化/自然公园,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T02-initial-must-visit-c,真实兴趣与必去：红色文化/自然公园,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""passed_candidate"": 10}",{},[]
+T03-initial-tight-budget,真实紧预算：候选票价总和超额且存在可行子集,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T03-initial-tight-budget,真实紧预算：候选票价总和超额且存在可行子集,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""legal_candidate_calc_failed"": 10}",{},[]
+T04-initial-tight-time,真实半日紧时限：09:45出发、13:00截止,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T04-initial-tight-time,真实半日紧时限：09:45出发、13:00截止,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""legal_candidate_calc_failed"": 10}",{},[]
+T05-initial-rest-noon,真实固定休息：09:00—09:30只在预设起点,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T05-initial-rest-noon,真实固定休息：09:00—09:30只在预设起点,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""passed_candidate"": 10}",{},[]
+T06-initial-reservation,真实预约：湖南美术馆本次日期用户已确认,initial_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T06-initial-reservation,真实预约：湖南美术馆本次日期用户已确认,initial_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""passed_candidate"": 10}",{},[]
+T07-remaining-normal,真实剩余规划：世界之窗已完成并已付费,remaining_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T07-remaining-normal,真实剩余规划：世界之窗已完成并已付费,remaining_normal,False,B,模型候选初始化（B组）,10,10,10,0,10,0,"{""passed_candidate"": 10}",{},[]
+T08-remaining-return-only,真实仅返程：世界之窗和靖港均已完成,remaining_normal,False,A,纯GA随机初始化（A组）,10,10,10,0,0,0,"{""none"": 10}",{},[]
+T08-remaining-return-only,真实仅返程：世界之窗和靖港均已完成,remaining_normal,False,B,模型候选初始化（B组）,10,10,10,0,0,0,"{""legal_empty_route"": 10}",{},[]
+T09-initial-missing-transport,真实故障诊断：任务副本移除32→01方向,fault,True,A,纯GA随机初始化（A组）,10,10,0,10,0,0,"{""none"": 10}","{""no_feasible"": 10}","[false, false, false, false, false, false, false, false, false, false]"
+T09-initial-missing-transport,真实故障诊断：任务副本移除32→01方向,fault,True,B,模型候选初始化（B组）,10,10,0,10,0,10,"{""no_legal_candidate"": 10}","{""no_feasible"": 10}","[false, false, false, false, false, false, false, false, false, false]"
+T10-initial-unknown-price,真实故障诊断：任务副本将公园票价改为unknown,fault,True,A,纯GA随机初始化（A组）,10,10,0,10,0,0,"{""none"": 10}","{""no_feasible"": 10}","[true, true, true, true, true, true, true, true, true, true]"
+T10-initial-unknown-price,真实故障诊断：任务副本将公园票价改为unknown,fault,True,B,模型候选初始化（B组）,10,10,0,10,10,0,"{""legal_candidate_calc_failed"": 10}","{""no_feasible"": 10}","[true, true, true, true, true, true, true, true, true, true]"
+

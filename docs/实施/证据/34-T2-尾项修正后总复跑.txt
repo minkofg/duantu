@@ -1,0 +1,71 @@
+===== T2 证据 34：尾项修正后总复跑（check/迁移/全部测试/两轮探针/T1/T0/pip/干净临时库）=====
+采集时间(本机): 2026-10-25T14:38:03+08:00
+演示库 db.sqlite3 保留，未删除；干净迁移用独立临时库
+
+[1] manage.py check
+System check identified no issues (0 silenced).
+exit=0
+
+[2] makemigrations --check --dry-run
+No changes detected
+exit=0
+
+[3] 干净迁移（独立临时库）
+临时库路径: D:\ai\deepseek\毕业设计\t2_clean_h75puos7.sqlite3
+演示库仍保留: True
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying sessions.0001_initial... OK
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+临时库结果: 景点 6 资料版本 6 路段 30 catalog revision 2
+临时库已清理
+exit=0
+
+[4] T2 Django 测试（全部）
+Ran 121 tests in 52.048s
+OK
+exit=0
+
+[5] 第一轮独立探针（10 项）
+Ran 10 tests in 1.747s
+OK
+exit=0
+
+[6] 第二轮尾项独立探针（8 项）
+Ran 8 tests in 1.996s
+OK
+exit=0
+
+[7] 原 141 项 T1 回归
+Ran 141 tests in 0.018s
+OK
+exit=0
+
+[8] T0 样例检查与依赖
+VERDICT: PASS
+No broken requirements found.
+pip_check_exit=0

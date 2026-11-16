@@ -1,0 +1,150 @@
+{
+  "checks": {
+    "place_list": {
+      "total_ids": 20,
+      "unique_ids": 20,
+      "package_planning_ready": false,
+      "all_planning_allowed_false": true,
+      "all_transport_ready_false": true,
+      "provider_route_data_included": false,
+      "pending_items_consistent": true,
+      "pending_items_total": 43,
+      "md_rows": 20,
+      "md_ids_match_json": true,
+      "name_mismatches": [],
+      "pending_count_mismatches": []
+    },
+    "template": {
+      "results_non_null_leaves": 0,
+      "quality_order": [
+        [
+          "interest_score",
+          "max"
+        ],
+        [
+          "planned_count",
+          "max"
+        ],
+        [
+          "drive_seconds",
+          "min"
+        ]
+      ],
+      "has_two_step_freeze": true,
+      "has_cost_ledger_split": true,
+      "planned_logical_runs": 200,
+      "main_control_runs": 160,
+      "diagnostic_runs": 40,
+      "has_t06_branch_rule": true,
+      "has_t08_conditions": true,
+      "budget_stop_rule_mentions_new_requests_only": true,
+      "no_solution_wording_present": true
+    },
+    "local_links": {
+      "checked": 8,
+      "missing": []
+    },
+    "figures": {
+      "mmd_count": 5,
+      "svg_count": 5,
+      "png_count": 5,
+      "render_passed": true,
+      "all_replaced_this_round": true,
+      "min_edge_margin_px": 76,
+      "figures": [
+        {
+          "source": "01-模块与架构.mmd",
+          "svg": 247535,
+          "png": 496140
+        },
+        {
+          "source": "02-数据关系.mmd",
+          "svg": 382429,
+          "png": 797270
+        },
+        {
+          "source": "03-规划-确认-采用.mmd",
+          "svg": 278548,
+          "png": 292751
+        },
+        {
+          "source": "04-遗传算法.mmd",
+          "svg": 232676,
+          "png": 445734
+        },
+        {
+          "source": "05-执行与剩余规划.mmd",
+          "svg": 241209,
+          "png": 372234
+        }
+      ]
+    },
+    "source_hashes": {
+      "checked": 23,
+      "changed": [],
+      "note": "生产（routesearch/tripcalc）与 experiments/*.py 源码必须与本轮开始时一致"
+    },
+    "stale_wording": {
+      "hits": [],
+      "excluded": [
+        "docs/实施/T6-第34轮回执.md"
+      ],
+      "note": "回执需要说明改掉了什么，故允许其引用这些表述；交付文档里不得再出现。"
+    },
+    "section_numbers": {
+      "duplicated": []
+    }
+  },
+  "changed_docs": [
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验方案-v1.md",
+      "bytes": 15854
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验模板.json",
+      "bytes": 15203
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/真实景点资料核实清单.md",
+      "bytes": 17163
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/真实景点资料核实清单.json",
+      "bytes": 34718
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/README-复现与运行.md",
+      "bytes": 15915
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/答辩演示脚本.md",
+      "bytes": 6899
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验待办.md",
+      "bytes": 5195
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/资料与许可清单.md",
+      "bytes": 5582
+    },
+    {
+      "path": "docs/实施/验证/T6-图渲染.py",
+      "bytes": 15225
+    },
+    {
+      "path": "docs/实施/验证/T6-第34轮交付核对.py",
+      "bytes": 14780
+    },
+    {
+      "path": "docs/实施/证据/T6-第34轮-图渲染.json",
+      "bytes": 11867
+    },
+    {
+      "path": "docs/实施/T6-第34轮回执.md",
+      "bytes": 12586
+    }
+  ],
+  "problems": [],
+  "passed": true
+}

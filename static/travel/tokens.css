@@ -1,0 +1,18 @@
+:root {
+  --bg-app: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --brand-dark: #0F172A;
+  --brand-primary: #4F46E5;
+  --brand-primary-soft: #EEF2FF;
+  --brand-accent: #E11D48;
+  --brand-success: #059669;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --border-light: #E2E8F0;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03), 0 10px 24px -4px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 20px 40px -12px rgba(15, 23, 42, 0.12);
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "fake-sdk-only",
+  "runId": 1793066386209,
+  "steps": [
+    "未点击不加载SDK、私有哨兵不外泄、合成节点无真实位置",
+    "假SDK complete后就绪且顺序节点可联动",
+    "刷新更新点集并清除旧标记",
+    "刷新缺少有效载荷明确失败且可手动重试",
+    "假SDK地图面板390px无横向溢出",
+    "script-failure明确失败、无自动重试、按钮恢复",
+    "init-failure明确失败、无自动重试、按钮恢复",
+    "complete-timeout明确失败、无自动重试、按钮恢复"
+  ],
+  "external": [],
+  "pageErrors": [],
+  "http500": [],
+  "passed": true
+}

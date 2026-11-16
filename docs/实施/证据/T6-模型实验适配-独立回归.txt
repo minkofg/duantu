@@ -1,0 +1,46 @@
+Creating test database for alias 'default'...
+
+Destroying old test database for alias 'default'...
+
+............[提示] 使用真实适配（--provider real）：会使用既有共享 AI 预算；配置不全时在发送前阻断（0 次调用）。
+..................................................................................................
+----------------------------------------------------------------------
+Ran 110 tests in 4.100s
+
+OK
+Destroying test database for alias 'default'...
+
+Found 110 test(s).
+System check identified no issues (0 silenced).
+{
+  "label": "离线流程自检，非正式论文结果",
+  "batch_id": "formal-selfcheck-20261030T084543-c39064",
+  "batch_dir": "D:\\ai\\deepseek\\毕业设计\\t6_real_66jh3srj\\formal-selfcheck-20261030T084543-c39064",
+  "this_run": {
+    "attempts": 1,
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "resumed": false,
+    "interrupted": false
+  },
+  "denominator": {
+    "planned_logical_runs": 200,
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "recorded_logical_runs": 1,
+    "note": "未执行/中断/异常/正常失败都在分母里；分母按预定逻辑 run 去重；计划与分层来自本批冻结。"
+  },
+  "by_status": {
+    "not_executed": 199,
+    "核算通过": 1
+  },
+  "pairing": {
+    "both_succeeded": 0,
+    "one_side_succeeded": 0,
+    "both_failed": 0,
+    "not_yet_completed": 100
+  },
+  "quality_compared_pairs": 0
+}
+报告：D:\ai\deepseek\毕业设计\t6_real_66jh3srj\formal-selfcheck-20261030T084543-c39064\流程自检报告.md

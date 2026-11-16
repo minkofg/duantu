@@ -1,0 +1,19 @@
+{% with account_name=user.profile.nickname|default:user.username %}
+<details class="account-menu">
+  <summary>
+    <span class="account-avatar" aria-hidden="true">{{ account_name|slice:":1"|upper }}</span>
+    <span class="account-name" title="{{ account_name }}">{{ account_name }}</span>
+    <span class="account-chevron">{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
+  </summary>
+  <div class="account-menu-panel">
+    <a href="{% url 'accounts:profile' %}">{% include "sharing/_route_icon.html" with icon="person" %}<span>个人资料</span></a>
+    <a href="{% url 'sharing:my_routes' %}">{% include "sharing/_route_icon.html" with icon="stack" %}<span>我的发布</span></a>
+    <a href="{% url 'sharing:my_comments' %}">{% include "sharing/_route_icon.html" with icon="message" %}<span>我的评论</span></a>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% include "sharing/_route_icon.html" with icon="stack" %}<span>管理后台</span></a>{% endif %}
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit">{% include "sharing/_route_icon.html" with icon="logout" %}<span>退出登录</span></button>
+    </form>
+  </div>
+</details>
+{% endwith %}

@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "place_list": {
+      "total_ids": 20,
+      "unique_ids": 20,
+      "planning_ready_all_false": true,
+      "transport_all_empty": true,
+      "dataset_planning_ready": false,
+      "provider_route_data_included": false,
+      "unknown_fields_are_null": true,
+      "md_rows": 20,
+      "md_ids_match_json": true,
+      "name_mismatches": []
+    },
+    "template": {
+      "status": "TEMPLATE_ONLY_NOT_REGISTERED_NOT_FROZEN",
+      "non_null_leaf_count": 0,
+      "non_null_leaves": [],
+      "design_planned_logical_runs": 200,
+      "design_seeds_count": 10,
+      "design_algorithm_version": "ga-1.1.0",
+      "formal_entry_status": "REFUSES_TO_RUN（正式入口当前明确拒绝执行）",
+      "has_run_record_schema": true
+    },
+    "local_links": {
+      "checked": 12,
+      "missing": []
+    },
+    "figures": {
+      "mmd_count": 5,
+      "svg_count": 5,
+      "png_count": 5,
+      "render_evidence_passed": true,
+      "figures": [
+        {
+          "source": "01-模块与架构.mmd",
+          "svg": 247392,
+          "png": 497642
+        },
+        {
+          "source": "02-数据关系.mmd",
+          "svg": 382286,
+          "png": 804894
+        },
+        {
+          "source": "03-规划-确认-采用.mmd",
+          "svg": 278415,
+          "png": 292717
+        },
+        {
+          "source": "04-遗传算法.mmd",
+          "svg": 232532,
+          "png": 441498
+        },
+        {
+          "source": "05-执行与剩余规划.mmd",
+          "svg": 241062,
+          "png": 369407
+        }
+      ]
+    },
+    "source_hashes": {
+      "checked": 23,
+      "changed": [],
+      "note": "生产（routesearch/tripcalc）与 experiments/*.py 源码必须与本轮开始时一致"
+    }
+  },
+  "changed_docs": [
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验方案-v1.md",
+      "bytes": 10356
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验模板.json",
+      "bytes": 10777
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/真实景点资料核实清单.md",
+      "bytes": 13871
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/真实景点资料核实清单.json",
+      "bytes": 29110
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/README-复现与运行.md",
+      "bytes": 12111
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/答辩演示脚本.md",
+      "bytes": 6354
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/正式实验待办.md",
+      "bytes": 4928
+    },
+    {
+      "path": "docs/实施/T6-准备阶段/资料与许可清单.md",
+      "bytes": 5248
+    },
+    {
+      "path": "docs/实施/验证/T6-图渲染.py",
+      "bytes": 4836
+    },
+    {
+      "path": "docs/实施/证据/T6-第33轮-图渲染.json",
+      "bytes": 1777
+    },
+    {
+      "path": "docs/实施/T6-第33轮回执.md",
+      "bytes": 15390
+    }
+  ],
+  "problems": [],
+  "passed": true
+}

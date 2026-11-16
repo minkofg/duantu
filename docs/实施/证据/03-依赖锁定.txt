@@ -1,0 +1,55 @@
+﻿===== T0 证据 03：依赖锁定与 wheel 校验值 =====
+命令: .venv\Scripts\python.exe -m pip freeze / pip list / pip check / pip download --no-deps / pip hash
+采集时间(本机): 2026-10-24T20:39:46+08:00
+
+[venv python -m pip --version]
+pip 26.2.1 from D:\ai\deepseek\毕业设计\.venv\Lib\site-packages\pip (python 3.13)
+
+
+[pip freeze]
+asgiref==3.13.0
+Django==5.2.18
+sqlparse==0.6.0
+tzdata==2026.5
+
+[pip list]
+Package  Version
+-------- -------
+asgiref  3.13.0
+Django   5.2.18
+pip      26.2.1
+sqlparse 0.6.0
+tzdata   2026.5
+
+[pip check]
+No broken requirements found.
+
+[pip download --no-deps 官方 wheel 到 .cache\t0-wheelhash]
+Collecting sqlparse==0.6.0
+  File was already downloaded d:\ai\deepseek\毕业设计\.cache\t0-wheelhash\sqlparse-0.6.0-py3-none-any.whl
+Collecting tzdata==2026.5
+  File was already downloaded d:\ai\deepseek\毕业设计\.cache\t0-wheelhash\tzdata-2026.5-py2.py3-none-any.whl
+Successfully downloaded Django asgiref sqlparse tzdata
+
+[pip hash -> wheel sha256]
+file: asgiref-3.13.0-py3-none-any.whl
+D:\ai\deepseek\毕业设计\.cache\t0-wheelhash\asgiref-3.13.0-py3-none-any.whl:
+--hash=sha256:f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d
+file: django-5.2.18-py3-none-any.whl
+D:\ai\deepseek\毕业设计\.cache\t0-wheelhash\django-5.2.18-py3-none-any.whl:
+--hash=sha256:92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c
+file: sqlparse-0.6.0-py3-none-any.whl
+D:\ai\deepseek\毕业设计\.cache\t0-wheelhash\sqlparse-0.6.0-py3-none-any.whl:
+--hash=sha256:b861c0288ce2fa56209a9a6412d2e066ac664b3873b89c26c9d8415e8e32996f
+file: tzdata-2026.5-py2.py3-none-any.whl
+D:\ai\deepseek\毕业设计\.cache\t0-wheelhash\tzdata-2026.5-py2.py3-none-any.whl:
+--hash=sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac
+
+
+
+[独立来源交叉核对：PyPI 官方 JSON 发布的 wheel sha256]
+采集时间(本机): 2026-10-24T20:42:17+08:00
+django-5.2.18-py3-none-any.whl  sha256=92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c  upload=2026-10-06T13:01:04.413659Z
+asgiref-3.13.0-py3-none-any.whl  sha256=f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d  upload=2026-10-23T08:13:13.394646Z
+sqlparse-0.6.0-py3-none-any.whl  sha256=b861c0288ce2fa56209a9a6412d2e066ac664b3873b89c26c9d8415e8e32996f  upload=2026-08-13T19:16:04.062771Z
+tzdata-2026.5-py2.py3-none-any.whl  sha256=b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac  upload=2026-10-03T09:23:12.535688Z

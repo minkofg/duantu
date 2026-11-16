@@ -1,0 +1,189 @@
+{
+  "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T02-initial-must-visit-c",
+  "requested_model": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "served_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1173,
+    "cached_tokens": 0,
+    "miss_tokens": 1173,
+    "completion_tokens": 36,
+    "total_tokens": 1209,
+    "known": true,
+    "consistent": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1061,
+        "cached_tokens": 0,
+        "miss_tokens": 1061,
+        "completion_tokens": 50,
+        "total_tokens": 1111,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9925688,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [\\\"红色文化\\\", \\\"自然\\\"], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 692, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"s…（已截断，原长 3266）",
+        "raw_response_text": "{\"id\":\"ba307266-84b1-43e1-89e5-a93171ce9255\",\"object\":\"chat.completion\",\"created\":1793623195,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1061,\"completion_tokens\":50,\"total_tokens\":1111,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1061},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1061,
+          "cached_tokens": 0,
+          "miss_tokens": 1061,
+          "completion_tokens": 50,
+          "total_tokens": 1111,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 2522,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32",
+        "CS-REAL-01"
+      ],
+      "evaluation": {
+        "formally_passed": false,
+        "fully_calculable": true,
+        "interest_score": 2,
+        "planned_count": 2,
+        "drive_seconds": 1768,
+        "conflict_codes": [
+          "BUDGET_EXCEEDED"
+        ],
+        "conflict_messages": [
+          "累计门票费用 20000 分超过单人门票预算 10000 分"
+        ],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [
+        "BUDGET_EXCEEDED"
+      ],
+      "status": "calc_failed"
+    },
+    {
+      "attempt": 2,
+      "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\"}",
+      "requested_model": "deepseek-flash",
+      "generation_params": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "served_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1173,
+        "cached_tokens": 0,
+        "miss_tokens": 1173,
+        "completion_tokens": 36,
+        "total_tokens": 1209,
+        "known": true,
+        "consistent": true
+      },
+      "source": "live",
+      "detail": {
+        "provider": "real-adapter",
+        "transport_source": "live",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "http_status": 200,
+        "price_version": "DeepSeek-V4.1-Flash-1017",
+        "budget_micros_before": 9923166,
+        "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart…（已截断，原长 3552）",
+        "raw_response_text": "{\"id\":\"cad279f8-61ba-4cac-93c6-2db44d5cdc15\",\"object\":\"chat.completion\",\"created\":1793623196,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1173,\"completion_tokens\":36,\"total_tokens\":1209,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1173},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+        "response_truncated": false,
+        "served_model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1173,
+          "cached_tokens": 0,
+          "miss_tokens": 1173,
+          "completion_tokens": 36,
+          "total_tokens": 1209,
+          "known": true,
+          "consistent": true
+        },
+        "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\"}",
+        "reserved_micros": 57216,
+        "settled_micros": 2634,
+        "cost_basis": "estimate",
+        "unknown_reason": ""
+      },
+      "order": [
+        "CS-REAL-32"
+      ],
+      "evaluation": {
+        "formally_passed": true,
+        "fully_calculable": true,
+        "interest_score": 2,
+        "planned_count": 1,
+        "drive_seconds": 890,
+        "conflict_codes": [],
+        "conflict_messages": [],
+        "adapter_conflicts": []
+      },
+      "failure_categories": [],
+      "status": "passed"
+    }
+  ],
+  "attempt_count": 2,
+  "raw_candidate": [
+    "CS-REAL-32",
+    "CS-REAL-01"
+  ],
+  "raw_candidate_legal": true,
+  "passed_order": [
+    "CS-REAL-32"
+  ],
+  "derived_seed_route": null,
+  "feedback_rounds_used": 1,
+  "ai_passed": true,
+  "provider_error": "",
+  "not_requested_reason": "",
+  "request_started_at": 41051.3179543,
+  "request_started_process": 43472,
+  "model_generation_ms": 1846.628,
+  "candidate_calculation_ms": 0.369,
+  "recovered_persisted_attempts": 0,
+  "inject_kind": "passed_candidate",
+  "inject_note": "",
+  "injection_route": [
+    "CS-REAL-32"
+  ],
+  "ai_degraded": false,
+  "degrade_reason": null,
+  "candidate_source_method": "model_candidate_initialization",
+  "first_end_to_end_ms": 21304.399,
+  "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+  "first_end_to_end_run": "T02-initial-must-visit-c|random|20261025"
+}

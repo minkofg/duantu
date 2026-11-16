@@ -1,0 +1,41 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'travel/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/management.css' %}?v=5">
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'travel/management.js' %}?v=5" defer></script>
+  <script src="{% static 'travel/catalog-editors.js' %}?v=1" defer></script>
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} admin-console{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="console-brand">
+    <span class="console-brand-mark">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
+    <span>短途旅行规划 <small>管理后台</small></span>
+  </a>
+</div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block usertools %}
+  {% if user.is_active and user.is_staff %}{% include "admin/_management_user.html" %}{% endif %}
+{% endblock %}
+
+{% block header %}
+  {{ block.super }}
+  {% if user.is_active and user.is_staff %}
+    {% include "admin/_management_nav.html" %}
+    <details class="task-mobile-menu">
+      <summary>管理菜单</summary>
+      {% include "admin/_task_sidebar.html" with native_nav=False %}
+    </details>
+  {% endif %}
+{% endblock %}

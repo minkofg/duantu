@@ -1,0 +1,21 @@
+{
+  "runId": 1792991751840,
+  "mode": "mock",
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "工作台AI状态与表单均可见"
+    },
+    {
+      "name": "确认两候选甲必去、50元预算和固定休息"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "tripUrl": "http://127.0.0.1:8734/planning/trips/1/",
+  "passed": false,
+  "error": "聊天回复未显示"
+}

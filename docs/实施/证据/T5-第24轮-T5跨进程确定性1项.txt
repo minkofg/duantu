@@ -1,0 +1,2 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T5-跨进程确定性探针.py"]
+{"passed": true, "database_access": false, "network_access": false, "results": [{"python_hash_seed": "1", "trace_sha256": "5da34eab34cedf5b53d3e17a07ae81d71815caab4bf3385a16fb12c728b310fc"}, {"python_hash_seed": "2", "trace_sha256": "5da34eab34cedf5b53d3e17a07ae81d71815caab4bf3385a16fb12c728b310fc"}, {"python_hash_seed": "7", "trace_sha256": "5da34eab34cedf5b53d3e17a07ae81d71815caab4bf3385a16fb12c728b310fc"}]}

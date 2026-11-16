@@ -1,0 +1,597 @@
+﻿{
+  "batch_id": "realdata-formal-20261102T203912-069b98",
+  "planned": 200,
+  "normal_planned": 160,
+  "fault_planned": 40,
+  "task_denominator": 10,
+  "attempt_denominator": 22,
+  "normal_passed": 160,
+  "fault_passed": 0,
+  "fault_retained_failed": 40,
+  "completed_unique_keys": 200,
+  "normal_pair_quality": {
+    "A_better": 0,
+    "equal": 80,
+    "B_better": 0,
+    "denominator": 80
+  },
+  "initial_normal_passed": 120,
+  "remaining_normal_passed": 40,
+  "ai": {
+    "first_legal": 7,
+    "first_passed": 3,
+    "final_passed": 5,
+    "feedback_added_passed": 2,
+    "first_evaluation_fully_calculable": 7,
+    "original_summary_first_candidate_calculable": 3,
+    "repaired_tasks": 0
+  },
+  "source_counts": {
+    "live": 22
+  },
+  "usage": {
+    "prompt_tokens": 28764,
+    "cached_tokens": 0,
+    "completion_tokens": 1163,
+    "total_tokens": 29927
+  },
+  "estimated_cost_micros": 66832,
+  "estimated_cost_yuan": 0.066832,
+  "supplier_actual_charge": null,
+  "cumulative_reservations_micros": 1258752,
+  "failure_categories": {
+    "VISIT_WINDOW_IMPOSSIBLE": 3,
+    "BUDGET_EXCEEDED": 1,
+    "VISIT_WINDOW_IMPOSSIBLE,BUDGET_EXCEEDED": 1,
+    "DEADLINE_EXCEEDED,BUDGET_EXCEEDED": 2,
+    "DEADLINE_EXCEEDED": 3,
+    "AI_SCHEMA_ERROR": 6,
+    "EMPTY_INITIAL_ROUTE,MUST_VISIT_NOT_IN_ORDER,MUST_VISIT_UNAVAILABLE": 1
+  },
+  "normal_search_ms_by_arm": {
+    "A": {
+      "n": 80,
+      "missing": 0,
+      "min": 47.199,
+      "median": 65.8255,
+      "mean": 66.3402375,
+      "max": 101.34,
+      "sd_sample": 13.994058128990435
+    },
+    "B": {
+      "n": 80,
+      "missing": 0,
+      "min": 47.419,
+      "median": 64.4615,
+      "mean": 65.7529375,
+      "max": 91.878,
+      "sd_sample": 11.99409678676229
+    }
+  },
+  "timing_by_task": [
+    {
+      "task_id": "T01-initial-baseline",
+      "model_generation_ms": 3390.807,
+      "candidate_calculation_ms": 1.172,
+      "first_end_to_end_ms": 22987.985,
+      "first_end_to_end_run": "T01-initial-baseline|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "model_generation_ms": 1846.628,
+      "candidate_calculation_ms": 0.369,
+      "first_end_to_end_ms": 21304.399,
+      "first_end_to_end_run": "T02-initial-must-visit-c|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "model_generation_ms": 3866.555,
+      "candidate_calculation_ms": 0.607,
+      "first_end_to_end_ms": 20917.251,
+      "first_end_to_end_run": "T03-initial-tight-budget|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "model_generation_ms": 2938.53,
+      "candidate_calculation_ms": 0.487,
+      "first_end_to_end_ms": 18696.453,
+      "first_end_to_end_run": "T04-initial-tight-time|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "model_generation_ms": 1132.679,
+      "candidate_calculation_ms": 0.183,
+      "first_end_to_end_ms": 17183.338,
+      "first_end_to_end_run": "T05-initial-rest-noon|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "model_generation_ms": 846.434,
+      "candidate_calculation_ms": 0.134,
+      "first_end_to_end_ms": 17201.273,
+      "first_end_to_end_run": "T06-initial-reservation|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "model_generation_ms": 1341.503,
+      "candidate_calculation_ms": 0.213,
+      "first_end_to_end_ms": 17505.353,
+      "first_end_to_end_run": "T07-remaining-normal|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "model_generation_ms": 2137.493,
+      "candidate_calculation_ms": 0.158,
+      "first_end_to_end_ms": 17327.314,
+      "first_end_to_end_run": "T08-remaining-return-only|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "model_generation_ms": 2708.685,
+      "candidate_calculation_ms": 0.0,
+      "first_end_to_end_ms": 16186.634,
+      "first_end_to_end_run": "T09-initial-missing-transport|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "model_generation_ms": 2457.068,
+      "candidate_calculation_ms": 0.116,
+      "first_end_to_end_ms": 14599.849,
+      "first_end_to_end_run": "T10-initial-unknown-price|random|20261025",
+      "note": "同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟",
+      "replay_ms": null
+    }
+  ],
+  "task_groups": [
+    {
+      "task_id": "T01-initial-baseline",
+      "title": "真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T01-initial-baseline",
+      "title": "真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "legal_candidate_calc_failed": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "title": "真实兴趣与必去：红色文化/自然公园",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "title": "真实兴趣与必去：红色文化/自然公园",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "passed_candidate": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "title": "真实紧预算：候选票价总和超额且存在可行子集",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "title": "真实紧预算：候选票价总和超额且存在可行子集",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "legal_candidate_calc_failed": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "title": "真实半日紧时限：09:45出发、13:00截止",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "title": "真实半日紧时限：09:45出发、13:00截止",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "legal_candidate_calc_failed": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "title": "真实固定休息：09:00—09:30只在预设起点",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "title": "真实固定休息：09:00—09:30只在预设起点",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "passed_candidate": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "title": "真实预约：湖南美术馆本次日期用户已确认",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "title": "真实预约：湖南美术馆本次日期用户已确认",
+      "stratum": "initial_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "passed_candidate": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "title": "真实剩余规划：世界之窗已完成并已付费",
+      "stratum": "remaining_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "title": "真实剩余规划：世界之窗已完成并已付费",
+      "stratum": "remaining_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "passed_candidate": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "title": "真实仅返程：世界之窗和靖港均已完成",
+      "stratum": "remaining_normal",
+      "fault_injected": false,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "title": "真实仅返程：世界之窗和靖港均已完成",
+      "stratum": "remaining_normal",
+      "fault_injected": false,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "legal_empty_route": 10
+      },
+      "failure_statuses": {},
+      "diagnostic_fully_calculable": []
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "title": "真实故障诊断：任务副本移除32→01方向",
+      "stratum": "fault",
+      "fault_injected": true,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 0,
+      "failed": 10,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {
+        "no_feasible": 10
+      },
+      "diagnostic_fully_calculable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "title": "真实故障诊断：任务副本移除32→01方向",
+      "stratum": "fault",
+      "fault_injected": true,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 0,
+      "failed": 10,
+      "injected": 0,
+      "ai_degraded": 10,
+      "injection_kinds": {
+        "no_legal_candidate": 10
+      },
+      "failure_statuses": {
+        "no_feasible": 10
+      },
+      "diagnostic_fully_calculable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "title": "真实故障诊断：任务副本将公园票价改为unknown",
+      "stratum": "fault",
+      "fault_injected": true,
+      "arm": "A",
+      "group_label": "纯GA随机初始化（A组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 0,
+      "failed": 10,
+      "injected": 0,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "none": 10
+      },
+      "failure_statuses": {
+        "no_feasible": 10
+      },
+      "diagnostic_fully_calculable": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "title": "真实故障诊断：任务副本将公园票价改为unknown",
+      "stratum": "fault",
+      "fault_injected": true,
+      "arm": "B",
+      "group_label": "模型候选初始化（B组）",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 0,
+      "failed": 10,
+      "injected": 10,
+      "ai_degraded": 0,
+      "injection_kinds": {
+        "legal_candidate_calc_failed": 10
+      },
+      "failure_statuses": {
+        "no_feasible": 10
+      },
+      "diagnostic_fully_calculable": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "task_binding": {
+    "task_id": "T01-initial-baseline",
+    "stratum": "initial_normal",
+    "input_binding": {
+      "kind": "real",
+      "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+      "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+      "planning_allowed": true,
+      "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+    },
+    "fault_injected": false,
+    "fault_kind": "",
+    "fault_note": "",
+    "fault_point": {},
+    "title": "真实初始基线：多候选、必去简牍、宽松预算",
+    "mode": "initial",
+    "expectation_kind": "closed_loop",
+    "spec": {
+      "task_id": "T01-initial-baseline",
+      "title": "真实初始基线：多候选、必去简牍、宽松预算",
+      "mode": "initial",
+      "expectation_kind": "closed_loop",
+      "expectation": "候选含主题娱乐、古镇、动物园和公园；CS-REAL-08 必去，50,000分预算覆盖全部候选票价。人工参考路线只游览必去简牍博物馆并当天返回。",
+      "searchable": [
+        "CS-REAL-01",
+        "CS-REAL-08",
+        "CS-REAL-10",
+        "CS-REAL-32"
+      ],
+      "must_visit": [
+        "CS-REAL-08"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 50000,
+      "interests": [],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    "input_snapshot": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-31",
+      "origin_id": "CS-START-PRESET-01",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 50000,
+      "interest_tags": [],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "CS-REAL-01",
+          "name": "长沙世界之窗",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "主题娱乐"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 20000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 81000,
+              "label": "2026万神戏精节周五至周日"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 77400,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-08",
+          "name": "长沙市靖港古镇景区",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "古镇文化"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 8000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 68400,
+              "label": ""
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 61200,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-10",
+          "name": "长沙生态动物园",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "动植物",
+            "科普"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 61200,
+              "label": ""
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 57600,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-32",
+          "name": "湖南烈士公园",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "红色文化",
+            "自然",
+            "休闲"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 23400,
+              "end_sod": 79200,
+              "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-START-PRESET-01",
+          "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 2515
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-10",
+          "seconds": 1511
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 692
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 2694
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-REAL-10",
+          "seconds": 3565
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 2570
+        },
+        {
+          "from_node_id": "CS-REAL-10",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 1476
+        },
+        {
+          "from_node_id": "CS-REAL-10",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 3465
+        },
+        {
+          "from_node_id": "CS-REAL-10",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 1307
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 774
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 2439
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-10",
+          "seconds": 1236
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 628
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 588
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 2501
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 2598
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-10",
+          "seconds": 1565
+        },
+        {
+          "from_node_id": "CS-REAL-10",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 1556
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 442
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 448
+        }
+      ],
+      "searchable_ids": [
+        "CS-REAL-01",
+        "CS-REAL-08",
+        "CS-REAL-10",
+        "CS-REAL-32"
+      ],
+      "candidate_ids": [
+        "CS-REAL-01",
+        "CS-REAL-08",
+        "CS-REAL-10",
+        "CS-REAL-32"
+      ],
+      "must_visit_ids": [
+        "CS-REAL-08"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "582f165ebc7db2e05ea722dfe56814437096564211b2a29e777c821c9c2438b3",
+      "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+      "request_id": "v9-offline-preparation:T01-initial-baseline"
+    }
+  },
+  "reference_variable_order": [
+    "CS-REAL-08"
+  ],
+  "full_reference_order": [
+    "CS-REAL-08"
+  ],
+  "manual_expectation": {
+    "expected_formally_passed": true,
+    "expected_finish_sod": 49109,
+    "expected_drive_seconds": 5009,
+    "expected_visit_seconds": 9000,
+    "expected_rest_seconds": 0,
+    "expected_paid_cents": 0,
+    "expected_future_due_cents": 8000,
+    "expected_cumulative_cents": 8000,
+    "expected_interest_score": 0,
+    "basis": "09:45 + origin→08 2439秒 + 研究者建议时长9000秒 + 08→origin 2570秒 = 13:38:29；票价8000分。"
+  },
+  "adapter_context": {
+    "requested_snapshot_codes": [
+      "CS-REAL-01",
+      "CS-REAL-08",
+      "CS-REAL-10",
+      "CS-REAL-32"
+    ],
+    "requested_rest_ids": [],
+    "confirmed_reservation_ids": [],
+    "rest_intervals": [],
+    "excluded": [],
+    "adapter_conflicts": [],
+    "node_blocks": [],
+    "adapter_notes": [],
+    "applied_rest_ids": [],
+    "applied_node_upper_bounds": {}
+  },
+  "snapshot_copy_fault": {}
+}

@@ -1,0 +1,37 @@
+{% load ui static travel %}
+{% with art=row.place|destination_art %}
+<article class="destination-card">
+  <a class="destination-art aurora-{{ art }}" href="{% url 'catalog:place_detail' row.place.code %}" aria-label="查看{{ row.place.name }}">
+    {% if row.place.code == 'CS-REAL-04' %}
+      <img class="venue-photo" src="{% static 'travel/museum.jpg' %}" alt="湖南博物院建筑" loading="lazy">
+    {% elif row.place.code == 'CS-REAL-24' %}
+      <img class="venue-photo" src="{% static 'travel/academy.jpg' %}" alt="岳麓书院大门" loading="lazy">
+    {% else %}
+      <span class="destination-illustration">{% include "sharing/_route_icon.html" with icon=art %}</span>
+    {% endif %}
+    <span class="art-caption">{% if row.place.is_synthetic %}独立演示{% else %}长沙周边{% endif %}{% for tag in row.place.tags.all|slice:":1" %} · {{ tag.name }}{% endfor %}</span>
+  </a>
+  <div class="destination-body">
+    <div class="tag-line">{% for tag in row.place.tags.all|slice:":3" %}<span>{{ tag.name }}</span>{% endfor %}</div>
+    <h3><a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a></h3>
+    <p class="destination-description">{{ row.place|travel_description|truncatechars:65 }}</p>
+    <div class="destination-facts">
+      <span>{% include "sharing/_route_icon.html" with icon="clock" %}{% if row.version %}{{ row.version.visit_duration_seconds|minutes }}{% else %}时长待确认{% endif %}</span>
+      {% if row.version.requires_reservation_status == 'unknown' %}<span>预约待确认</span>
+      {% elif row.version.requires_reservation %}<span>需提前预约</span>
+      {% elif row.version %}<span class="catalog-status-free">无需预约</span>
+      {% else %}<span>预约待确认</span>{% endif %}
+    </div>
+    <div class="destination-bottom">
+      {% if row.version and row.version.ticket_cents == 0 %}
+        <span class="catalog-price-free">免费 · {{ row.version.ticket_cents|cents }}</span>
+      {% elif row.version and row.version.ticket_cents != None %}
+        <div class="catalog-price"><strong>{{ row.version.ticket_cents|cents }}</strong><small>/ 成人票</small></div>
+      {% else %}
+        <span class="catalog-price-unknown">票价待确认</span>
+      {% endif %}
+      <div class="saved-place-actions">{% include "catalog/_save_button.html" with place=row.place saved=row.saved %}<a class="card-link" href="{% url 'catalog:place_detail' row.place.code %}">查看详情{% include "sharing/_route_icon.html" with icon="arrow" %}</a></div>
+    </div>
+  </div>
+</article>
+{% endwith %}

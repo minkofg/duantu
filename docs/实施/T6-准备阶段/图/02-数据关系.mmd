@@ -1,0 +1,113 @@
+%% T6 准备阶段 · 图2：数据关系（按当前 models 绘制，逐条标注核对位置）
+%% 核对来源（行号按本轮实现仓）：
+%%   catalog/models.py:52 CatalogDataset · :109 Place · :118 Place.dataset（null=True, blank=True）
+%%   catalog/models.py:231 PlaceVersion · :234 PlaceVersion.place（PROTECT）
+%%   catalog/models.py:350 TransportLeg · :353/:354 from_place/to_place（PROTECT，必填；无 dataset 外键）
+%%   planning/models.py:36 CandidateEntry · :53 Trip · :167 ConditionVersion · :172 ConditionVersion.origin（PROTECT，必填）
+%%   planning/models.py:207 PlanVersion · :210/:214 trip/condition_version
+%%   planning/models.py:231 Preview · :234/:235 trip/condition_version（Preview 无 plan 外键）
+%%   planning/models.py:294 SearchRun · :306/:309 condition_version/plan_version（可空）
+%%   planning/models.py:509 AiBatch · :516/:519 condition_version/search_run（可空）
+%%   planning/models.py:673 GenerationRequest · :681/:689/:690 trip/ai_batch/search_run（SET_NULL，可空）
+%%   execution/models.py:27 TripVisit · :55 TripPayment · :73 TripRestFact · :89 TripDeviation · :107 Correction
+%%   sharing/models.py:32 PublicRoute · :37 source_trip（SET_NULL，可空）· :90 PublicRouteVersion · :118 PublicRouteComment（只有 public_route/author，无 public_version）
+erDiagram
+    User ||--o{ Trip : "owner"
+    User ||--o{ CandidateEntry : "owner（本人全局候选，planning/models.py:36）"
+    Place ||--o{ CandidateEntry : "place"
+
+    CatalogDataset |o--o{ Place : "dataset（可空；未归集时为 NULL）"
+    Place ||--o{ PlaceVersion : "versions（PROTECT）"
+    Place ||--o{ TransportLeg : "legs_from（PROTECT，必填）"
+    Place ||--o{ TransportLeg : "legs_to（PROTECT，必填）"
+    Place ||--o{ ConditionVersion : "origin（PROTECT，必填：每个条件版本必有一个起点）"
+    Tag }o--o{ Place : "tags（M2M，可空）"
+
+    Trip ||--o{ ConditionVersion : "conditions（CASCADE）"
+    Trip ||--o{ PlanVersion : "plans（CASCADE）"
+    ConditionVersion ||--o{ PlanVersion : "condition_version（PROTECT）"
+    Trip ||--o{ Preview : "previews（CASCADE）"
+    ConditionVersion ||--o{ Preview : "condition_version（PROTECT）"
+    Trip ||--o{ SearchRun : "search_runs（CASCADE）"
+    ConditionVersion |o--o{ SearchRun : "condition_version（PROTECT，可空）"
+    PlanVersion |o--o{ SearchRun : "plan_version（PROTECT，可空）"
+    Trip ||--o{ AiBatch : "ai_batches（CASCADE）"
+    ConditionVersion |o--o{ AiBatch : "condition_version（可空）"
+    SearchRun |o--o{ AiBatch : "search_run（SET_NULL，可空）"
+    Trip |o--o{ GenerationRequest : "generation_requests（SET_NULL，可空）"
+    AiBatch |o--o{ GenerationRequest : "ai_batch（SET_NULL，可空）"
+    SearchRun |o--o{ GenerationRequest : "search_run（SET_NULL，可空）"
+
+    Trip ||--o{ TripVisit : "visits（CASCADE）"
+    Trip ||--o{ TripPayment : "payments（CASCADE）"
+    Trip ||--o{ TripRestFact : "rest_facts（CASCADE）"
+    Trip ||--o{ TripDeviation : "deviations（CASCADE）"
+    Trip ||--o{ Correction : "corrections（CASCADE；类名就是 Correction）"
+
+    Trip |o--o{ PublicRoute : "source_trip（SET_NULL，可空：源行程删除后公开副本保留）"
+    PublicRoute ||--o{ PublicRouteVersion : "versions（只增不改，不可物理删除）"
+    PublicRoute ||--o{ PublicRouteComment : "comments（评论挂在公开路线上，不是挂在版本上）"
+    User ||--o{ PublicRouteComment : "author（按作者归属，不要求拥有路线）"
+    User ||--o{ ReviewLog : "审核日志（sharing/models.py:148）"
+
+    Trip {
+        int revision "并发保护"
+        string status "not_started / in_progress / finished"
+        bool is_archived
+        date trip_date
+        json reference_order "复制公开路线时的参考顺序"
+    }
+    ConditionVersion {
+        int version_no
+        int origin_id "FK Place（PROTECT，必填）"
+        json rest_intervals
+        json reservation_statements
+        int budget_cents
+        date trip_date "确认时的行程日期（快照的一部分）"
+    }
+    PlanVersion {
+        int version_no
+        string kind "draft / adopted"
+        json order
+        int catalog_revision
+        json used_versions "引用的精确资料版本"
+        json used_legs "引用的精确路段版本"
+    }
+    Preview {
+        string mode "initial / remaining"
+        json order
+        int trip_revision
+        int catalog_revision
+        json result_snapshot "统一核算快照"
+    }
+    SearchRun {
+        string request_key "幂等键"
+        int seed
+        string algorithm_version "ga-1.1.0"
+        string snapshot_key "输入指纹"
+        json input_snapshot "可重放依据"
+        json used_versions
+        json counts "评价 / 缓存 / 复核计数"
+    }
+    GenerationRequest {
+        string request_key
+        string status "processing → 终态（不可被重投改写）"
+        string error_code
+        json detail "原响应 / 审计"
+    }
+    PlaceVersion {
+        int version_no
+        string ticket_status "known / unknown（未知不得按 0 计；catalog/models.py:237）"
+        int visit_duration_seconds
+    }
+    TransportLeg {
+        int version_no
+        int seconds "整数秒"
+        string source_name
+        date source_date
+    }
+    PublicRouteVersion {
+        int version_no
+        json projection "白名单投影（不可变）"
+        json basis "本次核算的精确依据"
+    }

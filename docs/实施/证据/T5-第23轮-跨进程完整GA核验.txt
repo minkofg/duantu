@@ -1,0 +1,10 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\验证\\T5-跨进程完整GA核验.py"]
+{
+  "passed": true,
+  "same_snapshot_key": true,
+  "digests": [
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e",
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e",
+    "2afce4db50d836e5ef2a86cb05da50b2980f32750919301943e11a2a8957fb8e"
+  ]
+}

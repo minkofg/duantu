@@ -1,0 +1,134 @@
+===== T5 第一部分证据 1：全量回归 =====
+采集时间(本机): 2026-10-26T20:24:36+08:00
+测试环境屏蔽真实配置（DEEPSEEK_CONFIG_PATH 指向不存在的路径、Key 置空）；临时库；未做真实模型/地图调用。
+
+[1] Django 全量（accounts/planning/execution/catalog/sharing）
+Ran 340 tests in 93.031s
+OK
+
+[2] T5 分享/评论/审核/统计测试明细
+test_author_can_edit_and_delete_own_comment (sharing.tests.CommentTests.test_author_can_edit_and_delete_own_comment) ... ok
+test_guest_and_csrf_are_rejected (sharing.tests.CommentTests.test_guest_and_csrf_are_rejected) ... ok
+test_hidden_comment_cannot_be_restored_by_editing (sharing.tests.CommentTests.test_hidden_comment_cannot_be_restored_by_editing) ... ok
+test_invisible_route_closes_public_comments (sharing.tests.CommentTests.test_invisible_route_closes_public_comments) ... ok
+test_non_author_cannot_edit (sharing.tests.CommentTests.test_non_author_cannot_edit) ... ok
+test_user_html_is_escaped_not_rendered (sharing.tests.CommentTests.test_user_html_is_escaped_not_rendered) ... ok
+test_active_public_route_blocks_trip_deletion (sharing.tests.CopyTests.test_active_public_route_blocks_trip_deletion) ... ok
+test_copy_uses_latest_catalog_and_reports_disabled (sharing.tests.CopyTests.test_copy_uses_latest_catalog_and_reports_disabled) ... ok
+test_source_deletion_does_not_break_the_copy (sharing.tests.CopyTests.test_source_deletion_does_not_break_the_copy) ... ok
+test_copy_does_not_inherit_private_state (sharing.tests.PrivacySentinelTests.test_copy_does_not_inherit_private_state) ... ok
+test_no_private_field_leaks_into_public_pages_or_copy (sharing.tests.PrivacySentinelTests.test_no_private_field_leaks_into_public_pages_or_copy) ... ok
+test_failed_review_cannot_publish (sharing.tests.PublishTests.test_failed_review_cannot_publish) ... ok
+test_private_edit_does_not_touch_public_copy (sharing.tests.PublishTests.test_private_edit_does_not_touch_public_copy) ... ok
+test_publish_creates_immutable_version_and_projection (sharing.tests.PublishTests.test_publish_creates_immutable_version_and_projection) ... ok
+test_publish_is_idempotent_and_cas_protected (sharing.tests.PublishTests.test_publish_is_idempotent_and_cas_protected) ... ok
+test_publish_preview_shows_fields_and_blocks (sharing.tests.PublishTests.test_publish_preview_shows_fields_and_blocks) ... ok
+test_remaining_plan_cannot_be_published_directly (sharing.tests.PublishTests.test_remaining_plan_cannot_be_published_directly) ... ok
+test_save_remaining_as_full_draft (sharing.tests.PublishTests.test_save_remaining_as_full_draft) ... ok
+test_update_plan_requires_confirmation_and_new_version (sharing.tests.PublishTests.test_update_plan_requires_confirmation_and_new_version) ... ok
+test_admin_takedown_does_not_rewrite_content_and_logs (sharing.tests.ReviewTests.test_admin_takedown_does_not_rewrite_content_and_logs) ... ok
+test_catalog_version_referenced_by_public_version_cannot_be_deleted (sharing.tests.ReviewTests.test_catalog_version_referenced_by_public_version_cannot_be_deleted) ... ok
+test_hidden_route_is_not_public (sharing.tests.ReviewTests.test_hidden_route_is_not_public) ... ok
+test_normal_user_cannot_open_admin_stats (sharing.tests.ReviewTests.test_normal_user_cannot_open_admin_stats) ... ok
+test_admin_summary_does_not_expose_private_content (sharing.tests.StatsTests.test_admin_summary_does_not_expose_private_content) ... ok
+test_ai_and_ga_are_one_request (sharing.tests.StatsTests.test_ai_and_ga_are_one_request) ... ok
+test_input_error_request_is_recorded (sharing.tests.StatsTests.test_input_error_request_is_recorded) ... ok
+test_legacy_source_is_marked (sharing.tests.StatsTests.test_legacy_source_is_marked) ... ok
+test_null_amount_is_not_summed_as_zero (sharing.tests.StatsTests.test_null_amount_is_not_summed_as_zero) ... ok
+test_ordinary_post_cannot_forge_experiment_source (sharing.tests.StatsTests.test_ordinary_post_cannot_forge_experiment_source) ... ok
+test_replay_does_not_add_a_request (sharing.tests.StatsTests.test_replay_does_not_add_a_request) ... ok
+test_same_key_other_payload_keeps_original (sharing.tests.StatsTests.test_same_key_other_payload_keeps_original) ... ok
+test_zero_denominator_is_not_applicable (sharing.tests.StatsTests.test_zero_denominator_is_not_applicable) ... ok
+Ran 32 tests in 6.308s
+OK
+
+[3] 原 141 项 tripcalc 回归
+Ran 141 tests in 0.019s
+OK
+
+[4] T2/T3/T4 独立探针
+Ran 10 tests in 1.696s
+OK
+Ran 9 tests in 2.212s
+OK
+Ran 10 tests in 1.660s
+OK
+Ran 8 tests in 0.220s
+OK
+Ran 14 tests in 0.002s
+OK
+Ran 2 tests in 0.132s
+OK
+Ran 22 tests in 2.090s
+OK
+Ran 2 tests in 1.923s
+OK
+
+[5] 35 组离线脚本 + 四小案例
+Ran 1 test in 3.048s
+OK
+汇总：35 组，通过 35，失败 0，轮次 79
+单轮组：无
+汇总：0 个案例未命中
+
+[6] check / makemigrations --check / 干净临时库 / T0 样例 / pip check
+System check identified no issues (0 silenced).
+No changes detected
+临时库路径: D:\ai\deepseek\毕业设计\t2_clean_nys_1rz6.sqlite3
+演示库仍保留: True
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions, sharing
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+  Applying planning.0006_ailedger_remove_aibudget_budget_cents_and_more... OK
+  Applying planning.0007_remove_aicall_actual_cents_and_more... OK
+  Applying planning.0008_generationrequest... OK
+  Applying planning.0009_trip_reference_order... OK
+  Applying sessions.0001_initial... OK
+  Applying sharing.0001_initial... OK
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+临时库结果: 景点 6 资料版本 6 路段 30 catalog revision 2
+临时库已清理
+VERDICT: PASS
+No broken requirements found.
+
+[7] 迁移清单
+migrations/0001_initial.py
+migrations/0002_conditionversion_trip_date_trip_frozen_tags.py
+migrations/0003_searchrun.py
+migrations/0004_alter_searchrun_unique_together_and_more.py
+migrations/0005_aibudget_aibatch_aicall_conditionpatch.py
+migrations/0006_ailedger_remove_aibudget_budget_cents_and_more.py
+migrations/0007_remove_aicall_actual_cents_and_more.py
+migrations/0008_generationrequest.py
+migrations/0009_trip_reference_order.py
+migrations/0001_initial.py
+
+[8] 演示库数据（保留，未新增测试账号/行程）
+用户 7 行程 7 预算 1000 分；已结算 60676 微元
+生成请求 0 公开路线 0

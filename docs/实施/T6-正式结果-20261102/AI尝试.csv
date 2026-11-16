@@ -1,0 +1,24 @@
+﻿task_id,attempt,is_feedback,status,source,failure_category,order,evaluation_fully_calculable,conflict_messages,schema_message,prompt_tokens,cached_tokens,completion_tokens,total_tokens,source_step2_line
+T01-initial-baseline,1,False,calc_failed,live,VISIT_WINDOW_IMPOSSIBLE,"[""CS-REAL-32"", ""CS-REAL-01"", ""CS-REAL-08"", ""CS-REAL-10""]",True,"[""CS-REAL-10 的完整游览（10800 秒）无法放进任何开放窗口""]",null,1848,0,71,1919,1
+T01-initial-baseline,2,True,calc_failed,live,VISIT_WINDOW_IMPOSSIBLE,"[""CS-REAL-32"", ""CS-REAL-10"", ""CS-REAL-01"", ""CS-REAL-08""]",True,"[""CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口""]",null,1985,0,76,2061,2
+T01-initial-baseline,3,True,calc_failed,live,VISIT_WINDOW_IMPOSSIBLE,"[""CS-REAL-32"", ""CS-REAL-10"", ""CS-REAL-01"", ""CS-REAL-08""]",True,"[""CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口""]",null,2018,0,68,2086,3
+T02-initial-must-visit-c,1,False,calc_failed,live,BUDGET_EXCEEDED,"[""CS-REAL-32"", ""CS-REAL-01""]",True,"[""累计门票费用 20000 分超过单人门票预算 10000 分""]",null,1061,0,50,1111,4
+T02-initial-must-visit-c,2,True,passed,live,null,"[""CS-REAL-32""]",True,[],null,1173,0,36,1209,5
+T03-initial-tight-budget,1,False,calc_failed,live,"VISIT_WINDOW_IMPOSSIBLE,BUDGET_EXCEEDED","[""CS-REAL-32"", ""CS-REAL-10"", ""CS-REAL-01"", ""CS-REAL-08""]",True,"[""CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口"", ""累计门票费用 32000 分超过单人门票预算 10000 分""]",null,1851,0,89,1940,6
+T03-initial-tight-budget,2,True,calc_failed,live,"DEADLINE_EXCEEDED,BUDGET_EXCEEDED","[""CS-REAL-32"", ""CS-REAL-10"", ""CS-REAL-01""]",True,"[""日程结束时刻 68081 超过截止时刻 64800"", ""累计门票费用 24000 分超过单人门票预算 10000 分""]",null,2022,0,86,2108,7
+T03-initial-tight-budget,3,True,calc_failed,live,"DEADLINE_EXCEEDED,BUDGET_EXCEEDED","[""CS-REAL-32"", ""CS-REAL-10"", ""CS-REAL-01""]",True,"[""日程结束时刻 68081 超过截止时刻 64800"", ""累计门票费用 24000 分超过单人门票预算 10000 分""]",null,2059,0,86,2145,8
+T04-initial-tight-time,1,False,calc_failed,live,DEADLINE_EXCEEDED,"[""CS-REAL-32"", ""CS-REAL-01""]",True,"[""日程结束时刻 54868 超过截止时刻 46800""]",null,1057,0,44,1101,9
+T04-initial-tight-time,2,True,calc_failed,live,DEADLINE_EXCEEDED,"[""CS-REAL-32"", ""CS-REAL-01""]",True,"[""日程结束时刻 54868 超过截止时刻 46800""]",null,1163,0,49,1212,10
+T04-initial-tight-time,3,True,calc_failed,live,DEADLINE_EXCEEDED,"[""CS-REAL-32"", ""CS-REAL-01""]",True,"[""日程结束时刻 54868 超过截止时刻 46800""]",null,1192,0,63,1255,11
+T05-initial-rest-noon,1,False,passed,live,null,"[""CS-REAL-32""]",True,[],null,786,0,37,823,12
+T06-initial-reservation,1,False,passed,live,null,"[""CS-REAL-26""]",True,[],null,752,0,31,783,13
+T07-remaining-normal,1,False,passed,live,null,"[""CS-REAL-08""]",True,[],null,1154,0,44,1198,14
+T08-remaining-return-only,1,False,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-01"", ""CS-REAL-08""]",null,null,order 里出现未知标识：CS-REAL-01,1217,0,51,1268,15
+T08-remaining-return-only,2,True,passed,live,null,[],True,[],null,1346,0,31,1377,16
+T09-initial-missing-transport,1,False,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-32"", ""CS-REAL-01""]",null,null,order 里出现未知标识：CS-REAL-32,1034,0,52,1086,17
+T09-initial-missing-transport,2,True,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-32"", ""CS-REAL-01""]",null,null,order 里出现未知标识：CS-REAL-32,1164,0,43,1207,18
+T09-initial-missing-transport,3,True,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-32"", ""CS-REAL-01""]",null,null,order 里出现未知标识：CS-REAL-32,1195,0,43,1238,19
+T10-initial-unknown-price,1,False,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-32""]",null,null,order 里出现未知标识：CS-REAL-32,799,0,30,829,20
+T10-initial-unknown-price,2,True,calc_failed,live,"EMPTY_INITIAL_ROUTE,MUST_VISIT_NOT_IN_ORDER,MUST_VISIT_UNAVAILABLE",[],True,"[""初始路线至少需要包含一个景点"", ""必去景点 CS-REAL-32 不在选定顺序中，必去要求未满足""]",null,907,0,38,945,21
+T10-initial-unknown-price,3,True,rejected,live,AI_SCHEMA_ERROR,"[""CS-REAL-32""]",null,null,order 里出现未知标识：CS-REAL-32,981,0,45,1026,22
+

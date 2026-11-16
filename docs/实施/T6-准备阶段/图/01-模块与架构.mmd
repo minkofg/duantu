@@ -1,0 +1,84 @@
+%% T6 准备阶段 · 图1：模块与架构（按当前代码绘制）
+%% 说明：只画真实存在的模块与依赖方向；网页层与实验层都调用同一套核算与算法。
+flowchart TB
+    subgraph web["网页层（Django 应用）"]
+        base["templates/base.html<br/>导航 · 说明条 · 静态资源"]
+        guide["config/views.py::guide<br/>系统内「如何试用」"]
+        home["config/views.py::home"]
+        planning_views["planning/views.py<br/>候选 / 行程 / 工作台 / 比较 / 运行详情"]
+        execution_views["execution/views.py<br/>执行页 · 分步报告 · 纠错"]
+        sharing_views["sharing/views.py<br/>发布 · 公开路线 · 评论"]
+        maps_views["maps/proxy.py + maps/web_service.py<br/>同源服务代理（白名单 + 限额）"]
+    end
+
+    subgraph domain["业务服务层"]
+        pservices["planning/services.py<br/>条件确认 · 采用 · 计划状态 · place_name_map"]
+        psearch["planning/search_services.py<br/>GA 入口 · 快照 · 重放"]
+        pai["planning/ai_services.py<br/>AI 候选与批次（可选，未配置即降级）"]
+        e_services["execution/services.py<br/>开始 · 报告 · 纠错 · 结束"]
+        s_services["sharing/services.py<br/>公开版本 · 复制 · 评论"]
+        adapters["planning/calc_adapter.py<br/>快照 → CalcRequest · result_to_dict"]
+    end
+
+    subgraph core["纯计算核心（无 ORM、无网络）"]
+        calc["tripcalc<br/>唯一核算裁判（T1）"]
+        ga["routesearch<br/>自写遗传算法 ga-1.1.0（T3）"]
+    end
+
+    subgraph exp["实验层（本轮新增，离线）"]
+        ex_tasks["experiments/tasks.py<br/>10 个合成任务 · 冻结参数与种子"]
+        ex_fix["experiments/fixtures.py<br/>人工候选夹具 fixture/manual"]
+        ex_freeze["experiments/freeze.py<br/>源码 SHA256 · 内容摘要"]
+        ex_runner["experiments/runner.py<br/>200 次演练 · 幂等续跑 · JSONL/CSV/汇总"]
+        ex_index["experiments/index.py<br/>证据索引"]
+        ex_formal["experiments/formal.py<br/>正式入口（未就绪即拒绝）"]
+    end
+
+    subgraph data["数据与存储"]
+        synth["data/synthetic/SYN-DS-T0-v1.json<br/>合成样例（1 起点 + 5 景点 + 30 路段）"]
+        real["data/real/CS-OFFICIAL-LIST-2024-LOCAL-PENDING-1.json<br/>真实名录（待核实 · 不可规划）"]
+        db[("SQLite 主库<br/>账号 / 行程 / 计划 / 事实 / 账项")]
+        evidence["docs/实施/证据/T6-准备阶段/<br/>冻结清单 · 逐条运行 · 汇总 · 索引"]
+    end
+
+    base --> planning_views
+    home --> base
+    guide --> base
+    planning_views --> pservices
+    planning_views --> psearch
+    planning_views --> pai
+    execution_views --> e_services
+    sharing_views --> s_services
+    maps_views --> amap["高德官方 HTTPS 接口<br/>（仅手动加载时）"]
+
+    pservices --> adapters
+    psearch --> ga
+    pai --> ga
+    e_services --> adapters
+    s_services --> adapters
+    adapters --> calc
+    ga --> calc
+
+    pservices --> db
+    psearch --> db
+    e_services --> db
+    s_services --> db
+    adapters --> db
+
+    ex_tasks --> synth
+    ex_fix --> ex_tasks
+    ex_freeze --> ex_tasks
+    ex_runner --> ex_tasks
+    ex_runner --> ga
+    ex_runner --> calc
+    ex_runner --> evidence
+    ex_index --> evidence
+    ex_formal -.拒绝.-> ex_runner
+
+    synth --> adapters
+    real -.未核实，不进入规划.-> adapters
+
+    classDef offline fill:#e9f5f1,stroke:#0e7c66,color:#1d2a27
+    classDef core fill:#e6f6fa,stroke:#0891b2,color:#1d2a27
+    class ex_tasks,ex_fix,ex_freeze,ex_runner,ex_index,ex_formal offline
+    class calc,ga core

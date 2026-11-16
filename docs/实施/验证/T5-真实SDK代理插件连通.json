@@ -1,0 +1,82 @@
+{
+  "timeUtc": "2026-10-27T04:19:44.585Z",
+  "realModelCallsAllowed": false,
+  "providerPayloadSaved": false,
+  "mapScreenshotSaved": false,
+  "sdkScriptsRequested": 1,
+  "officialResourceRequests": 16,
+  "blockedExternal": [],
+  "unexpectedPosts": [],
+  "pageErrors": [],
+  "proxyHttpRequests": 1,
+  "sdkProxyProtocol": [
+    {
+      "path": "/maps/_AMapService/v3/log/init",
+      "method": "GET",
+      "parameterNames": [
+        "appname",
+        "callback",
+        "csid",
+        "dpr",
+        "eventId",
+        "key",
+        "logversion",
+        "mob",
+        "platform",
+        "product",
+        "resolution",
+        "s",
+        "scale",
+        "sdkversion",
+        "t",
+        "vt"
+      ],
+      "publicProtocol": {
+        "platform": "JS",
+        "s": "rsv3",
+        "sdkversion": "2.3.5.6",
+        "logversion": "2.0"
+      },
+      "callbackIdentifierValid": true
+    },
+    {
+      "path": "/maps/_AMapService/v3/geocode/geo",
+      "method": "GET",
+      "parameterNames": [
+        "address",
+        "appname",
+        "callback",
+        "city",
+        "csid",
+        "key",
+        "language",
+        "logversion",
+        "platform",
+        "s",
+        "sdkversion"
+      ],
+      "publicProtocol": {
+        "platform": "JS",
+        "s": "rsv3",
+        "sdkversion": "2.3.5.6",
+        "logversion": "2.0"
+      },
+      "callbackIdentifierValid": true
+    }
+  ],
+  "mapState": "ready",
+  "mapComplete": true,
+  "visibleMap": {
+    "width": 468,
+    "height": 318,
+    "amap": false,
+    "canvases": 1
+  },
+  "geocodeRequestsAllowed": 1,
+  "proxyHttpStatus": 200,
+  "sdkGeocodeStatus": "complete",
+  "sdkGeocodeInfo": "OK",
+  "serviceHostConfigured": "/maps/_AMapService",
+  "proxyAvailable": true,
+  "passed": true
+}

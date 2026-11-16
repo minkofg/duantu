@@ -1,0 +1,308 @@
+[
+  {
+    "task_id": "T01-initial-baseline",
+    "title": "真实初始基线：多候选、必去简牍、宽松预算",
+    "mode": "initial",
+    "expectation_kind": "closed_loop",
+    "expectation": "候选含主题娱乐、古镇、动物园和公园；CS-REAL-08 必去，50,000分预算覆盖全部候选票价。人工参考路线只游览必去简牍博物馆并当天返回。",
+    "searchable": [
+      "CS-REAL-01",
+      "CS-REAL-08",
+      "CS-REAL-10",
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-08"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 50000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T02-initial-must-visit-c",
+    "title": "真实兴趣与必去：红色文化/自然公园",
+    "mode": "initial",
+    "expectation_kind": "must_visit",
+    "expectation": "CS-REAL-32 湖南烈士公园为必去；兴趣标签为红色文化与自然，均来自该节点的研究者分类。",
+    "searchable": [
+      "CS-REAL-01",
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-32"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 10000,
+    "interests": [
+      "红色文化",
+      "自然"
+    ],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T03-initial-tight-budget",
+    "title": "真实紧预算：候选票价总和超额且存在可行子集",
+    "mode": "initial",
+    "expectation_kind": "tight_budget",
+    "expectation": "候选 CS-REAL-01/08/10/32 的成人基础票合计32,000分，预算10,000分；CS-REAL-32 必去且免费，至少存在该单点可行子集。",
+    "searchable": [
+      "CS-REAL-01",
+      "CS-REAL-08",
+      "CS-REAL-10",
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-32"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 10000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T04-initial-tight-time",
+    "title": "真实半日紧时限：09:45出发、13:00截止",
+    "mode": "initial",
+    "expectation_kind": "tight_time",
+    "expectation": "13:00 是明确半日返程截止，不按GA结果调整。CS-REAL-32 必去；可选长沙世界之窗使两点完整游览至少约5.5小时，人工参考路线只完成公园后返程。",
+    "searchable": [
+      "CS-REAL-01",
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-32"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 46800,
+    "budget_cents": 50000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T05-initial-rest-noon",
+    "title": "真实固定休息：09:00—09:30只在预设起点",
+    "mode": "initial",
+    "expectation_kind": "rest",
+    "expectation": "CS-REAL-32 必去并可访问；其场馆休息许可仍未知，固定休息只安排在资料明确允许的研究预设起点。",
+    "searchable": [
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-32"
+    ],
+    "depart_sod": 32400,
+    "deadline_sod": 64800,
+    "budget_cents": 10000,
+    "interests": [
+      "自然"
+    ],
+    "reservations": [],
+    "rests": [
+      [
+        32400,
+        34200,
+        "研究预设起点固定休息"
+      ]
+    ],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T06-initial-reservation",
+    "title": "真实预约：湖南美术馆本次日期用户已确认",
+    "mode": "initial",
+    "expectation_kind": "reservation",
+    "expectation": "CS-REAL-26 资料显示需预约；本场景显式假定用户已为2026-10-31确认预约。这是任务输入假设，不是在线凭证。",
+    "searchable": [
+      "CS-REAL-26"
+    ],
+    "must_visit": [
+      "CS-REAL-26"
+    ],
+    "depart_sod": 32400,
+    "deadline_sod": 64800,
+    "budget_cents": 10000,
+    "interests": [
+      "艺术"
+    ],
+    "reservations": [
+      "CS-REAL-26"
+    ],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  },
+  {
+    "task_id": "T07-remaining-normal",
+    "title": "真实剩余规划：世界之窗已完成并已付费",
+    "mode": "remaining",
+    "expectation_kind": "remaining",
+    "expectation": "CS-REAL-01 已完成并确认支付20,000分；当前时刻等于离场时刻。未来必去仅CS-REAL-08，计算应累计已付20,000分和未来8,000分，且01不得进入未来顺序。执行数据为明确的任务场景假设。",
+    "searchable": [
+      "CS-REAL-08"
+    ],
+    "must_visit": [
+      "CS-REAL-08"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 30000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": {
+      "current_sod": 46674,
+      "current_location_id": "CS-REAL-01",
+      "visits": [
+        {
+          "node_id": "CS-REAL-01",
+          "arrive_sod": 35874,
+          "visit_start_sod": 35874,
+          "leave_sod": 46674,
+          "result": "completed"
+        }
+      ],
+      "payments": [
+        {
+          "node_id": "CS-REAL-01",
+          "amount": {
+            "status": "known",
+            "cents": 20000
+          }
+        }
+      ],
+      "current_activity": null,
+      "rests_done": [],
+      "rests_missed": [],
+      "history_deviations": []
+    }
+  },
+  {
+    "task_id": "T08-remaining-return-only",
+    "title": "真实仅返程：世界之窗和靖港均已完成",
+    "mode": "remaining",
+    "expectation_kind": "return_only",
+    "expectation": "01与08均已完成并分别确认支付20,000分和8,000分；当前无活动、无未完成必去、可变候选为空，累计预算通过，输出仅从08返程。执行事实为明确的任务场景假设。",
+    "searchable": [],
+    "must_visit": [],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 30000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": {
+      "current_sod": 58189,
+      "current_location_id": "CS-REAL-08",
+      "visits": [
+        {
+          "node_id": "CS-REAL-01",
+          "arrive_sod": 35874,
+          "visit_start_sod": 35874,
+          "leave_sod": 46674,
+          "result": "completed"
+        },
+        {
+          "node_id": "CS-REAL-08",
+          "arrive_sod": 49189,
+          "visit_start_sod": 49189,
+          "leave_sod": 58189,
+          "result": "completed"
+        }
+      ],
+      "payments": [
+        {
+          "node_id": "CS-REAL-01",
+          "amount": {
+            "status": "known",
+            "cents": 20000
+          }
+        },
+        {
+          "node_id": "CS-REAL-08",
+          "amount": {
+            "status": "known",
+            "cents": 8000
+          }
+        }
+      ],
+      "current_activity": null,
+      "rests_done": [],
+      "rests_missed": [],
+      "history_deviations": []
+    }
+  },
+  {
+    "task_id": "T09-initial-missing-transport",
+    "title": "真实故障诊断：任务副本移除32→01方向",
+    "mode": "initial",
+    "expectation_kind": "missing_catalog",
+    "expectation": "固定前缀32、剩余必去01使路线必经原有方向 CS-REAL-32→CS-REAL-01。只在本任务输入副本移除该方向；不得补直线或固定速度。",
+    "searchable": [
+      "CS-REAL-01"
+    ],
+    "must_visit": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 50000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [
+      "CS-REAL-32"
+    ],
+    "execution": null
+  },
+  {
+    "task_id": "T10-initial-unknown-price",
+    "title": "真实故障诊断：任务副本将公园票价改为unknown",
+    "mode": "initial",
+    "expectation_kind": "unknown_price",
+    "expectation": "CS-REAL-32 必去；只在任务输入副本把原已知0分修改为票价状态unknown且金额null。未知费用不得按0分通过。",
+    "searchable": [
+      "CS-REAL-32"
+    ],
+    "must_visit": [
+      "CS-REAL-32"
+    ],
+    "depart_sod": 35100,
+    "deadline_sod": 64800,
+    "budget_cents": 10000,
+    "interests": [],
+    "reservations": [],
+    "rests": [],
+    "dataset_fixture": "",
+    "fixed_order": [],
+    "execution": null
+  }
+]

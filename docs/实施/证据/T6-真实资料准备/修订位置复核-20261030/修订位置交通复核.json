@@ -1,0 +1,5408 @@
+{
+  "kind": "source-identity-corrected position feasibility only",
+  "input_version": "REAL-DS-CS/2026-10-30.2-review",
+  "input_file": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\真实景点资料-20261030-位置修订候选.json",
+  "nodes_in_resource": 21,
+  "nodes_with_position": 14,
+  "target_full_pairs": 420,
+  "position_subset_expected_pairs": 182,
+  "known_pairs": 182,
+  "unknown_pairs": [],
+  "anchor_failures": [],
+  "anchors": {
+    "CS-REAL-01": {
+      "lon": 113.050236,
+      "lat": 28.237944,
+      "snap_distance_m": 261.145,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-02": {
+      "lon": 113.049743,
+      "lat": 28.234283,
+      "snap_distance_m": 123.161,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-03": {
+      "lon": 112.976103,
+      "lat": 28.186778,
+      "snap_distance_m": 48.294,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-04": {
+      "lon": 112.988218,
+      "lat": 28.216504,
+      "snap_distance_m": 130.235,
+      "road_name": "德雅路",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-05": {
+      "lon": 112.838043,
+      "lat": 28.206714,
+      "snap_distance_m": 170.94,
+      "road_name": "雷高路辅路",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-09": {
+      "lon": 113.882889,
+      "lat": 28.081861,
+      "snap_distance_m": 38.065,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-10": {
+      "lon": 113.008905,
+      "lat": 28.04073,
+      "snap_distance_m": 254.372,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-11": {
+      "lon": 113.026999,
+      "lat": 28.107245,
+      "snap_distance_m": 117.991,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-12": {
+      "lon": 113.081668,
+      "lat": 28.009935,
+      "snap_distance_m": 99.465,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-14": {
+      "lon": 111.971009,
+      "lat": 28.176626,
+      "snap_distance_m": 3.014,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-15": {
+      "lon": 112.934303,
+      "lat": 28.129196,
+      "snap_distance_m": 29.688,
+      "road_name": "和顺路",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-17": {
+      "lon": 113.012758,
+      "lat": 28.46365,
+      "snap_distance_m": 471.518,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-REAL-20": {
+      "lon": 112.829123,
+      "lat": 28.409939,
+      "snap_distance_m": 69.773,
+      "road_name": "",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    },
+    "CS-START-PRESET-01": {
+      "lon": 112.979766,
+      "lat": 28.19515,
+      "snap_distance_m": 6.469,
+      "road_name": "浏正街",
+      "source_kind": "osrm_nearest_driving_road",
+      "note": "驾车道路吸附点；不是官方停车/下客入口"
+    }
+  },
+  "pairs": [
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 993.4,
+      "duration_s_raw": 96.5,
+      "distance_m_int": 994,
+      "seconds_int": 97,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 13318.9,
+      "duration_s_raw": 717.4,
+      "distance_m_int": 13319,
+      "seconds_int": 718,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 9241.0,
+      "duration_s_raw": 529.1,
+      "distance_m_int": 9241,
+      "seconds_int": 530,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 24697.7,
+      "duration_s_raw": 1246.3,
+      "distance_m_int": 24698,
+      "seconds_int": 1247,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 98075.9,
+      "duration_s_raw": 4663.5,
+      "distance_m_int": 98076,
+      "seconds_int": 4664,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 26389.3,
+      "duration_s_raw": 1510.4,
+      "distance_m_int": 26390,
+      "seconds_int": 1511,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 21053.9,
+      "duration_s_raw": 1160.8,
+      "distance_m_int": 21054,
+      "seconds_int": 1161,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 32073.9,
+      "duration_s_raw": 2020.1,
+      "distance_m_int": 32074,
+      "seconds_int": 2021,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 129423.1,
+      "duration_s_raw": 6885.4,
+      "distance_m_int": 129424,
+      "seconds_int": 6886,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 23756.3,
+      "duration_s_raw": 1164.7,
+      "distance_m_int": 23757,
+      "seconds_int": 1165,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 43514.5,
+      "duration_s_raw": 3150.8,
+      "distance_m_int": 43515,
+      "seconds_int": 3151,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 36305.0,
+      "duration_s_raw": 2067.8,
+      "distance_m_int": 36305,
+      "seconds_int": 2068,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-01",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 12424.8,
+      "duration_s_raw": 691.4,
+      "distance_m_int": 12425,
+      "seconds_int": 692,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 765.3,
+      "duration_s_raw": 102.6,
+      "distance_m_int": 766,
+      "seconds_int": 103,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 12325.5,
+      "duration_s_raw": 620.9,
+      "distance_m_int": 12326,
+      "seconds_int": 621,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 8247.6,
+      "duration_s_raw": 432.6,
+      "distance_m_int": 8248,
+      "seconds_int": 433,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 23704.3,
+      "duration_s_raw": 1149.8,
+      "distance_m_int": 23705,
+      "seconds_int": 1150,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 99227.7,
+      "duration_s_raw": 4696.3,
+      "distance_m_int": 99228,
+      "seconds_int": 4697,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 25395.9,
+      "duration_s_raw": 1413.9,
+      "distance_m_int": 25396,
+      "seconds_int": 1414,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 20060.5,
+      "duration_s_raw": 1064.3,
+      "distance_m_int": 20061,
+      "seconds_int": 1065,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 31080.5,
+      "duration_s_raw": 1923.6,
+      "distance_m_int": 31081,
+      "seconds_int": 1924,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 128429.6,
+      "duration_s_raw": 6788.9,
+      "distance_m_int": 128430,
+      "seconds_int": 6789,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 22762.8,
+      "duration_s_raw": 1068.2,
+      "distance_m_int": 22763,
+      "seconds_int": 1069,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 42521.1,
+      "duration_s_raw": 3054.3,
+      "distance_m_int": 42522,
+      "seconds_int": 3055,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 35311.6,
+      "duration_s_raw": 1971.3,
+      "distance_m_int": 35312,
+      "seconds_int": 1972,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-02",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11431.4,
+      "duration_s_raw": 594.9,
+      "distance_m_int": 11432,
+      "seconds_int": 595,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 13594.7,
+      "duration_s_raw": 820.3,
+      "distance_m_int": 13595,
+      "seconds_int": 821,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 13449.7,
+      "duration_s_raw": 736.1,
+      "distance_m_int": 13450,
+      "seconds_int": 737,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 5063.4,
+      "duration_s_raw": 310.9,
+      "distance_m_int": 5064,
+      "seconds_int": 311,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 16121.4,
+      "duration_s_raw": 932.1,
+      "distance_m_int": 16122,
+      "seconds_int": 933,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 110493.2,
+      "duration_s_raw": 5261.5,
+      "distance_m_int": 110494,
+      "seconds_int": 5262,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 18958.7,
+      "duration_s_raw": 1196.1,
+      "distance_m_int": 18959,
+      "seconds_int": 1197,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 12785.3,
+      "duration_s_raw": 849.3,
+      "distance_m_int": 12786,
+      "seconds_int": 850,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 27190.6,
+      "duration_s_raw": 1860.2,
+      "distance_m_int": 27191,
+      "seconds_int": 1861,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 119258.4,
+      "duration_s_raw": 6646.2,
+      "distance_m_int": 119259,
+      "seconds_int": 6647,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 10045.6,
+      "duration_s_raw": 643.6,
+      "distance_m_int": 10046,
+      "seconds_int": 644,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 47966.8,
+      "duration_s_raw": 3266.7,
+      "distance_m_int": 47967,
+      "seconds_int": 3267,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 33234.2,
+      "duration_s_raw": 1988.3,
+      "distance_m_int": 33235,
+      "seconds_int": 1989,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-03",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 2384.4,
+      "duration_s_raw": 205.6,
+      "distance_m_int": 2385,
+      "seconds_int": 206,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 8328.8,
+      "duration_s_raw": 570.3,
+      "distance_m_int": 8329,
+      "seconds_int": 571,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 8183.7,
+      "duration_s_raw": 486.1,
+      "distance_m_int": 8184,
+      "seconds_int": 487,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 4683.4,
+      "duration_s_raw": 308.6,
+      "distance_m_int": 4684,
+      "seconds_int": 309,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 17079.6,
+      "duration_s_raw": 986.6,
+      "distance_m_int": 17080,
+      "seconds_int": 987,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 105227.3,
+      "duration_s_raw": 5011.5,
+      "distance_m_int": 105228,
+      "seconds_int": 5012,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 21783.2,
+      "duration_s_raw": 1405.6,
+      "distance_m_int": 21784,
+      "seconds_int": 1406,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15609.8,
+      "duration_s_raw": 1058.8,
+      "distance_m_int": 15610,
+      "seconds_int": 1059,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30015.1,
+      "duration_s_raw": 2069.7,
+      "distance_m_int": 30016,
+      "seconds_int": 2070,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 124154.4,
+      "duration_s_raw": 6689.8,
+      "distance_m_int": 124155,
+      "seconds_int": 6690,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 14984.3,
+      "duration_s_raw": 913.9,
+      "distance_m_int": 14985,
+      "seconds_int": 914,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 44438.2,
+      "duration_s_raw": 3077.7,
+      "distance_m_int": 44439,
+      "seconds_int": 3078,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30199.7,
+      "duration_s_raw": 1859.7,
+      "distance_m_int": 30200,
+      "seconds_int": 1860,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-04",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 3789.2,
+      "duration_s_raw": 282.6,
+      "distance_m_int": 3790,
+      "seconds_int": 283,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 24889.4,
+      "duration_s_raw": 1274.4,
+      "distance_m_int": 24890,
+      "seconds_int": 1275,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 24744.4,
+      "duration_s_raw": 1190.2,
+      "distance_m_int": 24745,
+      "seconds_int": 1191,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 17073.7,
+      "duration_s_raw": 994.7,
+      "distance_m_int": 17074,
+      "seconds_int": 995,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 17014.1,
+      "duration_s_raw": 980.9,
+      "distance_m_int": 17015,
+      "seconds_int": 981,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 121787.9,
+      "duration_s_raw": 5715.6,
+      "distance_m_int": 121788,
+      "seconds_int": 5716,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 31716.6,
+      "duration_s_raw": 1664.0,
+      "distance_m_int": 31717,
+      "seconds_int": 1664,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 28723.8,
+      "duration_s_raw": 1568.3,
+      "distance_m_int": 28724,
+      "seconds_int": 1569,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 41375.5,
+      "duration_s_raw": 2361.6,
+      "distance_m_int": 41376,
+      "seconds_int": 2362,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 104007.9,
+      "duration_s_raw": 5797.1,
+      "distance_m_int": 104008,
+      "seconds_int": 5798,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 18412.7,
+      "duration_s_raw": 968.6,
+      "distance_m_int": 18413,
+      "seconds_int": 969,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 53912.8,
+      "duration_s_raw": 3172.3,
+      "distance_m_int": 53913,
+      "seconds_int": 3173,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30689.2,
+      "duration_s_raw": 1529.7,
+      "distance_m_int": 30690,
+      "seconds_int": 1530,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-05",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 16508.7,
+      "duration_s_raw": 960.2,
+      "distance_m_int": 16509,
+      "seconds_int": 961,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 96966.4,
+      "duration_s_raw": 4562.6,
+      "distance_m_int": 96967,
+      "seconds_int": 4563,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 96196.9,
+      "duration_s_raw": 4495.0,
+      "distance_m_int": 96197,
+      "seconds_int": 4495,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 108526.6,
+      "duration_s_raw": 5080.9,
+      "distance_m_int": 108527,
+      "seconds_int": 5081,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 104448.7,
+      "duration_s_raw": 4892.6,
+      "distance_m_int": 104449,
+      "seconds_int": 4893,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 119905.4,
+      "duration_s_raw": 5609.8,
+      "distance_m_int": 119906,
+      "seconds_int": 5610,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118596.2,
+      "duration_s_raw": 5764.5,
+      "distance_m_int": 118597,
+      "seconds_int": 5765,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 111271.6,
+      "duration_s_raw": 5378.8,
+      "distance_m_int": 111272,
+      "seconds_int": 5379,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 120318.2,
+      "duration_s_raw": 6210.9,
+      "distance_m_int": 120319,
+      "seconds_int": 6211,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 224630.7,
+      "duration_s_raw": 11248.9,
+      "distance_m_int": 224631,
+      "seconds_int": 11249,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 116879.3,
+      "duration_s_raw": 5462.1,
+      "distance_m_int": 116880,
+      "seconds_int": 5463,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 138722.1,
+      "duration_s_raw": 7514.3,
+      "distance_m_int": 138723,
+      "seconds_int": 7515,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 132629.4,
+      "duration_s_raw": 6416.8,
+      "distance_m_int": 132630,
+      "seconds_int": 6417,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-09",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 107632.5,
+      "duration_s_raw": 5054.9,
+      "distance_m_int": 107633,
+      "seconds_int": 5055,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 25930.1,
+      "duration_s_raw": 1475.2,
+      "distance_m_int": 25931,
+      "seconds_int": 1476,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 25785.1,
+      "duration_s_raw": 1391.0,
+      "distance_m_int": 25786,
+      "seconds_int": 1391,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 19515.9,
+      "duration_s_raw": 1209.8,
+      "distance_m_int": 19516,
+      "seconds_int": 1210,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 22316.8,
+      "duration_s_raw": 1372.0,
+      "distance_m_int": 22317,
+      "seconds_int": 1372,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30722.1,
+      "duration_s_raw": 1616.4,
+      "distance_m_int": 30723,
+      "seconds_int": 1617,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 119783.1,
+      "duration_s_raw": 5808.0,
+      "distance_m_int": 119784,
+      "seconds_int": 5808,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11109.2,
+      "duration_s_raw": 825.1,
+      "distance_m_int": 11110,
+      "seconds_int": 826,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15852.5,
+      "duration_s_raw": 1322.1,
+      "distance_m_int": 15853,
+      "seconds_int": 1323,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 133859.1,
+      "duration_s_raw": 7330.5,
+      "distance_m_int": 133860,
+      "seconds_int": 7331,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 16423.3,
+      "duration_s_raw": 1113.0,
+      "distance_m_int": 16424,
+      "seconds_int": 1113,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 63469.9,
+      "duration_s_raw": 4217.1,
+      "distance_m_int": 63470,
+      "seconds_int": 4218,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 58229.6,
+      "duration_s_raw": 2994.5,
+      "distance_m_int": 58230,
+      "seconds_int": 2995,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-10",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 20107.4,
+      "duration_s_raw": 1306.4,
+      "distance_m_int": 20108,
+      "seconds_int": 1307,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 20023.1,
+      "duration_s_raw": 1157.6,
+      "distance_m_int": 20024,
+      "seconds_int": 1158,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 19878.1,
+      "duration_s_raw": 1073.4,
+      "distance_m_int": 19879,
+      "seconds_int": 1074,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 14742.5,
+      "duration_s_raw": 959.8,
+      "distance_m_int": 14743,
+      "seconds_int": 960,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 17767.8,
+      "duration_s_raw": 1125.8,
+      "distance_m_int": 17768,
+      "seconds_int": 1126,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 29526.7,
+      "duration_s_raw": 1582.5,
+      "distance_m_int": 29527,
+      "seconds_int": 1583,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 111295.6,
+      "duration_s_raw": 5498.6,
+      "distance_m_int": 111296,
+      "seconds_int": 5499,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 9947.8,
+      "duration_s_raw": 875.1,
+      "distance_m_int": 9948,
+      "seconds_int": 876,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 17587.1,
+      "duration_s_raw": 1463.4,
+      "distance_m_int": 17588,
+      "seconds_int": 1464,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 132663.7,
+      "duration_s_raw": 7296.6,
+      "distance_m_int": 132664,
+      "seconds_int": 7297,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11744.7,
+      "duration_s_raw": 904.9,
+      "distance_m_int": 11745,
+      "seconds_int": 905,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 55464.7,
+      "duration_s_raw": 3853.6,
+      "distance_m_int": 55465,
+      "seconds_int": 3854,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 48255.2,
+      "duration_s_raw": 2770.6,
+      "distance_m_int": 48256,
+      "seconds_int": 2771,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-11",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15838.3,
+      "duration_s_raw": 1058.9,
+      "distance_m_int": 15839,
+      "seconds_int": 1059,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 31621.3,
+      "duration_s_raw": 1996.8,
+      "distance_m_int": 31622,
+      "seconds_int": 1997,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 31476.2,
+      "duration_s_raw": 1912.6,
+      "distance_m_int": 31477,
+      "seconds_int": 1913,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 28629.6,
+      "duration_s_raw": 1854.7,
+      "distance_m_int": 28630,
+      "seconds_int": 1855,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 31654.8,
+      "duration_s_raw": 2020.7,
+      "distance_m_int": 31655,
+      "seconds_int": 2021,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 40498.4,
+      "duration_s_raw": 2239.0,
+      "distance_m_int": 40499,
+      "seconds_int": 2239,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 124967.8,
+      "duration_s_raw": 6297.6,
+      "distance_m_int": 124968,
+      "seconds_int": 6298,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15920.0,
+      "duration_s_raw": 1346.0,
+      "distance_m_int": 15920,
+      "seconds_int": 1346,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 18165.2,
+      "duration_s_raw": 1443.3,
+      "distance_m_int": 18166,
+      "seconds_int": 1444,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 143635.4,
+      "duration_s_raw": 7953.1,
+      "distance_m_int": 143636,
+      "seconds_int": 7954,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 25440.7,
+      "duration_s_raw": 1834.0,
+      "distance_m_int": 25441,
+      "seconds_int": 1834,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 69318.1,
+      "duration_s_raw": 4761.4,
+      "distance_m_int": 69319,
+      "seconds_int": 4762,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 68005.8,
+      "duration_s_raw": 3617.1,
+      "distance_m_int": 68006,
+      "seconds_int": 3618,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-12",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 29725.4,
+      "duration_s_raw": 1953.8,
+      "distance_m_int": 29726,
+      "seconds_int": 1954,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 128990.7,
+      "duration_s_raw": 6915.3,
+      "distance_m_int": 128991,
+      "seconds_int": 6916,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 128845.6,
+      "duration_s_raw": 6831.1,
+      "distance_m_int": 128846,
+      "seconds_int": 6832,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 119407.8,
+      "duration_s_raw": 6650.8,
+      "distance_m_int": 119408,
+      "seconds_int": 6651,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 123710.9,
+      "duration_s_raw": 6636.0,
+      "distance_m_int": 123711,
+      "seconds_int": 6636,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 103753.6,
+      "duration_s_raw": 5764.1,
+      "distance_m_int": 103754,
+      "seconds_int": 5765,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 225889.2,
+      "duration_s_raw": 11356.5,
+      "distance_m_int": 225890,
+      "seconds_int": 11357,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 134050.7,
+      "duration_s_raw": 7320.1,
+      "distance_m_int": 134051,
+      "seconds_int": 7321,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 131058.0,
+      "duration_s_raw": 7224.4,
+      "distance_m_int": 131058,
+      "seconds_int": 7225,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 143709.7,
+      "duration_s_raw": 8017.7,
+      "distance_m_int": 143710,
+      "seconds_int": 8018,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 120746.9,
+      "duration_s_raw": 6624.7,
+      "distance_m_int": 120747,
+      "seconds_int": 6625,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 141351.3,
+      "duration_s_raw": 8127.9,
+      "distance_m_int": 141352,
+      "seconds_int": 8128,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118127.7,
+      "duration_s_raw": 6485.3,
+      "distance_m_int": 118128,
+      "seconds_int": 6486,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-14",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118842.8,
+      "duration_s_raw": 6616.3,
+      "distance_m_int": 118843,
+      "seconds_int": 6617,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 23709.8,
+      "duration_s_raw": 1220.9,
+      "distance_m_int": 23710,
+      "seconds_int": 1221,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 23564.7,
+      "duration_s_raw": 1136.7,
+      "distance_m_int": 23565,
+      "seconds_int": 1137,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 12433.5,
+      "duration_s_raw": 738.9,
+      "distance_m_int": 12434,
+      "seconds_int": 739,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15458.8,
+      "duration_s_raw": 897.3,
+      "distance_m_int": 15459,
+      "seconds_int": 898,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 18511.9,
+      "duration_s_raw": 938.2,
+      "distance_m_int": 18512,
+      "seconds_int": 939,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118719.5,
+      "duration_s_raw": 5632.6,
+      "distance_m_int": 118720,
+      "seconds_int": 5633,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15826.1,
+      "duration_s_raw": 1084.2,
+      "distance_m_int": 15827,
+      "seconds_int": 1085,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11453.9,
+      "duration_s_raw": 784.4,
+      "distance_m_int": 11454,
+      "seconds_int": 785,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 25859.2,
+      "duration_s_raw": 1803.8,
+      "distance_m_int": 25860,
+      "seconds_int": 1804,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 121648.9,
+      "duration_s_raw": 6652.3,
+      "distance_m_int": 121649,
+      "seconds_int": 6653,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 56801.2,
+      "duration_s_raw": 3504.4,
+      "distance_m_int": 56802,
+      "seconds_int": 3505,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 38948.9,
+      "duration_s_raw": 2125.4,
+      "distance_m_int": 38949,
+      "seconds_int": 2126,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-15",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 13524.3,
+      "duration_s_raw": 815.5,
+      "distance_m_int": 13525,
+      "seconds_int": 816,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 42124.5,
+      "duration_s_raw": 3204.4,
+      "distance_m_int": 42125,
+      "seconds_int": 3205,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 43225.1,
+      "duration_s_raw": 3173.7,
+      "distance_m_int": 43226,
+      "seconds_int": 3174,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 43244.2,
+      "duration_s_raw": 3236.2,
+      "distance_m_int": 43245,
+      "seconds_int": 3237,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 40155.5,
+      "duration_s_raw": 3063.2,
+      "distance_m_int": 40156,
+      "seconds_int": 3064,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 45125.1,
+      "duration_s_raw": 3237.6,
+      "distance_m_int": 45126,
+      "seconds_int": 3238,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 141602.0,
+      "duration_s_raw": 7631.5,
+      "distance_m_int": 141602,
+      "seconds_int": 7632,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 62997.4,
+      "duration_s_raw": 4303.1,
+      "distance_m_int": 62998,
+      "seconds_int": 4304,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 55373.5,
+      "duration_s_raw": 3907.5,
+      "distance_m_int": 55374,
+      "seconds_int": 3908,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 68606.3,
+      "duration_s_raw": 4866.2,
+      "distance_m_int": 68607,
+      "seconds_int": 4867,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 142859.5,
+      "duration_s_raw": 8299.8,
+      "distance_m_int": 142860,
+      "seconds_int": 8300,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 52888.1,
+      "duration_s_raw": 3495.7,
+      "distance_m_int": 52889,
+      "seconds_int": 3496,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 29966.3,
+      "duration_s_raw": 2335.7,
+      "distance_m_int": 29967,
+      "seconds_int": 2336,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-17",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 42350.0,
+      "duration_s_raw": 3210.2,
+      "distance_m_int": 42350,
+      "seconds_int": 3211,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 33583.2,
+      "duration_s_raw": 2073.7,
+      "distance_m_int": 33584,
+      "seconds_int": 2074,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 34934.8,
+      "duration_s_raw": 2045.2,
+      "distance_m_int": 34935,
+      "seconds_int": 2046,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 33132.8,
+      "duration_s_raw": 1991.6,
+      "distance_m_int": 33133,
+      "seconds_int": 1992,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30044.2,
+      "duration_s_raw": 1818.6,
+      "distance_m_int": 30045,
+      "seconds_int": 1819,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 30737.6,
+      "duration_s_raw": 1532.0,
+      "distance_m_int": 30738,
+      "seconds_int": 1532,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 132895.5,
+      "duration_s_raw": 6467.5,
+      "distance_m_int": 132896,
+      "seconds_int": 6468,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 53228.1,
+      "duration_s_raw": 3031.1,
+      "distance_m_int": 53229,
+      "seconds_int": 3032,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 48855.8,
+      "duration_s_raw": 2731.3,
+      "distance_m_int": 48856,
+      "seconds_int": 2732,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 60065.0,
+      "duration_s_raw": 3735.5,
+      "distance_m_int": 60065,
+      "seconds_int": 3736,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118039.4,
+      "duration_s_raw": 6458.9,
+      "distance_m_int": 118040,
+      "seconds_int": 6459,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 38234.0,
+      "duration_s_raw": 2087.6,
+      "distance_m_int": 38234,
+      "seconds_int": 2088,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 28432.8,
+      "duration_s_raw": 2151.5,
+      "distance_m_int": 28433,
+      "seconds_int": 2152,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-REAL-20",
+      "to": "CS-START-PRESET-01",
+      "from_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 32238.7,
+      "duration_s_raw": 1965.6,
+      "distance_m_int": 32239,
+      "seconds_int": 1966,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-01",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.050236,
+        "lat": 28.237944,
+        "snap_distance_m": 261.145,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 12003.1,
+      "duration_s_raw": 773.5,
+      "distance_m_int": 12004,
+      "seconds_int": 774,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-02",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.049743,
+        "lat": 28.234283,
+        "snap_distance_m": 123.161,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11858.0,
+      "duration_s_raw": 689.3,
+      "distance_m_int": 11858,
+      "seconds_int": 690,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-03",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.976103,
+        "lat": 28.186778,
+        "snap_distance_m": 48.294,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 1147.1,
+      "duration_s_raw": 92.3,
+      "distance_m_int": 1148,
+      "seconds_int": 93,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-04",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.988218,
+        "lat": 28.216504,
+        "snap_distance_m": 130.235,
+        "road_name": "德雅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 3471.7,
+      "duration_s_raw": 264.1,
+      "distance_m_int": 3472,
+      "seconds_int": 265,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-05",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.838043,
+        "lat": 28.206714,
+        "snap_distance_m": 170.94,
+        "road_name": "雷高路辅路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 15701.2,
+      "duration_s_raw": 926.9,
+      "distance_m_int": 15702,
+      "seconds_int": 927,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-09",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.882889,
+        "lat": 28.081861,
+        "snap_distance_m": 38.065,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 108901.6,
+      "duration_s_raw": 5214.7,
+      "distance_m_int": 108902,
+      "seconds_int": 5215,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-10",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.008905,
+        "lat": 28.04073,
+        "snap_distance_m": 254.372,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 19731.9,
+      "duration_s_raw": 1235.9,
+      "distance_m_int": 19732,
+      "seconds_int": 1236,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-11",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.026999,
+        "lat": 28.107245,
+        "snap_distance_m": 117.991,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 13558.5,
+      "duration_s_raw": 889.1,
+      "distance_m_int": 13559,
+      "seconds_int": 890,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-12",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.081668,
+        "lat": 28.009935,
+        "snap_distance_m": 99.465,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 27963.8,
+      "duration_s_raw": 1900.0,
+      "distance_m_int": 27964,
+      "seconds_int": 1900,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-14",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 111.971009,
+        "lat": 28.176626,
+        "snap_distance_m": 3.014,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 118838.3,
+      "duration_s_raw": 6641.0,
+      "distance_m_int": 118839,
+      "seconds_int": 6641,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-15",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.934303,
+        "lat": 28.129196,
+        "snap_distance_m": 29.688,
+        "road_name": "和顺路",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 11201.8,
+      "duration_s_raw": 733.6,
+      "distance_m_int": 11202,
+      "seconds_int": 734,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-17",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 113.012758,
+        "lat": 28.46365,
+        "snap_distance_m": 471.518,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 46375.2,
+      "duration_s_raw": 3219.9,
+      "distance_m_int": 46376,
+      "seconds_int": 3220,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    },
+    {
+      "from": "CS-START-PRESET-01",
+      "to": "CS-REAL-20",
+      "from_anchor": {
+        "lon": 112.979766,
+        "lat": 28.19515,
+        "snap_distance_m": 6.469,
+        "road_name": "浏正街",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "to_anchor": {
+        "lon": 112.829123,
+        "lat": 28.409939,
+        "snap_distance_m": 69.773,
+        "road_name": "",
+        "source_kind": "osrm_nearest_driving_road",
+        "note": "驾车道路吸附点；不是官方停车/下客入口"
+      },
+      "distance_m_raw": 32136.7,
+      "duration_s_raw": 2001.9,
+      "distance_m_int": 32137,
+      "seconds_int": 2002,
+      "direction_kept": true,
+      "source": "OSM / local OSRM v26.10.0",
+      "source_date": "2026-10-30",
+      "live_traffic": false,
+      "entrance_verified": false
+    }
+  ],
+  "compiled_or_imported": false,
+  "note": "Four proposed bus stops were replaced by local OSM site geometry or cached Wikidata entity positions. The source helper still hardcodes RESOURCE_VERSION in compile_snapshot; no compiled import artifact is accepted here."
+}

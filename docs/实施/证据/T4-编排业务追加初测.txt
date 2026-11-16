@@ -1,0 +1,244 @@
+Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+Found 16 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+  Applying planning.0003_searchrun... OK
+  Applying planning.0004_alter_searchrun_unique_together_and_more... OK
+  Applying planning.0005_aibudget_aibatch_aicall_conditionpatch... OK
+test_ai_search_idempotency_survives_initial_to_running (__main__.AiBusinessTests.test_ai_search_idempotency_survives_initial_to_running) ... ERROR
+test_budget_patch_requires_confirmation_and_preserves_other_fields (__main__.AiBusinessTests.test_budget_patch_requires_confirmation_and_preserves_other_fields) ... ok
+test_chat_can_collect_initial_conditions_before_form_confirmation (__main__.AiBusinessTests.test_chat_can_collect_initial_conditions_before_form_confirmation) ... ERROR
+test_configured_key_echo_never_persists_in_candidates_or_calls (__main__.AiBusinessTests.test_configured_key_echo_never_persists_in_candidates_or_calls) ... FAIL
+test_date_patch_changes_trip_and_condition_date (__main__.AiBusinessTests.test_date_patch_changes_trip_and_condition_date) ... FAIL
+test_first_pass_stops_model_and_does_not_adopt (__main__.AiBusinessTests.test_first_pass_stops_model_and_does_not_adopt) ... ok
+test_inflight_same_key_never_starts_second_model_call (__main__.AiBusinessTests.test_inflight_same_key_never_starts_second_model_call) ... FAIL
+test_missing_must_visit_retains_failure_and_derived_seed (__main__.AiBusinessTests.test_missing_must_visit_retains_failure_and_derived_seed) ... FAIL
+test_no_key_clarification_does_not_fabricate_model_calls (__main__.AiBusinessTests.test_no_key_clarification_does_not_fabricate_model_calls) ... FAIL
+test_raw_failed_response_is_preserved (__main__.AiBusinessTests.test_raw_failed_response_is_preserved) ... FAIL
+test_rest_interval_patch_can_be_reviewed_and_confirmed (__main__.AiBusinessTests.test_rest_interval_patch_can_be_reviewed_and_confirmed) ... ERROR
+test_same_key_different_long_text_is_rejected (__main__.AiBusinessTests.test_same_key_different_long_text_is_rejected) ... FAIL
+test_stale_request_rejected_before_model_call (__main__.AiBusinessTests.test_stale_request_rejected_before_model_call) ... FAIL
+test_suggestion_does_not_start_ga_and_rejects_changed_basis (__main__.AiBusinessTests.test_suggestion_does_not_start_ga_and_rejects_changed_basis) ... FAIL
+test_three_timeouts_do_not_calculate_fake_candidates (__main__.AiBusinessTests.test_three_timeouts_do_not_calculate_fake_candidates) ... ok
+test_unstarted_trip_with_ai_records_can_be_deleted (__main__.AiBusinessTests.test_unstarted_trip_with_ai_records_can_be_deleted) ... FAIL
+
+======================================================================
+ERROR: test_ai_search_idempotency_survives_initial_to_running (__main__.AiBusinessTests.test_ai_search_idempotency_survives_initial_to_running)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 97, in test_ai_search_idempotency_survives_initial_to_running
+    second=self.search(trip,c,key='cross-state')
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 36, in search
+    return ai.run_ai_assisted_search(user=self.alice,trip=trip,expected_revision=trip.revision,params=params,seed=seed,request_key=key)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 484, in run_ai_assisted_search
+    return run_idempotent(
+        owner=user,
+    ...<8 lines>...
+        ),
+    )
+  File "D:\ai\deepseek\毕业设计\planning\idempotency.py", line 46, in run_idempotent
+    raise IdempotencyConflict(
+        "同一请求标识被用于不同内容，已拒绝。", scope=scope, key=key
+    )
+planning.errors.IdempotencyConflict: 同一请求标识被用于不同内容，已拒绝。
+
+======================================================================
+ERROR: test_chat_can_collect_initial_conditions_before_form_confirmation (__main__.AiBusinessTests.test_chat_can_collect_initial_conditions_before_form_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 66, in test_chat_can_collect_initial_conditions_before_form_confirmation
+    result=self.clarify(trip,c,text='我想安排一天旅游，请帮我整理条件')
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 32, in clarify
+    return ai.propose_condition_patch(user=self.alice,trip=trip,expected_revision=trip.revision,user_text=text,request_key=key)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 225, in propose_condition_patch
+    return run_idempotent(
+        owner=user,
+    ...<6 lines>...
+        action=lambda prepared: _persist_patch(prepared=prepared, request_key=request_key),
+    )
+  File "D:\ai\deepseek\毕业设计\planning\idempotency.py", line 51, in run_idempotent
+    prepared = prepare() if prepare is not None else None
+               ~~~~~~~^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 230, in <lambda>
+    prepare=lambda: _prepare_patch(
+                    ~~~~~~~~~~~~~~^
+        trip=trip, expected_revision=expected_revision, user_text=user_text, transport=transport
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 242, in _prepare_patch
+    raise InvalidInput("请先确认条件，再让 AI 生成变更建议。")
+planning.errors.InvalidInput: 请先确认条件，再让 AI 生成变更建议。
+
+======================================================================
+ERROR: test_rest_interval_patch_can_be_reviewed_and_confirmed (__main__.AiBusinessTests.test_rest_interval_patch_can_be_reviewed_and_confirmed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 59, in test_rest_interval_patch_can_be_reviewed_and_confirmed
+    result=self.clarify(trip,self.client_for([response({'patch':{'rest_intervals':[[43200,46800]]}})]),text='休息改为12点到13点')
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 32, in clarify
+    return ai.propose_condition_patch(user=self.alice,trip=trip,expected_revision=trip.revision,user_text=text,request_key=key)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 225, in propose_condition_patch
+    return run_idempotent(
+        owner=user,
+    ...<6 lines>...
+        action=lambda prepared: _persist_patch(prepared=prepared, request_key=request_key),
+    )
+  File "D:\ai\deepseek\毕业设计\planning\idempotency.py", line 55, in run_idempotent
+    response = action(prepared)
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 233, in <lambda>
+    action=lambda prepared: _persist_patch(prepared=prepared, request_key=request_key),
+                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 341, in _persist_patch
+    rows = _patch_diff(trip=trip, condition=condition, patch=parsed.patch, cleared=parsed.cleared)
+  File "D:\ai\deepseek\毕业设计\planning\ai_services.py", line 200, in _patch_diff
+    after = "、".join(value) if isinstance(value, list) else value
+            ~~~~~~~~~^^^^^^^
+TypeError: sequence item 0: expected str instance, list found
+
+======================================================================
+FAIL: test_configured_key_echo_never_persists_in_candidates_or_calls (__main__.AiBusinessTests.test_configured_key_echo_never_persists_in_candidates_or_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 162, in test_configured_key_echo_never_persists_in_candidates_or_calls
+    self.assertNotIn(secret,evidence,'已配置Key被回显后未脱敏持久化')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'test-only-review-key' unexpectedly found in '{"candidates": [{"attempt": 1, "status": "passed", "order": ["SYN-A", "SYN-B"], "reason": "echo test-only-review-key", "source": "mock", "verdict": {"formally_passed": true, "fully_calculable": true, "interest_score": 2, "planned_count": 2, "drive_seconds": 2640, "conflict_codes": [], "adapter_conflicts": []}}], "derived": [], "calls": [{"request_excerpt": "{\\"order\\": [\\"SYN-A\\", \\"SYN-B\\"], \\"reason\\": \\"echo test-only-review-key\\"}", "response_excerpt": "{\\"order\\": [\\"SYN-A\\", \\"SYN-B\\"], \\"reason\\": \\"echo test-only-review-key\\"}"}]}' : 已配置Key被回显后未脱敏持久化
+
+======================================================================
+FAIL: test_date_patch_changes_trip_and_condition_date (__main__.AiBusinessTests.test_date_patch_changes_trip_and_condition_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 54, in test_date_patch_changes_trip_and_condition_date
+    self.assertEqual(str(trip.trip_date),'2026-10-27','界面显示已应用日期但实际未变')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-10-24' != '2026-10-27'
+- 2026-10-24
+?          ^
++ 2026-10-27
+?          ^
+ : 界面显示已应用日期但实际未变
+
+======================================================================
+FAIL: test_inflight_same_key_never_starts_second_model_call (__main__.AiBusinessTests.test_inflight_same_key_never_starts_second_model_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 155, in test_inflight_same_key_never_starts_second_model_call
+    self.assertEqual(network,['first-request'],'同键进行中请求又调用了一次模型')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['first-request', 'second-request'] != ['first-request']
+
+First list contains 1 additional elements.
+First extra element 1:
+'second-request'
+
+- ['first-request', 'second-request']
++ ['first-request'] : 同键进行中请求又调用了一次模型
+
+======================================================================
+FAIL: test_missing_must_visit_retains_failure_and_derived_seed (__main__.AiBusinessTests.test_missing_must_visit_retains_failure_and_derived_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 87, in test_missing_must_visit_retains_failure_and_derived_seed
+    self.assertTrue(b.derived_seeds,'合法但缺必去的原候选未形成可追溯派生种子')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : 合法但缺必去的原候选未形成可追溯派生种子
+
+======================================================================
+FAIL: test_no_key_clarification_does_not_fabricate_model_calls (__main__.AiBusinessTests.test_no_key_clarification_does_not_fabricate_model_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 118, in test_no_key_clarification_does_not_fabricate_model_calls
+    self.assertFalse(result['ok']);self.assertEqual(b.attempts,0,'无网络调用却记为一次模型尝试')
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 无网络调用却记为一次模型尝试
+
+======================================================================
+FAIL: test_raw_failed_response_is_preserved (__main__.AiBusinessTests.test_raw_failed_response_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 126, in test_raw_failed_response_is_preserved
+    self.assertIn(token,text,'HTTP响应解析失败后原响应被丢弃')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REVIEW-RAW-INVALID-JSON' not found in '  ' : HTTP响应解析失败后原响应被丢弃
+
+======================================================================
+FAIL: test_same_key_different_long_text_is_rejected (__main__.AiBusinessTests.test_same_key_different_long_text_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 103, in test_same_key_different_long_text_is_rejected
+    with self.assertRaises(Exception):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Exception not raised
+
+======================================================================
+FAIL: test_stale_request_rejected_before_model_call (__main__.AiBusinessTests.test_stale_request_rejected_before_model_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 170, in test_stale_request_rejected_before_model_call
+    self.assertEqual(len(c.transport.calls),0,'明显过期请求仍先调用模型消耗额度')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 明显过期请求仍先调用模型消耗额度
+
+======================================================================
+FAIL: test_suggestion_does_not_start_ga_and_rejects_changed_basis (__main__.AiBusinessTests.test_suggestion_does_not_start_ga_and_rejects_changed_basis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 138, in test_suggestion_does_not_start_ga_and_rejects_changed_basis
+    self.assertIn(b.status,{'rejected','failed'},'状态改变后旧建议仍标可用')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'succeeded' not found in {'failed', 'rejected'} : 状态改变后旧建议仍标可用
+
+======================================================================
+FAIL: test_unstarted_trip_with_ai_records_can_be_deleted (__main__.AiBusinessTests.test_unstarted_trip_with_ai_records_can_be_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立业务探针.py", line 110, in test_unstarted_trip_with_ai_records_can_be_deleted
+    self.assertEqual(res.status_code,302,'AI记录外键保护破坏未开始草稿删除')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 500 != 302 : AI记录外键保护破坏未开始草稿删除
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.450s
+
+FAILED (failures=10, errors=3)
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\review_t4_business.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

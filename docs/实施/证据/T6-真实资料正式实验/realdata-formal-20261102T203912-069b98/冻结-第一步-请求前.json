@@ -1,0 +1,2928 @@
+{
+  "step": 1,
+  "step_label": "请求前冻结（我方请求侧）",
+  "label": "真实资料正式实验",
+  "experiment": {
+    "kind": "realdata_formal",
+    "label": "真实资料正式实验"
+  },
+  "batch_id": "realdata-formal-20261102T203912-069b98",
+  "created_at": "2026-11-02T20:39:12",
+  "freeze_method": {
+    "method": "full_snapshot_direct_comparison",
+    "revision": "正式实验冻结方式修订-v2-20261102",
+    "note": "以完整源码/资料/输入副本及逐文件直接内容比较固定批次；不使用摘要算法。"
+  },
+  "digest_obligation": {
+    "status": "superseded_by_v2_method",
+    "note": "冻结方式修订 v2 已以完整副本和直接内容比较替代早期待办新增的 SHA/摘要方法；不声称 SHA 已实现。"
+  },
+  "source_snapshot": {
+    "method": "full_snapshot_direct_comparison",
+    "method_revision": "正式实验冻结方式修订-v2-20261102",
+    "digest_or_hash_used": false,
+    "preparation_source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation",
+    "file_count": 76,
+    "files": [
+      {
+        "key": "runtime:routesearch/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\__init__.py",
+        "copy_path": "冻结副本/source/routesearch/__init__.py",
+        "byte_length": 2335,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/engine.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\engine.py",
+        "copy_path": "冻结副本/source/routesearch/engine.py",
+        "byte_length": 13341,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/evaluate.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\evaluate.py",
+        "copy_path": "冻结副本/source/routesearch/evaluate.py",
+        "byte_length": 11044,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/model.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\model.py",
+        "copy_path": "冻结副本/source/routesearch/model.py",
+        "byte_length": 17279,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/operators.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\operators.py",
+        "copy_path": "冻结副本/source/routesearch/operators.py",
+        "byte_length": 7163,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/random_source.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\random_source.py",
+        "copy_path": "冻结副本/source/routesearch/random_source.py",
+        "byte_length": 1326,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/runner.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\runner.py",
+        "copy_path": "冻结副本/source/routesearch/runner.py",
+        "byte_length": 1648,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:routesearch/serialize.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\routesearch\\serialize.py",
+        "copy_path": "冻结副本/source/routesearch/serialize.py",
+        "byte_length": 10917,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\__init__.py",
+        "copy_path": "冻结副本/source/tripcalc/__init__.py",
+        "byte_length": 1748,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/calculator.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\calculator.py",
+        "copy_path": "冻结副本/source/tripcalc/calculator.py",
+        "byte_length": 33342,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/codes.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\codes.py",
+        "copy_path": "冻结副本/source/tripcalc/codes.py",
+        "byte_length": 3917,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/model.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\model.py",
+        "copy_path": "冻结副本/source/tripcalc/model.py",
+        "byte_length": 7314,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/sample.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\sample.py",
+        "copy_path": "冻结副本/source/tripcalc/sample.py",
+        "byte_length": 4857,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:tripcalc/validate.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\tripcalc\\validate.py",
+        "copy_path": "冻结副本/source/tripcalc/validate.py",
+        "byte_length": 39353,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\__init__.py",
+        "copy_path": "冻结副本/source/aiadapter/__init__.py",
+        "byte_length": 2389,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/client.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\client.py",
+        "copy_path": "冻结副本/source/aiadapter/client.py",
+        "byte_length": 11585,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/config.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\config.py",
+        "copy_path": "冻结副本/source/aiadapter/config.py",
+        "byte_length": 10014,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/errors.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\errors.py",
+        "copy_path": "冻结副本/source/aiadapter/errors.py",
+        "byte_length": 2352,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/prompts.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\prompts.py",
+        "copy_path": "冻结副本/source/aiadapter/prompts.py",
+        "byte_length": 2770,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/redact.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\redact.py",
+        "copy_path": "冻结副本/source/aiadapter/redact.py",
+        "byte_length": 2423,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/schema.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\schema.py",
+        "copy_path": "冻结副本/source/aiadapter/schema.py",
+        "byte_length": 8909,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:aiadapter/transport.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\aiadapter\\transport.py",
+        "copy_path": "冻结副本/source/aiadapter/transport.py",
+        "byte_length": 8140,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\__init__.py",
+        "copy_path": "冻结副本/source/experiments/__init__.py",
+        "byte_length": 1470,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/__main__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\__main__.py",
+        "copy_path": "冻结副本/source/experiments/__main__.py",
+        "byte_length": 17196,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/formal.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\formal.py",
+        "copy_path": "冻结副本/source/experiments/formal.py",
+        "byte_length": 154759,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/fixtures.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\fixtures.py",
+        "copy_path": "冻结副本/source/experiments/fixtures.py",
+        "byte_length": 3650,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/freeze.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\freeze.py",
+        "copy_path": "冻结副本/source/experiments/freeze.py",
+        "byte_length": 8540,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/index.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\index.py",
+        "copy_path": "冻结副本/source/experiments/index.py",
+        "byte_length": 32755,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/realdata.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\realdata.py",
+        "copy_path": "冻结副本/source/experiments/realdata.py",
+        "byte_length": 74078,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/realdata_taskprep_v9.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\realdata_taskprep_v9.py",
+        "copy_path": "冻结副本/source/experiments/realdata_taskprep_v9.py",
+        "byte_length": 49698,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/runner.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\runner.py",
+        "copy_path": "冻结副本/source/experiments/runner.py",
+        "byte_length": 42749,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:experiments/tasks.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\tasks.py",
+        "copy_path": "冻结副本/source/experiments/tasks.py",
+        "byte_length": 13359,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\__init__.py",
+        "copy_path": "冻结副本/source/planning/__init__.py",
+        "byte_length": 2,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/ai_budget.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\ai_budget.py",
+        "copy_path": "冻结副本/source/planning/ai_budget.py",
+        "byte_length": 13786,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/ai_services.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\ai_services.py",
+        "copy_path": "冻结副本/source/planning/ai_services.py",
+        "byte_length": 64947,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/calc_adapter.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\calc_adapter.py",
+        "copy_path": "冻结副本/source/planning/calc_adapter.py",
+        "byte_length": 44442,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/errors.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\errors.py",
+        "copy_path": "冻结副本/source/planning/errors.py",
+        "byte_length": 2395,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/idempotency.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\idempotency.py",
+        "copy_path": "冻结副本/source/planning/idempotency.py",
+        "byte_length": 2573,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/models.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\models.py",
+        "copy_path": "冻结副本/source/planning/models.py",
+        "byte_length": 32662,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/request_log.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\request_log.py",
+        "copy_path": "冻结副本/source/planning/request_log.py",
+        "byte_length": 20716,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/search_services.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\search_services.py",
+        "copy_path": "冻结副本/source/planning/search_services.py",
+        "byte_length": 31137,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:planning/services.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\planning\\services.py",
+        "copy_path": "冻结副本/source/planning/services.py",
+        "byte_length": 35955,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:catalog/__init__.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\__init__.py",
+        "copy_path": "冻结副本/source/catalog/__init__.py",
+        "byte_length": 2,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:catalog/maintenance.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\maintenance.py",
+        "copy_path": "冻结副本/source/catalog/maintenance.py",
+        "byte_length": 3271,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:catalog/models.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\models.py",
+        "copy_path": "冻结副本/source/catalog/models.py",
+        "byte_length": 22393,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:catalog/presentation.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\presentation.py",
+        "copy_path": "冻结副本/source/catalog/presentation.py",
+        "byte_length": 4279,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:catalog/rules.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\catalog\\rules.py",
+        "copy_path": "冻结副本/source/catalog/rules.py",
+        "byte_length": 4390,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:accounts/models.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\accounts\\models.py",
+        "copy_path": "冻结副本/source/accounts/models.py",
+        "byte_length": 754,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:execution/models.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\execution\\models.py",
+        "copy_path": "冻结副本/source/execution/models.py",
+        "byte_length": 4714,
+        "identical_at_registration": true
+      },
+      {
+        "key": "runtime:sharing/models.py",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\sharing\\models.py",
+        "copy_path": "冻结副本/source/sharing/models.py",
+        "byte_length": 6953,
+        "identical_at_registration": true
+      },
+      {
+        "key": "docs:system-spec",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\系统设计规格.md",
+        "copy_path": "冻结副本/docs/系统设计规格.md",
+        "byte_length": 39909,
+        "identical_at_registration": true
+      },
+      {
+        "key": "docs:formal-plan-v1",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\正式实验方案-v1.md",
+        "copy_path": "冻结副本/docs/正式实验方案-v1.md",
+        "byte_length": 15854,
+        "identical_at_registration": true
+      },
+      {
+        "key": "docs:freeze-method-v2",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\正式实验冻结方式修订-v2-20261102.md",
+        "copy_path": "冻结副本/docs/正式实验冻结方式修订-v2-20261102.md",
+        "byte_length": 3255,
+        "identical_at_registration": true
+      },
+      {
+        "key": "docs:real-task-guide-v9.1",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\真实任务说明-v9.1.md",
+        "copy_path": "冻结副本/docs/真实任务说明-v9.1.md",
+        "byte_length": 7945,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:availability",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-日期可用性.json",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-日期可用性.json",
+        "byte_length": 15716,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:catalog_projection",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json",
+        "byte_length": 597294,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:compiled_snapshot",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "byte_length": 595598,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:matrix",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+        "byte_length": 768411,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:member_stats",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-字段缺项与规划统计.json",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-字段缺项与规划统计.json",
+        "byte_length": 9755,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:review_candidate",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\真实景点资料-20261031.7.1-review.json",
+        "copy_path": "冻结副本/data/真实景点资料-20261031.7.1-review.json",
+        "byte_length": 266831,
+        "identical_at_registration": true
+      },
+      {
+        "key": "source-data:source_table",
+        "source_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-资料来源表.csv",
+        "copy_path": "冻结副本/data/REAL-DS-CS-2026-10-31.7.1-review-资料来源表.csv",
+        "byte_length": 43798,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:manifest.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\manifest.json",
+        "copy_path": "冻结副本/preparation/manifest.json",
+        "byte_length": 4512,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:member-source-basis.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\member-source-basis.json",
+        "copy_path": "冻结副本/preparation/member-source-basis.json",
+        "byte_length": 198305,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:task-definitions.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\task-definitions.json",
+        "copy_path": "冻结副本/preparation/task-definitions.json",
+        "byte_length": 8983,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T01-initial-baseline.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T01-initial-baseline.json",
+        "copy_path": "冻结副本/preparation/tasks/T01-initial-baseline.json",
+        "byte_length": 10750,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T02-initial-must-visit-c.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T02-initial-must-visit-c.json",
+        "copy_path": "冻结副本/preparation/tasks/T02-initial-must-visit-c.json",
+        "byte_length": 7045,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T03-initial-tight-budget.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T03-initial-tight-budget.json",
+        "copy_path": "冻结副本/preparation/tasks/T03-initial-tight-budget.json",
+        "byte_length": 10741,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T04-initial-tight-time.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T04-initial-tight-time.json",
+        "copy_path": "冻结副本/preparation/tasks/T04-initial-tight-time.json",
+        "byte_length": 7156,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T05-initial-rest-noon.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T05-initial-rest-noon.json",
+        "copy_path": "冻结副本/preparation/tasks/T05-initial-rest-noon.json",
+        "byte_length": 6324,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T06-initial-reservation.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T06-initial-reservation.json",
+        "copy_path": "冻结副本/preparation/tasks/T06-initial-reservation.json",
+        "byte_length": 5824,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T07-remaining-normal.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T07-remaining-normal.json",
+        "copy_path": "冻结副本/preparation/tasks/T07-remaining-normal.json",
+        "byte_length": 8372,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T08-remaining-return-only.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T08-remaining-return-only.json",
+        "copy_path": "冻结副本/preparation/tasks/T08-remaining-return-only.json",
+        "byte_length": 8943,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T09-initial-missing-transport.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T09-initial-missing-transport.json",
+        "copy_path": "冻结副本/preparation/tasks/T09-initial-missing-transport.json",
+        "byte_length": 8369,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:tasks/T10-initial-unknown-price.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\tasks\\T10-initial-unknown-price.json",
+        "copy_path": "冻结副本/preparation/tasks/T10-initial-unknown-price.json",
+        "byte_length": 7235,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:unified-calculation-preflight.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\unified-calculation-preflight.json",
+        "copy_path": "冻结副本/preparation/unified-calculation-preflight.json",
+        "byte_length": 27706,
+        "identical_at_registration": true
+      },
+      {
+        "key": "prepared-input:离线绑定恢复快照-非正式冻结.json",
+        "source_path": "D:\\ai\\deepseek\\毕业设计\\experiments\\artifacts\\REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation\\离线绑定恢复快照-非正式冻结.json",
+        "copy_path": "冻结副本/preparation/离线绑定恢复快照-非正式冻结.json",
+        "byte_length": 72508,
+        "identical_at_registration": true
+      }
+    ],
+    "exclusions": [
+      "secret/config credential files and .env",
+      "environment-specific Django settings",
+      "main/test databases and user records",
+      "virtual environments and node_modules",
+      "PBF files and OSRM mmap/routing artifacts"
+    ],
+    "note": "只复制本正式消费者列出的源码、v9.1任务包、已引用原始资料和规则文档；不复制整个工作区。"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "packages_already_installed": {
+      "Django": "5.2.18",
+      "httpx": null,
+      "pydantic": null,
+      "python-dateutil": null
+    }
+  },
+  "request_policy": {
+    "public_request_config": {
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "connect_timeout": 5,
+      "total_timeout": 30,
+      "max_response_bytes": 262144,
+      "max_output_tokens": 1024,
+      "max_input_bytes": 24000,
+      "price_table": {
+        "version": "DeepSeek-V4.1-Flash-1017",
+        "source_date": "2026-10-26",
+        "input_micros_per_million": 2000000,
+        "cached_input_micros_per_million": 40000,
+        "output_micros_per_million": 8000000
+      },
+      "reviewed_on": "2026-11-02"
+    },
+    "fixed_client_policy": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "reasoning_effort": "none",
+      "implicit_retries": 0
+    },
+    "candidate_batches_per_task": 1,
+    "max_feedback_attempts": 2,
+    "stop_after_pass": true,
+    "usage_reused_per_seed": true,
+    "actual_provider_charge": null,
+    "actual_provider_charge_note": "仅供应商可核实值可填写；本地保留/估算分开记录，未知保持 null。"
+  },
+  "rules": {
+    "planned_logical_runs": 200,
+    "main_control_runs": 160,
+    "diagnostic_runs": 40,
+    "groups": {
+      "random": "纯GA随机初始化（A组）",
+      "fixture": "模型候选初始化（B组）"
+    },
+    "group_definitions": {
+      "random": {
+        "arm_id": "A",
+        "label": "纯GA随机初始化（A组）",
+        "candidate_source": "none"
+      },
+      "fixture": {
+        "arm_id": "B",
+        "label": "模型候选初始化（B组）",
+        "candidate_source": "model_candidate_initialization"
+      }
+    },
+    "pairing": "两组共享任务/数据/参数/评价预算/配对随机流；只有 B 组注入该批候选，A 组不注入",
+    "quality_order": [
+      {
+        "key": "interest_score",
+        "direction": "max"
+      },
+      {
+        "key": "planned_count",
+        "direction": "max"
+      },
+      {
+        "key": "drive_seconds",
+        "direction": "min"
+      }
+    ],
+    "candidate_policy": "每任务一批候选；首份失败最多反馈 2 次；通过即停；任务内 10 种子复用该批",
+    "keep_everything": [
+      "未执行",
+      "中断",
+      "异常",
+      "正常失败",
+      "时间上限触发"
+    ],
+    "rerun_policy": "异常/中断允许重试且保留旧 attempt；正常失败与终态超时不重跑",
+    "budget_stop_rule": "预算触顶只停止新增模型请求：A 组继续，B 组按无 AI 退化并如实标注",
+    "timing_policy": {
+      "model_generation": "每任务候选请求批次单独计时，不乘以 10 个 GA 种子",
+      "candidate_calculation": "候选核算按任务批次记录",
+      "search": "GA 搜索按每个逻辑运行记录，含既定时间上限和停止原因",
+      "replay": "未执行的独立重放保持 null 并记录原因",
+      "end_to_end": "从该任务候选请求到同进程首个 GA 结果；跨进程不推算"
+    },
+    "cost_policy": {
+      "budget_source": "系统既有共享 AiBudget/AiLedger",
+      "system_budget_micros": 10000000,
+      "new_budget_added": false,
+      "reservation_and_usage": "复用 RealAdapterProvider 与既有 ai_budget 原子预留/结算",
+      "seed_reuse": "一个任务候选批次供 10 个种子复用，费用不乘 10",
+      "supplier_actual_charge": null,
+      "unknown_cost": null
+    },
+    "no_solution_wording": "不得从有限搜索宣称全局无解；只写「预算内未发现可行解」并列出具体核算冲突",
+    "experiment_registration": true,
+    "task_strata": {
+      "T01-initial-baseline": "initial_normal",
+      "T02-initial-must-visit-c": "initial_normal",
+      "T03-initial-tight-budget": "initial_normal",
+      "T04-initial-tight-time": "initial_normal",
+      "T05-initial-rest-noon": "initial_normal",
+      "T06-initial-reservation": "initial_normal",
+      "T07-remaining-normal": "remaining_normal",
+      "T08-remaining-return-only": "remaining_normal",
+      "T09-initial-missing-transport": "fault",
+      "T10-initial-unknown-price": "fault"
+    },
+    "source_dataset_key": "REAL-DS-CS/2026-10-31.7.1-review",
+    "applicable_date": "2026-10-31",
+    "source_planning_ready": false,
+    "selected_real_members": 20,
+    "excluded_identities": {
+      "CS-REAL-29": "self-drive unsupported",
+      "CS-REAL-31": "duplicate of CS-REAL-04"
+    },
+    "candidate_batch_policy": "one model candidate batch per task; A does not inject; B injects only the saved task batch",
+    "planned_provider_kind": "real-adapter",
+    "registration_mode": "formal_realdata"
+  },
+  "inputs": [
+    {
+      "task_id": "T01-initial-baseline",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算",
+      "mode": "initial",
+      "expectation_kind": "closed_loop",
+      "spec": {
+        "task_id": "T01-initial-baseline",
+        "title": "真实初始基线：多候选、必去长沙市靖港古镇景区、宽松预算",
+        "mode": "initial",
+        "expectation_kind": "closed_loop",
+        "expectation": "候选含主题娱乐、古镇、动物园和公园；CS-REAL-08（长沙市靖港古镇景区）必去，50,000分预算覆盖全部候选票价。人工参考路线只游览靖港古镇景区并当天返回。",
+        "searchable": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-08"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 50000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 50000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "name": "长沙市靖港古镇景区",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "历史",
+              "古镇文化"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 8000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 9000
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 68400,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 61200,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-10",
+            "name": "长沙生态动物园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "动植物",
+              "科普"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 4000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 61200,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 57600,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2515
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1511
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 2694
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 3565
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 2570
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 1476
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 3465
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 1307
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2439
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1236
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 628
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 588
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2501
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 2598
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1565
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 1556
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "candidate_ids": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-08"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "582f165ebc7db2e05ea722dfe56814437096564211b2a29e777c821c9c2438b3",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T01-initial-baseline"
+      }
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实兴趣与必去：红色文化/自然公园",
+      "mode": "initial",
+      "expectation_kind": "must_visit",
+      "spec": {
+        "task_id": "T02-initial-must-visit-c",
+        "title": "真实兴趣与必去：红色文化/自然公园",
+        "mode": "initial",
+        "expectation_kind": "must_visit",
+        "expectation": "CS-REAL-32 湖南烈士公园为必去；兴趣标签为红色文化与自然，均来自该节点的研究者分类。",
+        "searchable": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-32"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interests": [
+          "红色文化",
+          "自然"
+        ],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interest_tags": [
+          "红色文化",
+          "自然"
+        ],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 628
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 588
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "candidate_ids": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "b06cff6d6663987809dcda7b4ffdbd6a21741928745a844ab9fac61f3dd1cbf1",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T02-initial-must-visit-c"
+      }
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实紧预算：候选票价总和超额且存在可行子集",
+      "mode": "initial",
+      "expectation_kind": "tight_budget",
+      "spec": {
+        "task_id": "T03-initial-tight-budget",
+        "title": "真实紧预算：候选票价总和超额且存在可行子集",
+        "mode": "initial",
+        "expectation_kind": "tight_budget",
+        "expectation": "候选 CS-REAL-01/08/10/32 的成人基础票合计32,000分，预算10,000分；CS-REAL-32 必去且免费，至少存在该单点可行子集。",
+        "searchable": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-32"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "name": "长沙市靖港古镇景区",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "历史",
+              "古镇文化"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 8000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 9000
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 68400,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 61200,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-10",
+            "name": "长沙生态动物园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "动植物",
+              "科普"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 4000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 61200,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 57600,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2515
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1511
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 2694
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 3565
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 2570
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 1476
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 3465
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 1307
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2439
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1236
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 628
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 588
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2501
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 2598
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-10",
+            "seconds": 1565
+          },
+          {
+            "from_node_id": "CS-REAL-10",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 1556
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "candidate_ids": [
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10",
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "c6b34a98d714d158adb5d2d26cd7dbc965e01b2385255a21b5de47bf05d91096",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T03-initial-tight-budget"
+      }
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实半日紧时限：09:45出发、13:00截止",
+      "mode": "initial",
+      "expectation_kind": "tight_time",
+      "spec": {
+        "task_id": "T04-initial-tight-time",
+        "title": "真实半日紧时限：09:45出发、13:00截止",
+        "mode": "initial",
+        "expectation_kind": "tight_time",
+        "expectation": "13:00 是明确半日返程截止，不按GA结果调整。CS-REAL-32 必去；可选长沙世界之窗使两点完整游览至少约5.5小时，人工参考路线只完成公园后返程。",
+        "searchable": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-32"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 46800,
+        "budget_cents": 50000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 46800,
+        "budget_cents": 50000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 628
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 588
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "candidate_ids": [
+          "CS-REAL-01",
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "c2a8f93a5a47260ce7ab1557d6e0bcb5dae750fe7dd45e81d39ec73e5e397eff",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T04-initial-tight-time"
+      }
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实固定休息：09:00—09:30只在预设起点",
+      "mode": "initial",
+      "expectation_kind": "rest",
+      "spec": {
+        "task_id": "T05-initial-rest-noon",
+        "title": "真实固定休息：09:00—09:30只在预设起点",
+        "mode": "initial",
+        "expectation_kind": "rest",
+        "expectation": "CS-REAL-32 必去并可访问；其场馆休息许可仍未知，固定休息只安排在资料明确允许的研究预设起点。",
+        "searchable": [
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-32"
+        ],
+        "depart_sod": 32400,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interests": [
+          "自然"
+        ],
+        "reservations": [],
+        "rests": [
+          [
+            32400,
+            34200,
+            "研究预设起点固定休息"
+          ]
+        ],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 32400,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interest_tags": [
+          "自然"
+        ],
+        "reservation_ids": [],
+        "rest_intervals": [
+          {
+            "start_sod": 32400,
+            "end_sod": 34200,
+            "label": "研究预设起点固定休息"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-32"
+        ],
+        "candidate_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "83f5dab4bd9ebcffb48fce14a3ae222e1a3b4358d3e7e957d91e07bc2a1594af",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T05-initial-rest-noon"
+      }
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "stratum": "initial_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实预约：湖南美术馆本次日期用户已确认",
+      "mode": "initial",
+      "expectation_kind": "reservation",
+      "spec": {
+        "task_id": "T06-initial-reservation",
+        "title": "真实预约：湖南美术馆本次日期用户已确认",
+        "mode": "initial",
+        "expectation_kind": "reservation",
+        "expectation": "CS-REAL-26 资料显示需预约；本场景显式假定用户已为2026-10-31确认预约。这是任务输入假设，不是在线凭证。",
+        "searchable": [
+          "CS-REAL-26"
+        ],
+        "must_visit": [
+          "CS-REAL-26"
+        ],
+        "depart_sod": 32400,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interests": [
+          "艺术"
+        ],
+        "reservations": [
+          "CS-REAL-26"
+        ],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 32400,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interest_tags": [
+          "艺术"
+        ],
+        "reservation_ids": [
+          "CS-REAL-26"
+        ],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-26",
+            "name": "湖南美术馆",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "艺术",
+              "教育文化"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 5400
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 61200,
+                "label": "常态周二至周日；周一闭馆，法定节假日按馆方公告顺延"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": true,
+            "rest_allowed": false,
+            "last_entry_sod": 59400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-26",
+            "seconds": 509
+          },
+          {
+            "from_node_id": "CS-REAL-26",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 595
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-26"
+        ],
+        "candidate_ids": [
+          "CS-REAL-26"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-26"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "83b4f742800e27ac1581635401b6440a0aa9a367f79b1367bc12748e7d193950",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T06-initial-reservation"
+      }
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "stratum": "remaining_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实剩余规划：世界之窗已完成并已付费",
+      "mode": "remaining",
+      "expectation_kind": "remaining",
+      "spec": {
+        "task_id": "T07-remaining-normal",
+        "title": "真实剩余规划：世界之窗已完成并已付费",
+        "mode": "remaining",
+        "expectation_kind": "remaining",
+        "expectation": "CS-REAL-01 已完成并确认支付20,000分；当前时刻等于离场时刻。未来必去仅CS-REAL-08，计算应累计已付20,000分和未来8,000分，且01不得进入未来顺序。执行数据为明确的任务场景假设。",
+        "searchable": [
+          "CS-REAL-08"
+        ],
+        "must_visit": [
+          "CS-REAL-08"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 30000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": {
+          "current_sod": 46674,
+          "current_location_id": "CS-REAL-01",
+          "visits": [
+            {
+              "node_id": "CS-REAL-01",
+              "arrive_sod": 35874,
+              "visit_start_sod": 35874,
+              "leave_sod": 46674,
+              "result": "completed"
+            }
+          ],
+          "payments": [
+            {
+              "node_id": "CS-REAL-01",
+              "amount": {
+                "status": "known",
+                "cents": 20000
+              }
+            }
+          ],
+          "current_activity": null,
+          "rests_done": [],
+          "rests_missed": [],
+          "history_deviations": []
+        }
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "remaining",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 30000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "name": "长沙市靖港古镇景区",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "历史",
+              "古镇文化"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 8000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 9000
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 68400,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 61200,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2515
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 2694
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 2570
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2439
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-08"
+        ],
+        "candidate_ids": [
+          "CS-REAL-08"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-08"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": {
+          "current_sod": 46674,
+          "current_location_id": "CS-REAL-01",
+          "visits": [
+            {
+              "node_id": "CS-REAL-01",
+              "arrive_sod": 35874,
+              "visit_start_sod": 35874,
+              "leave_sod": 46674,
+              "result": "completed"
+            }
+          ],
+          "payments": [
+            {
+              "node_id": "CS-REAL-01",
+              "amount": {
+                "status": "known",
+                "cents": 20000
+              }
+            }
+          ],
+          "current_activity": null,
+          "rests_done": [],
+          "rests_missed": [],
+          "history_deviations": []
+        },
+        "snapshot_key": "24f513417399eb58a880a295cbb138e98135b43f19a5231b3e8409879c292575",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T07-remaining-normal"
+      }
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "stratum": "remaining_normal",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": false,
+      "fault_kind": "",
+      "fault_note": "",
+      "fault_point": {},
+      "title": "真实仅返程：世界之窗和靖港均已完成",
+      "mode": "remaining",
+      "expectation_kind": "return_only",
+      "spec": {
+        "task_id": "T08-remaining-return-only",
+        "title": "真实仅返程：世界之窗和靖港均已完成",
+        "mode": "remaining",
+        "expectation_kind": "return_only",
+        "expectation": "01与08均已完成并分别确认支付20,000分和8,000分；当前无活动、无未完成必去、可变候选为空，累计预算通过，输出仅从08返程。执行事实为明确的任务场景假设。",
+        "searchable": [],
+        "must_visit": [],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 30000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": {
+          "current_sod": 58189,
+          "current_location_id": "CS-REAL-08",
+          "visits": [
+            {
+              "node_id": "CS-REAL-01",
+              "arrive_sod": 35874,
+              "visit_start_sod": 35874,
+              "leave_sod": 46674,
+              "result": "completed"
+            },
+            {
+              "node_id": "CS-REAL-08",
+              "arrive_sod": 49189,
+              "visit_start_sod": 49189,
+              "leave_sod": 58189,
+              "result": "completed"
+            }
+          ],
+          "payments": [
+            {
+              "node_id": "CS-REAL-01",
+              "amount": {
+                "status": "known",
+                "cents": 20000
+              }
+            },
+            {
+              "node_id": "CS-REAL-08",
+              "amount": {
+                "status": "known",
+                "cents": 8000
+              }
+            }
+          ],
+          "current_activity": null,
+          "rests_done": [],
+          "rests_missed": [],
+          "history_deviations": []
+        }
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "remaining",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 30000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-08",
+            "name": "长沙市靖港古镇景区",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "历史",
+              "古镇文化"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 8000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 9000
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 68400,
+                "label": ""
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 61200,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2515
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 2694
+          },
+          {
+            "from_node_id": "CS-REAL-08",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 2570
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-08",
+            "seconds": 2439
+          }
+        ],
+        "searchable_ids": [],
+        "candidate_ids": [],
+        "must_visit_ids": [],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": {
+          "current_sod": 58189,
+          "current_location_id": "CS-REAL-08",
+          "visits": [
+            {
+              "node_id": "CS-REAL-01",
+              "arrive_sod": 35874,
+              "visit_start_sod": 35874,
+              "leave_sod": 46674,
+              "result": "completed"
+            },
+            {
+              "node_id": "CS-REAL-08",
+              "arrive_sod": 49189,
+              "visit_start_sod": 49189,
+              "leave_sod": 58189,
+              "result": "completed"
+            }
+          ],
+          "payments": [
+            {
+              "node_id": "CS-REAL-01",
+              "amount": {
+                "status": "known",
+                "cents": 20000
+              }
+            },
+            {
+              "node_id": "CS-REAL-08",
+              "amount": {
+                "status": "known",
+                "cents": 8000
+              }
+            }
+          ],
+          "current_activity": null,
+          "rests_done": [],
+          "rests_missed": [],
+          "history_deviations": []
+        },
+        "snapshot_key": "36d786a79ea5e2a64dccae766e18bdf58707f70f4cbdc0a7402c11935ad0e6b4",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T08-remaining-return-only"
+      }
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "stratum": "fault",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": true,
+      "fault_kind": "artificial_removed_directed_leg",
+      "fault_note": "仅在T09任务快照副本移除已有真实方向；非原始资料缺失，不回写源矩阵。",
+      "fault_point": {
+        "kind": "removed_directed_leg",
+        "from_node_id": "CS-REAL-32",
+        "to_node_id": "CS-REAL-01",
+        "original_leg": {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-01",
+          "duration_seconds": 628,
+          "distance_m": 7956,
+          "source_name": "OSM / local OSRM v26.10.0",
+          "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+          "source_date": "2026-10-31"
+        },
+        "required_by": "fixed_order CS-REAL-32 plus must-visit CS-REAL-01",
+        "removed_from_task_copy_only": true
+      },
+      "title": "真实故障诊断：任务副本移除32→01方向",
+      "mode": "initial",
+      "expectation_kind": "missing_catalog",
+      "spec": {
+        "task_id": "T09-initial-missing-transport",
+        "title": "真实故障诊断：任务副本移除32→01方向",
+        "mode": "initial",
+        "expectation_kind": "missing_catalog",
+        "expectation": "固定前缀32、剩余必去01使路线必经原有方向 CS-REAL-32→CS-REAL-01。只在本任务输入副本移除该方向；不得补直线或固定速度。",
+        "searchable": [
+          "CS-REAL-01"
+        ],
+        "must_visit": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 50000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [
+          "CS-REAL-32"
+        ],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 50000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 0
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-REAL-01",
+            "name": "长沙世界之窗",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "主题娱乐"
+            ],
+            "ticket": {
+              "status": "known",
+              "cents": 20000
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 10800
+            },
+            "open_windows": [
+              {
+                "start_sod": 32400,
+                "end_sod": 81000,
+                "label": "2026万神戏精节周五至周日"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": 77400,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 692
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-01",
+            "seconds": 774
+          },
+          {
+            "from_node_id": "CS-REAL-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 588
+          },
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [
+          "CS-REAL-01"
+        ],
+        "candidate_ids": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "adapter_conflicts": [],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [
+          "CS-REAL-32"
+        ],
+        "execution": null,
+        "snapshot_key": "7acae9b5a09b4b7afcc013cc4aa0c84e7d069825057608d4e3fe6ddc3e0fd89a",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T09-initial-missing-transport"
+      }
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "stratum": "fault",
+      "input_binding": {
+        "kind": "real",
+        "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+        "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+        "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+        "planning_allowed": true,
+        "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+      },
+      "fault_injected": true,
+      "fault_kind": "artificial_unknown_ticket_price",
+      "fault_note": "仅在T10任务快照副本把已知价格改为unknown/null；非原始资料缺失，不回写源资料。",
+      "fault_point": {
+        "kind": "unknown_ticket_price",
+        "node_id": "CS-REAL-32",
+        "original": {
+          "ticket_price_status": "known",
+          "ticket_price_cents": 0,
+          "ticket_type_scope": "普通成人进入湖南烈士公园公共园区；文旅厅指南注明免费开放。不含园内可能另收费项目，也不把烈士纪念塔/纪念堂内部陈列并入本园区票种。"
+        },
+        "injected": {
+          "ticket_price_status": "unknown",
+          "ticket_price_cents": null
+        },
+        "removed_from_task_copy_only": true
+      },
+      "title": "真实故障诊断：任务副本将公园票价改为unknown",
+      "mode": "initial",
+      "expectation_kind": "unknown_price",
+      "spec": {
+        "task_id": "T10-initial-unknown-price",
+        "title": "真实故障诊断：任务副本将公园票价改为unknown",
+        "mode": "initial",
+        "expectation_kind": "unknown_price",
+        "expectation": "CS-REAL-32 必去；只在任务输入副本把原已知0分修改为票价状态unknown且金额null。未知费用不得按0分通过。",
+        "searchable": [
+          "CS-REAL-32"
+        ],
+        "must_visit": [
+          "CS-REAL-32"
+        ],
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interests": [],
+        "reservations": [],
+        "rests": [],
+        "dataset_fixture": "",
+        "fixed_order": [],
+        "execution": null
+      },
+      "input_snapshot": {
+        "schema_version": 1,
+        "mode": "initial",
+        "date": "2026-10-31",
+        "origin_id": "CS-START-PRESET-01",
+        "depart_sod": 35100,
+        "deadline_sod": 64800,
+        "budget_cents": 10000,
+        "interest_tags": [],
+        "reservation_ids": [],
+        "rest_intervals": [],
+        "nodes": [
+          {
+            "node_id": "CS-REAL-32",
+            "name": "湖南烈士公园",
+            "kind": "attraction",
+            "enabled": true,
+            "tags": [
+              "红色文化",
+              "自然",
+              "休闲"
+            ],
+            "ticket": {
+              "status": "unknown",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "known",
+              "seconds": 7200
+            },
+            "open_windows": [
+              {
+                "start_sod": 23400,
+                "end_sod": 79200,
+                "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+              }
+            ],
+            "open_windows_status": "known",
+            "requires_reservation": false,
+            "rest_allowed": false,
+            "last_entry_sod": null,
+            "entry_window": null
+          },
+          {
+            "node_id": "CS-START-PRESET-01",
+            "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+            "kind": "origin",
+            "enabled": true,
+            "tags": [],
+            "ticket": {
+              "status": "not_applicable",
+              "cents": null
+            },
+            "visit_duration": {
+              "status": "not_applicable",
+              "seconds": null
+            },
+            "open_windows": [],
+            "open_windows_status": "not_applicable",
+            "requires_reservation": false,
+            "rest_allowed": true,
+            "last_entry_sod": null,
+            "entry_window": null
+          }
+        ],
+        "legs": [
+          {
+            "from_node_id": "CS-REAL-32",
+            "to_node_id": "CS-START-PRESET-01",
+            "seconds": 442
+          },
+          {
+            "from_node_id": "CS-START-PRESET-01",
+            "to_node_id": "CS-REAL-32",
+            "seconds": 448
+          }
+        ],
+        "searchable_ids": [],
+        "candidate_ids": [
+          "CS-REAL-32"
+        ],
+        "must_visit_ids": [
+          "CS-REAL-32"
+        ],
+        "adapter_conflicts": [
+          {
+            "code": "MUST_VISIT_UNAVAILABLE",
+            "node_id": "CS-REAL-32",
+            "status": "blocked",
+            "message": "必去景点 CS-REAL-32 当前不可用：票价未知"
+          }
+        ],
+        "node_blocks": [],
+        "seed_routes": [],
+        "seed_sources": [],
+        "fixed_order": [],
+        "execution": null,
+        "snapshot_key": "d10551858c310f97a264c6b1f0b5f8a6b934987bdab919796797a0d6f9cfdae0",
+        "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+        "request_id": "v9-offline-preparation:T10-initial-unknown-price"
+      }
+    }
+  ],
+  "seeds": [
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261101,
+    20261102,
+    20261103
+  ],
+  "params": {
+    "population": 80,
+    "elites": 2,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "max_generations": 60,
+    "max_submissions": 4000,
+    "wall_clock_limit_seconds": 5.0
+  },
+  "algorithm_version": "ga-1.1.0",
+  "prompt": {
+    "stage": "candidate",
+    "prompt_version": "t4-1.0.0",
+    "system_prompt": "你是路线候选助手。只输出一个 JSON 对象：{\"order\": [\"景点ID\", ...], \"reason\": \"简短理由\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。",
+    "user_template": "<候选请求占位>",
+    "system_prompt_from_registry": "你是路线候选助手。只输出一个 JSON 对象：{\"order\": [\"景点ID\", ...], \"reason\": \"简短理由\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。",
+    "request_preview": [
+      {
+        "role": "system",
+        "content": "你是路线候选助手。只输出一个 JSON 对象：{\"order\": [\"景点ID\", ...], \"reason\": \"简短理由\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。"
+      },
+      {
+        "role": "user",
+        "content": "<候选请求占位>"
+      }
+    ]
+  },
+  "model_request": {
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "provider_kind": "real-adapter"
+  }
+}

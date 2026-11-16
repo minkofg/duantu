@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}提交未完成 · 短途旅行规划{% endblock %}
+{% block content %}
+{% url 'accounts:register' as registration %}
+{% url 'accounts:login' as login_page %}
+<div class="row justify-content-center">
+  <section class="col-md-7 col-lg-5 panel account-form-card">
+    {% if request.path == registration %}
+      <h1>注册未完成</h1>
+      <p>这次表单的安全校验没有通过。请重新打开注册页，再填写并提交。</p>
+      <a class="btn btn-primary" href="{{ registration }}">重新打开注册页</a>
+    {% elif request.path == login_page %}
+      <h1>登录未完成</h1>
+      <p>这次表单的安全校验没有通过。请重新打开登录页再试。</p>
+      <a class="btn btn-primary" href="{{ login_page }}">重新打开登录页</a>
+    {% else %}
+      <h1>提交未完成</h1>
+      <p>这次表单的安全校验没有通过。请回到原页面，刷新后重新提交。</p>
+      <a class="btn btn-primary" href="{% url 'home' %}">返回首页</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

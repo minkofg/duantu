@@ -1,0 +1,41 @@
+test_aborted_finish_is_not_accepted (__main__.AdapterBoundaryTests.test_aborted_finish_is_not_accepted) ... ok
+test_cache_usage_cannot_exceed_prompt (__main__.AdapterBoundaryTests.test_cache_usage_cannot_exceed_prompt) ... ok
+test_inconsistent_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_inconsistent_usage_is_unknown_or_rejected) ... ok
+test_invalid_calendar_date_rejected (__main__.AdapterBoundaryTests.test_invalid_calendar_date_rejected) ... ok
+test_late_eof_does_not_return_success_after_total_deadline (__main__.AdapterBoundaryTests.test_late_eof_does_not_return_success_after_total_deadline) ... ERROR
+test_length_finish_is_not_accepted_as_complete_candidate (__main__.AdapterBoundaryTests.test_length_finish_is_not_accepted_as_complete_candidate) ... ok
+test_micro_price_matches_independent_arithmetic (__main__.AdapterBoundaryTests.test_micro_price_matches_independent_arithmetic) ... ok
+test_missing_usage_is_unknown (__main__.AdapterBoundaryTests.test_missing_usage_is_unknown) ... ok
+test_negative_usage_is_unknown_or_rejected (__main__.AdapterBoundaryTests.test_negative_usage_is_unknown_or_rejected) ... ok
+test_no_key_blocks_live_transport_without_network (__main__.AdapterBoundaryTests.test_no_key_blocks_live_transport_without_network) ... ok
+test_outbound_json_is_bounded_and_non_thinking (__main__.AdapterBoundaryTests.test_outbound_json_is_bounded_and_non_thinking) ... ok
+test_real_http_path_uses_supported_stdlib_opener_signature (__main__.AdapterBoundaryTests.test_real_http_path_uses_supported_stdlib_opener_signature) ... ERROR
+test_zero_and_omitted_fields_distinguished (__main__.AdapterBoundaryTests.test_zero_and_omitted_fields_distinguished) ... ok
+
+======================================================================
+ERROR: test_late_eof_does_not_return_success_after_total_deadline (__main__.AdapterBoundaryTests.test_late_eof_does_not_return_success_after_total_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 119, in test_late_eof_does_not_return_success_after_total_deadline
+    HttpTransport().post_json('https://api.deepseek.com/chat/completions',{}, {},timeout=1,max_bytes=1024,connect_timeout=.5)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ai\deepseek\毕业设计\aiadapter\transport.py", line 110, in post_json
+    with self._opener.open(request, timeout=socket_timeout, context=context) as response:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AdapterBoundaryTests.test_late_eof_does_not_return_success_after_total_deadline.<locals>.StrictOpener.open() got an unexpected keyword argument 'context'
+
+======================================================================
+ERROR: test_real_http_path_uses_supported_stdlib_opener_signature (__main__.AdapterBoundaryTests.test_real_http_path_uses_supported_stdlib_opener_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T4-独立适配器探针.py", line 104, in test_real_http_path_uses_supported_stdlib_opener_signature
+    result=HttpTransport().post_json('https://api.deepseek.com/chat/completions',{}, {'model':'deepseek-flash'},timeout=1,max_bytes=1024,connect_timeout=.5)
+  File "D:\ai\deepseek\毕业设计\aiadapter\transport.py", line 110, in post_json
+    with self._opener.open(request, timeout=socket_timeout, context=context) as response:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AdapterBoundaryTests.test_real_http_path_uses_supported_stdlib_opener_signature.<locals>.StrictOpener.open() got an unexpected keyword argument 'context'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.040s
+
+FAILED (errors=2)

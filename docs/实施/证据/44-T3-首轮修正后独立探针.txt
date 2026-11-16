@@ -1,0 +1,27 @@
+===== T3 证据 44：首轮修正后 6 项业务探针 + 6 项核心核验 =====
+命令: python docs\实施\验证\T3-独立业务探针.py ; python docs\实施\验证\T3-独立核心核验.py
+采集时间(本机): 2026-10-25T18:27:58+08:00
+隔离库: review_t3_independent.sqlite3；探针业务断言未被修改。
+修正前失败证据见 docs\实施\证据\T3-编排首轮业务探针含快照.txt（保留未覆盖）。
+
+[1] 业务探针（修正前 6 项中 4 项失败）
+test_catalog_changes_during_snapshot_cannot_produce_success (__main__.SearchBusinessProbes.test_catalog_changes_during_snapshot_cannot_produce_success) ... ok
+test_finished_trip_rejects_search (__main__.SearchBusinessProbes.test_finished_trip_rejects_search) ... ok
+test_initial_preview_then_adopt_and_idempotency (__main__.SearchBusinessProbes.test_initial_preview_then_adopt_and_idempotency) ... ok
+test_left_early_mandatory_is_not_dropped (__main__.SearchBusinessProbes.test_left_early_mandatory_is_not_dropped) ... ok
+test_no_forecast_does_not_claim_success (__main__.SearchBusinessProbes.test_no_forecast_does_not_claim_success) ... ok
+test_other_user_cannot_search_or_read_runs (__main__.SearchBusinessProbes.test_other_user_cannot_search_or_read_runs) ... ok
+Ran 6 tests in 1.231s
+OK
+exit=0
+
+[2] 核心核验（6 项）
+test_a14_cache_budget_and_small_budget (__main__.IndependentCore.test_a14_cache_budget_and_small_budget) ... ok
+test_remaining_current_activity_and_paid_history (__main__.IndependentCore.test_remaining_current_activity_and_paid_history) ... ok
+test_reproducible_without_global_random_mutation (__main__.IndependentCore.test_reproducible_without_global_random_mutation) ... ok
+test_rest_and_windows_hand_calculated (__main__.IndependentCore.test_rest_and_windows_hand_calculated) ... ok
+test_return_only_budget_and_initial_empty (__main__.IndependentCore.test_return_only_budget_and_initial_empty) ... ok
+test_subset_objective_and_mandatory_with_independent_enumeration (__main__.IndependentCore.test_subset_objective_and_mandatory_with_independent_enumeration) ... ok
+Ran 6 tests in 0.192s
+OK
+exit=0

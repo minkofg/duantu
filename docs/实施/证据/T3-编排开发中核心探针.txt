@@ -1,0 +1,20 @@
+test_a14_cache_budget_and_small_budget (__main__.IndependentCore.test_a14_cache_budget_and_small_budget) ... FAIL
+test_remaining_current_activity_and_paid_history (__main__.IndependentCore.test_remaining_current_activity_and_paid_history) ... ok
+test_reproducible_without_global_random_mutation (__main__.IndependentCore.test_reproducible_without_global_random_mutation) ... ok
+test_rest_and_windows_hand_calculated (__main__.IndependentCore.test_rest_and_windows_hand_calculated) ... ok
+test_return_only_budget_and_initial_empty (__main__.IndependentCore.test_return_only_budget_and_initial_empty) ... ok
+test_subset_objective_and_mandatory_with_independent_enumeration (__main__.IndependentCore.test_subset_objective_and_mandatory_with_independent_enumeration) ... ok
+
+======================================================================
+FAIL: test_a14_cache_budget_and_small_budget (__main__.IndependentCore.test_a14_cache_budget_and_small_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ai\gpt-code\毕业设计\docs\实施\验证\T3-独立核心核验.py", line 84, in test_a14_cache_budget_and_small_budget
+    self.assertEqual(result.counts['submissions'],4000)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 4000
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.186s
+
+FAILED (failures=1)

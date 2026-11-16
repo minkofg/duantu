@@ -1,0 +1,14 @@
+["D:\\ai\\deepseek\\毕业设计\\.venv\\Scripts\\python.exe", "-B", "-X", "utf8", "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\验证\\T3-独立核心核验.py"]
+test_a14_cache_budget_and_small_budget (__main__.IndependentCore.test_a14_cache_budget_and_small_budget) ... ok
+test_remaining_current_activity_and_paid_history (__main__.IndependentCore.test_remaining_current_activity_and_paid_history) ... ok
+test_reproducible_without_global_random_mutation (__main__.IndependentCore.test_reproducible_without_global_random_mutation) ... ok
+test_rest_and_windows_hand_calculated (__main__.IndependentCore.test_rest_and_windows_hand_calculated) ... ok
+test_return_only_budget_and_initial_empty (__main__.IndependentCore.test_return_only_budget_and_initial_empty) ... ok
+test_snapshot_json_roundtrip_retains_known_money_and_time (__main__.IndependentCore.test_snapshot_json_roundtrip_retains_known_money_and_time) ... ok
+test_subset_objective_and_mandatory_with_independent_enumeration (__main__.IndependentCore.test_subset_objective_and_mandatory_with_independent_enumeration) ... ok
+test_wall_clock_precedes_unspent_small_budget (__main__.IndependentCore.test_wall_clock_precedes_unspent_small_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.227s
+
+OK

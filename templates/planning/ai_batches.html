@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}AI 批次 · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ trip.name }} · AI 批次</h1>
+    <div class="small text-muted">仅本人可见；一条生成请求对应一个批次与一个 GA 运行。</div>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
+</div>
+
+{% include "planning/_ai_status.html" %}
+
+<div class="panel">
+  <h2>批次列表</h2>
+  <div class="table-responsive">
+    <table class="table table-compact mb-0">
+      <thead>
+        <tr><th>#</th><th>用途</th><th>状态</th><th>模型尝试</th><th>候选核算</th><th>来源</th><th>费用（分）</th><th>耗时</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in batches %}
+          <tr>
+            <td>{{ item.pk }}</td>
+            <td>{{ item.get_kind_display }}</td>
+            <td>{{ item.get_status_display }}</td>
+            <td>{{ item.attempts|dash }}</td>
+            <td>{{ item.calculations|dash }}</td>
+            <td>{{ item.source_label }}</td>
+            <td>{{ item.budget_cents|dash }}</td>
+            <td>{{ item.duration_ms }} ms</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ai_batch_detail' trip.pk item.pk %}">详情</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9" class="text-muted">还没有 AI 批次。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

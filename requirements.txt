@@ -1,0 +1,12 @@
+# T0 直接依赖（顶层固定版本）
+#
+# 选定环境：Windows 11 / CPython 3.13.15 (64-bit) / Django 5.2.18 LTS
+# 版本依据：https://docs.djangoproject.com/en/5.2/faq/install/ （Django 5.2 支持 Python 3.10–3.14）
+#          https://www.djangoproject.com/download/ （5.2 LTS 扩展支持至 2028-04）
+#
+# 复现命令（项目根目录）：
+#   py -3.13 -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 完整传递依赖与 wheel 校验值见 requirements.lock.txt
+Django==5.2.18

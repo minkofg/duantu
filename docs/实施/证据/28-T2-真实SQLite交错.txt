@@ -1,0 +1,91 @@
+﻿===== T2 证据 28：公共资料更新 vs 采用/开始的独立连接交错（真实文件 SQLite）=====
+命令: manage.py test planning.test_interleave -v 2
+采集时间(本机): 2026-10-25T13:17:41+08:00
+另一连接在独立线程真实提交资料更新；WAL 变体用于覆盖事务进行中提交的情形
+
+exit=0
+python.exe : Creating test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+所在位置 行:43 字符: 1
++ & $py manage.py test planning.test_interleave -v 2 > "$env:TEMP\i7.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Creating test d...db.sqlite3')...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Destroying old test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+Found 11 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: config, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, catalog, contenttypes, execution, planning, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying catalog.0001_initial... OK
+  Applying planning.0001_initial... OK
+  Applying execution.0001_initial... OK
+  Applying planning.0002_conditionversion_trip_date_trip_frozen_tags... OK
+test_private_models_are_not_registered_in_admin (planning.test_interleave.AdminAndPrivateSeparationTests.test_private_m
+odels_are_not_registered_in_admin) ... ok
+test_staff_admin_through_normal_entry_only_touches_own_trips (planning.test_interleave.AdminAndPrivateSeparationTests.t
+est_staff_admin_through_normal_entry_only_touches_own_trips) ... ok
+test_adopt_is_refused_when_other_connection_commits_mid_request (planning.test_interleave.AdoptInterleaveTests.test_ado
+pt_is_refused_when_other_connection_commits_mid_request)
+WAL 下另一连接可以在我们的事务进行中提交；此时必须 409 且不产生半份写入。 ... ok
+test_adopt_rejects_catalog_committed_by_other_connection (planning.test_interleave.AdoptInterleaveTests.test_adopt_reje
+cts_catalog_committed_by_other_connection)
+另一连接在“页面渲染之后、提交采用之前”真实提交了一次停用。 ... ok
+test_adopt_succeeds_after_recalculation_on_new_catalog (planning.test_interleave.AdoptInterleaveTests.test_adopt_succee
+ds_after_recalculation_on_new_catalog) ... ok
+test_disabled_place_blocks_adoption_after_recalculation (planning.test_interleave.AdoptInterleaveTests.test_disabled_pl
+ace_blocks_adoption_after_recalculation) ... ok
+test_frozen_remaining_can_be_adopted_after_price_update (planning.test_interleave.FrozenRemainingTests.test_frozen_rema
+ining_can_be_adopted_after_price_update) ... ok
+test_frozen_versions_survive_admin_update (planning.test_interleave.FrozenRemainingTests.test_frozen_versions_survive_a
+dmin_update) ... ok
+test_start_rejects_catalog_committed_after_calculation (planning.test_interleave.StartInterleaveTests.test_start_reject
+s_catalog_committed_after_calculation)
+WAL 下另一连接在核算之后提交；开始必须被拒绝且不进入执行中。 ... ok
+test_start_rejects_catalog_committed_by_other_connection (planning.test_interleave.StartInterleaveTests.test_start_reje
+cts_catalog_committed_by_other_connection) ... ok
+test_start_rejects_when_condition_changed_after_adoption (planning.test_interleave.StartInterleaveTests.test_start_reje
+cts_when_condition_changed_after_adoption) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 10.690s
+
+OK
+Destroying test database for alias 'default' ('D:\ai\deepseek\毕业设计\test_db.sqlite3')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2
+导入完成：新增景点 6、新增资料版本 6、新增版本（数据变化）0、新增路段 30、新增路段版本 0；catalog revision=2

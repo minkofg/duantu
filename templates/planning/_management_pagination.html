@@ -1,0 +1,7 @@
+<nav class="console-pagination" aria-label="请求记录分页">
+  <span>第 {{ metrics.page.number }} / {{ metrics.page.paginator.num_pages }} 页 · 共 {{ metrics.record_total }} 条</span>
+  <div>
+    {% if metrics.page.has_previous %}<a class="btn btn-outline-primary btn-sm" href="?{{ metrics.page_query }}&amp;metrics_page={{ metrics.page.previous_page_number }}">上一页</a>{% endif %}
+    {% if metrics.page.has_next %}<a class="btn btn-outline-primary btn-sm" href="?{{ metrics.page_query }}&amp;metrics_page={{ metrics.page.next_page_number }}">下一页</a>{% endif %}
+  </div>
+</nav>

@@ -1,0 +1,39 @@
+%% T6 准备阶段 · 图4：遗传算法（routesearch ga-1.1.0，按当前代码绘制）
+%% 说明：选择位按候选 ID 稳定顺序绑定随机数；两组实验只差「固定位置的候选替换」。
+flowchart TB
+    input["SearchInput<br/>模式 / 日期 / 起返 / 预算 / 兴趣 / 预约 / 休息<br/>节点与有向路段快照 / 可变候选 / 必去<br/>fixed_order / execution / seed_routes"]
+
+    input --> rng["局部随机源（不读写全局状态）<br/>init_rng(seed) 与 evolve_rng(seed) 两条独立流"]
+
+    rng --> pop["初始种群<br/>① 确定性基线个体（全选）<br/>② 必去组合个体<br/>③ 其余为随机个体"]
+    pop --> repair["修复：排列为全候选唯一排列；选择位只含已知候选；必去保持选中"]
+    repair --> seedslot{"seed_routes 非空？<br/>（实验组 B：人工夹具，≤3 条）"}
+    seedslot -- 是 --> replace["确定性替换固定位置 2..2+k<br/>非法候选拒绝留痕；缺必去先补全并标记为派生个体"]
+    seedslot -- 否 --> evolve
+    replace --> evolve["演化循环（每代）"]
+
+    evolve --> eval["RouteEvaluator<br/>把路线投影成 CalcRequest → tripcalc.calculate<br/>评价缓存按路线去重；最终复核绕过缓存单独计数"]
+    eval --> select["锦标赛选择（tournament_size）"]
+    select --> cross["顺序交叉 OX（crossover_rate）"]
+    cross --> mutate["交换 / 反转 / 可选位变异（mutation_rate）"]
+    mutate --> repair2["修复 + 精英保留（elites）<br/>历史最好可行者继续参与"]
+    repair2 --> stop{"停止条件先到先停"}
+    stop -- 评价预算耗尽 --> out
+    stop -- 代数上限 --> out
+    stop -- 墙钟上限 --> out
+    stop -- 继续 --> evolve
+
+    out["SearchOutcome<br/>status（succeeded / no_feasible / failed）<br/>stop_reason / best / best_evaluation / best_diagnostic<br/>counts / generations / first_feasible_submission<br/>seed_diagnostics（候选转换留痕）"]
+    out --> preview["预览（不自动采用）"]
+    out --> rehearsal["合成演练逐条记录<br/>+ 完整核算快照 result_to_dict"]
+
+    subgraph frozen["冻结与可复现"]
+        f1["参数 = 工程默认值（不调参）"]
+        f2["算法版本 ga-1.1.0 写进运行记录"]
+        f3["snapshot_key = 输入指纹"]
+        f4["时间上限先触发时不承诺逐代计数精确复现"]
+    end
+    input -.-> f1
+    input -.-> f3
+    out -.-> f2
+    stop -.-> f4

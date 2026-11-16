@@ -1,0 +1,45 @@
+﻿===== T0 证据 07：交付文件与工作区清单（最终）=====
+命令: Get-ChildItem -Recurse -File（排除 .venv / .cache / __pycache__ / .graphflow / .graphflow-cache / graphflow-out）
+采集时间(本机): 2026-10-24T20:45:05+08:00
+
+[T0 交付与既有文件]
+      1195  .gitignore
+      5126  CONTEXT.md
+     15456  data\synthetic\SYN-DS-T0-v1.json
+       925  docs\adr\0001-data-version-lifecycle.md
+       917  docs\adr\0002-reuse-ai-candidates-in-experiments.md
+      6546  docs\DeepSeek实施任务单.md
+     14935  docs\共识记录.md
+     17144  docs\开题分析与实现草案.md
+     10719  docs\开源参考调研.md
+      3653  docs\派发\T0-环境与样例准备.md
+     17798  docs\实施\T0-环境与数据准备.md
+     13247  docs\实施\T0-回执.md
+     12567  docs\实施\合成样例与独立手算.md
+      1092  docs\实施\证据\01-环境版本.txt
+      1559  docs\实施\证据\02-django-sqlite探测.txt
+      2538  docs\实施\证据\03-依赖锁定.txt
+       729  docs\实施\证据\04-样例JSON解析.txt
+      2685  docs\实施\证据\05-合成样例校验.txt
+      1484  docs\实施\证据\06-依赖锁复现校验.txt
+       279  docs\实施\证据\07-工作区清单.txt
+      1055  docs\实施启动记录.md
+     22917  docs\系统方案与验收基线.md
+     39909  docs\系统设计规格.md
+       988  requirements.lock.txt
+       533  requirements.txt
+      5547  tools\check_env.py
+     19579  tools\check_synthetic_sample.py
+
+[顶层目录]
+DIR  .graphflow
+DIR  .graphflow-cache
+DIR  .venv
+DIR  data
+DIR  docs
+DIR  graphflow-out
+DIR  tools
+
+[业务代码检查：不应存在 Django 项目/模型/迁移文件]
+business_file_count = 0
+(.venv exists) = True

@@ -1,0 +1,12 @@
+﻿task_id,model_generation_ms,candidate_calculation_ms,first_end_to_end_ms,first_end_to_end_run,note,replay_ms
+T01-initial-baseline,3390.807,1.172,22987.985,T01-initial-baseline|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T02-initial-must-visit-c,1846.628,0.369,21304.399,T02-initial-must-visit-c|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T03-initial-tight-budget,3866.555,0.607,20917.251,T03-initial-tight-budget|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T04-initial-tight-time,2938.53,0.487,18696.453,T04-initial-tight-time|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T05-initial-rest-noon,1132.679,0.183,17183.338,T05-initial-rest-noon|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T06-initial-reservation,846.434,0.134,17201.273,T06-initial-reservation|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T07-remaining-normal,1341.503,0.213,17505.353,T07-remaining-normal|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T08-remaining-return-only,2137.493,0.158,17327.314,T08-remaining-return-only|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T09-initial-missing-transport,2708.685,0.0,16186.634,T09-initial-missing-transport|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+T10-initial-unknown-price,2457.068,0.116,14599.849,T10-initial-unknown-price|random|20261025,同进程首个GA完成间隔，包含等待其他任务候选；不是独立交互延迟,null
+

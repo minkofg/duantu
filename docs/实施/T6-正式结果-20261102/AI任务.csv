@@ -1,0 +1,12 @@
+﻿task_id,stratum,first_status,first_legal,first_evaluation_fully_calculable,first_formally_passed,final_passed,attempts,feedback_rounds,injection_kind,ai_degraded,derived_seed_present,prompt_tokens,completion_tokens,total_tokens,source_candidate_key
+T01-initial-baseline,initial_normal,calc_failed,True,True,False,False,3,2,legal_candidate_calc_failed,False,False,5851,215,6066,T01-initial-baseline
+T02-initial-must-visit-c,initial_normal,calc_failed,True,True,False,True,2,1,passed_candidate,False,False,2234,86,2320,T02-initial-must-visit-c
+T03-initial-tight-budget,initial_normal,calc_failed,True,True,False,False,3,2,legal_candidate_calc_failed,False,False,5932,261,6193,T03-initial-tight-budget
+T04-initial-tight-time,initial_normal,calc_failed,True,True,False,False,3,2,legal_candidate_calc_failed,False,False,3412,156,3568,T04-initial-tight-time
+T05-initial-rest-noon,initial_normal,passed,True,True,True,True,1,0,passed_candidate,False,False,786,37,823,T05-initial-rest-noon
+T06-initial-reservation,initial_normal,passed,True,True,True,True,1,0,passed_candidate,False,False,752,31,783,T06-initial-reservation
+T07-remaining-normal,remaining_normal,passed,True,True,True,True,1,0,passed_candidate,False,False,1154,44,1198,T07-remaining-normal
+T08-remaining-return-only,remaining_normal,rejected,False,null,False,True,2,1,legal_empty_route,False,False,2563,82,2645,T08-remaining-return-only
+T09-initial-missing-transport,fault,rejected,False,null,False,False,3,2,no_legal_candidate,True,False,3393,138,3531,T09-initial-missing-transport
+T10-initial-unknown-price,fault,rejected,False,null,False,False,3,2,legal_candidate_calc_failed,False,False,2687,113,2800,T10-initial-unknown-price
+

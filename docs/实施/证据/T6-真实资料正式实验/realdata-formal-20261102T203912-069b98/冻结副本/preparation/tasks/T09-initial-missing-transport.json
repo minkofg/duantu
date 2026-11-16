@@ -1,0 +1,252 @@
+{
+  "task_binding": {
+    "task_id": "T09-initial-missing-transport",
+    "stratum": "fault",
+    "input_binding": {
+      "kind": "real",
+      "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+      "dataset_path": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\T6-准备阶段\\REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+      "planning_allowed": true,
+      "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+    },
+    "fault_injected": true,
+    "fault_kind": "artificial_removed_directed_leg",
+    "fault_note": "仅在T09任务快照副本移除已有真实方向；非原始资料缺失，不回写源矩阵。",
+    "fault_point": {
+      "kind": "removed_directed_leg",
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-01",
+      "original_leg": {
+        "from_node_id": "CS-REAL-32",
+        "to_node_id": "CS-REAL-01",
+        "duration_seconds": 628,
+        "distance_m": 7956,
+        "source_name": "OSM / local OSRM v26.10.0",
+        "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+        "source_date": "2026-10-31"
+      },
+      "required_by": "fixed_order CS-REAL-32 plus must-visit CS-REAL-01",
+      "removed_from_task_copy_only": true
+    },
+    "title": "真实故障诊断：任务副本移除32→01方向",
+    "mode": "initial",
+    "expectation_kind": "missing_catalog",
+    "spec": {
+      "task_id": "T09-initial-missing-transport",
+      "title": "真实故障诊断：任务副本移除32→01方向",
+      "mode": "initial",
+      "expectation_kind": "missing_catalog",
+      "expectation": "固定前缀32、剩余必去01使路线必经原有方向 CS-REAL-32→CS-REAL-01。只在本任务输入副本移除该方向；不得补直线或固定速度。",
+      "searchable": [
+        "CS-REAL-01"
+      ],
+      "must_visit": [
+        "CS-REAL-32",
+        "CS-REAL-01"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 50000,
+      "interests": [],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [
+        "CS-REAL-32"
+      ],
+      "execution": null
+    },
+    "input_snapshot": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-31",
+      "origin_id": "CS-START-PRESET-01",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 50000,
+      "interest_tags": [],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "CS-REAL-32",
+          "name": "湖南烈士公园",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "红色文化",
+            "自然",
+            "休闲"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 23400,
+              "end_sod": 79200,
+              "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-01",
+          "name": "长沙世界之窗",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "主题娱乐"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 20000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 81000,
+              "label": "2026万神戏精节周五至周日"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 77400,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-START-PRESET-01",
+          "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 692
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 774
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 588
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 442
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 448
+        }
+      ],
+      "searchable_ids": [
+        "CS-REAL-01"
+      ],
+      "candidate_ids": [
+        "CS-REAL-32",
+        "CS-REAL-01"
+      ],
+      "must_visit_ids": [
+        "CS-REAL-32",
+        "CS-REAL-01"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [
+        "CS-REAL-32"
+      ],
+      "execution": null,
+      "snapshot_key": "7acae9b5a09b4b7afcc013cc4aa0c84e7d069825057608d4e3fe6ddc3e0fd89a",
+      "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+      "request_id": "v9-offline-preparation:T09-initial-missing-transport"
+    }
+  },
+  "reference_variable_order": [
+    "CS-REAL-01"
+  ],
+  "full_reference_order": [
+    "CS-REAL-32",
+    "CS-REAL-01"
+  ],
+  "manual_expectation": {
+    "expected_formally_passed": false,
+    "expected_full_route": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "expected_conflict_reason": "任务路线必须经过被人工移除的CS-REAL-32→CS-REAL-01有向路段；无完整核算依据，不补0秒或直线距离。",
+    "basis_if_leg_present": "该固定顺序原始矩阵路线用时5:29:28，2026-10-31时窗内；失败应由本任务副本的单向缺路导致。"
+  },
+  "adapter_context": {
+    "requested_snapshot_codes": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "requested_rest_ids": [],
+    "confirmed_reservation_ids": [],
+    "rest_intervals": [],
+    "excluded": [],
+    "adapter_conflicts": [],
+    "node_blocks": [],
+    "adapter_notes": [],
+    "applied_rest_ids": [],
+    "applied_node_upper_bounds": {}
+  },
+  "snapshot_copy_fault": {
+    "kind": "removed_directed_leg",
+    "from_node_id": "CS-REAL-32",
+    "to_node_id": "CS-REAL-01",
+    "original_leg": {
+      "from_node_id": "CS-REAL-32",
+      "to_node_id": "CS-REAL-01",
+      "duration_seconds": 628,
+      "distance_m": 7956,
+      "source_name": "OSM / local OSRM v26.10.0",
+      "source_note": "本地 OSRM 静态道路估计（OSM ODbL）；无实时路况；整数秒=ceil(原始秒)；吸附偏差见各节点 road_anchor",
+      "source_date": "2026-10-31"
+    },
+    "required_by": "fixed_order CS-REAL-32 plus must-visit CS-REAL-01",
+    "removed_from_task_copy_only": true
+  }
+}

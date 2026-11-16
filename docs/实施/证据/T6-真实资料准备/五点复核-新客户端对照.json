@@ -1,0 +1,312 @@
+{
+  "checked_on": "2026-10-30",
+  "client": "experiments.realdata.OsrmClient",
+  "engine": "OSM / local OSRM v26.10.0",
+  "recorded_source": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-OSRM五点验证\\五点有向交通.csv",
+  "pairs_checked": 20,
+  "mismatches": 0,
+  "direction_preserved": true,
+  "comparisons": [
+    {
+      "pair": [
+        "CS-REAL-01",
+        "CS-REAL-02"
+      ],
+      "recorded_distance_m": 993.4,
+      "new_distance_m": 993.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 96.6,
+      "new_duration_s": 96.5,
+      "duration_delta_s": -0.1,
+      "seconds_int": 97,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-01",
+        "CS-REAL-03"
+      ],
+      "recorded_distance_m": 13318.9,
+      "new_distance_m": 13318.9,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 717.4,
+      "new_duration_s": 717.4,
+      "duration_delta_s": 0.0,
+      "seconds_int": 718,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-01",
+        "CS-REAL-04"
+      ],
+      "recorded_distance_m": 9241.0,
+      "new_distance_m": 9241.0,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 529.1,
+      "new_duration_s": 529.1,
+      "duration_delta_s": 0.0,
+      "seconds_int": 530,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-01",
+        "CS-REAL-05"
+      ],
+      "recorded_distance_m": 24697.7,
+      "new_distance_m": 24697.7,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 1246.3,
+      "new_duration_s": 1246.3,
+      "duration_delta_s": 0.0,
+      "seconds_int": 1247,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-02",
+        "CS-REAL-01"
+      ],
+      "recorded_distance_m": 765.3,
+      "new_distance_m": 765.3,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 102.5,
+      "new_duration_s": 102.6,
+      "duration_delta_s": 0.1,
+      "seconds_int": 103,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-02",
+        "CS-REAL-03"
+      ],
+      "recorded_distance_m": 12325.5,
+      "new_distance_m": 12325.5,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 620.8,
+      "new_duration_s": 620.9,
+      "duration_delta_s": 0.1,
+      "seconds_int": 621,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-02",
+        "CS-REAL-04"
+      ],
+      "recorded_distance_m": 8247.6,
+      "new_distance_m": 8247.6,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 432.5,
+      "new_duration_s": 432.6,
+      "duration_delta_s": 0.1,
+      "seconds_int": 433,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-02",
+        "CS-REAL-05"
+      ],
+      "recorded_distance_m": 23704.3,
+      "new_distance_m": 23704.3,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 1149.7,
+      "new_duration_s": 1149.8,
+      "duration_delta_s": 0.1,
+      "seconds_int": 1150,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-03",
+        "CS-REAL-01"
+      ],
+      "recorded_distance_m": 13594.7,
+      "new_distance_m": 13594.7,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 820.3,
+      "new_duration_s": 820.3,
+      "duration_delta_s": 0.0,
+      "seconds_int": 821,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-03",
+        "CS-REAL-02"
+      ],
+      "recorded_distance_m": 13449.7,
+      "new_distance_m": 13449.7,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 736.2,
+      "new_duration_s": 736.1,
+      "duration_delta_s": -0.1,
+      "seconds_int": 737,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-03",
+        "CS-REAL-04"
+      ],
+      "recorded_distance_m": 5063.4,
+      "new_distance_m": 5063.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 310.9,
+      "new_duration_s": 310.9,
+      "duration_delta_s": 0.0,
+      "seconds_int": 311,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-03",
+        "CS-REAL-05"
+      ],
+      "recorded_distance_m": 16121.4,
+      "new_distance_m": 16121.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 932.1,
+      "new_duration_s": 932.1,
+      "duration_delta_s": 0.0,
+      "seconds_int": 933,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-04",
+        "CS-REAL-01"
+      ],
+      "recorded_distance_m": 8328.8,
+      "new_distance_m": 8328.8,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 570.3,
+      "new_duration_s": 570.3,
+      "duration_delta_s": 0.0,
+      "seconds_int": 571,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-04",
+        "CS-REAL-02"
+      ],
+      "recorded_distance_m": 8183.7,
+      "new_distance_m": 8183.7,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 486.2,
+      "new_duration_s": 486.1,
+      "duration_delta_s": -0.1,
+      "seconds_int": 487,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-04",
+        "CS-REAL-03"
+      ],
+      "recorded_distance_m": 4683.4,
+      "new_distance_m": 4683.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 308.6,
+      "new_duration_s": 308.6,
+      "duration_delta_s": 0.0,
+      "seconds_int": 309,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-04",
+        "CS-REAL-05"
+      ],
+      "recorded_distance_m": 17079.6,
+      "new_distance_m": 17079.6,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 986.6,
+      "new_duration_s": 986.6,
+      "duration_delta_s": 0.0,
+      "seconds_int": 987,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-05",
+        "CS-REAL-01"
+      ],
+      "recorded_distance_m": 24889.4,
+      "new_distance_m": 24889.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 1274.4,
+      "new_duration_s": 1274.4,
+      "duration_delta_s": 0.0,
+      "seconds_int": 1275,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-05",
+        "CS-REAL-02"
+      ],
+      "recorded_distance_m": 24744.4,
+      "new_distance_m": 24744.4,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 1190.3,
+      "new_duration_s": 1190.2,
+      "duration_delta_s": -0.1,
+      "seconds_int": 1191,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-05",
+        "CS-REAL-03"
+      ],
+      "recorded_distance_m": 17073.7,
+      "new_distance_m": 17073.7,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 994.7,
+      "new_duration_s": 994.7,
+      "duration_delta_s": 0.0,
+      "seconds_int": 995,
+      "rounding_ok": true,
+      "match": true
+    },
+    {
+      "pair": [
+        "CS-REAL-05",
+        "CS-REAL-04"
+      ],
+      "recorded_distance_m": 17014.1,
+      "new_distance_m": 17014.1,
+      "distance_delta_m": 0.0,
+      "recorded_duration_s": 980.9,
+      "new_duration_s": 980.9,
+      "duration_delta_s": 0.0,
+      "seconds_int": 981,
+      "rounding_ok": true,
+      "match": true
+    }
+  ],
+  "mismatch_detail": []
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "SVG → PNG（本机 Chrome headless 截图，2 倍设备像素比；未装常驻服务、未改依赖锁）",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "figures": [
+    {
+      "source": "docs/实施/T6-准备阶段/图/01-模块与架构.svg",
+      "png": "docs/实施/T6-准备阶段/图/01-模块与架构.png",
+      "svg_width": 2345,
+      "svg_height": 1906,
+      "scale": 2,
+      "png_bytes": 497642,
+      "ok": true,
+      "chrome_exit": 0
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/02-数据关系.svg",
+      "png": "docs/实施/T6-准备阶段/图/02-数据关系.png",
+      "svg_width": 3322,
+      "svg_height": 2644,
+      "scale": 2,
+      "png_bytes": 804894,
+      "ok": true,
+      "chrome_exit": 0
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/03-规划-确认-采用.svg",
+      "png": "docs/实施/T6-准备阶段/图/03-规划-确认-采用.png",
+      "svg_width": 3318,
+      "svg_height": 736,
+      "scale": 2,
+      "png_bytes": 292717,
+      "ok": true,
+      "chrome_exit": 0
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/04-遗传算法.svg",
+      "png": "docs/实施/T6-准备阶段/图/04-遗传算法.png",
+      "svg_width": 1206,
+      "svg_height": 2798,
+      "scale": 2,
+      "png_bytes": 441498,
+      "ok": true,
+      "chrome_exit": 0
+    },
+    {
+      "source": "docs/实施/T6-准备阶段/图/05-执行与剩余规划.svg",
+      "png": "docs/实施/T6-准备阶段/图/05-执行与剩余规划.png",
+      "svg_width": 1549,
+      "svg_height": 1744,
+      "scale": 2,
+      "png_bytes": 369407,
+      "ok": true,
+      "chrome_exit": 0
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,28 @@
+﻿===== T0 证据 01：环境与版本事实 =====
+命令: py -0p ; python --version ; pip --version ; uv --version ; git --version
+采集时间(本机): 2026-10-24T20:34:08+08:00
+
+[py -0p]
+ -V:3.14 *        C:\Users\JG\AppData\Local\Programs\Python\Python314\python.exe
+ -V:3.13          C:\Users\JG\AppData\Local\Programs\Python\Python313\python.exe
+ -V:Astral/CPython3.12.12 C:\Users\JG\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\python.exe
+
+[系统 python --version]
+Python 3.13.15
+[系统 pip --version]
+pip 26.2.1 from C:\Users\JG\AppData\Local\Programs\Python\Python313\Lib\site-packages\pip (python 3.13)
+
+[uv --version]
+uv 0.12.7 (61291a8ca 2026-08-27 x86_64-pc-windows-msvc)
+[git --version]
+git version 2.53.0.windows.2
+
+[OS / CPU / RAM]
+Microsoft Windows 11 家庭版 中文版
+Microsoft Windows NT 10.0.26300.0
+AMD Ryzen 9 8940HX with Radeon Graphics         / logical cores=32
+RAM_GB=31.2
+
+[网络可达性]
+https://pypi.org/pypi/Django/json -> HTTP 200 bytes=625924
+https://www.djangoproject.com/download/ -> HTTP 200 bytes=36652

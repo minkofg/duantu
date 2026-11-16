@@ -1,0 +1,21 @@
+﻿{
+  "batch_dir": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98",
+  "sources": {
+    "冻结-第一步-请求前.json": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\冻结-第一步-请求前.json",
+    "冻结-第二步-调用后追加.jsonl": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\冻结-第二步-调用后追加.jsonl",
+    "候选批次.json": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\候选批次.json",
+    "逐条运行.jsonl": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\逐条运行.jsonl",
+    "汇总.json": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\汇总.json",
+    "正式实验报告.md": "D:\\ai\\deepseek\\毕业设计\\docs\\实施\\证据\\T6-真实资料正式实验\\realdata-formal-20261102T203912-069b98\\正式实验报告.md"
+  },
+  "independent_verification": "D:\\ai\\gpt-code\\毕业设计\\docs\\实施\\证据\\T6-首批正式结果独立核验-20261102.json",
+  "field_formulas": {
+    "success": "count(formally_passed=true)，按冻结task/group/seed唯一键",
+    "quality": "仅双通过，lexicographic max(interest_score,planned_count,-drive_seconds)",
+    "descriptives": "每任务每组10种子；min/median/mean/max/样本标准差(n-1)，n及missing另列",
+    "cost": "ceil(((prompt-cached)*input_price+cached*cached_price+completion*output_price)/1000000)，逐次相加",
+    "null": "CSV用字面量null，JSON用null；不补0；只对明确计数的零事件写0",
+    "calculable": "AI任务保留evaluation.fully_calculable原字段，原汇总同名指标按formally_passed计数，分列解释"
+  },
+  "locators": "AI尝试/费用逐次的source_step2_line和逐条运行后处理的source_jsonl_line为原文件1基行号"
+}

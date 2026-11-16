@@ -1,0 +1,5 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools-items %}
+  {% if dataset_recheck_url %}<li><a href="{{ dataset_recheck_url }}" class="console-recheck-link">核验所属数据集</a></li>{% endif %}
+  {{ block.super }}
+{% endblock %}

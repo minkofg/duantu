@@ -1,0 +1,89 @@
+{% load ui %}
+    <form method="post" action="{% url 'execution:report' trip.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+      <input type="hidden" name="request_key" value="{{ request_key }}">
+      <input type="hidden" name="supplemental_report" value="1">
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label" for="current">当前时刻</label>
+          <input class="form-control form-control-sm" id="current" type="time" step="1" name="current" value="{{ form_values.current }}">
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="current-location">当前地点</label>
+          <select class="form-select form-select-sm" id="current-location" name="current_location_code">
+            <option value="">（不变）</option>
+            {% if condition %}<option value="{{ condition.origin.code }}" {% if form_values.current_location_code == condition.origin.code %}selected{% endif %}>{{ condition.origin.name }}（起点）</option>{% endif %}
+            {% for place in places %}<option value="{{ place.code }}" {% if form_values.current_location_code == place.code %}selected{% endif %}>{{ place.name }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="mb-2">
+        <label class="form-label" for="place">本次报告涉及的景点</label>
+        <select class="form-select form-select-sm" id="place" name="place_code">
+          <option value="">（不涉及）</option>
+          {% for place in places %}<option value="{{ place.code }}" {% if form_values.place_code == place.code %}selected{% endif %}>{{ place.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-4">
+          <label class="form-label" for="arrive">实际到达</label>
+          <input class="form-control form-control-sm" id="arrive" type="time" step="1" name="arrive" value="{{ form_values.arrive }}">
+        </div>
+        <div class="col-4">
+          <label class="form-label" for="visit-start">游览开始</label>
+          <input class="form-control form-control-sm" id="visit-start" type="time" step="1" name="visit_start" value="{{ form_values.visit_start }}">
+        </div>
+        <div class="col-4">
+          <label class="form-label" for="leave">实际离开</label>
+          <input class="form-control form-control-sm" id="leave" type="time" step="1" name="leave" value="{{ form_values.leave }}">
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label" for="estimated-leave">预计离开</label>
+          <input class="form-control form-control-sm" id="estimated-leave" type="time" step="1" name="estimated_leave" value="{{ form_values.estimated_leave }}">
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="result">游览结果</label>
+          <select class="form-select form-select-sm" id="result" name="result">
+            <option value="">（未确认）</option>
+            {% for value, label in visit_results %}<option value="{{ value }}" {% if form_values.result == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label" for="payment">已付门票（元）</label>
+          <input class="form-control form-control-sm" id="payment" type="text" name="payment_yuan" placeholder="金额" value="{{ form_values.payment_yuan }}">
+        </div>
+        <div class="col-6 d-flex align-items-end">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="payment_unknown" value="1" id="payment-unknown" {% if form_values.payment_unknown %}checked{% endif %}>
+            <label class="form-check-label" for="payment-unknown">金额未知</label>
+          </div>
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-3">
+          <label class="form-label" for="rest-start">休息开始</label>
+          <input class="form-control form-control-sm" id="rest-start" type="time" step="1" name="rest_start" value="{{ form_values.rest_start }}">
+        </div>
+        <div class="col-3">
+          <label class="form-label" for="rest-end">休息结束</label>
+          <input class="form-control form-control-sm" id="rest-end" type="time" step="1" name="rest_end" value="{{ form_values.rest_end }}">
+        </div>
+        <div class="col-3">
+          <label class="form-label" for="rest-kind">休息事实</label>
+          <select class="form-select form-select-sm" id="rest-kind" name="rest_kind">
+            <option value="">（不涉及）</option>
+            {% for value, label in rest_kinds %}<option value="{{ value }}" {% if form_values.rest_kind == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-3">
+          <label class="form-label" for="rest-note">备注</label>
+          <input class="form-control form-control-sm" id="rest-note" type="text" name="rest_note" value="{{ form_values.rest_note }}">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit" {% if trip.status != "in_progress" %}disabled{% endif %}>保存实际进度</button>
+    </form>

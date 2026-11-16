@@ -1,0 +1,4279 @@
+{
+  "label": "T6 准备阶段合成演练冻结清单",
+  "notice": "合成演练，非正式论文实证",
+  "algorithm_version": "ga-1.1.0",
+  "dataset": {
+    "path": "data/synthetic/SYN-DS-T0-v1.json",
+    "dataset_id": "SYN-DS-T0/1.0.0",
+    "sha256": {
+      "data/synthetic/SYN-DS-T0-v1.json": "78d450089b9c7f363d7d69d357b82ee2248cc0353d8df832cd79be769eea91b8"
+    }
+  },
+  "source_sha256": {
+    "routesearch/__init__.py": "c4fc2a086abd304fea3154059847cd378f0dd3692541e6cd4e7e37a17d25048b",
+    "routesearch/engine.py": "68b9a5189a053343f6f9608ac8dcd362557845a01783c233a8684cdac2b7798f",
+    "routesearch/evaluate.py": "bfe2270d82584c09e21a2b60cd3257175df0816c4ad99a5f206944b4647f6045",
+    "routesearch/model.py": "b64030825d54dfa28ea3d2339def8be38e9029257c8268579ee9ff2e11ea2c15",
+    "routesearch/operators.py": "d05fa63a3323a64453b844bb8a0b1a2c754b20377770142b3535be4baa1556c2",
+    "routesearch/random_source.py": "6d756fa03a3ec7376e9c86f69117e7a2a1d0002ebe77aa0999b079d54550b547",
+    "routesearch/runner.py": "241206a898d76973517ba8dbccbdf6e28258fdd683206d6356376490b68c1f2e",
+    "routesearch/serialize.py": "2e2265a3d52194bd700d732b93ca8dd9bc31734aa0c1730d82da9d22cb22e6da",
+    "tripcalc/__init__.py": "d3f8a058eb409585517a943c5f960a21341c8986bcb949ce34fecb9902acc420",
+    "tripcalc/calculator.py": "c34850044c49c90f87de3ed1b71ee871bfeec16fc05bb98d42be8fd6699c98d8",
+    "tripcalc/codes.py": "deb35991b0020f0994bbb7198af5f891be551f3aaf63a72b03b4d3055e8e672b",
+    "tripcalc/model.py": "0350c5ad0583f2dae4de02c4cd982ba00339b5e354210a04350bcc6f23257193",
+    "tripcalc/sample.py": "abfc903c589fddb75657025084bcb3e2bb8b2baab3658bb54bf5bebbdae95c4b",
+    "tripcalc/validate.py": "3055868b5912839046525ab20778051469345dd6bcfaa29184f335bafef3f635"
+  },
+  "source_digest": "981a67b6796ecf46a336f3560776212a60c850fa1394eac0d279d7675b143a71",
+  "params": {
+    "population": 80,
+    "elites": 2,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "max_generations": 60,
+    "max_submissions": 4000,
+    "wall_clock_limit_seconds": 5.0
+  },
+  "seeds": [
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261101,
+    20261102,
+    20261103
+  ],
+  "groups": {
+    "random": "随机初始化 GA（无外部候选）",
+    "fixture": "人工固定候选夹具初始化 GA（fixture/manual，非真实 AI）"
+  },
+  "tasks": [
+    {
+      "task_id": "T01-initial-baseline",
+      "title": "初始规划：五景点候选、甲必去、宽松预算",
+      "mode": "initial",
+      "expectation_kind": "closed_loop",
+      "expectation": "起返闭环、逐段可核对；甲必去必须出现；预算 100 元足以容纳选定子集（T0 HC-1 手算基线）。",
+      "searchable": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit": [
+        "SYN-A"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T02-initial-must-visit-c",
+      "title": "初始规划：丙为必去、三景点候选",
+      "mode": "initial",
+      "expectation_kind": "must_visit",
+      "expectation": "丙（游览 3 小时、17:00 闭馆）必须出现在路线里且整段落在开放窗口内。",
+      "searchable": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "must_visit": [
+        "SYN-C"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T03-initial-tight-budget",
+      "title": "紧预算：候选门票合计 125 元、预算 60 元",
+      "mode": "initial",
+      "expectation_kind": "tight_budget",
+      "expectation": "任何正式通过方案的门票合计不得超过 60 元；全选必然超预算，属预算约束失败而非整体无解。",
+      "searchable": [
+        "SYN-A",
+        "SYN-C",
+        "SYN-E"
+      ],
+      "must_visit": [],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 6000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T04-initial-tight-time",
+      "title": "紧时间：15:30 出发、17:30 返程截止",
+      "mode": "initial",
+      "expectation_kind": "tight_time",
+      "expectation": "两小时内只能容纳极短行程；甲需 2 小时游览且 17:30 闭馆，单独安排甲也会触碰截止，属时间约束紧张。",
+      "searchable": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "must_visit": [],
+      "depart_sod": 55800,
+      "deadline_sod": 63000,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T05-initial-rest-noon",
+      "title": "固定休息：12:00—13:00 午休、三景点候选",
+      "mode": "initial",
+      "expectation_kind": "rest",
+      "expectation": "休息不得拆分完整游览，且只能落在起点或允许休息的节点；游览必须整段在开放窗口内。",
+      "searchable": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "must_visit": [],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [
+        [
+          43200,
+          46800,
+          "午休"
+        ]
+      ],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T06-initial-reservation",
+      "title": "预约：丁需预约且已确认、丙丁候选",
+      "mode": "initial",
+      "expectation_kind": "reservation",
+      "expectation": "丁的预约已确认，可参与正式通过；未确认预约时未来硬约束必须不通过（本任务取已确认分支）。",
+      "searchable": [
+        "SYN-C",
+        "SYN-D"
+      ],
+      "must_visit": [],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [
+        "SYN-D"
+      ],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    {
+      "task_id": "T07-remaining-normal",
+      "title": "剩余规划：丙已完成并付款，当前 13:00 在丙",
+      "mode": "remaining",
+      "expectation_kind": "remaining",
+      "expectation": "已完成的丙不再作为未来可选项（不进顺序）；累计费用=已付 45 元+将来未付入园费用；甲为必去仍未完成。",
+      "searchable": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit": [
+        "SYN-A"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 46800,
+        "current_location_id": "SYN-C",
+        "visits": [
+          {
+            "node_id": "SYN-C",
+            "arrive_sod": 32400,
+            "visit_start_sod": 32400,
+            "leave_sod": 43200,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "SYN-C",
+            "cents": 4500
+          }
+        ],
+        "current_activity": null
+      }
+    },
+    {
+      "task_id": "T08-remaining-return-only",
+      "title": "仅返程：全部景点已完成、无当前活动",
+      "mode": "remaining",
+      "expectation_kind": "return_only",
+      "expectation": "没有可变候选时退化为「仅返程」：空路线即返程，仍要求累计预算通过且无未完成必去。",
+      "searchable": [],
+      "must_visit": [],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 54000,
+        "current_location_id": "SYN-B",
+        "visits": [
+          {
+            "node_id": "SYN-A",
+            "arrive_sod": 35100,
+            "visit_start_sod": 36000,
+            "leave_sod": 43200,
+            "result": "completed"
+          },
+          {
+            "node_id": "SYN-B",
+            "arrive_sod": 43800,
+            "visit_start_sod": 43800,
+            "leave_sod": 49200,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "SYN-A",
+            "cents": 3000
+          }
+        ],
+        "current_activity": null
+      }
+    },
+    {
+      "task_id": "T09-initial-missing-transport",
+      "title": "资料缺失：移除 SYN-C → SYN-A 路段，且顺序被固定为 丙→甲",
+      "mode": "initial",
+      "expectation_kind": "missing_catalog",
+      "expectation": "顺序固定为 丙→甲 时必然需要被移除的 SYN-C → SYN-A 路段；缺路段不能用 0 秒或直线距离代替，必须判为不可完整核算。",
+      "searchable": [
+        "SYN-A"
+      ],
+      "must_visit": [
+        "SYN-A",
+        "SYN-C"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "FIX-MISSING-REVERSE-TRANSPORT",
+      "fixed_order": [
+        "SYN-C"
+      ],
+      "execution": null
+    },
+    {
+      "task_id": "T10-initial-unknown-price",
+      "title": "未知票价：丁戊都是必去，丁票价状态 unknown",
+      "mode": "initial",
+      "expectation_kind": "unknown_price",
+      "expectation": "丁与戊都必须选中，因此任何路线都含丁；丁金额未知不得按 0 计入，门票合计与预算检查必须判为资料缺失。",
+      "searchable": [
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit": [
+        "SYN-D",
+        "SYN-E"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interests": [
+        "历史",
+        "自然"
+      ],
+      "reservations": [
+        "SYN-D"
+      ],
+      "rests": [],
+      "dataset_fixture": "FIX-UNKNOWN-TICKET-PRICE",
+      "fixed_order": [],
+      "execution": null
+    }
+  ],
+  "fixtures": {
+    "T01-initial-baseline": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A",
+          "SYN-B",
+          "SYN-C"
+        ],
+        [
+          "SYN-B",
+          "SYN-C",
+          "SYN-E"
+        ],
+        [
+          "SYN-A",
+          "SYN-D",
+          "SYN-E"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T02-initial-must-visit-c": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A",
+          "SYN-C"
+        ],
+        [
+          "SYN-A",
+          "SYN-B"
+        ],
+        [
+          "SYN-Z"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [
+        [
+          "SYN-Z"
+        ]
+      ],
+      "max_routes": 3
+    },
+    "T03-initial-tight-budget": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A"
+        ],
+        [
+          "SYN-A",
+          "SYN-C"
+        ],
+        [
+          "SYN-A",
+          "SYN-A"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [
+        [
+          "SYN-A",
+          "SYN-A"
+        ]
+      ],
+      "max_routes": 3
+    },
+    "T04-initial-tight-time": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-B"
+        ],
+        [
+          "SYN-A"
+        ],
+        [
+          "SYN-A",
+          "SYN-B"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T05-initial-rest-noon": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A",
+          "SYN-B"
+        ],
+        [
+          "SYN-B",
+          "SYN-C"
+        ],
+        [
+          "SYN-A",
+          "SYN-C"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T06-initial-reservation": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-C",
+          "SYN-D"
+        ],
+        [
+          "SYN-D"
+        ],
+        [
+          "SYN-C"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T07-remaining-normal": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A",
+          "SYN-B"
+        ],
+        [
+          "SYN-D",
+          "SYN-E"
+        ],
+        [
+          "SYN-B",
+          "SYN-A"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T08-remaining-return-only": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [],
+      "sources": [],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T09-initial-missing-transport": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-A"
+        ],
+        [
+          "SYN-A",
+          "SYN-C"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    },
+    "T10-initial-unknown-price": {
+      "source": "fixture/manual:batch-1",
+      "note": "人工手写候选；非模型生成、非真实 AI",
+      "routes": [
+        [
+          "SYN-D",
+          "SYN-E"
+        ],
+        [
+          "SYN-E",
+          "SYN-D"
+        ],
+        [
+          "SYN-D"
+        ]
+      ],
+      "sources": [
+        "fixture/manual:batch-1#1",
+        "fixture/manual:batch-1#2",
+        "fixture/manual:batch-1#3"
+      ],
+      "illegal_routes": [],
+      "max_routes": 3
+    }
+  },
+  "task_inputs": {
+    "T01-initial-baseline": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit_ids": [
+        "SYN-A"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "1e1124ae3cdbebc3da74c2471a7fd8d1f61088b06944feadc3d2f216b9fe4f23",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T01-initial-baseline"
+    },
+    "T02-initial-must-visit-c": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "must_visit_ids": [
+        "SYN-C"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "2edf59e42a2869f8a5eaba454e48d631ed3933fd191c8361d9e2950870706269",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T02-initial-must-visit-c"
+    },
+    "T03-initial-tight-budget": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 6000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-C",
+        "SYN-E"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-C",
+        "SYN-E"
+      ],
+      "must_visit_ids": [],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "4b5c5de583218bf0ef1ea177a5a24df0533d9bc5150a293dd4c38c952a43818d",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T03-initial-tight-budget"
+    },
+    "T04-initial-tight-time": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 55800,
+      "deadline_sod": 63000,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-B"
+      ],
+      "must_visit_ids": [],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "135fe5e22151b09619b6f97bffa040de93267fbe5ccea04507e40fa8d9787eb9",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T04-initial-tight-time"
+    },
+    "T05-initial-rest-noon": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [
+        {
+          "start_sod": 43200,
+          "end_sod": 46800,
+          "label": "午休"
+        }
+      ],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-C"
+      ],
+      "must_visit_ids": [],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "919c32ca4087c52a5172a64b3934e57a65bef1a9fd3594ce9994ab42b8edcf61",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T05-initial-rest-noon"
+    },
+    "T06-initial-reservation": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [
+        "SYN-D"
+      ],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-C",
+        "SYN-D"
+      ],
+      "candidate_ids": [
+        "SYN-C",
+        "SYN-D"
+      ],
+      "must_visit_ids": [],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "1480e85ada627df7838220a64f9bf7c99ddc892bd5a9b3aa7697597d5efdf55d",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T06-initial-reservation"
+    },
+    "T07-remaining-normal": {
+      "schema_version": 1,
+      "mode": "remaining",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "candidate_ids": [
+        "SYN-A",
+        "SYN-B",
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit_ids": [
+        "SYN-A"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 46800,
+        "current_location_id": "SYN-C",
+        "visits": [
+          {
+            "node_id": "SYN-C",
+            "arrive_sod": 32400,
+            "visit_start_sod": 32400,
+            "leave_sod": 43200,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "SYN-C",
+            "amount": {
+              "status": "known",
+              "cents": 4500
+            }
+          }
+        ],
+        "current_activity": null,
+        "rests_done": [],
+        "rests_missed": [],
+        "history_deviations": []
+      },
+      "snapshot_key": "fc447bb668f3129c675f5314563d5cc4f07201783689c93d91c84abb4968f47f",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T07-remaining-normal"
+    },
+    "T08-remaining-return-only": {
+      "schema_version": 1,
+      "mode": "remaining",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [],
+      "candidate_ids": [],
+      "must_visit_ids": [],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 54000,
+        "current_location_id": "SYN-B",
+        "visits": [
+          {
+            "node_id": "SYN-A",
+            "arrive_sod": 35100,
+            "visit_start_sod": 36000,
+            "leave_sod": 43200,
+            "result": "completed"
+          },
+          {
+            "node_id": "SYN-B",
+            "arrive_sod": 43800,
+            "visit_start_sod": 43800,
+            "leave_sod": 49200,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "SYN-A",
+            "amount": {
+              "status": "known",
+              "cents": 3000
+            }
+          }
+        ],
+        "current_activity": null,
+        "rests_done": [],
+        "rests_missed": [],
+        "history_deviations": []
+      },
+      "snapshot_key": "354a9195ed06c15cf6a5a1584996f5b78422c18ac796a030fd965770f26683c2",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T08-remaining-return-only"
+    },
+    "T09-initial-missing-transport": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 2000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-A"
+      ],
+      "candidate_ids": [
+        "SYN-C",
+        "SYN-A"
+      ],
+      "must_visit_ids": [
+        "SYN-A",
+        "SYN-C"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [
+        "SYN-C"
+      ],
+      "execution": null,
+      "snapshot_key": "10ff2fee49c22db14d9db8951b584897faa8f5fb55f791b3c26ec670f486500d",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T09-initial-missing-transport"
+    },
+    "T10-initial-unknown-price": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-24",
+      "origin_id": "SYN-O0",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 10000,
+      "interest_tags": [
+        "历史",
+        "自然"
+      ],
+      "reservation_ids": [
+        "SYN-D"
+      ],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "SYN-O0",
+          "name": "合成起点·零号",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-A",
+          "name": "合成甲景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "博物馆"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 3000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 30600,
+              "end_sod": 63000,
+              "label": "08:30-17:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-B",
+          "name": "合成乙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "园林"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 5400
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 64800,
+              "label": "09:00-18:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-C",
+          "name": "合成丙景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "自然",
+            "湖景"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 4500
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 61200,
+              "label": "08:00-17:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-D",
+          "name": "合成丁景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "艺术",
+            "街区"
+          ],
+          "ticket": {
+            "status": "unknown",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 3600
+          },
+          "open_windows": [
+            {
+              "start_sod": 34200,
+              "end_sod": 59400,
+              "label": "09:30-16:30"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": true,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "SYN-E",
+          "name": "合成戊景点",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "亲子",
+            "自然"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 5000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 28800,
+              "end_sod": 57600,
+              "label": "08:00-16:00"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-A",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-B",
+          "seconds": 1200
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-C",
+          "seconds": 1500
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-D",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-O0",
+          "to_node_id": "SYN-E",
+          "seconds": 2100
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-O0",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-C",
+          "seconds": 780
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-D",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-A",
+          "to_node_id": "SYN-E",
+          "seconds": 1320
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-O0",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-A",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-C",
+          "seconds": 540
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-D",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-B",
+          "to_node_id": "SYN-E",
+          "seconds": 1140
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-O0",
+          "seconds": 1560
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-A",
+          "seconds": 840
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-B",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        },
+        {
+          "from_node_id": "SYN-C",
+          "to_node_id": "SYN-E",
+          "seconds": 900
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-O0",
+          "seconds": 1800
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-A",
+          "seconds": 1020
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-B",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-C",
+          "seconds": 720
+        },
+        {
+          "from_node_id": "SYN-D",
+          "to_node_id": "SYN-E",
+          "seconds": 600
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-O0",
+          "seconds": 1980
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-A",
+          "seconds": 1380
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-B",
+          "seconds": 1080
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-C",
+          "seconds": 960
+        },
+        {
+          "from_node_id": "SYN-E",
+          "to_node_id": "SYN-D",
+          "seconds": 660
+        }
+      ],
+      "searchable_ids": [
+        "SYN-D",
+        "SYN-E"
+      ],
+      "candidate_ids": [
+        "SYN-D",
+        "SYN-E"
+      ],
+      "must_visit_ids": [
+        "SYN-D",
+        "SYN-E"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "ea8fde1b8490a32618d6566c78f9931e1fc71f68579c882464fd643295a5f8d3",
+      "dataset_note": "SYN-DS-T0/1.0.0",
+      "request_id": "rehearsal:T10-initial-unknown-price"
+    }
+  },
+  "environment": {
+    "python_version": "3.13.15",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "django_version": "5.2.18"
+  },
+  "content_digest": "571e3fb67468a4f2c9ab4d272ebe63eba3bc13e7d7abd6c072e6b05302b01917"
+}

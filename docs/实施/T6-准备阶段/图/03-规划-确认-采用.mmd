@@ -1,0 +1,34 @@
+%% T6 准备阶段 · 图3：规划 → 确认 → 采用（六步流程与页面锚点）
+%% 说明：与 templates/_steps.html 的六步、以及工作台锚点一一对应。
+flowchart LR
+    start(["访客 / 登录用户"]) --> guide["如何试用<br/>/guide/"]
+    guide --> s1["① 加入候选<br/>/planning/candidates/"]
+    s1 --> s2["② 创建行程<br/>/planning/trips/"]
+    s2 --> s3["③ 确认条件<br/>工作台 #conditions<br/>→ 条件确认卡 → 确认"]
+    s3 --> q1{"条件已形成<br/>不可变版本？"}
+    q1 -- 否 --> s3
+    q1 -- 是 --> s4["④ 生成方案<br/>#generate"]
+    s4 --> way1["手工编排顺序<br/>保存草稿 → 核算并生成预览"]
+    s4 --> way2["使用默认参数生成<br/>（GA，不改参数）"]
+    way1 --> preview["预览（不自动采用）"]
+    way2 --> preview
+    preview --> s5["⑤ 比较采用<br/>#timeline<br/>比较页 → 确认采用"]
+    s5 --> adopted{"已采用计划？"}
+    adopted -- 否 --> s4
+    adopted -- 是 --> s6["⑥ 开始执行<br/>#start"]
+    s6 --> exec["执行页 /execution/trips/{id}/"]
+    exec --> report["分步报告：到达 / 游览 / 预计或实际离开 / 结果 / 付款 / 休息"]
+    report --> remain["剩余核算（#timeline 结果块）"]
+    remain -->|执行中事实变化| preview
+    report --> finish["结束行程"]
+
+    subgraph guard["每一步的保护"]
+        g1["条件版本不可变；改条件要重新确认"]
+        g2["生成不自动采用；采用是单独确认动作"]
+        g3["计划依据资料版本被冻结；资料变化要重新核算"]
+        g4["请求级记录：终态不可被重投改写"]
+    end
+    s3 -.-> g1
+    s5 -.-> g2
+    s6 -.-> g3
+    s4 -.-> g4

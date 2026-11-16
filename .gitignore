@@ -1,0 +1,75 @@
+# ============================================================
+# 项目忽略规则（T0 交付物）
+# 生成日期：2026-10-24
+# 说明：工作区当前不是 git 仓库；本文件为后续版本化预留，
+#       不删除也不改动已有文件。密钥、账号凭据一律不入库。
+# ============================================================
+
+# --- Python 运行产物 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# --- 项目内隔离虚拟环境（由 py -3.13 -m venv .venv 生成）---
+.venv/
+node_modules/
+venv/
+env/
+ENV/
+
+# --- Django 本地运行产物 ---
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-*
+db.sqlite3
+db.sqlite3-*
+test_db.sqlite3
+test_db.sqlite3-*
+/staticfiles/
+/media/
+local_settings.py
+.env
+.env.*
+!.env.example
+
+# --- 本地演示账号凭据（密码只在运行时打印，不落库到源码）---
+demo-credentials*.txt
+
+# --- 测试与静态检查缓存 ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- T0 临时下载/校验缓存 ---
+.cache/
+
+# --- 编辑器与操作系统 ---
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+desktop.ini
+
+# --- 本机 Harness / GraphFlow 运行态（非项目交付内容）---
+.graphflow/
+.graphflow-cache/
+graphflow-out/
+
+# --- 明确不入库的敏感内容：密钥与账号凭据 ---
+secrets/
+*.key
+*.pem
+credentials.json
+
+# 本地启动日志和历史验证产物
+/.local-run/

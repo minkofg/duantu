@@ -1,0 +1,89 @@
+﻿===== T1 证据 10：T0 合成样例回归校验（确认 T1 未破坏 T0 交付）=====
+命令: .venv\Scripts\python.exe tools\check_synthetic_sample.py ; .venv\Scripts\python.exe tools\check_env.py
+采集时间(本机): 2026-10-25T10:05:54+08:00
+
+{
+  "check": "T0 synthetic sample validation",
+  "dataset_path": "D:\\ai\\deepseek\\毕业设计\\data\\synthetic\\SYN-DS-T0-v1.json",
+  "dataset_id": "SYN-DS-T0",
+  "dataset_version": "1.0.0",
+  "node_count": 6,
+  "origin_count": 1,
+  "attraction_count": 5,
+  "transport_count": 30,
+  "unique_directed_edges": 30,
+  "hand_calc_arithmetic": [
+    {
+      "case_id": "HC-1 正常闭环 O0->A->B->O0",
+      "start_sod": 35100,
+      "segment_seconds_total": 18840,
+      "computed_end_sod": 53940,
+      "documented_end_sod": 53940,
+      "visit_segment_count": 2,
+      "ticket_total_cents": 3000,
+      "budget_cents": 5000,
+      "over_budget_cents": -2000,
+      "within_deadline": true
+    },
+    {
+      "case_id": "HC-2 A02 休息不可拆游览（单景点 SYN-A）",
+      "start_sod": 41400,
+      "segment_seconds_total": 12600,
+      "computed_end_sod": 54000,
+      "documented_end_sod": 54000,
+      "visit_segment_count": 1,
+      "ticket_total_cents": 3000,
+      "budget_cents": 5000,
+      "over_budget_cents": -2000,
+      "within_deadline": true
+    },
+    {
+      "case_id": "HC-3 A07 预约未确认 O0->A->D->O0",
+      "start_sod": 35100,
+      "segment_seconds_total": 14580,
+      "computed_end_sod": 49680,
+      "documented_end_sod": 49680,
+      "visit_segment_count": 2,
+      "ticket_total_cents": 5000,
+      "budget_cents": 5000,
+      "over_budget_cents": 0,
+      "within_deadline": true
+    },
+    {
+      "case_id": "HC-4 A03 已付超预算仅返程（在 SYN-E 起返）",
+      "start_sod": 57600,
+      "segment_seconds_total": 1980,
+      "computed_end_sod": 59580,
+      "documented_end_sod": 59580,
+      "visit_segment_count": 0,
+      "ticket_total_cents": 12000,
+      "budget_cents": 10000,
+      "over_budget_cents": 2000,
+      "within_deadline": true
+    }
+  ],
+  "notes": [
+    "正反耗时不相等的无序节点对：13 对",
+    "正反耗时恰好相等的无序节点对：2 对 -> ['SYN-A+SYN-B', 'SYN-D+SYN-O0']",
+    "已确认免费（known + 0 分）节点：['SYN-B']",
+    "未知票价（unknown + null）在基础数据中刻意不出现，由 FIX-UNKNOWN-TICKET-PRICE 构造，以证明 0 与未知不是同一状态",
+    "FIX-MISSING-REVERSE-TRANSPORT：移除 ('SYN-C', 'SYN-A') 后边数 29，反向 ('SYN-A', 'SYN-C') 保留",
+    "FIX-UNKNOWN-TICKET-PRICE：SYN-D -> unknown/null，SYN-B 保持 known/0，两者状态不同"
+  ],
+  "failures": []
+}
+
+VERDICT: PASS
+check_synthetic_sample exit=0
+
+    "rollback_works": true
+  },
+  "verdict": {
+    "django_importable": true,
+    "sqlite_usable": true,
+    "sqlite_lacks_select_for_update": true
+  }
+}
+
+VERDICT: PASS
+check_env exit=0

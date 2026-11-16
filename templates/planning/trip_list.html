@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}我的行程 · 短途旅行规划{% endblock %}
+{% block content %}
+<div class="planner-heading">
+  <div><h1>我的行程</h1><p class="journey-total">共 <strong data-journey-total>{{ journey_total }}</strong> 份行程，继续安排下一次出发。</p></div>
+  <a class="btn btn-primary" href="{% url 'planning:assistant' %}">＋ 开始规划</a>
+</div>
+<nav class="journey-filters" aria-label="行程类型">
+  <a href="?kind=all"{% if journey_kind == 'all' %} aria-current="page"{% endif %}>全部 <span>{{ journey_total }}</span></a>
+  <a href="?kind=single"{% if journey_kind == 'single' %} aria-current="page"{% endif %}>单日 <span>{{ journey_counts.single }}</span></a>
+  <a href="?kind=multiday"{% if journey_kind == 'multiday' %} aria-current="page"{% endif %}>跨日 <span>{{ journey_counts.multiday }}</span></a>
+</nav>
+<div class="journey-grid journey-index-grid">
+{% for entry in journey_page %}
+<article class="journey-item journey-index-card" data-journey-kind="{{ entry.kind }}" data-journey-id="{{ entry.uid }}">
+  <a class="journey-card" href="{{ entry.url }}">
+    <div class="journey-cover"><img src="{% static entry.cover %}" alt="{% if entry.kind == 'single' and entry.object.cover_is_place %}行程景点{% else %}长沙湘江城市风光{% endif %}" loading="lazy"></div>
+    <div class="journey-body">
+      <div class="journey-card-meta"><span class="journey-status{% if entry.status == 'in_progress' %} is-active{% endif %}">{{ entry.status_label }}</span><span>{% if entry.kind == 'multiday' %}跨日 · {{ entry.days }} 天{% else %}单日自驾{% endif %}</span></div>
+      <h2>{{ entry.object.name }}</h2>
+      <time>{{ entry.start_date|date:'Y.m.d' }}{% if entry.end_date %} — {{ entry.end_date|date:'m.d' }}{% endif %}</time>
+      <p>{% if entry.adopted %}{{ entry.stop_count }} 处景点 · 路线已采用{% elif entry.kind == 'multiday' %}路线预览 · 待确认采用{% else %}继续安排这一天{% endif %}</p>
+    </div>
+  </a>
+  <div class="journey-actions">
+    {% if entry.kind == 'multiday' %}
+      {% if entry.can_delete %}{% include 'planning/_delete_multiday.html' with plan=entry.object %}{% endif %}
+    {% else %}
+      {% if entry.status == 'in_progress' %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'execution:detail' entry.object.pk %}?report=1">补录进度</a>
+      {% else %}{% include 'planning/_delete_trip.html' with trip=entry.object %}{% endif %}
+    {% endif %}
+    <a class="btn btn-sm btn-outline-primary journey-continue" href="{{ entry.url }}">{% if entry.kind == 'multiday' %}{% if entry.adopted %}查看跨日行程{% else %}查看跨日路线预览{% endif %}{% elif entry.adopted %}查看路线{% else %}继续规划{% endif %}{% include 'sharing/_route_icon.html' with icon='arrow' %}</a>
+  </div>
+</article>
+{% empty %}
+<div class="journey-empty"><h2>{% if journey_total %}当前类型还没有行程{% else %}还没有行程{% endif %}</h2><a href="{% if journey_total %}?kind=all{% else %}{% url 'planning:assistant' %}{% endif %}">{% if journey_total %}查看全部行程{% else %}开始规划 →{% endif %}</a></div>
+{% endfor %}
+</div>
+{% if journey_page.paginator.num_pages > 1 %}
+<nav class="journey-pagination" aria-label="行程分页">
+  <span>第 {{ journey_page.number }} / {{ journey_page.paginator.num_pages }} 页 · {{ journey_filtered_total }} 份行程</span>
+  <div>{% if journey_page.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?{{ journey_page_query }}&amp;page={{ journey_page.previous_page_number }}">上一页</a>{% endif %}{% if journey_page.has_next %}<a class="btn btn-sm btn-outline-primary" href="?{{ journey_page_query }}&amp;page={{ journey_page.next_page_number }}">下一页</a>{% endif %}</div>
+</nav>
+{% endif %}
+{% endblock %}

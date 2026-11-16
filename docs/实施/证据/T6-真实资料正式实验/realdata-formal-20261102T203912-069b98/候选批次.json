@@ -1,0 +1,1992 @@
+{
+  "T01-initial-baseline": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T01-initial-baseline",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 2018,
+      "cached_tokens": 0,
+      "miss_tokens": 2018,
+      "completion_tokens": 68,
+      "total_tokens": 2086,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\", \"CS-REAL-08\", \"CS-REAL-10\"], \"reason\": \"从起点先到最近的烈士公园，再依次游览世界之窗、必去的靖港古镇和生态动物园，路线紧凑且符合开放时间。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1848,
+          "cached_tokens": 0,
+          "miss_tokens": 1848,
+          "completion_tokens": 71,
+          "total_tokens": 1919,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9939110,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 2515, \\\"to_node_id\\\": \\\"CS-REAL-08\\\"}, {\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"…（已截断，原长 5508）",
+          "raw_response_text": "{\"id\":\"6c019303-d97c-4299-86af-b8112143e292\",\"object\":\"chat.completion\",\"created\":1793623192,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\"], \\\"reason\\\": \\\"从起点先到最近的烈士公园，再依次游览世界之窗、必去的靖港古镇和生态动物园，路线紧凑且符合开放时间。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1848,\"completion_tokens\":71,\"total_tokens\":1919,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1848},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1848,
+            "cached_tokens": 0,
+            "miss_tokens": 1848,
+            "completion_tokens": 71,
+            "total_tokens": 1919,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\", \"CS-REAL-08\", \"CS-REAL-10\"], \"reason\": \"从起点先到最近的烈士公园，再依次游览世界之窗、必去的靖港古镇和生态动物园，路线紧凑且符合开放时间。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4264,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01",
+          "CS-REAL-08",
+          "CS-REAL-10"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 4,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "VISIT_WINDOW_IMPOSSIBLE"
+          ],
+          "conflict_messages": [
+            "CS-REAL-10 的完整游览（10800 秒）无法放进任何开放窗口"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "VISIT_WINDOW_IMPOSSIBLE"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"先游烈士公园，再依次到生态动物园、世界之窗，最后在闭园前抵达必去的靖港古镇，满足各景点开放与最后入场时间。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1985,
+          "cached_tokens": 0,
+          "miss_tokens": 1985,
+          "completion_tokens": 76,
+          "total_tokens": 2061,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9934846,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\"], \\\"reason\\\": \\\"从起点先到最近的烈士公园，再依次游览世界之窗、必去的靖港古镇和生态动物园，路线紧凑且符合开放时间。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026…（已截断，原长 5850）",
+          "raw_response_text": "{\"id\":\"d0f7b514-c692-4339-893f-0c97e9add25b\",\"object\":\"chat.completion\",\"created\":1793623193,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"先游烈士公园，再依次到生态动物园、世界之窗，最后在闭园前抵达必去的靖港古镇，满足各景点开放与最后入场时间。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1985,\"completion_tokens\":76,\"total_tokens\":2061,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1985},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1985,
+            "cached_tokens": 0,
+            "miss_tokens": 1985,
+            "completion_tokens": 76,
+            "total_tokens": 2061,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"先游烈士公园，再依次到生态动物园、世界之窗，最后在闭园前抵达必去的靖港古镇，满足各景点开放与最后入场时间。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4578,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-10",
+          "CS-REAL-01",
+          "CS-REAL-08"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 4,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "VISIT_WINDOW_IMPOSSIBLE"
+          ],
+          "conflict_messages": [
+            "CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "VISIT_WINDOW_IMPOSSIBLE"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 3,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"先到烈士公园，再依次游生态动物园、世界之窗，最后在最后入场时间前抵达必去的靖港古镇。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2018,
+          "cached_tokens": 0,
+          "miss_tokens": 2018,
+          "completion_tokens": 68,
+          "total_tokens": 2086,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9930268,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"先游烈士公园，再依次到生态动物园、世界之窗，最后在闭园前抵达必去的靖港古镇，满足各景点开放与最后入场时间。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE；核算未通过：VISIT_WINDOW_IMPOSSIBLE。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-32\\\"], \\…（已截断，原长 5914）",
+          "raw_response_text": "{\"id\":\"7dabf2f4-d1ae-404a-884e-2c3175cfa0d3\",\"object\":\"chat.completion\",\"created\":1793623194,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"先到烈士公园，再依次游生态动物园、世界之窗，最后在最后入场时间前抵达必去的靖港古镇。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2018,\"completion_tokens\":68,\"total_tokens\":2086,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":2018},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2018,
+            "cached_tokens": 0,
+            "miss_tokens": 2018,
+            "completion_tokens": 68,
+            "total_tokens": 2086,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"先到烈士公园，再依次游生态动物园、世界之窗，最后在最后入场时间前抵达必去的靖港古镇。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4580,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-10",
+          "CS-REAL-01",
+          "CS-REAL-08"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 4,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "VISIT_WINDOW_IMPOSSIBLE"
+          ],
+          "conflict_messages": [
+            "CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "VISIT_WINDOW_IMPOSSIBLE"
+        ],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 3,
+    "raw_candidate": [
+      "CS-REAL-32",
+      "CS-REAL-01",
+      "CS-REAL-08",
+      "CS-REAL-10"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 2,
+    "ai_passed": false,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41047.9152454,
+    "request_started_process": 43472,
+    "model_generation_ms": 3390.807,
+    "candidate_calculation_ms": 1.172,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32",
+      "CS-REAL-01",
+      "CS-REAL-08",
+      "CS-REAL-10"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 22987.985,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T01-initial-baseline|random|20261025"
+  },
+  "T02-initial-must-visit-c": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T02-initial-must-visit-c",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1173,
+      "cached_tokens": 0,
+      "miss_tokens": 1173,
+      "completion_tokens": 36,
+      "total_tokens": 1209,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1061,
+          "cached_tokens": 0,
+          "miss_tokens": 1061,
+          "completion_tokens": 50,
+          "total_tokens": 1111,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9925688,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [\\\"红色文化\\\", \\\"自然\\\"], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 692, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"s…（已截断，原长 3266）",
+          "raw_response_text": "{\"id\":\"ba307266-84b1-43e1-89e5-a93171ce9255\",\"object\":\"chat.completion\",\"created\":1793623195,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1061,\"completion_tokens\":50,\"total_tokens\":1111,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1061},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1061,
+            "cached_tokens": 0,
+            "miss_tokens": 1061,
+            "completion_tokens": 50,
+            "total_tokens": 1111,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2522,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 2,
+          "planned_count": 2,
+          "drive_seconds": 1768,
+          "conflict_codes": [
+            "BUDGET_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "累计门票费用 20000 分超过单人门票预算 10000 分"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "BUDGET_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1173,
+          "cached_tokens": 0,
+          "miss_tokens": 1173,
+          "completion_tokens": 36,
+          "total_tokens": 1209,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9923166,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游览必去的烈士公园（红色文化、自然，免费），再前往世界之窗，符合兴趣且时间可行。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart…（已截断，原长 3552）",
+          "raw_response_text": "{\"id\":\"cad279f8-61ba-4cac-93c6-2db44d5cdc15\",\"object\":\"chat.completion\",\"created\":1793623196,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1173,\"completion_tokens\":36,\"total_tokens\":1209,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1173},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1173,
+            "cached_tokens": 0,
+            "miss_tokens": 1173,
+            "completion_tokens": 36,
+            "total_tokens": 1209,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"仅游览必去的免费烈士公园，避开收费的世界之窗，确保预算不超支。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2634,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 2,
+          "planned_count": 1,
+          "drive_seconds": 890,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 2,
+    "raw_candidate": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "CS-REAL-32"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 1,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41051.3179543,
+    "request_started_process": 43472,
+    "model_generation_ms": 1846.628,
+    "candidate_calculation_ms": 0.369,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 21304.399,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T02-initial-must-visit-c|random|20261025"
+  },
+  "T03-initial-tight-budget": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T03-initial-tight-budget",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 2059,
+      "cached_tokens": 0,
+      "miss_tokens": 2059,
+      "completion_tokens": 86,
+      "total_tokens": 2145,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1851,
+          "cached_tokens": 0,
+          "miss_tokens": 1851,
+          "completion_tokens": 89,
+          "total_tokens": 1940,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9920532,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 2515, \\\"to_node_id\\\": \\\"CS-REAL-08\\\"}, {\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"…（已截断，原长 5512）",
+          "raw_response_text": "{\"id\":\"c16d9d48-1fc2-442e-b371-00bcb7e1edfc\",\"object\":\"chat.completion\",\"created\":1793623197,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1851,\"completion_tokens\":89,\"total_tokens\":1940,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1851},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1851,
+            "cached_tokens": 0,
+            "miss_tokens": 1851,
+            "completion_tokens": 89,
+            "total_tokens": 1940,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4414,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-10",
+          "CS-REAL-01",
+          "CS-REAL-08"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 4,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "VISIT_WINDOW_IMPOSSIBLE",
+            "BUDGET_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "CS-REAL-08 的完整游览（9000 秒）无法放进任何开放窗口",
+            "累计门票费用 32000 分超过单人门票预算 10000 分"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "VISIT_WINDOW_IMPOSSIBLE",
+          "BUDGET_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2022,
+          "cached_tokens": 0,
+          "miss_tokens": 2022,
+          "completion_tokens": 86,
+          "total_tokens": 2108,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9916118,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园与长沙世界之窗门票合计240元在预算内，按距离与闭园时间依次安排；靖港古镇最后，受16:00最后入园限制。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE、BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-…（已截断，原长 5912）",
+          "raw_response_text": "{\"id\":\"b4c3ab6f-ae75-4e48-bee7-f626bc0519a3\",\"object\":\"chat.completion\",\"created\":1793623198,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2022,\"completion_tokens\":86,\"total_tokens\":2108,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":2022},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2022,
+            "cached_tokens": 0,
+            "miss_tokens": 2022,
+            "completion_tokens": 86,
+            "total_tokens": 2108,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4732,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-10",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 3,
+          "drive_seconds": 4181,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED",
+            "BUDGET_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 68081 超过截止时刻 64800",
+            "累计门票费用 24000 分超过单人门票预算 10000 分"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED",
+          "BUDGET_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 3,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "miss_tokens": 2059,
+          "completion_tokens": 86,
+          "total_tokens": 2145,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9911386,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：VISIT_WINDOW_IMPOSSIBLE、BUDGET_EXCEEDED；核算未通过：DEADLINE_EXCEEDED、BUDGET_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-…（已截断，原长 5984）",
+          "raw_response_text": "{\"id\":\"d3e33f8f-f86e-41f1-95f0-49290eba896b\",\"object\":\"chat.completion\",\"created\":1793623200,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-10\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2059,\"completion_tokens\":86,\"total_tokens\":2145,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":2059},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2059,
+            "cached_tokens": 0,
+            "miss_tokens": 2059,
+            "completion_tokens": 86,
+            "total_tokens": 2145,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-10\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园免费且开放最早，先游；生态动物园门票40元、世界之窗200元，合计240元在预算内；靖港古镇门票80元会使总价超预算且16:00最后入园难以衔接，故舍弃。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 4806,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-10",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 3,
+          "drive_seconds": 4181,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED",
+            "BUDGET_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 68081 超过截止时刻 64800",
+            "累计门票费用 24000 分超过单人门票预算 10000 分"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED",
+          "BUDGET_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 3,
+    "raw_candidate": [
+      "CS-REAL-32",
+      "CS-REAL-10",
+      "CS-REAL-01",
+      "CS-REAL-08"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 2,
+    "ai_passed": false,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41053.1762568,
+    "request_started_process": 43472,
+    "model_generation_ms": 3866.555,
+    "candidate_calculation_ms": 0.607,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32",
+      "CS-REAL-10",
+      "CS-REAL-01",
+      "CS-REAL-08"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 20917.251,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T03-initial-tight-budget|random|20261025"
+  },
+  "T04-initial-tight-time": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T04-initial-tight-time",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1192,
+      "cached_tokens": 0,
+      "miss_tokens": 1192,
+      "completion_tokens": 63,
+      "total_tokens": 1255,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园先游，再前往世界之窗，符合开放时间与行程时长。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1057,
+          "cached_tokens": 0,
+          "miss_tokens": 1057,
+          "completion_tokens": 44,
+          "total_tokens": 1101,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9906580,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 46800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 692, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"seconds\\\": 774, \\…（已截断，原长 3248）",
+          "raw_response_text": "{\"id\":\"fbcb91d1-ed65-4f0e-95aa-75770d8db3aa\",\"object\":\"chat.completion\",\"created\":1793623201,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园先游，再前往世界之窗，符合开放时间与行程时长。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1057,\"completion_tokens\":44,\"total_tokens\":1101,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1057},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1057,
+            "cached_tokens": 0,
+            "miss_tokens": 1057,
+            "completion_tokens": 44,
+            "total_tokens": 1101,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"必去烈士公园先游，再前往世界之窗，符合开放时间与行程时长。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2466,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 1768,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 54868 超过截止时刻 46800"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游免费且时短的烈士公园，再前往世界之窗，压缩总时长以赶在截止前完成。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1163,
+          "cached_tokens": 0,
+          "miss_tokens": 1163,
+          "completion_tokens": 49,
+          "total_tokens": 1212,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9904114,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去烈士公园先游，再前往世界之窗，符合开放时间与行程时长。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：DEADLINE_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 46800, \\\"depart_sod\\\": 35…（已截断，原长 3526）",
+          "raw_response_text": "{\"id\":\"04ae0aac-2520-4046-874e-4cc57a606c1d\",\"object\":\"chat.completion\",\"created\":1793623202,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游免费且时短的烈士公园，再前往世界之窗，压缩总时长以赶在截止前完成。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1163,\"completion_tokens\":49,\"total_tokens\":1212,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1163},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1163,
+            "cached_tokens": 0,
+            "miss_tokens": 1163,
+            "completion_tokens": 49,
+            "total_tokens": 1212,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先游免费且时短的烈士公园，再前往世界之窗，压缩总时长以赶在截止前完成。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2718,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 1768,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 54868 超过截止时刻 46800"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 3,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先完成必去的烈士公园（2小时），再前往世界之窗；两景点总游览时长5小时，加上往返交通约1小时，可在13:00截止前完成。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1192,
+          "cached_tokens": 0,
+          "miss_tokens": 1192,
+          "completion_tokens": 63,
+          "total_tokens": 1255,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9901396,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先游免费且时短的烈士公园，再前往世界之窗，压缩总时长以赶在截止前完成。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：核算未通过：DEADLINE_EXCEEDED；核算未通过：DEADLINE_EXCEEDED。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_so…（已截断，原长 3580）",
+          "raw_response_text": "{\"id\":\"1aa56f20-1d3d-4283-8de5-2b130e3584e4\",\"object\":\"chat.completion\",\"created\":1793623203,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"先完成必去的烈士公园（2小时），再前往世界之窗；两景点总游览时长5小时，加上往返交通约1小时，可在13:00截止前完成。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1192,\"completion_tokens\":63,\"total_tokens\":1255,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1192},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1192,
+            "cached_tokens": 0,
+            "miss_tokens": 1192,
+            "completion_tokens": 63,
+            "total_tokens": 1255,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"先完成必去的烈士公园（2小时），再前往世界之窗；两景点总游览时长5小时，加上往返交通约1小时，可在13:00截止前完成。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2888,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 2,
+          "drive_seconds": 1768,
+          "conflict_codes": [
+            "DEADLINE_EXCEEDED"
+          ],
+          "conflict_messages": [
+            "日程结束时刻 54868 超过截止时刻 46800"
+          ],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [
+          "DEADLINE_EXCEEDED"
+        ],
+        "status": "calc_failed"
+      }
+    ],
+    "attempt_count": 3,
+    "raw_candidate": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 2,
+    "ai_passed": false,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41057.0629048,
+    "request_started_process": 43472,
+    "model_generation_ms": 2938.53,
+    "candidate_calculation_ms": 0.487,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 18696.453,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T04-initial-tight-time|random|20261025"
+  },
+  "T05-initial-rest-noon": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T05-initial-rest-noon",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 786,
+      "cached_tokens": 0,
+      "miss_tokens": 786,
+      "completion_tokens": 37,
+      "total_tokens": 823,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 786,
+          "cached_tokens": 0,
+          "miss_tokens": 786,
+          "completion_tokens": 37,
+          "total_tokens": 823,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9898508,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 32400, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [\\\"自然\\\"], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-32\\\", \\\"seconds\\\": 442, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"seconds\\\": 448, \\\"to_node_i…（已截断，原长 2450）",
+          "raw_response_text": "{\"id\":\"0561e80c-6d85-48e6-bdf8-523c0c6c0b64\",\"object\":\"chat.completion\",\"created\":1793623204,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":786,\"completion_tokens\":37,\"total_tokens\":823,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":786},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 786,
+            "cached_tokens": 0,
+            "miss_tokens": 786,
+            "completion_tokens": 37,
+            "total_tokens": 823,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，开放时间覆盖出发后到达时段，可满足游览时长。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 1868,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-32"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 890,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "CS-REAL-32"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "CS-REAL-32"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41060.0222706,
+    "request_started_process": 43472,
+    "model_generation_ms": 1132.679,
+    "candidate_calculation_ms": 0.183,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 17183.338,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T05-initial-rest-noon|random|20261025"
+  },
+  "T06-initial-reservation": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T06-initial-reservation",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 752,
+      "cached_tokens": 0,
+      "miss_tokens": 752,
+      "completion_tokens": 31,
+      "total_tokens": 783,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-26\"], \"reason\": \"唯一候选且为必去景点，开放时间与行程窗口匹配。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 752,
+          "cached_tokens": 0,
+          "miss_tokens": 752,
+          "completion_tokens": 31,
+          "total_tokens": 783,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9896640,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-26\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 32400, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [\\\"艺术\\\"], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"seconds\\\": 509, \\\"to_node_id\\\": \\\"CS-REAL-26\\\"}, {\\\"from_node_id\\\": \\\"CS-REAL-26\\\", \\\"seconds\\\": 595, \\\"to_node_id\\\": \\\"C…（已截断，原长 2382）",
+          "raw_response_text": "{\"id\":\"909c0eb3-37eb-49e8-b646-4e6d539af80d\",\"object\":\"chat.completion\",\"created\":1793623205,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-26\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，开放时间与行程窗口匹配。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":752,\"completion_tokens\":31,\"total_tokens\":783,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":752},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 752,
+            "cached_tokens": 0,
+            "miss_tokens": 752,
+            "completion_tokens": 31,
+            "total_tokens": 783,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-26\"], \"reason\": \"唯一候选且为必去景点，开放时间与行程窗口匹配。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 1752,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-26"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 1,
+          "planned_count": 1,
+          "drive_seconds": 1104,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "CS-REAL-26"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "CS-REAL-26"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41061.174472,
+    "request_started_process": 43472,
+    "model_generation_ms": 846.434,
+    "candidate_calculation_ms": 0.134,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-26"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 17201.273,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T06-initial-reservation|random|20261025"
+  },
+  "T07-remaining-normal": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T07-remaining-normal",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1154,
+      "cached_tokens": 0,
+      "miss_tokens": 1154,
+      "completion_tokens": 44,
+      "total_tokens": 1198,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-08\"], \"reason\": \"唯一必去且可搜索的候选为靖港古镇，当前在世界之窗，直接前往即可在闭园前完成游览。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1154,
+          "cached_tokens": 0,
+          "miss_tokens": 1154,
+          "completion_tokens": 44,
+          "total_tokens": 1198,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9894888,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 30000, \\\"candidate_ids\\\": [\\\"CS-REAL-08\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": {\\\"current_activity\\\": null, \\\"current_location_id\\\": \\\"CS-REAL-01\\\", \\\"current_sod\\\": 46674, \\\"history_deviations\\\": [], \\\"payments\\\": [{\\\"amount\\\": {\\\"cents\\\": 20000, \\\"status\\\": \\\"known\\\"}, \\\"node_id\\\": \\\"CS-REAL-01\\\"}], \\\"rests_d…（已截断，原长 3594）",
+          "raw_response_text": "{\"id\":\"c125ede9-9748-4d93-bb33-07101fd9fd9a\",\"object\":\"chat.completion\",\"created\":1793623206,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"唯一必去且可搜索的候选为靖港古镇，当前在世界之窗，直接前往即可在闭园前完成游览。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1154,\"completion_tokens\":44,\"total_tokens\":1198,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1154},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1154,
+            "cached_tokens": 0,
+            "miss_tokens": 1154,
+            "completion_tokens": 44,
+            "total_tokens": 1198,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-08\"], \"reason\": \"唯一必去且可搜索的候选为靖港古镇，当前在世界之窗，直接前往即可在闭园前完成游览。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2660,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [
+          "CS-REAL-08"
+        ],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 1,
+          "drive_seconds": 5085,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 1,
+    "raw_candidate": [
+      "CS-REAL-08"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [
+      "CS-REAL-08"
+    ],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 0,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41062.0395976,
+    "request_started_process": 43472,
+    "model_generation_ms": 1341.503,
+    "candidate_calculation_ms": 0.213,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "passed_candidate",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-08"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 17505.353,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T07-remaining-normal|random|20261025"
+  },
+  "T08-remaining-return-only": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T08-remaining-return-only",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1346,
+      "cached_tokens": 0,
+      "miss_tokens": 1346,
+      "completion_tokens": 31,
+      "total_tokens": 1377,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"两处景点均已完成游览，当前位于靖港古镇；剩余行程仅需返回，按候选顺序列出已访问景点。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1217,
+          "cached_tokens": 0,
+          "miss_tokens": 1217,
+          "completion_tokens": 51,
+          "total_tokens": 1268,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9892228,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 30000, \\\"candidate_ids\\\": [], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": {\\\"current_activity\\\": null, \\\"current_location_id\\\": \\\"CS-REAL-08\\\", \\\"current_sod\\\": 58189, \\\"history_deviations\\\": [], \\\"payments\\\": [{\\\"amount\\\": {\\\"cents\\\": 20000, \\\"status\\\": \\\"known\\\"}, \\\"node_id\\\": \\\"CS-REAL-01\\\"}, {\\\"amount\\\": {\\\"cents\\\":…（已截断，原长 3773）",
+          "raw_response_text": "{\"id\":\"cda3744e-faf3-468d-8f6d-cea05316e041\",\"object\":\"chat.completion\",\"created\":1793623207,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"两处景点均已完成游览，当前位于靖港古镇；剩余行程仅需返回，按候选顺序列出已访问景点。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1217,\"completion_tokens\":51,\"total_tokens\":1268,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1217},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1217,
+            "cached_tokens": 0,
+            "miss_tokens": 1217,
+            "completion_tokens": 51,
+            "total_tokens": 1268,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-01\", \"CS-REAL-08\"], \"reason\": \"两处景点均已完成游览，当前位于靖港古镇；剩余行程仅需返回，按候选顺序列出已访问景点。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2842,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-01",
+        "order": [
+          "CS-REAL-01",
+          "CS-REAL-08"
+        ]
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [], \"reason\": \"候选列表为空，无剩余可安排景点，两处景点均已游览完成，仅需返回出发点。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1346,
+          "cached_tokens": 0,
+          "miss_tokens": 1346,
+          "completion_tokens": 31,
+          "total_tokens": 1377,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9889386,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-01\\\", \\\"CS-REAL-08\\\"], \\\"reason\\\": \\\"两处景点均已完成游览，当前位于靖港古镇；剩余行程仅需返回，按候选顺序列出已访问景点。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-01。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 30000, \\\"candidate_ids\\\": [], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35…（已截断，原长 4098）",
+          "raw_response_text": "{\"id\":\"65db7d62-a793-43bb-8b8a-06125c3b6266\",\"object\":\"chat.completion\",\"created\":1793623209,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [], \\\"reason\\\": \\\"候选列表为空，无剩余可安排景点，两处景点均已游览完成，仅需返回出发点。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1346,\"completion_tokens\":31,\"total_tokens\":1377,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1346},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1346,
+            "cached_tokens": 0,
+            "miss_tokens": 1346,
+            "completion_tokens": 31,
+            "total_tokens": 1377,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [], \"reason\": \"候选列表为空，无剩余可安排景点，两处景点均已游览完成，仅需返回出发点。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2940,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [],
+        "evaluation": {
+          "formally_passed": true,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": 2570,
+          "conflict_codes": [],
+          "conflict_messages": [],
+          "adapter_conflicts": []
+        },
+        "failure_categories": [],
+        "status": "passed"
+      }
+    ],
+    "attempt_count": 2,
+    "raw_candidate": [
+      "CS-REAL-01",
+      "CS-REAL-08"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": [],
+    "derived_seed_route": null,
+    "feedback_rounds_used": 1,
+    "ai_passed": true,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41063.4079119,
+    "request_started_process": 43472,
+    "model_generation_ms": 2137.493,
+    "candidate_calculation_ms": 0.158,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "legal_empty_route",
+    "inject_note": "",
+    "injection_route": [],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 17327.314,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T08-remaining-return-only|random|20261025"
+  },
+  "T09-initial-missing-transport": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T09-initial-missing-transport",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1195,
+      "cached_tokens": 0,
+      "miss_tokens": 1195,
+      "completion_tokens": 43,
+      "total_tokens": 1238,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"必去景点全部包含；固定顺序要求CS-REAL-32在前，且两景点开放时间与行程时间窗相容。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1034,
+          "cached_tokens": 0,
+          "miss_tokens": 1034,
+          "completion_tokens": 52,
+          "total_tokens": 1086,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9886446,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [\\\"CS-REAL-32\\\"], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-01\\\", \\\"seconds\\\": 692, \\\"to_node_id\\\": \\\"CS-START-PRESET-01\\\"}, {\\\"from_node_id\\\": \\\"CS-START-PRESET-01\\\", \\\"sec…（已截断，原长 3183）",
+          "raw_response_text": "{\"id\":\"1834c906-ef5b-4dc9-8093-bc811558cd9c\",\"object\":\"chat.completion\",\"created\":1793623209,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去景点全部包含；固定顺序要求CS-REAL-32在前，且两景点开放时间与行程时间窗相容。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1034,\"completion_tokens\":52,\"total_tokens\":1086,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1034},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1034,
+            "cached_tokens": 0,
+            "miss_tokens": 1034,
+            "completion_tokens": 52,
+            "total_tokens": 1086,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"必去景点全部包含；固定顺序要求CS-REAL-32在前，且两景点开放时间与行程时间窗相容。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2484,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-32",
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ]
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1164,
+          "cached_tokens": 0,
+          "miss_tokens": 1164,
+          "completion_tokens": 43,
+          "total_tokens": 1207,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9883962,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"必去景点全部包含；固定顺序要求CS-REAL-32在前，且两景点开放时间与行程时间窗相容。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline…（已截断，原长 3511）",
+          "raw_response_text": "{\"id\":\"8fbfba76-0ac2-4a75-a967-9b1479822ce0\",\"object\":\"chat.completion\",\"created\":1793623211,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1164,\"completion_tokens\":43,\"total_tokens\":1207,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1164},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1164,
+            "cached_tokens": 0,
+            "miss_tokens": 1164,
+            "completion_tokens": 43,
+            "total_tokens": 1207,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2672,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-32",
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ]
+      },
+      {
+        "attempt": 3,
+        "raw_text": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 1195,
+          "cached_tokens": 0,
+          "miss_tokens": 1195,
+          "completion_tokens": 43,
+          "total_tokens": 1238,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9881290,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32；AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [], \\\"budget_cents\\\": 50000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": …（已截断，原长 3578）",
+          "raw_response_text": "{\"id\":\"2b3f399f-6d02-4637-ab8f-4735db160ac0\",\"object\":\"chat.completion\",\"created\":1793623211,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\", \\\"CS-REAL-01\\\"], \\\"reason\\\": \\\"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1195,\"completion_tokens\":43,\"total_tokens\":1238,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1195},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1195,
+            "cached_tokens": 0,
+            "miss_tokens": 1195,
+            "completion_tokens": 43,
+            "total_tokens": 1238,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\", \"CS-REAL-01\"], \"reason\": \"两个必去景点均包含，且满足固定顺序CS-REAL-32在前。\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2734,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-32",
+        "order": [
+          "CS-REAL-32",
+          "CS-REAL-01"
+        ]
+      }
+    ],
+    "attempt_count": 3,
+    "raw_candidate": [
+      "CS-REAL-32",
+      "CS-REAL-01"
+    ],
+    "raw_candidate_legal": false,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 2,
+    "ai_passed": false,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41065.5707192,
+    "request_started_process": 43472,
+    "model_generation_ms": 2708.685,
+    "candidate_calculation_ms": 0.0,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "no_legal_candidate",
+    "inject_note": "没有任何合法候选（原始候选被拒绝且无法修复），B 组按无 AI 退化",
+    "injection_route": null,
+    "ai_degraded": true,
+    "degrade_reason": "candidate_rejected",
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 16186.634,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T09-initial-missing-transport|random|20261025"
+  },
+  "T10-initial-unknown-price": {
+    "candidate_batch_ref": "realdata-formal-20261102T203912-069b98:T10-initial-unknown-price",
+    "requested_model": "deepseek-flash",
+    "generation_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "served_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 981,
+      "cached_tokens": 0,
+      "miss_tokens": 981,
+      "completion_tokens": 45,
+      "total_tokens": 1026,
+      "known": true,
+      "consistent": true
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知仍纳入行程\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 799,
+          "cached_tokens": 0,
+          "miss_tokens": 799,
+          "completion_tokens": 30,
+          "total_tokens": 829,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9878556,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"blocked\\\"}], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_note\\\": \\\"REAL-DS-CS/2026-10-31.7.1-review\\\", \\\"date\\\": \\\"2026-10-31\\\", \\\"deadline_sod\\\": 64800, \\\"depart_sod\\\": 35100, \\\"execution\\\": null, \\\"fixed_order\\\": [], \\\"interest_tags\\\": [], \\\"legs\\\": [{\\\"from_node_id\\\": \\\"CS-REAL-32\\\", …（已截断，原长 2507）",
+          "raw_response_text": "{\"id\":\"44678dc5-a213-48d5-a09c-6c9f001b6cd9\",\"object\":\"chat.completion\",\"created\":1793623212,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知仍纳入行程\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":799,\"completion_tokens\":30,\"total_tokens\":829,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":799},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 799,
+            "cached_tokens": 0,
+            "miss_tokens": 799,
+            "completion_tokens": 30,
+            "total_tokens": 829,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知仍纳入行程\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 1838,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-32",
+        "order": [
+          "CS-REAL-32"
+        ]
+      },
+      {
+        "attempt": 2,
+        "raw_text": "{\"order\": [], \"reason\": \"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 907,
+          "cached_tokens": 0,
+          "miss_tokens": 907,
+          "completion_tokens": 38,
+          "total_tokens": 945,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9876718,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知仍纳入行程\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"blocked\\\"}], \\\"budget_cents\\\": 10000, \\\"candidate_ids\\\": [\\\"CS-REAL-32\\\"], \\\"dataset_n…（已截断，原长 2795）",
+          "raw_response_text": "{\"id\":\"6d1243f9-89a0-41c9-a6e0-b8af33d29db4\",\"object\":\"chat.completion\",\"created\":1793623213,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [], \\\"reason\\\": \\\"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":907,\"completion_tokens\":38,\"total_tokens\":945,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":907},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 907,
+            "cached_tokens": 0,
+            "miss_tokens": 907,
+            "completion_tokens": 38,
+            "total_tokens": 945,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [], \"reason\": \"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2118,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "order": [],
+        "evaluation": {
+          "formally_passed": false,
+          "fully_calculable": true,
+          "interest_score": 0,
+          "planned_count": 0,
+          "drive_seconds": null,
+          "conflict_codes": [
+            "EMPTY_INITIAL_ROUTE",
+            "MUST_VISIT_NOT_IN_ORDER"
+          ],
+          "conflict_messages": [
+            "初始路线至少需要包含一个景点",
+            "必去景点 CS-REAL-32 不在选定顺序中，必去要求未满足"
+          ],
+          "adapter_conflicts": [
+            "MUST_VISIT_UNAVAILABLE"
+          ]
+        },
+        "failure_categories": [
+          "EMPTY_INITIAL_ROUTE",
+          "MUST_VISIT_NOT_IN_ORDER",
+          "MUST_VISIT_UNAVAILABLE"
+        ],
+        "status": "calc_failed"
+      },
+      {
+        "attempt": 3,
+        "raw_text": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\"}",
+        "requested_model": "deepseek-flash",
+        "generation_params": {
+          "temperature": 0.0,
+          "max_tokens": 1024
+        },
+        "served_model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 981,
+          "cached_tokens": 0,
+          "miss_tokens": 981,
+          "completion_tokens": 45,
+          "total_tokens": 1026,
+          "known": true,
+          "consistent": true
+        },
+        "source": "live",
+        "detail": {
+          "provider": "real-adapter",
+          "transport_source": "live",
+          "requested_model": "deepseek-flash",
+          "generation_params": {
+            "temperature": 0.0,
+            "max_tokens": 1024
+          },
+          "http_status": 200,
+          "price_version": "DeepSeek-V4.1-Flash-1017",
+          "budget_micros_before": 9874600,
+          "request_excerpt": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"system\", \"content\": \"你是路线候选助手。只输出一个 JSON 对象：{\\\"order\\\": [\\\"景点ID\\\", ...], \\\"reason\\\": \\\"简短理由\\\"}。order 必须使用给定候选里的景点 ID，每个最多出现一次，且必须包含全部必去景点。不要输出其他字段，不要解释数据来源，不要声称已经核算通过。\"}, {\"role\": \"user\", \"content\": \"<候选请求占位>\"}, {\"role\": \"assistant\", \"content\": \"{\\\"order\\\": [], \\\"reason\\\": \\\"必去景点CS-REAL-32因票价未知被标记为不可用，候选集中无其他可用景点，无法生成有效顺序\\\"}\"}, {\"role\": \"user\", \"content\": \"上一次的回答未通过校验/核算，具体问题：AI_SCHEMA_ERROR：order 里出现未知标识：CS-REAL-32；核算未通过：EMPTY_INITIAL_ROUTE、MUST_VISIT_NOT_IN_ORDER、MUST_VISIT_UNAVAILABLE。请据此修正后重新给出候选顺序（JSON：order 数组）。\"}, {\"role\": \"user\", \"content\": \"以下是本任务**冻结的完整输入快照**（JSON，字段含义同系统内部约定）：\\n{\\\"adapter_conflicts\\\": [{\\\"code\\\": \\\"MUST_VISIT_UNAVAILABLE\\\", \\\"message\\\": \\\"必去景点 CS-REAL-32 当前不可用：票价未知\\\", \\\"node_id\\\": \\\"CS-REAL-32\\\", \\\"status\\\": \\\"b…（已截断，原长 2953）",
+          "raw_response_text": "{\"id\":\"8992d1ec-3bec-42aa-94f7-ac390bac47ba\",\"object\":\"chat.completion\",\"created\":1793623214,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"order\\\": [\\\"CS-REAL-32\\\"], \\\"reason\\\": \\\"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":981,\"completion_tokens\":45,\"total_tokens\":1026,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":981},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+          "response_truncated": false,
+          "served_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 981,
+            "cached_tokens": 0,
+            "miss_tokens": 981,
+            "completion_tokens": 45,
+            "total_tokens": 1026,
+            "known": true,
+            "consistent": true
+          },
+          "candidate_content": "{\"order\": [\"CS-REAL-32\"], \"reason\": \"唯一候选且为必去景点，虽票价未知被标记不可用，但候选集仅此一项，按必去要求纳入顺序\"}",
+          "reserved_micros": 57216,
+          "settled_micros": 2322,
+          "cost_basis": "estimate",
+          "unknown_reason": ""
+        },
+        "status": "rejected",
+        "error_code": "AI_SCHEMA_ERROR",
+        "message": "order 里出现未知标识：CS-REAL-32",
+        "order": [
+          "CS-REAL-32"
+        ]
+      }
+    ],
+    "attempt_count": 3,
+    "raw_candidate": [
+      "CS-REAL-32"
+    ],
+    "raw_candidate_legal": true,
+    "passed_order": null,
+    "derived_seed_route": null,
+    "feedback_rounds_used": 2,
+    "ai_passed": false,
+    "provider_error": "",
+    "not_requested_reason": "",
+    "request_started_at": 41068.3118519,
+    "request_started_process": 43472,
+    "model_generation_ms": 2457.068,
+    "candidate_calculation_ms": 0.116,
+    "recovered_persisted_attempts": 0,
+    "inject_kind": "legal_candidate_calc_failed",
+    "inject_note": "",
+    "injection_route": [
+      "CS-REAL-32"
+    ],
+    "ai_degraded": false,
+    "degrade_reason": null,
+    "candidate_source_method": "model_candidate_initialization",
+    "first_end_to_end_ms": 14599.849,
+    "first_end_to_end_note": "按任务：从该任务候选请求开始，到首个 GA 结果结束（同一进程内实测）；复用种子的运行不算首次端到端",
+    "first_end_to_end_run": "T10-initial-unknown-price|random|20261025"
+  }
+}

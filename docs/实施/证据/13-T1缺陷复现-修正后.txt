@@ -1,0 +1,115 @@
+﻿===== T1 证据 13：缺陷复现探针（修正后）=====
+命令: .venv\Scripts\python.exe tools\probe_t1_defects.py
+采集时间(本机): 2026-10-25T10:29:58+08:00
+对照: docs/实施/证据/12-T1缺陷复现-修正前.txt（同一探针脚本，修正前）
+
+probe exit=0
+==============================================================================
+T1 缺陷复现探针（数据全部为合成测试数据 SYN-DS-T0/1.0.0）
+==============================================================================
+
+--- 缺陷 1：非法 ID 类型导致公开入口异常 ---
+[D1a] initial 模式 order=([],)
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'order[0]')]
+
+[D1b] initial 模式 origin_id=[]
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'origin_id')]
+
+[D1c] initial 模式 candidate_ids=([],)
+  输入错误码: ['INVALID_ID', 'MUST_VISIT_NOT_IN_CANDIDATES', 'ORDER_NOT_IN_CANDIDATES', 'ORDER_NOT_IN_CANDIDATES']
+  错误详情  : [('INVALID_ID', 'candidate_ids[0]'), ('MUST_VISIT_NOT_IN_CANDIDATES', None), ('ORDER_NOT_IN_CANDIDATES', None), ('ORDER_NOT_IN_CANDIDATES', None)]
+
+[D1d] initial 模式 must_visit_ids=([],)
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'must_visit_ids[0]')]
+
+[D1e] remaining 模式 current_location_id=[]
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'current_location_id')]
+
+[D1f] VisitRecord([])
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'execution.visits[0].node_id')]
+
+[D1g] Payment([], Money.known(1))
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'execution.payments[0].node_id')]
+
+[D1h] 路段端点 from_node_id=[]
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'legs[30].from_node_id')]
+
+[D1i] CurrentActivity([], 39600, 46800)
+  输入错误码: ['INVALID_ID']
+  错误详情  : [('INVALID_ID', 'current_activity.node_id')]
+
+--- 缺陷 2：执行事实与当前活动矛盾 ---
+[D2a] 当前活动实际开始 39600，记录里实际开始 39000（两个不同开始）
+  输入错误码: ['CURRENT_ACTIVITY_START_MISMATCH']
+  错误详情  : [('CURRENT_ACTIVITY_START_MISMATCH', None)]
+
+[D2b] 仍在游览却已有实际离开 leave_sod=41000、result=None
+  输入错误码: ['CURRENT_ACTIVITY_HAS_LEAVE']
+  错误详情  : [('CURRENT_ACTIVITY_HAS_LEAVE', None)]
+
+[D2c] 当前 50000，却记录实际到达 51000、开始 52000、离开 53000、completed
+  输入错误码: ['ACTUAL_TIME_AFTER_CURRENT', 'ACTUAL_TIME_AFTER_CURRENT', 'ACTUAL_TIME_AFTER_CURRENT']
+  错误详情  : [('ACTUAL_TIME_AFTER_CURRENT', None), ('ACTUAL_TIME_AFTER_CURRENT', None), ('ACTUAL_TIME_AFTER_CURRENT', None)]
+
+--- 缺陷 3：起点冒充已完成景点 ---
+[D3a] 当前在起点，visits=(VisitRecord('SYN-O0', result='completed'),)
+  输入错误码: ['VISIT_NODE_NOT_ATTRACTION']
+  错误详情  : [('VISIT_NODE_NOT_ATTRACTION', None)]
+
+[D3b] 当前活动指向起点 CurrentActivity('SYN-O0', 39600, 46800)
+  输入错误码: ['CURRENT_ACTIVITY_NOT_ATTRACTION']
+  错误详情  : [('CURRENT_ACTIVITY_NOT_ATTRACTION', None)]
+
+[D3c] 给起点造门票 Payment('SYN-O0', Money.known(100))
+  输入错误码: ['PAYMENT_NODE_NOT_ATTRACTION']
+  错误详情  : [('PAYMENT_NODE_NOT_ATTRACTION', None)]
+
+--- 缺陷 4：完成/错过休息事实未保持一致 ---
+[D4a] rests_done=(Interval(-10, 100),)
+  输入错误码: ['SOD_OUT_OF_RANGE']
+  错误详情  : [('SOD_OUT_OF_RANGE', 'execution.rests_done[0]')]
+
+[D4b] rests_missed=(Interval(-10, 100),)
+  输入错误码: ['SOD_OUT_OF_RANGE']
+  错误详情  : [('SOD_OUT_OF_RANGE', 'execution.rests_missed[0]')]
+
+[D4c] 当前 50000，把未来的 [51000,52000) 标为已完成并同时列为固定休息
+  输入错误码: ['REST_FACT_AFTER_CURRENT']
+  错误详情  : [('REST_FACT_AFTER_CURRENT', 'execution.rests_done[0]')]
+
+[D4d] 同一 [43200,46800) 同时放入 done 与 missed
+  输入错误码: ['REST_DONE_AND_MISSED']
+  错误详情  : [('REST_DONE_AND_MISSED', 'rests_done/rests_missed')]
+
+[D4e] missed 内两个重叠区间
+  输入错误码: ['REST_MISSED_OVERLAP']
+  错误详情  : [('REST_MISSED_OVERLAP', 'execution.rests_missed')]
+
+[D4f] done 内重复同一区间
+  输入错误码: ['REST_DONE_OVERLAP']
+  错误详情  : [('REST_DONE_OVERLAP', 'execution.rests_done')]
+
+--- 缺陷 5：乱序开放窗口漏掉最早解 ---
+[D5] 窗口按 ((46800,61200),(32400,43200)) 给出；出发 31500，截止 39600
+  判定: 可完整核算=True 时间轴可行=True 未来硬约束=True 预算=True 正式通过=True 仅返程可用=False
+  结束时刻=36900 冲突=[]
+  时间线=[('drive', 31500, 32400, 'SYN-O0->SYN-A'), ('visit', 32400, 36000, 'SYN-A'), ('drive', 36000, 36900, 'SYN-A->SYN-O0')]
+
+--- 缺陷 6：当前固定游览的未来开放边界 ---
+[D6a] A 实际 11:00 开始、当前 11:30、预计 18:00 离开，A 17:30 关闭，当天截止 21:00
+  判定: 可完整核算=True 时间轴可行=False 未来硬约束=False 预算=True 正式通过=False 仅返程可用=False
+  结束时刻=None 冲突=['VISIT_WINDOW_IMPOSSIBLE']
+  时间线=[('fixed_activity', 39600, 64800, 'SYN-A'), ('drive', 64800, 65760, 'SYN-A->SYN-O0')]
+
+[D6b] 对照：预计 13:00 离开（合法）
+  判定: 可完整核算=True 时间轴可行=True 未来硬约束=True 预算=True 正式通过=True 仅返程可用=False
+  结束时刻=47760 冲突=[]
+  时间线=[('fixed_activity', 39600, 46800, 'SYN-A'), ('drive', 46800, 47760, 'SYN-A->SYN-O0')]
+

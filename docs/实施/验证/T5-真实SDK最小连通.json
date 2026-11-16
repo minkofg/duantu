@@ -1,0 +1,27 @@
+{
+  "timeUtc": "2026-10-27T03:10:38.941Z",
+  "realModelCallsAllowed": false,
+  "providerPayloadSaved": false,
+  "mapScreenshotSaved": false,
+  "sdkScriptsRequested": 1,
+  "officialResourceRequests": 10,
+  "blockedExternal": [],
+  "unexpectedPosts": [],
+  "pageErrors": [],
+  "proxyHttpRequests": 1,
+  "mapState": "ready",
+  "mapComplete": true,
+  "visibleMap": {
+    "width": 468,
+    "height": 318,
+    "amap": false,
+    "canvases": 1
+  },
+  "proxyHttpStatus": 200,
+  "proxyLocalCode": "",
+  "proxyOfficialStatus": "0",
+  "proxyInfocode": "10009",
+  "proxyAvailable": false,
+  "passed": false,
+  "error": "SDK_PROXY_NOT_CONFIRMED"
+}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}{{ projection.title }} · 公开路线{% endblock %}
+{% block content %}
+<article class="public-route public-route-atlas">
+  <header class="public-route-header">
+    <div>
+      <a class="public-route-back" href="{% url 'sharing:public_list' %}">{% include "sharing/_route_icon.html" with icon="back" %}路线广场</a>
+      <div class="public-route-identity">
+        {% if route.sample_key %}<span>系统示例</span>{% else %}<span>作者 {{ projection.author_nickname }}</span><span>公开版本 v{{ version.version_no|default:"—" }}</span>{% endif %}
+      </div>
+      <h1>{{ projection.title }}</h1>
+      {% if projection.summary %}<p>{{ projection.summary }}</p>{% endif %}
+    </div>
+    <div class="public-route-action">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'sharing:copy_route' route.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="request_key" value="{{ request_key }}">
+          <button class="btn public-route-primary" type="submit">复制并规划{% include "sharing/_route_icon.html" with icon="arrow" %}</button>
+        </form>
+      {% else %}
+        <a class="btn public-route-primary" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">登录后复制{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <dl class="public-route-stats" aria-label="计划概览">
+    <div><span class="route-stat-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span><dt>起点</dt><dd class="route-stat-origin">{% if projection.origin_code == "CS-START-PRESET-01" %}五一广场附近{% else %}{{ projection.origin_name }}{% endif %}</dd></div>
+    <div><span class="route-stat-icon">{% include "sharing/_route_icon.html" with icon="clock" %}</span><dt>出发 / 返程截止</dt><dd>{{ projection.depart }} <span aria-hidden="true">–</span><span class="visually-hidden"> 至 </span> {{ projection.deadline }}</dd></div>
+    <div><span class="route-stat-icon">{% include "sharing/_route_icon.html" with icon="ticket" %}</span><dt>标准门票合计</dt><dd class="route-stat-price">{{ projection.standard_ticket_cents|cents }}</dd></div>
+    <div><span class="route-stat-icon">{% include "sharing/_route_icon.html" with icon="calendar" %}</span><dt>资料日期</dt><dd>{{ projection.version_date|dash }}</dd></div>
+  </dl>
+
+  <section class="public-route-journey" aria-labelledby="public-route-stops">
+    <header class="public-route-section-head">
+      <h2 id="public-route-stops">沿途站点</h2>
+      <span>{{ projection.stops|length }} 处景点</span>
+    </header>
+    <ol class="public-route-timeline">
+      {% for stop in projection.stops %}
+        <li>
+          <button class="public-stop" type="button" data-map-target="{{ stop.code }}" aria-pressed="false" aria-controls="public-route-map">
+            <span class="public-stop-number" aria-hidden="true">{{ forloop.counter }}</span>
+            <span class="public-stop-name">{{ stop.name }}</span>
+            {% if stop.standard_ticket_cents == 0 %}
+              <span class="public-stop-ticket is-free">免费 · {{ stop.standard_ticket_cents|cents }}</span>
+            {% else %}
+              <span class="public-stop-ticket">{{ stop.standard_ticket_cents|cents }}</span>
+            {% endif %}
+            <span class="public-stop-map">{% include "sharing/_route_icon.html" with icon="pin" %}<span>地图定位</span></span>
+          </button>
+        </li>
+      {% empty %}
+        <li class="public-route-empty">没有景点。</li>
+      {% endfor %}
+    </ol>
+    {% include "maps/_map_panel.html" with public_route_map=True %}
+  </section>
+
+  <details class="public-route-metadata">
+    <summary>{% include "sharing/_route_icon.html" with icon="data" %}<span>系统数据规范与路网计算说明</span>{% include "sharing/_route_icon.html" with icon="chevron" %}</summary>
+    <div class="public-route-metadata-body">
+      <p>{{ projection.source_note }}</p>
+      <p>公开内容只包含标题介绍、作者公开昵称、景点顺序、起返时间、标准门票与资料日期；
+        <strong>不包含</strong>实际进度、实际付款、预测、聊天、未选候选与任何私有内容。</p>
+      <p>点击某一行可在下方地图中高亮对应位置（若该景点有已核实坐标）。</p>
+      <dl>
+        <div><dt>起点资料</dt><dd>{{ projection.origin_name }}</dd></div>
+        <div><dt>起点编码</dt><dd><span class="mono">{{ projection.origin_code }}</span></dd></div>
+        <div><dt>公开版本</dt><dd>v{{ version.version_no|default:"—" }}</dd></div>
+        <div><dt>标准门票合计（分）</dt><dd><span class="mono">{{ projection.standard_ticket_cents|dash }}</span></dd></div>
+      </dl>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <caption>技术详情：景点编码、资料版本与来源</caption>
+          <thead><tr><th>景点</th><th>编码</th><th>资料版本</th><th>来源</th></tr></thead>
+          <tbody>{% for stop in projection.stops %}
+            <tr><td>{{ stop.name }}</td><td class="mono">{{ stop.code }}</td><td class="mono">{{ stop.version_no|dash }}</td><td>{{ stop.source_name|dash }}</td></tr>
+          {% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <section class="public-route-comments" aria-labelledby="public-route-comments">
+    <header class="public-route-section-head"><h2 id="public-route-comments">评论</h2></header>
+    {% for comment in comments %}
+      <div class="public-route-comment">
+        <div class="small text-muted">{{ comment.author.profile.nickname|default:"旅行者" }} · {{ comment.created_at|date:"Y-m-d H:i" }}</div>
+        <p>{{ comment.body }}</p>
+      </div>
+    {% empty %}
+      <p class="public-route-empty">还没有公开评论。</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'sharing:add_comment' route.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <label class="visually-hidden" for="public-comment-body">评论内容</label>
+        <textarea class="form-control mb-2" id="public-comment-body" name="body" rows="2" maxlength="1000" placeholder="写下你的看法"></textarea>
+        <button class="btn btn-outline-primary" type="submit">发表评论</button>
+      </form>
+    {% else %}
+      <p class="public-route-empty">登录后可发表评论。</p>
+    {% endif %}
+  </section>
+</article>
+<script src="{% static 'travel/public-route.js' %}" defer></script>
+{% endblock %}

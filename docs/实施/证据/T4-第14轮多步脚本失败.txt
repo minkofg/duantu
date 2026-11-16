@@ -1,0 +1,206 @@
+===== T4 三十五组真实多步交互脚本（mock 来源）=====
+总数 35，通过 32，失败 3
+模拟通过不等于真实模型质量；真实连通待用户配置系统专用 Key 后单独验证。
+
+[01] 澄清→差异卡→确认：预算变更完整闭环 → 通过
+      轮 1：输入=提交「预算改成60元，其他不变」
+               预期=生成待确认 patch，条件不变
+               实测=ok=True 条件版本仍为 1
+      轮 2：输入=打开差异卡
+               预期=HTTP 200 且含旧值/新值
+               实测=HTTP 200
+      轮 3：输入=点击确认应用
+               预期=生成新条件版本且预算=6000
+               实测=版本 2，预算 6000
+      来源=mock
+[02] 「其他不变」：未提到的字段沿用当前确认值 → 通过
+      轮 1：输入=只提预算
+               预期=候选/必去/时刻/兴趣都不变
+               实测=一致=True
+      来源=mock
+[03] 信息不足先追问，再补齐生成 patch → 通过
+      轮 1：输入=「想出去玩」
+               预期=questions 非空且不写条件
+               实测=questions=['具体日期？', '要带老人吗？'] 条件=None
+      轮 2：输入=「周六，带爸妈」
+               预期=生成待确认 patch
+               实测=ok=True patch_id=4
+      来源=mock
+[04] 日期 patch 原子更新行程与条件日期 → 通过
+      轮 1：输入=「改到2026-10-27」
+               预期=生成 date patch
+               实测=ok=True
+      轮 2：输入=确认应用
+               预期=Trip 与 Condition 日期都变
+               实测=trip=2026-10-27 condition=2026-10-27
+      来源=mock
+[05] 陈旧确认：基线变化后拒绝并标记过期 → 通过
+      轮 1：输入=先手工改条件，再应用旧建议
+               预期=拒绝且标记 stale
+               实测=拒绝=True HTTP=400 状态=stale
+      来源=mock
+[06] 非法 ID：候选含未知景点被拒绝 → 通过
+      轮 1：输入=order=[SYN-Z]
+               预期=rejected + AI_SCHEMA_ERROR
+               实测=status=rejected code=AI_SCHEMA_ERROR
+      来源=mock
+[07] 重复 ID：同一景点出现两次被拒绝 → 通过
+      轮 1：输入=order=[SYN-A,SYN-A]
+               预期=每次都 rejected
+               实测=状态=['rejected', 'rejected', 'rejected']
+      来源=mock
+[08] 缺必去：保留原失败并另存派生个体 → 通过
+      轮 1：输入=order=[SYN-B]（必去 SYN-A）
+               预期=原候选 rejected + 派生含 SYN-A
+               实测=原=MUST_VISIT_MISSING 派生=[['SYN-A', 'SYN-B'], ['SYN-A', 'SYN-B'], ['SYN-A', 'SYN-B']]
+      来源=mock
+[09] 首次失败后修正：第二次通过并早停 → 通过
+      轮 1：输入=第 1 次非法，第 2 次合法
+               预期=attempts=2、calls=2、首次通过=attempt-2
+               实测=attempts=2 calls=2 first=attempt-2
+      来源=mock
+[10] 三次失败：停止且三类失败都留痕 → 通过
+      轮 1：输入=解析失败 / 非法 ID / 重复 ID
+               预期=attempts=3、核算=0、3 条调用
+               实测=attempts=3 calc=0 calls=3 状态=['parse_failed', 'rejected', 'rejected']
+      来源=mock
+[11] 超时：占一次尝试、不补隐式重试、不虚增核算 → 通过
+      轮 1：输入=连续三次超时
+               预期=attempts=3、核算=0、AI_TIMEOUT
+               实测=attempts=3 calc=0 codes=['AI_TIMEOUT', 'AI_TIMEOUT', 'AI_TIMEOUT']
+      来源=mock
+[12] 解析失败：原响应限长保留可回查 → 通过
+      轮 1：输入=非 JSON 响应
+               预期=AI_PARSE_ERROR 且原响应入库
+               实测=calls=3 含原响应=True
+      来源=mock
+[13] HTTP 失败：分类留痕且不冒充成功 → 通过
+      轮 1：输入=HTTP 500
+               预期=model_failed + AI_HTTP_ERROR + 0 核算
+               实测=状态=model_failed code=AI_HTTP_ERROR calc=0
+      来源=mock
+[14] 预算不足：不付费、页面可见、纯 GA 仍产出 → 通过
+      轮 1：输入=预算 0 分时提交生成
+               预期=0 次模型调用且退化后有 GA 结果
+               实测=calls=0 run=9 状态=degraded
+      轮 2：输入=查看 AI 状态
+               预期=blockers 含预算
+               实测=['未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）']
+      来源=mock
+[15] 额度入口：预留不超额、只有成功的才记账项（线程版见 Django 并发测试） → 通过
+      轮 1：输入=预算 30 微元，连续预留 4 次各 10 微元
+               预期=占用 30、成功 3 次、账项 3 条
+               实测=reserved=30 成功=3 账项=3
+      来源=mock
+[16] 同键进行中重入：不再发生第二次模型调用 → 失败
+      轮 1：输入=在首次调用的传输回调里再次提交同键请求
+               预期=第二次被「处理中」拒绝、模型调用只有 1 次
+               实测=network=['first-request', 'first-request', 'first-request'] batches=1
+      来源=mock
+[17] 原始与派生：派生成功不改写原失败 → 通过
+      轮 1：输入=缺必去候选
+               预期=原候选仍 rejected、派生另存且带说明
+               实测=原=rejected 派生=['SYN-A', 'SYN-B']
+      来源=mock
+[18] 无 Key：不联网、0 虚构调用、退化纯 GA 仍可用 → 通过
+      轮 1：输入=无 Key 提交生成
+               预期=attempts=0、calls=0、有 GA 结果与退化原因
+               实测=attempts=0 calls=0 run=12 reason=未配置系统专用 Key（设置环境变量或已
+      来源=mock
+[19] 调用期间依赖变化：拒绝产出当前有效结果 → 通过
+      轮 1：输入=编译快照后 revision 变化
+               预期=拒绝或批次非成功、不关联有效运行
+               实测=raised=False batch=rejected run=None
+      来源=mock
+[20] 独立建议：最多一次调用、不启动 GA → 通过
+      轮 1：输入=要建议
+               预期=1 条候选、无新 GA 运行、无 search_run
+               实测=候选=1 calls=1 run=None
+      来源=mock
+[21] 独立建议超三候选：截断并留诊断 → 通过
+      轮 1：输入=4 条候选
+               预期=最多 3 条、truncated=True、dropped=1
+               实测=候选=3 truncated=True dropped=1
+      来源=mock
+[22] 进度引导：事实只经既有确认表单落库 → 通过
+      轮 1：输入=打开执行页
+               预期=200 且含实际进度表单
+               实测=HTTP 200
+      轮 2：输入=提交实际报告
+               预期=写入真实记录
+               实测=visits=1
+      来源=mock
+[23] 纠错引导：只走既有纠错表单并保留前后值 → 通过
+      轮 1：输入=提交纠错
+               预期=302
+               实测=HTTP 302
+      轮 2：输入=打开执行页
+               预期=含纠错表单
+               实测=含
+      来源=mock
+[24] 归属：他人读不到也写不了私有批次 → 通过
+      轮 1：输入=另一用户访问详情/列表/提交
+               预期=全部 404 且不泄露内容
+               实测=codes=[404, 404, 404]
+      来源=mock
+[25] CSRF：缺少令牌被拒绝 → 通过
+      轮 1：输入=无 CSRF token 提交
+               预期=403 且不建批次
+               实测=HTTP 403
+      来源=mock
+[26] 密钥脱敏：非 sk 前缀的已配置 Key 也不回显 → 通过
+      轮 1：输入=模型理由里回显已配置 Key
+               预期=库与批次结果都不含 Key
+               实测=含 Key=False
+      来源=mock
+[27] 幂等：同键重放不再付费、不再建批次 → 通过
+      轮 1：输入=同 key 重放
+               预期=不再调用、批次=1、账项不增
+               实测=batches=1 账项=3
+      来源=mock
+[28] 同键不同载荷：拒绝而不返回原结果 → 通过
+      轮 1：输入=同 key 换种子
+               预期=抛 IDEMPOTENCY_CONFLICT
+               实测=raised=True code=IDEMPOTENCY_CONFLICT
+      来源=mock
+[29] 长文本只有结尾不同：指纹必须冲突 → 通过
+      轮 1：输入=同 key，相同长前缀 + 不同结尾
+               预期=拒绝（不能用截断前 200 字做指纹）
+               实测=raised=True
+      来源=mock
+[30] 价格未配置：实时调用禁用并说明原因 → 失败
+      轮 1：输入=清空价表后提交
+               预期=0 调用、可见原因、退化纯 GA
+               实测=calls=1 blockers=['未配置系统专用 Key（设置环境变量或已忽略的服务端配置后启用）'] 状态=succeeded
+      来源=mock
+[31] 额度预留与结算：微元记账、账项绑定调用 ID → 通过
+      轮 1：输入=预留 6000 微元
+               预期=reserved 增加且登记账项
+               实测=reserved=6000 账项=1
+      轮 2：输入=按 5000 微元结算
+               预期=reserved 释放、spent=5000
+               实测=reserved=0 spent=5000 口径=estimate
+      来源=mock
+[32] 结算幂等与微额累计：不重复扣、不按每次取整分 → 通过
+      轮 1：输入=同一调用重复结算
+               预期=状态不变
+               实测=再次结算 settled=False
+      轮 2：输入=再跑 99 次 10 微元调用
+               预期=spent_micros=1000、spent_cents≤1
+               实测=spent_micros=1000 spent_cents=0
+      来源=mock
+[33] 退化纯 GA：明确标记原因且仍产出方案 → 失败
+      轮 1：输入=三次非法候选
+               预期=degradation_reason 非空 + GA 运行存在
+               实测=reason=没有可用候选，退化为纯 GA run=18 状态=succeeded
+      来源=mock
+[34] 批次详情：调用留痕与候选可回查 → 通过
+      轮 1：输入=打开批次详情
+               预期=200 且含调用留痕、候选、来源
+               实测=HTTP 200 调用留痕=True 候选=True
+      来源=mock
+[35] GA 代际不调用模型：调用只在候选阶段 → 通过
+      轮 1：输入=AI 候选后跑 GA
+               预期=模型调用 ≤3 且 GA 有大量评价提交
+               实测=calls=1 submissions=72 timing={'model_ms': 0, 'candidate_calc_ms': 0, 'ga_ms': 4, 'total_ms': 12}
+      来源=mock

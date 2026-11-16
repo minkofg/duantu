@@ -1,0 +1,62 @@
+{
+  "runId": 1792990611031,
+  "mode": "mock",
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "工作台AI状态与表单均可见"
+    },
+    {
+      "name": "确认两候选甲必去、50元预算和固定休息"
+    },
+    {
+      "name": "聊天预算差异确认前不写入、确认后其他条件保留"
+    },
+    {
+      "name": "休息区间聊天确认"
+    },
+    {
+      "name": "日期聊天确认实际生效"
+    },
+    {
+      "name": "AI候选或无Key退化、GA关联、不自动采用及手机布局"
+    },
+    {
+      "name": "独立建议有核算且不关联新GA"
+    },
+    {
+      "name": "AI关联方案经比较确认采用后开始"
+    },
+    {
+      "name": "游览中固定事实、预计离开及已付后AI剩余方案采用"
+    },
+    {
+      "name": "实际完成与休息后AI重新规划"
+    },
+    {
+      "name": "AI合法仅返程、实际返回并结束"
+    },
+    {
+      "name": "结束后重放AI初始化GA快照一致"
+    },
+    {
+      "name": "他人AI详情及CSRF被拒绝"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "tripUrl": "http://127.0.0.1:8734/planning/trips/1/",
+  "batchUrl": "http://127.0.0.1:8734/planning/trips/1/ai/batches/4/",
+  "mobileBatch": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "mobileWorkbench": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "passed": true
+}

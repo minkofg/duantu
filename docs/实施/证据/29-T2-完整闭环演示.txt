@@ -1,0 +1,76 @@
+命令: manage.py demo_t2_flow --reset（只清理演示账号自己的行程，不删演示库）
+采集时间(本机): 2026-10-25T13:18:09+08:00
+
+demo exit=0
+python.exe : Conflict: /planning/trips/8/adopt/
+所在位置 行:15 字符: 1
++ & $py manage.py demo_t2_flow --reset > "$env:TEMP\d6.txt" 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Conflict: /planning/trips/8/adopt/:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+导入完成：新增景点 0、新增资料版本 0、新增版本（数据变化）0、新增路段 0、新增路段版本 0；catalog revision=2
+公共资料已就绪：catalog revision=2
+演示用户 demo 已存在；候选清单 5 个景点，必去 SYN-A
+[1] 行程 #8 条件 v1：出发 09:45 截止 18:00 预算 5000 分，含 12:00-13:00 固定休息
+[2] 首轮预览：可核算=True 时间轴可行=True 预算通过=True 正式通过=True 结束=16:25 累计门票=5000 分
+      drive          09:45-10:00 SYN-O0->SYN-A
+      visit          10:00-12:00 SYN-A
+      rest           12:00-13:00 SYN-A
+      drive          13:00-13:10 SYN-A->SYN-B
+      visit          13:10-14:40 SYN-B
+      drive          14:40-14:55 SYN-B->SYN-D
+      visit          14:55-15:55 SYN-D
+      drive          15:55-16:25 SYN-D->SYN-O0
+[3] 已开始执行；冻结资料版本 6 个，标签也一并冻结
+[4] 报告 SYN-A 实际 10:00 开始游览、当前 11:00，未给预计离开；活动状态=仍在游览（与是否填预测无关）
+[5] 缺预计离开时的剩余核算：可核算=True 时间轴可行=True 预算通过=True 正式通过=False 结束=16:15 累计门票=2000 分
+      drive          11:00-11:10 SYN-A->SYN-B
+      wait           11:10-12:00 SYN-B
+      rest           12:00-13:00 SYN-B
+      visit          13:00-14:30 SYN-B
+      drive          14:30-14:45 SYN-B->SYN-D
+      visit          14:45-15:45 SYN-D
+      drive          15:45-16:15 SYN-D->SYN-O0
+      MUST_VISIT_UNMET：必去景点 SYN-A 既不在待执行顺序、也未确认完成，必去要求未满足
+      CURRENT_ACTIVITY_NEEDS_FORECAST：合成甲景点 仍在游览但还没有预计离开时间；请报告预计离开，或报告实际离开与游览结果后再核算剩余行程。
+[6] 补报预计离开 13:00；此前预览已失效 2 个（执行事实更新会作废旧预览）
+[7] 重新核算的剩余计划（活动尚未确认，仍不能正式通过）：可核算=True 时间轴可行=True 预算通过=True 正式通过=False 结束=16:25 累计门票=5000 分
+      fixed_activity 10:00-13:00 SYN-A
+      drive          13:00-13:10 SYN-A->SYN-B
+      visit          13:10-14:40 SYN-B
+      drive          14:40-14:55 SYN-B->SYN-D
+      visit          14:55-15:55 SYN-D
+      drive          15:55-16:25 SYN-D->SYN-O0
+      REST_WINDOW_IN_PAST：固定休息 [43200, 46800) 已完全过去，当前起算时刻为 46800，需确认新的休息条件
+      CURRENT_ACTIVITY_UNCONFIRMED：SYN-A 仍在游览：其必去要求按固定完整游览计入未来计划，但实际状态仍未完成
+[8] 此时采用被拒绝：HTTP 409（未通过完整核算的预览不能采用）
+[9] 报告实际离开 12:00、游览完成、12:00-13:00 休息已完成；当前活动已清空=True
+[10] 完成 SYN-A 后的剩余计划：可核算=True 时间轴可行=True 预算通过=True 正式通过=True 结束=16:30 累计门票=2000 分
+      drive          13:05-13:15 SYN-A->SYN-B
+      visit          13:15-14:45 SYN-B
+      drive          14:45-15:00 SYN-B->SYN-D
+      visit          15:00-16:00 SYN-D
+      drive          16:00-16:30 SYN-D->SYN-O0
+      REST_ALREADY_DONE：休息 [43200, 46800) 已完成，不再重复安排
+[11] 已采用剩余计划 v4（历史计划版本仍保留：[(4, 'adopted'), (3, 'draft'), (2, 'adopted'), (1, 'draft')]）
+[12] 已付门票合计 5500 分；历史偏差 [('overspend', 500)]
+[13] 纠错 amount_cents：3000 → 2000（说明：实际用了优惠票）；旧预览已失效
+[14] 执行中调整预算为 6000 分（条件 v2）；旧失败与偏差仍在：['overspend']
+[15] 已返回起点并结束：status=finished；结束偏差=['overspend']
+[16] 五景点同日尝试（另起一份行程，应给出具体冲突）：
+      drive          09:45-10:00 SYN-O0->SYN-A
+      visit          10:00-12:00 SYN-A
+      drive          12:00-12:10 SYN-A->SYN-B
+      visit          12:10-13:40 SYN-B
+      drive          13:40-13:49 SYN-B->SYN-C
+      visit          13:49-16:49 SYN-C
+      drive          16:49-17:00 SYN-C->SYN-D
+      VISIT_WINDOW_IMPOSSIBLE：SYN-D 的完整游览（3600 秒）无法放进任何开放窗口
+
+演示账号：demo
+一次性密码（仅本次打印，不写入源码）：<本地临时凭据已屏蔽>
+浏览器入口：http://127.0.0.1:8000/
+演示行程工作台：http://127.0.0.1:8000/planning/trips/8/
+演示执行页：http://127.0.0.1:8000/execution/trips/8/
+当前公共资料修订号=2；最新资料版本数=6；该行程计划版本数=4

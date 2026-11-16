@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}短途旅行规划{% endblock %}
+{% block extra_head %}
+
+  <link rel="stylesheet" href="{% static 'travel/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="travel-home">
+  <section class="home-intro" aria-labelledby="home-title">
+    <div class="home-intro-copy">
+      <h1 id="home-title">离日常近一点<br>离风景，也近一点。</h1>
+      <p>告诉行程助手你想去哪、何时出发。<br>核对时间和预算，安排好这一天。</p>
+      <div class="home-actions">
+        <a class="btn home-start" href="{% url 'planning:assistant' %}">开始我的行程{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+        <a class="btn home-secondary" href="{% url 'catalog:place_list' %}">先逛逛景点</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-command">
+    <form class="home-search" method="get" action="{% url 'catalog:place_list' %}" role="search" aria-label="搜索景点">
+      <label class="home-query" for="home-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input id="home-query" type="search" name="q" placeholder="搜索景点名称或简介"></label>
+      <button class="btn btn-primary" type="submit">探索景点{% include "sharing/_route_icon.html" with icon="arrow" %}</button>
+    </form>
+    <nav class="home-quick" aria-label="按兴趣探索">
+      <a href="{% url 'catalog:place_list' %}?tag={{ '自然'|urlencode }}">自然</a>
+      <a href="{% url 'catalog:place_list' %}?tag={{ '历史'|urlencode }}">历史</a>
+      <a href="{% url 'catalog:place_list' %}?tag={{ '亲子'|urlencode }}">亲子</a>
+    </nav>
+  </div>
+
+  <section class="home-discover" aria-labelledby="home-discover-title">
+    <div class="home-discover-head">
+      <div>
+        <h2 id="home-discover-title">下一站，去你喜欢的地方</h2>
+        <p>长沙演示节点的精选景点</p>
+      </div>
+      <a class="home-text-link" href="{% url 'catalog:place_list' %}">查看全部景点{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+    </div>
+    <div class="destination-grid">
+      {% for row in featured %}
+        {% include "catalog/_destination_card.html" %}
+      {% empty %}
+        <p class="home-empty">景点资料正在准备中，请稍后再来看看。</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="home-next">
+    <section aria-labelledby="home-routes-title">
+      <h2 id="home-routes-title">看看大家的旅行灵感</h2>
+      <p>从公开路线发现新想法，保存后安排自己的行程。</p>
+      <a class="home-text-link" href="{% url 'sharing:public_list' %}">浏览路线广场{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+    </section>
+    <section aria-labelledby="home-plan-title">
+      <h2 id="home-plan-title">安排自己的行程</h2>
+      <p>挑选景点，确认时间和预算，核对路线后再出发。</p>
+      <a class="home-text-link" href="{% url 'planning:assistant' %}">创建我的行程{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

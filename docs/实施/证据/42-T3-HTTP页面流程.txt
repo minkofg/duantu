@@ -1,0 +1,21 @@
+===== T3 证据 42：真实 HTTP 页面与流程（浏览器同款表单）=====
+命令: manage.py runserver 127.0.0.1:8734 --noreload 后运行 tools\check_http_ga_flow.py
+采集时间(本机): 2026-10-25T18:07:34+08:00
+未打印任何密码、密钥或私人会话；临时账号为本机开发探针使用。
+
+登录: 200
+建行程: 200
+确认条件: 200
+工作台含 GA 入口: True
+工作台含未接入提示: True
+运行详情 HTTP: 200 最终地址: http://127.0.0.1:8734/planning/trips/15/ga-runs/1/
+详情含逐代摘要: True
+详情含计数: True
+详情含停止原因: True
+运行记录: 1 succeeded generations_exhausted {'submissions': 244, 'calculations': 34, 'cache_hits': 210, 'elite_reused': 20, 'elite_evaluated': 0, 'final_verifications': 1, 'errors': 0}
+最好路线: ['SYN-A', 'SYN-C', 'SYN-B']
+是否自动采用: False
+运行列表 HTTP 200 且含记录: True True
+结论: 通过
+exit=0
+（服务器已停止）

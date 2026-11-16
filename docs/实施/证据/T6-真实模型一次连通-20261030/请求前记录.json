@@ -1,0 +1,34 @@
+{
+  "kind": "single live connectivity probe, not a planning or formal experiment result",
+  "frozen_at_utc": "2026-10-30T00:48:50.150649+00:00",
+  "requested_model": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0,
+    "max_tokens": 64
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "只输出JSON，不调用工具。"
+    },
+    {
+      "role": "user",
+      "content": "请返回{\"order\":[\"SYN-A\"],\"reason\":\"连通检查\"}"
+    }
+  ],
+  "price": {
+    "version": "DeepSeek-V4.1-Flash-1017",
+    "source_date": "2026-10-26",
+    "input_micros_per_million": 2000000,
+    "cached_input_micros_per_million": 40000,
+    "output_micros_per_million": 8000000,
+    "source_note": "官方定价页高峰档：缓存命中 0.04 元、未命中 2 元、输出 8 元 / 百万 token（2026-10-26 核验）",
+    "configured": true
+  },
+  "budget_before": {
+    "budget_micros": 10000000,
+    "spent_micros": 60676,
+    "reserved_micros": 0
+  },
+  "maximum_requests": 1
+}

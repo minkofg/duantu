@@ -1,0 +1,16 @@
+﻿===== T2 证据 24：本机开发服务器冒烟（真实监听 + HTTP 请求）=====
+命令: manage.py runserver 127.0.0.1:8731 --noreload（后台），随后逐页请求
+采集时间(本机): 2026-10-25T12:27:40+08:00
+
+首页                         HTTP 200  bytes=3144
+景点列表                       HTTP 200  bytes=5853
+景点详情                       HTTP 200  bytes=5366
+登录页                        HTTP 200  bytes=2577
+我的行程（未登录应跳转）               失败：对象的当前状态使该操作无效。
+本地 Bootstrap CSS           HTTP 200  bytes=232803
+--- 服务器已停止 ---
+
+[补充] 未登录访问私有页面（跟随重定向，记录最终地址）
+  最终 HTTP 200 最终地址=http://127.0.0.1:8731/accounts/login/?next=/planning/trips/
+  执行页（未登录）最终 HTTP 200 最终地址=http://127.0.0.1:8731/accounts/login/?next=/execution/trips/1/
+[进程管理] 开发服务器用 manage.py runserver 前台运行；本次冒烟测试用后台作业启动并在采集后停止，未留下常驻进程。

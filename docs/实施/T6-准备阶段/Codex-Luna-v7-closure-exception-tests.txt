@@ -1,0 +1,154 @@
+Creating test database for alias 'default'...
+
+Destroying old test database for alias 'default'...
+
+Found 12 test(s).
+System check identified no issues (0 silenced).
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+V7_REALDATA_ROUTE {"adopted_formally_passed": true, "adopted_plan_id": 1, "conflict_codes": [], "date": "2026-11-01", "drive_seconds": 1701, "finish_sod": 46701, "ga_counts": {"cache_hits": 30, "calculations": 2, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 1, "order": ["CS-REAL-25", "CS-REAL-28"], "reservation_test_input": "explicit test-user statements, not online bookings", "rest_seconds": 1800, "return_sod": 46701, "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 10800}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+V7_REALDATA_ROUTE {"adopted_formally_passed": true, "adopted_plan_id": 1, "conflict_codes": [], "date": "2026-10-31", "drive_seconds": 1569, "finish_sod": 51969, "ga_counts": {"cache_hits": 30, "calculations": 2, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_status": "succeeded", "ga_stop_reason": "generations_exhausted", "interest_score": 1, "order": ["CS-REAL-31", "CS-REAL-26"], "reservation_test_input": "explicit test-user statements, not online bookings", "rest_seconds": 1800, "return_sod": 51969, "start_sod": 32400, "ticket_cents": 0, "visit_seconds": 16200}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+{
+  "dataset_key": "REAL-DS-CS/2026-10-31.7-review",
+  "input_version": "REAL-DS-CS/2026-10-31.7-review",
+  "format": "compiled_catalog_records",
+  "apply": true,
+  "dry_run": false,
+  "planning_ready": false,
+  "counts": {
+    "places_in_file": 32,
+    "places_created": 32,
+    "places_unchanged": 0,
+    "versions_created": 32,
+    "versions_appended": 0,
+    "versions_kept": 0,
+    "legs_created": 812,
+    "legs_appended": 0,
+    "legs_kept": 0
+  },
+  "dataset_created": true,
+  "dataset_exists": true,
+  "dataset_is_synthetic": false,
+  "catalog_revision": 2
+}
+............
+----------------------------------------------------------------------
+Ran 12 tests in 23.755s
+
+OK
+Destroying test database for alias 'default'...
+
+V7_EDGE_BROWSER {"adopted": true, "adoptedTextTail": "20\t11 ����\t���������� �� ����ʡ�����\n����\t11:20\t14:20\t180 ����\t����ʡ�����\n�ݳ�\t14:20\t14:25\t4 ����\t����ʡ����� �� �о�Ԥ�����������㣨��һ�㳡һ�������������ο���\n�������飺ʱ���ߵ��ڲ�����뾫ȷ����\n��Ʊ��ϸ\n����\t�Ʒ���Դ\t���\n����������\t��׼Ʊ��\t0.00 Ԫ\n����ʡ�����\t��׼Ʊ��\t0.00 Ԫ\n���ɷ���\n\n������ʵ�ֵ��Ŵ��㷨����һ�ݺ�ѡ·�ߣ����˹����Ź���ͬһ��ͳһ���㡣 ���ɲ����Զ����ã��������Ƚ���������̡� ��ǰ��;�����ɳ�ʼ������\n\nʹ��Ĭ�ϲ�������\n���м�¼\nĬ�ϲ����Ѱ�����Ĭ��ֵ��ã����� 20261025����Ⱥ 80 �ȣ��� �������չ������ĸ߼������������ֻ�ܱ����Ŵ��㷨��������ģ�͡��������ͼ��\n�߼���������ѡ����չ������Ĭ��ֵ��\n#\t״̬\tֹͣԭ��\t�ύ / ����\t���·��\t\n1\t�����ɿ��÷���\t�ﵽ������\t32 / 30\tCS-REAL-26,CS-REAL-31\t����\nԤ����¼��ѡ��һ��ȥ�Ƚϣ�\n˳��\t��ʽͨ��\t״̬\t����\n���������� �� ����ʡ�����\t��\t�ѱ��µĲ������\t\n�Ƚ�\n\n���������� �� ����ʡ�����\t��\t���и��µ�Ԥ��\t\n�Ƚ�\n�������飺���ɼ�¼���ƻ��汾���޶���\n��ͼ��ִ��\n˳�����ͼ����\n\n��ͼ���ֶ����أ�������ġ����ص�ͼ���Ż�����ٷ� SDK���رջ����ʱ������ʾ�ɹ�״̬��Ҳ�����Զ����ԡ� ���˳����ɸ�����Ӧλ�ã����������Ѻ�ʵ����Ľڵ���Ч����\n\n����������\n����ʡ�����\n\nΪʲô��ͼ�Ͽ�����·�ߣ���ǰ·��ʹ�úϳɲ������ݣ�1 ���ϳ���� + 5 ���ϳɾ��㡢30 ������·�Σ���û����ʵ��γ�ȡ�\n\n��˵�ͼ�����˳�򻭳���ʵ�ݳ�·�ߣ�Ҳ����Ѻϳɵ�Ͷ����ʵ����λ�ã�·�����Եڶ����ġ�·��ʱ���ߡ�Ϊ׼��\n\n��ͼ��������ʾ��\n���ص�ͼ\n\n���򣺳�ɳ����ͼ�����Զ����أ�Ҳ�����Զ����ԣ� �رջ����ʱ������ʾ�ɹ�״̬����ͼֻ����������ʾ����д�����ݿ⡢���ջ�������洢��\n\n��������ص�ͼ����Ż�����ٷ� SDK�������Զ����أ�Ҳ�����Զ����ԡ�\n�ɶ�λ�ڵ㣺0 ��\n���ɶ�λ�ڵ㣺3 ��\n�о�Ԥ�����������㣨��һ�㳡һ�������������ο���������δ��ʵ\n���������ݣ�����δ��ʵ\n����ʡ����ݣ�����δ��ʵ\n\n��ͼֻ��ʾ�ڵ�λ����˳����������������ߡ�����˳���Ϊ�ݳ�·�����κ����߼ݳ�չʾ������Ϊ GA/tripcalc �Ľ�ͨ���ݡ�\n\n��ͼֻ����������ʾ���޿ɿ������ϳɽڵ���ȷ���ɶ�λ����Ӧ�ò��ѵ�ͼ����д�����ݿ⡢���ջ�������洢��\n\n�������飺�ڵ������ͼ������Դ\n��ʼִ��\n��ʼִ��\n\n��ʼǰ���鹫�����ϸ����뵱ǰȷ���������б仯�������º��㲢���á���ʼ���������ϱ����ᡣ\n\n��;����·�߹滮ϵͳ �� ��ҵ�����ʾ �� ������� �� ����������������Դ", "adopted_plan_id_test_database_only": 2, "currentUrl": "http://localhost:52246/planning/trips/1/", "date": "2026-10-31", "externalBlocked": [], "gaTextTail": "��ʾ���ݣ��滮�����Ĭ��ʹ�úϳɲ������ݣ�SYN-DS-T0/1.0.0����������ʵ�������ϡ� ��ʵ������¼����Ϊ����ʵ������ʡ���� 2024 ��¼����ֻ֤����ʷ�����ԡ����ɹ滮�� AI �����빫��������ʵ�֣���ͼ���ֶ����أ����ϳɵ�û����ʵ��γ�ȣ�������ʾ��ʵ·�ߡ�\n�� GA ���� #1 ��ɣ�ֹͣԭ�� generations_exhausted�������ύ 32 �Σ����� 30 �Σ���\n���ɷ����Ľ��\n���� #1 �� �û����� �� ״̬ �����ɿ��÷��� �� �����ɿɱȽϵ�Ԥ��\n���ع���̨\n�����б�\n��һ�� �� �� 5 ��\n��ʱ���߲�ȷ�ϲ���\n\n���ɲ����Զ����ã����ڱȽ�ҳȷ��˳�򡢽���ʱ�����ۼ���Ʊ���ٲ��á�\n\n����Ƚ������\n��һ�ֵĽ���\n�Ƿ��ҵ����з���\n��\n��ʽͨ������������ִ����ϣ�\n��\n����˳��\n���������� �� ����ʡ�����\n��ͨ�ϼ�\n25 ����\nԤ��ƫ��\nδ֪\nʱ��ƫ��\nδ����\n��Ȥ�� / �ƻ�������\n1 / 2\n�������飺�����롢ֹͣԭ����ԭʼ�ھ�\n�������飺ԭʼ�������������汾��ÿһ��ժҪ����ط�����\n��;����·�߹滮ϵͳ �� ��ҵ�����ʾ �� ������� �� ����������������Դ", "ga_counts": {"cache_hits": 30, "calculations": 2, "elite_evaluated": 0, "elite_reused": 8, "errors": 0, "final_verifications": 1, "submissions": 32}, "ga_stop_reason": "generations_exhausted", "ga_succeeded": true, "http500": [], "manualTextTail": "��ʾ���ݣ��滮�����Ĭ��ʹ�úϳɲ������ݣ�SYN-DS-T0/1.0.0����������ʵ�������ϡ� ��ʵ������¼����Ϊ����ʵ������ʡ���� 2024 ��¼����ֻ֤����ʷ�����ԡ����ɹ滮�� AI �����빫��������ʵ�֣���ͼ���ֶ����أ����ϳɵ�û����ʵ��γ�ȣ�������ʾ��ʵ·�ߡ�\n�����ɺ���Ԥ����Ԥ�����Ḳ�ǵ�ǰ���õļƻ���\n�Ƚϣ����Ԥ���뵱ǰ�ƻ�\n�����˳�򡢽���ʱ�̺��ۼ���Ʊ�ı仯���پ���Ҫ��Ҫ���á�\n���ع���̨\n1�����ѡ\n�ں�ѡ�嵥�������㣬�����ȥ��\n2�����г�\nѡ���ڣ���һ����������г̡�\n3ȷ������\n��㡢�𷵡�Ԥ�㡢��Ϣ��ԤԼ��\n4���ɷ���\n��Ĭ�ϲ�������һ�ݺ�ѡ·�ߡ�\n5�Ƚϲ���\n��ʱ���ߣ��ȽϺ���üƻ���\n6��ʼִ��\n��ʵ�ʽ��ȱ��棬�ɾ����������\n��һ�� �� �� 5 ��\nȷ�ϲ������Ԥ��\n\n���û������µļƻ��汾������ǰ����������ʷ�ƻ������������ú���ܵ�����������ʼִ�С���\n\nȷ�ϲ��ø�Ԥ��\n�仯�Ա�\n��ǰ����\t��û�в��ù��ƻ�\nԭ˳��\t��\nԤ��˳��\t���������� �� ����ʡ�����\n��������\t���������ݡ�����ʡ�����\n�Ƴ�����\t��\n˳���Ƿ�仯\t��\n����ʱ�� ԭ / Ԥ��\t�� / 14:25\n�ۼ���Ʊ ԭ / Ԥ��\tδ֪ / 0.00 Ԫ\n��ʽͨ�� ԭ / Ԥ��\t�� / ��\n�������飺�ڲ�����˳��\nԤ������������\n��ʽͨ��\n��\nʱ�������\n��\nδ��ӲԼ��ͨ��\n��\n�ۼ�Ԥ��ͨ��\n��\n������ / �����̿���\n�� / ��\n��Ʊ �Ѹ� / ���� / �ۼ�\n0.00 Ԫ / 0.00 Ԫ / 0.00 Ԫ\nԤ�� / ����\n100.00 Ԫ / ��\n���� / ��ֹ\n14:25 / 18:00\n��Ȥ��\n1\n��ȥ ������ / δ����\n���������ݡ�����ʡ����� / ��\n���ʱ����\n��\t��\tֹ\tʱ��\tλ��\n��Ϣ\t09:00\t09:30\t30 ����\t�о�Ԥ�����������㣨��һ�㳡һ�������������ο���\n�ݳ�\t09:30\t09:38\t8 ����\t�о�Ԥ�����������㣨��һ�㳡һ�������������ο��� �� ����������\n����\t09:38\t11:08\t90 ����\t����������\n�ݳ�\t11:08\t11:20\t11 ����\t���������� �� ����ʡ�����\n����\t11:20\t14:20\t180 ����\t����ʡ�����\n�ݳ�\t14:20\t14:25\t4 ����\t����ʡ����� �� �о�Ԥ�����������㣨��һ�㳡һ�������������ο���\n�������飺ʱ���ߵ��ڲ�����뾫ȷ����\n��Ʊ��ϸ\n����\t�Ʒ���Դ\t���\n����������\t��׼Ʊ��\t0.00 Ԫ\n����ʡ�����\t��׼Ʊ��\t0.00 Ԫ\n��;����·�߹滮ϵͳ �� ��ҵ�����ʾ �� ������� �� ����������������Դ", "manual_formally_passed": true, "pageErrors": [], "passed": true, "route": ["CS-REAL-26", "CS-REAL-31"], "screenshots": ["D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-login.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-candidates.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-condition-review.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-condition-confirmed.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-manual-preview.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-ga-result.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-compare.png", "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate/v7-browser-adopted.png"], "steps": ["test user logged in through the real login form", "added real candidates and marked both as must visit", "reviewed date-bound conditions with interest, origin rest, and explicit user reservation statements", "confirmed the reviewed condition version", "saved the manual route order through visible workbench controls", "completed manual route calculation and preview", "returned from the manual preview comparison to the workbench", "pure GA completed and displayed its production run result page", "confirmed adoption through the comparison page"], "summary_file": "D:\\ai\\deepseek\\��ҵ���\\experiments\\artifacts\\codex_v7_browser_final_closedate\\v7-browser-summary.json", "tripUrl": "http://localhost:52246/planning/trips/1/", "trip_pk_test_database_only": 1}

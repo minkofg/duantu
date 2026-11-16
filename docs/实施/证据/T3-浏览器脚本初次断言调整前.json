@@ -1,0 +1,22 @@
+{
+  "runId": 1792930971086,
+  "steps": [
+    {
+      "name": "隔离用户注册"
+    },
+    {
+      "name": "两候选甲必去及休息条件确认"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "http500": [],
+  "tripUrl": "http://127.0.0.1:8732/planning/trips/1/",
+  "firstRun": "http://127.0.0.1:8732/planning/trips/1/ga-runs/1/",
+  "mobileRun": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "passed": false,
+  "error": "GA自动采用\n\n1 !== 0\n"
+}
