@@ -14,5 +14,5 @@ urlpatterns = [
     path("moderation/", views.section_placeholder, {"section": "moderation"}, name="moderation"),
     path("stats/", views.section_placeholder, {"section": "stats"}, name="stats"),
     path("experiments/", views.section_placeholder, {"section": "experiments"}, name="experiments"),
-    path("users/", views.section_placeholder, {"section": "users"}, name="users"),
+    path("users/", views.users, name="users"),
 ]

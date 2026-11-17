@@ -8,9 +8,10 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
-from . import services
+from . import services, user_services
 
 
 @dataclass(frozen=True)
@@ -109,6 +110,39 @@ def overview(request):
         }
     )
     return render(request, "management/overview.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET", "POST"])
+def users(request):
+    if request.method == "POST":
+        ok, feedback = user_services.set_user_active_status(
+            actor=request.user,
+            target_user_id=request.POST.get("user_id", ""),
+            action=request.POST.get("action", ""),
+        )
+        if ok:
+            messages.success(request, feedback)
+        else:
+            messages.error(request, feedback)
+        query_string = user_services.build_users_query_string(
+            query=request.POST.get("q", ""),
+            status_filter=request.POST.get("status", "all"),
+            page=request.POST.get("page", ""),
+        )
+        target_url = reverse("management:users")
+        if query_string:
+            target_url = f"{target_url}?{query_string}"
+        return redirect(target_url)
+
+    context = user_services.build_users_context(
+        actor=request.user,
+        query=request.GET.get("q", ""),
+        status_filter=request.GET.get("status", "all"),
+        page_number=request.GET.get("page"),
+    )
+    context["section"] = SECTION_BY_KEY["users"]
+    return render(request, "management/users.html", context)
 
 
 @staff_member_required

@@ -12,17 +12,25 @@ from django.test import TestCase
 from django.urls import reverse
 
 from catalog.models import CatalogDataset, Place, PlaceKind
+from execution.models import TripPayment
 from maps.config import AmapConfig
 from planning.models import (
+    AiBatch,
+    AiBatchKind,
     AiBudget,
+    AiCall,
     AiLedger,
     AiLedgerStatus,
+    CandidateEntry,
+    ConditionPatch,
     GenerationOutcome,
     GenerationRequest,
     GenerationSource,
     IdempotencyRecord,
     MICROS_PER_CENT,
+    Trip,
 )
+from accounts.models import Profile
 from sharing.models import CommentStatus, PublicRoute, PublicRouteComment, PublicStatus
 
 PORTAL_SECTIONS = (
@@ -91,6 +99,9 @@ class ManagePortalBaseTests(TestCase):
                 self.assertIn(label, body)
                 if route_name == "management:overview":
                     self.assertIn("日常运营概览", body)
+                elif route_name == "management:users":
+                    self.assertIn("用户管理", body)
+                    self.assertIn("账号状态", body)
                 else:
                     self.assertIn("manage-empty-card", body)
 
@@ -263,3 +274,247 @@ class ManageOverviewTests(TestCase):
         self.assertTrue(blocked_reset.context["budget_error"])
         self.assertEqual(AiBudget.current().budget_micros, 20_000_000)
 
+
+class ManageUsersTests(TestCase):
+    def setUp(self):
+        self.User = get_user_model()
+        self.password = "Passw0rd!2026"
+        self.superuser = self.User.objects.create_superuser("root-admin", password=self.password, email="")
+        Profile.objects.create(user=self.superuser, nickname="主超管")
+        self.staff = self.User.objects.create_user("ops-staff", password=self.password, is_staff=True)
+        Profile.objects.create(user=self.staff, nickname="运营管理员")
+        self.normal = self.User.objects.create_user("alice-traveler", password=self.password)
+        Profile.objects.create(user=self.normal, nickname="爱丽丝")
+        self.no_profile_user = self.User.objects.create_user("bob-noprofile", password=self.password)
+        self.inactive_user = self.User.objects.create_user("dormant-user", password=self.password, is_active=False)
+        Profile.objects.create(user=self.inactive_user, nickname="已停用用户")
+        self.url = reverse("management:users")
+
+    def test_users_page_lists_accounts_roles_nicknames_and_statuses(self):
+        self.client.force_login(self.staff)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+
+        for col in ("用户名", "昵称", "角色", "注册时间", "账号状态", "操作"):
+            self.assertIn(col, body)
+        self.assertIn("root-admin", body)
+        self.assertIn("主超管", body)
+        self.assertIn("超级管理员", body)
+        self.assertIn("ops-staff", body)
+        self.assertIn("运营管理员", body)
+        self.assertIn("管理员", body)
+        self.assertIn("alice-traveler", body)
+        self.assertIn("爱丽丝", body)
+        self.assertIn("普通用户", body)
+        self.assertIn("bob-noprofile", body)
+        self.assertIn("未设置", body)
+        self.assertIn("dormant-user", body)
+        self.assertIn("启用", body)
+        self.assertIn("停用", body)
+
+        ctx = response.context
+        self.assertEqual(ctx["summary"]["total_count"], 5)
+        self.assertEqual(ctx["summary"]["active_count"], 4)
+        self.assertEqual(ctx["summary"]["inactive_count"], 1)
+        self.assertEqual(ctx["summary"]["admin_count"], 2)
+
+    def test_users_search_status_filter_and_pagination(self):
+        for idx in range(22):
+            self.User.objects.create_user(f"batch-user-{idx:02d}", password=self.password)
+
+        self.client.force_login(self.staff)
+
+        # 按用户名关键字搜索
+        by_name = self.client.get(self.url, {"q": "ALICE"})
+        self.assertEqual(by_name.status_code, 200)
+        self.assertEqual([r.username for r in by_name.context["rows"]], ["alice-traveler"])
+
+        # 按昵称关键字搜索
+        by_nick = self.client.get(self.url, {"q": "运营管理"})
+        self.assertEqual(by_nick.status_code, 200)
+        self.assertEqual([r.username for r in by_nick.context["rows"]], ["ops-staff"])
+
+        # 按状态筛选
+        inactive_only = self.client.get(self.url, {"status": "inactive"})
+        self.assertEqual(inactive_only.status_code, 200)
+        self.assertEqual([r.username for r in inactive_only.context["rows"]], ["dormant-user"])
+
+        # 组合筛选（关键字 + 状态）无匹配时展示空态
+        empty_resp = self.client.get(self.url, {"q": "alice", "status": "inactive"})
+        self.assertEqual(empty_resp.status_code, 200)
+        self.assertEqual(len(empty_resp.context["rows"]), 0)
+        self.assertIn("没有符合条件的用户账号", empty_resp.content.decode("utf-8"))
+
+        # 分页保留筛选条件
+        page1 = self.client.get(self.url, {"q": "batch-user", "status": "active"})
+        self.assertEqual(page1.status_code, 200)
+        self.assertEqual(page1.context["page_obj"].paginator.num_pages, 2)
+        self.assertEqual(len(page1.context["rows"]), 20)
+        self.assertIn("q=batch-user", page1.content.decode("utf-8"))
+        self.assertIn("status=active", page1.content.decode("utf-8"))
+
+        page2 = self.client.get(self.url, {"q": "batch-user", "status": "active", "page": 2})
+        self.assertEqual(page2.status_code, 200)
+        self.assertEqual(len(page2.context["rows"]), 2)
+
+    def test_staff_can_deactivate_and_reactivate_user_preserving_filters(self):
+        other_staff = self.User.objects.create_user("second-staff", password=self.password, is_staff=True)
+        self.client.force_login(self.staff)
+
+        # 停用普通用户，并保留搜索与状态筛选参数
+        resp = self.client.post(
+            self.url,
+            {"user_id": self.normal.pk, "action": "deactivate", "q": "alice", "status": "all"},
+            follow=True,
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.redirect_chain[-1][0], f"{self.url}?q=alice")
+        self.normal.refresh_from_db()
+        self.assertFalse(self.normal.is_active)
+        self.assertIn("已停用账号 alice-traveler", resp.content.decode("utf-8"))
+
+        # 停用后无法登录
+        test_client = self.client_class()
+        self.assertFalse(test_client.login(username="alice-traveler", password=self.password))
+
+        # 重新启用普通用户
+        reactivate = self.client.post(
+            self.url,
+            {"user_id": self.normal.pk, "action": "activate", "q": "alice"},
+            follow=True,
+        )
+        self.assertEqual(reactivate.status_code, 200)
+        self.normal.refresh_from_db()
+        self.assertTrue(self.normal.is_active)
+        self.assertIn("已启用账号 alice-traveler", reactivate.content.decode("utf-8"))
+        self.assertTrue(test_client.login(username="alice-traveler", password=self.password))
+
+        # 管理员也可停用另一位普通管理员（非自身、非超级管理员）
+        self.client.post(self.url, {"user_id": other_staff.pk, "action": "deactivate"})
+        other_staff.refresh_from_db()
+        self.assertFalse(other_staff.is_active)
+
+    def test_self_lock_and_last_superuser_guards(self):
+        # 1. 管理员不能停用自己
+        self.client.force_login(self.staff)
+        self_resp = self.client.post(
+            self.url, {"user_id": self.staff.pk, "action": "deactivate"}, follow=True
+        )
+        self.assertEqual(self_resp.status_code, 200)
+        self.staff.refresh_from_db()
+        self.assertTrue(self.staff.is_active)
+        self.assertIn("当前登录的管理员账号自身", self_resp.content.decode("utf-8"))
+
+        # 2. 仅剩最后一个可用超级管理员时，任何管理员都不能停用它
+        last_super_resp = self.client.post(
+            self.url, {"user_id": self.superuser.pk, "action": "deactivate"}, follow=True
+        )
+        self.assertEqual(last_super_resp.status_code, 200)
+        self.superuser.refresh_from_db()
+        self.assertTrue(self.superuser.is_active)
+        self.assertIn("最后一个可用超级管理员", last_super_resp.content.decode("utf-8"))
+
+        # 3. 存在第二个可用超级管理员时，可停用其中非自身的超级管理员
+        second_super = self.User.objects.create_superuser("second-super", password=self.password, email="")
+        ok_resp = self.client.post(
+            self.url, {"user_id": second_super.pk, "action": "deactivate"}, follow=True
+        )
+        self.assertEqual(ok_resp.status_code, 200)
+        second_super.refresh_from_db()
+        self.assertFalse(second_super.is_active)
+
+        # 停用后 root-admin 再次成为唯一可用超级管理员，仍受保护
+        blocked_again = self.client.post(
+            self.url, {"user_id": self.superuser.pk, "action": "deactivate"}, follow=True
+        )
+        self.assertEqual(blocked_again.status_code, 200)
+        self.superuser.refresh_from_db()
+        self.assertTrue(self.superuser.is_active)
+
+        # 4. 超级管理员自身也不能停用自己
+        self.client.force_login(self.superuser)
+        super_self = self.client.post(
+            self.url, {"user_id": self.superuser.pk, "action": "deactivate"}, follow=True
+        )
+        self.assertEqual(super_self.status_code, 200)
+        self.superuser.refresh_from_db()
+        self.assertTrue(self.superuser.is_active)
+
+        # 5. 可以重新启用已停用的超级管理员
+        enable_second = self.client.post(
+            self.url, {"user_id": second_super.pk, "action": "activate"}, follow=True
+        )
+        self.assertEqual(enable_second.status_code, 200)
+        second_super.refresh_from_db()
+        self.assertTrue(second_super.is_active)
+
+    def test_permission_isolation_and_invalid_post_actions(self):
+        # 未登录与普通用户 POST 均拦截且不修改目标状态
+        for actor in (None, self.normal):
+            if actor is None:
+                self.client.logout()
+            else:
+                self.client.force_login(actor)
+            denied = self.client.post(self.url, {"user_id": self.no_profile_user.pk, "action": "deactivate"})
+            self.assertIn(denied.status_code, (302, 403))
+            self.no_profile_user.refresh_from_db()
+            self.assertTrue(self.no_profile_user.is_active)
+
+        # 管理员发送异常参数不会 500
+        self.client.force_login(self.staff)
+        bad_user = self.client.post(self.url, {"user_id": "999999", "action": "deactivate"}, follow=True)
+        self.assertEqual(bad_user.status_code, 200)
+        self.assertIn("未找到对应的用户账号", bad_user.content.decode("utf-8"))
+
+        bad_action = self.client.post(
+            self.url, {"user_id": self.normal.pk, "action": "delete_forever"}, follow=True
+        )
+        self.assertEqual(bad_action.status_code, 200)
+        self.assertIn("不支持的账号操作", bad_action.content.decode("utf-8"))
+        self.normal.refresh_from_db()
+        self.assertTrue(self.normal.is_active)
+
+    def test_privacy_boundary_excludes_private_trips_favorites_executions_and_ai_chat(self):
+        place = Place.objects.create(code="PRIV-P1", name="绝密景点_SECRET_PLACE", kind=PlaceKind.ATTRACTION)
+        CandidateEntry.objects.create(owner=self.normal, place=place, is_must_visit=True)
+        trip = Trip.objects.create(owner=self.normal, name="绝密私人行程_SECRET_TRIP_NAME", trip_date=date(2026, 11, 20))
+        TripPayment.objects.create(trip=trip, place=place, amount_cents=2500)
+        batch = AiBatch.objects.create(
+            owner=self.normal,
+            trip=trip,
+            kind=AiBatchKind.CLARIFY,
+            request_key="secret-req-1",
+            input_snapshot={"user_message": "绝密AI输入_SECRET_INPUT"},
+        )
+        AiCall.objects.create(
+            batch=batch,
+            stage="interpret",
+            request_excerpt="绝密AI对话内容_SECRET_CHAT",
+            response_excerpt="绝密AI回复_SECRET_REPLY",
+        )
+        ConditionPatch.objects.create(
+            owner=self.normal,
+            trip=trip,
+            batch=batch,
+            reply="绝密AI确认_SECRET_PATCH",
+            note="绝密笔记_SECRET_NOTE",
+        )
+
+        self.client.force_login(self.staff)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+
+        for secret in (
+            "绝密景点_SECRET_PLACE",
+            "绝密私人行程_SECRET_TRIP_NAME",
+            "绝密AI输入_SECRET_INPUT",
+            "绝密AI对话内容_SECRET_CHAT",
+            "绝密AI回复_SECRET_REPLY",
+            "绝密AI确认_SECRET_PATCH",
+            "绝密笔记_SECRET_NOTE",
+            "/planning/trips/",
+            "/execution/",
+        ):
+            self.assertNotIn(secret, body)
