@@ -14,7 +14,7 @@ urlpatterns = [
     path("places/new/", views.place_edit, name="place_create"),
     path("places/<int:place_id>/", views.place_edit, name="place_edit"),
     path("moderation/", views.moderation, name="moderation"),
-    path("stats/", views.section_placeholder, {"section": "stats"}, name="stats"),
-    path("experiments/", views.section_placeholder, {"section": "experiments"}, name="experiments"),
+    path("stats/", views.stats, name="stats"),
+    path("experiments/", views.experiments, name="experiments"),
     path("users/", views.users, name="users"),
 ]

@@ -13,7 +13,7 @@ from django.views.decorators.http import require_http_methods
 
 from catalog.models import Place
 
-from . import moderation_services, place_services, services, user_services
+from . import experiment_services, moderation_services, place_services, services, stats_services, user_services
 
 
 @dataclass(frozen=True)
@@ -241,6 +241,34 @@ def moderation(request):
     )
     context["section"] = SECTION_BY_KEY["moderation"]
     return render(request, "management/moderation.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET"])
+def stats(request):
+    context = stats_services.build_stats_context(
+        stream=request.GET.get("type", stats_services.STREAM_ALL),
+        date_from=request.GET.get("date_from", ""),
+        date_to=request.GET.get("date_to", ""),
+        outcome=request.GET.get("outcome", "all"),
+        page_number=request.GET.get("page"),
+    )
+    context["section"] = SECTION_BY_KEY["stats"]
+    return render(request, "management/stats.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET"])
+def experiments(request):
+    context = experiment_services.build_experiments_context(
+        batch_id=request.GET.get("batch", ""),
+        task=request.GET.get("task", ""),
+        seed=request.GET.get("seed", ""),
+        page_number=request.GET.get("page"),
+        show_details=request.GET.get("show_details", ""),
+    )
+    context["section"] = SECTION_BY_KEY["experiments"]
+    return render(request, "management/experiments.html", context)
 
 
 @staff_member_required

@@ -1,0 +1,194 @@
+{% extends "management/base.html" %}
+
+{% block title %}算法对比 · 管理端 · 短途旅行规划{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{{ section.title }}</h1>
+    <p>{{ section.summary }}</p>
+  </div>
+</div>
+
+{% if not has_batch %}
+  <section class="manage-empty-card" aria-label="算法对照空态说明">
+    <span class="manage-empty-icon" aria-hidden="true">
+      {% include "sharing/_route_icon.html" with icon=section.icon %}
+    </span>
+    <h2>暂无已冻结的算法对照实验批次</h2>
+    <p>本页面仅以只读方式展示已冻结的正式对比实验批次结果，不直接触发批量实验。</p>
+  </section>
+{% else %}
+  <section class="manage-panel manage-exp-summary-panel" aria-label="冻结实验批次结论">
+    <div class="manage-exp-batch-head">
+      <div>
+        <div class="manage-section-eyebrow">只读冻结实验批次</div>
+        <h2 class="manage-exp-batch-title">{{ batch_label }}</h2>
+      </div>
+      <div class="manage-exp-batch-badges">
+        <span class="manage-pill is-online">已冻结 · 只读</span>
+        <span class="manage-version-badge manage-mono">{{ batch_id }}</span>
+      </div>
+    </div>
+
+    {% if batches|length > 1 %}
+      <form method="get" action="{% url 'management:experiments' %}" class="manage-exp-batch-switch">
+        <label for="id_exp_batch" class="manage-stats-field-label">切换批次</label>
+        <select id="id_exp_batch" name="batch" class="form-select form-select-sm">
+          {% for item in batches %}
+            <option value="{{ item.id }}"{% if item.active %} selected{% endif %}>{{ item.label }}（{{ item.id }}）</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-outline-primary btn-sm">查看</button>
+      </form>
+    {% endif %}
+
+    <div class="manage-exp-compare-grid">
+      {% for card in comparison_cards %}
+        <article class="manage-exp-card{% if card.key == 'fixture' %} is-ai{% endif %}">
+          <div class="manage-exp-card-head">
+            <div>
+              <div class="manage-exp-card-subtitle">{{ card.subtitle }}</div>
+              <h3 class="manage-exp-card-title">{{ card.title }}</h3>
+            </div>
+            <span class="manage-pill {% if card.key == 'fixture' %}is-indigo{% else %}is-inactive{% endif %}">{{ card.count }} 次运行</span>
+          </div>
+          <div class="manage-exp-metrics">
+            <div class="manage-exp-metric">
+              <span class="manage-exp-metric-label">通过率</span>
+              <strong class="manage-exp-metric-value">{{ card.pass_rate_display }}</strong>
+              <span class="manage-exp-metric-note">通过 {{ card.passed }} / {{ card.count }} 次</span>
+            </div>
+            <div class="manage-exp-metric">
+              <span class="manage-exp-metric-label">平均耗时</span>
+              <strong class="manage-exp-metric-value">{{ card.mean_ms_display }}</strong>
+              <span class="manage-exp-metric-note">{{ card.timed }} 条搜索耗时样本</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="manage-exp-conclusion-note mb-0">
+      共 {{ overview.planned_runs }} 条对照运行（{{ overview.main_control_runs }} 条正常场景全通过、{{ overview.diagnostic_runs }} 条人工故障场景按预期未通过；{{ overview.compared_pairs }} 组双成功配对路线质量持平）；模型阶段真实调用 {{ overview.live_calls }} 次，按冻结价估算花费 <strong>¥{{ overview.estimated_cost_yuan }}</strong>。
+    </p>
+
+    <details class="manage-tech-details">
+      <summary>查看实验冻结口径</summary>
+      <div class="manage-tech-body">
+        <span>模型：<strong class="manage-mono">{{ overview.requested_model }}</strong></span>
+        <span>冻结价估算微元：<strong class="manage-mono">{{ overview.estimated_cost_micros|default_if_none:"—" }} 微元</strong></span>
+        {% if batch_notice %}
+          <span>批次说明：{{ batch_notice }}</span>
+        {% endif %}
+      </div>
+    </details>
+  </section>
+
+  <details class="manage-panel manage-exp-details"{% if details_open %} open{% endif %}>
+    <summary class="manage-exp-details-summary">
+      <span>展开逐条实验明细（共 {{ total_runs_count }} 条 / {{ total_pairs_count }} 组配对）</span>
+      <span class="manage-exp-details-hint">按需展开，A/B 组配对同页展示</span>
+    </summary>
+
+    <div class="manage-exp-details-body">
+      <form method="get" action="{% url 'management:experiments' %}" class="manage-exp-filter-form">
+        {% if batches|length > 1 %}
+          <input type="hidden" name="batch" value="{{ batch_id }}">
+        {% endif %}
+        <input type="hidden" name="show_details" value="1">
+        <div class="manage-exp-filter-field">
+          <label class="manage-stats-field-label" for="id_exp_task">测试场景</label>
+          <select id="id_exp_task" name="task" class="form-select form-select-sm">
+            <option value="">全部场景</option>
+            {% for value in tasks %}
+              <option value="{{ value }}"{% if filters.task == value %} selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="manage-exp-filter-field">
+          <label class="manage-stats-field-label" for="id_exp_seed">随机种子</label>
+          <input id="id_exp_seed" type="text" name="seed" value="{{ filters.seed }}" class="form-control form-control-sm" placeholder="输入种子编号" autocomplete="off">
+        </div>
+        <div class="manage-users-filter-actions">
+          <button type="submit" class="btn btn-primary btn-sm">筛选</button>
+          {% if filters.has_active_filters %}
+            <a href="{% url 'management:experiments' %}?show_details=1{% if batches|length > 1 %}&amp;batch={{ batch_id }}{% endif %}" class="btn btn-outline-secondary btn-sm">重置</a>
+          {% endif %}
+        </div>
+      </form>
+
+      <div class="manage-users-list-head">
+        <h3 class="h6 mb-0">场景与随机种子配对明细</h3>
+        <span class="manage-users-result-count">命中 {{ filtered_pairs_count }} 组配对（每页 10 组 / 20 条）</span>
+      </div>
+
+      {% if pair_page.object_list %}
+        <div class="manage-table-wrap">
+          <table class="manage-exp-table">
+            <thead>
+              <tr>
+                <th scope="col">场景</th>
+                <th scope="col">组别</th>
+                <th scope="col">随机种子</th>
+                <th scope="col">结果</th>
+                <th scope="col">兴趣分</th>
+                <th scope="col">景点数</th>
+                <th scope="col">交通耗时</th>
+                <th scope="col">搜索耗时</th>
+                <th scope="col">停止原因</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for pair in pair_page %}
+                {% for row in pair %}
+                  <tr data-pair="{{ row.task_id }}:{{ row.seed }}">
+                    <td data-label="场景" class="manage-mono">
+                      {{ row.task_id }}
+                      {% if row.fault_injected %}
+                        <span class="manage-pill is-amber">人工故障</span>
+                      {% endif %}
+                    </td>
+                    <td data-label="组别">
+                      <span class="manage-pill {% if row.group == 'fixture' %}is-indigo{% else %}is-inactive{% endif %}">{{ row.group_label }}</span>
+                    </td>
+                    <td data-label="随机种子" class="manage-mono">{{ row.seed }}</td>
+                    <td data-label="结果">
+                      <span class="manage-pill {% if row.formally_passed %}is-online{% else %}is-danger{% endif %}">
+                        {{ row.formally_passed|yesno:"通过,未通过" }}
+                      </span>
+                    </td>
+                    <td data-label="兴趣分" class="manage-cell-num">{{ row.interest_score|default_if_none:"—" }}</td>
+                    <td data-label="景点数" class="manage-cell-num">{{ row.planned_count|default_if_none:"—" }}</td>
+                    <td data-label="交通耗时" class="manage-cell-num">{{ row.drive_display }}</td>
+                    <td data-label="搜索耗时" class="manage-cell-num">{{ row.search_ms_display }}</td>
+                    <td data-label="停止原因">{{ row.stop_label }}</td>
+                  </tr>
+                {% endfor %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {% if pair_page.has_other_pages %}
+          <nav class="manage-pagination" aria-label="实验配对分页">
+            <span class="manage-pagination-info">第 {{ pair_page.number }} / {{ pair_page.paginator.num_pages }} 页（{{ filtered_pairs_count }} 组配对 · A/B 同页）</span>
+            <div class="manage-pagination-actions">
+              {% if pair_page.has_previous %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'management:experiments' %}{% if prev_query %}?{{ prev_query }}{% endif %}">上一页</a>
+              {% endif %}
+              {% if pair_page.has_next %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'management:experiments' %}{% if next_query %}?{{ next_query }}{% endif %}">下一页</a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="manage-empty-inline">
+          <p class="mb-0">没有符合筛选条件的实验配对记录。</p>
+        </div>
+      {% endif %}
+    </div>
+  </details>
+{% endif %}
+{% endblock %}

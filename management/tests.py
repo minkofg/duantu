@@ -5,11 +5,13 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 import os
+import re
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from catalog.models import (
     CatalogDataset,
@@ -39,7 +41,10 @@ from planning.models import (
     GenerationSource,
     IdempotencyRecord,
     MICROS_PER_CENT,
+    MultiDayPlan,
     PlanVersion,
+    SearchRun,
+    SearchStatus,
     Trip,
 )
 from accounts.models import Profile
@@ -126,6 +131,12 @@ class ManagePortalBaseTests(TestCase):
                     self.assertIn("内容审核", body)
                     self.assertIn("公开路线", body)
                     self.assertIn("审核日志", body)
+                elif route_name == "management:stats":
+                    self.assertIn("运行统计", body)
+                    self.assertIn("规划总次数", body)
+                elif route_name == "management:experiments":
+                    self.assertIn("算法对比", body)
+                    self.assertIn("纯遗传算法", body)
                 elif route_name == "management:users":
                     self.assertIn("用户管理", body)
                     self.assertIn("账号状态", body)
@@ -1368,3 +1379,359 @@ class ManageModerationTests(TestCase):
                 "/execution/",
             ):
                 self.assertNotIn(secret, html)
+
+
+class ManageStatsTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user("stats-user", password="Passw0rd!2026")
+        self.inactive_staff = User.objects.create_user(
+            "stats-inactive-staff", password="Passw0rd!2026", is_staff=True, is_active=False
+        )
+        self.staff = User.objects.create_user("stats-staff", password="Passw0rd!2026", is_staff=True)
+        self.url = reverse("management:stats")
+
+    def test_empty_database_zero_denominator_and_permission_isolation(self):
+        for actor in (None, self.user, self.inactive_staff):
+            if actor is None:
+                self.client.logout()
+            else:
+                self.client.force_login(actor)
+            resp = self.client.get(self.url)
+            self.assertIn(resp.status_code, (302, 403))
+
+        self.client.force_login(self.staff)
+        resp = self.client.get(self.url)
+        self.assertEqual(resp.status_code, 200)
+        body = resp.content.decode("utf-8")
+        for label in ("规划总次数", "规划成功率", "平均生成耗时", "AI 累计估算花费", "热门景点 Top 5", "兴趣标签 Top 5"):
+            self.assertIn(label, body)
+        self.assertIn("不适用", body)
+        self.assertNotIn("0.0%", body)
+        self.assertIn("¥0.00", body)
+
+    def test_merged_summary_type_date_outcome_filters_and_top5(self):
+        origin = Place.objects.create(code="ST-ORG-1", name="五一广场起点", kind=PlaceKind.ORIGIN, is_synthetic=False)
+        p1 = Place.objects.create(code="ST-REAL-1", name="岳麓山", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        p2 = Place.objects.create(code="ST-REAL-2", name="橘子洲", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        p3 = Place.objects.create(code="ST-REAL-3", name="烈士公园", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        p4 = Place.objects.create(code="ST-REAL-4", name="省博物馆", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        p5 = Place.objects.create(code="ST-REAL-5", name="靖港古镇", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        p6 = Place.objects.create(code="ST-REAL-6", name="铜官窑", kind=PlaceKind.ATTRACTION, is_synthetic=False)
+        syn = Place.objects.create(code="ST-SYN-1", name="合成测试景点_ST", kind=PlaceKind.ATTRACTION, is_synthetic=True)
+
+        Tag.objects.create(slug="历史", name="历史")
+        Tag.objects.create(slug="自然", name="自然")
+        Tag.objects.create(slug="亲子", name="亲子")
+        Tag.objects.create(slug="科普", name="科普")
+        Tag.objects.create(slug="园林", name="园林")
+        Tag.objects.create(slug="宗教", name="宗教")
+
+        trip = Trip.objects.create(owner=self.user, name="绝密私人行程_STATS", trip_date=date(2026, 11, 20))
+        cv = ConditionVersion.objects.create(
+            trip=trip,
+            version_no=1,
+            origin=origin,
+            trip_date=date(2026, 11, 20),
+            depart_sod=32400,
+            deadline_sod=64800,
+            budget_cents=20000,
+            interest_tags=["历史", "自然", "亲子", "科普", "园林"],
+            candidate_codes=[p1.code, p2.code, syn.code],
+        )
+        # 产生 Top 5 景点（排除起点与合成景点）
+        for idx, order in enumerate(
+            [
+                [p1.code, p2.code, p3.code, p4.code, p5.code, origin.code, syn.code],
+                [p1.code, p2.code, p3.code, p4.code],
+                [p1.code, p2.code, p3.code],
+                [p1.code, p2.code],
+                [p1.code],
+                [p6.code],
+            ],
+            start=1,
+        ):
+            PlanVersion.objects.create(trip=trip, version_no=idx, condition_version=cv, order=order)
+
+        MultiDayPlan.objects.create(
+            owner=self.user,
+            name="绝密跨日行程_STATS",
+            start_date=date(2026, 11, 21),
+            end_date=date(2026, 11, 22),
+            origin=origin,
+            lodging=origin,
+            budget_cents=30000,
+            conditions={"interest_tags": ["历史", "自然", "宗教"]},
+            days=[{"date": "2026-11-21", "order": [p2.code, p5.code]}],
+            catalog_revision=1,
+        )
+
+        # 单日请求：2 条正式成功 + 1 条正式失败 + 1 条 legacy（不进正式分母）
+        sr1 = SearchRun.objects.create(
+            owner=self.user,
+            trip=trip,
+            status=SearchStatus.SUCCEEDED,
+            snapshot_key="snapfingerprint1234567890",
+            params={"population": 40, "max_generations": 25},
+            counts={"submissions": 1000, "cache_hits": 900, "calculations": 100},
+            duration_ms=100,
+            request_key="st-sr-1",
+            stop_reason="budget_exhausted",
+        )
+        batch1 = AiBatch.objects.create(
+            owner=self.user,
+            trip=trip,
+            kind=AiBatchKind.INITIAL,
+            model_id="deepseek-chat",
+            prompt_version="v1",
+            attempts=1,
+            calculations=1,
+            timing={"total_ms": 300, "model_ms": 200},
+            input_snapshot={"user_message": "绝密用户输入_STATS"},
+            request_key="st-ab-1",
+        )
+        AiCall.objects.create(
+            batch=batch1,
+            stage="candidate",
+            source="live",
+            model_id="deepseek-chat",
+            request_excerpt="绝密请求摘要_STATS",
+            response_excerpt="绝密回复摘要_STATS",
+            estimated_micros=50000,
+            settled_micros=12345,
+            cost_basis="estimate",
+            duration_ms=200,
+        )
+        GenerationRequest.objects.create(
+            owner=self.user,
+            trip=trip,
+            source=GenerationSource.MANUAL,
+            status=GenerationOutcome.PASSED,
+            search_run=sr1,
+            ai_batch=batch1,
+            request_key="st-gr-1",
+            detail={"strategy": "ai_ga"},
+        )
+        sr2 = SearchRun.objects.create(
+            owner=self.user,
+            trip=trip,
+            status=SearchStatus.SUCCEEDED,
+            duration_ms=100,
+            request_key="st-sr-2",
+        )
+        GenerationRequest.objects.create(
+            owner=self.user,
+            trip=trip,
+            source=GenerationSource.MANUAL,
+            status=GenerationOutcome.PASSED,
+            search_run=sr2,
+            request_key="st-gr-2",
+        )
+        GenerationRequest.objects.create(
+            owner=self.user,
+            trip=trip,
+            source=GenerationSource.MANUAL,
+            status=GenerationOutcome.NO_FEASIBLE,
+            request_key="st-gr-3",
+            error_code="NO_FEASIBLE",
+        )
+        GenerationRequest.objects.create(
+            owner=self.user,
+            trip=trip,
+            source=GenerationSource.LEGACY,
+            status=GenerationOutcome.CONSTRAINT_FAILED,
+            request_key="st-gr-legacy",
+        )
+
+        # 跨日请求：1 成功（200ms）+ 1 失败（400ms）
+        IdempotencyRecord.objects.create(
+            owner=self.user,
+            scope="multiday-metrics",
+            key="st-md-1",
+            payload_hash="h1",
+            response_json={"status": "passed", "days": 2, "active_days": 2, "duration_ms": 200, "adopted": True},
+        )
+        IdempotencyRecord.objects.create(
+            owner=self.user,
+            scope="multiday-metrics",
+            key="st-md-2",
+            payload_hash="h2",
+            response_json={"status": "input_error", "error_code": "INVALID_INPUT", "message": "条件不足", "duration_ms": 400},
+        )
+
+        # AI 助手请求：1 已解析（500ms）
+        asst = IdempotencyRecord.objects.create(
+            owner=self.user,
+            scope="assistant-deepseek",
+            key="st-as-1",
+            payload_hash="ha1",
+            response_json={"tool": "chat", "arguments": {"reply": "绝密聊天回复_STATS"}},
+        )
+        IdempotencyRecord.objects.create(
+            owner=self.user,
+            scope="assistant-metrics",
+            key=str(asst.pk),
+            payload_hash="ha1",
+            response_json={"duration_ms": 500, "model": "deepseek-chat", "input_bytes": 12000, "history_messages_removed": 2},
+        )
+
+        AiBudget.current()
+        AiBudget.objects.filter(pk=1).update(budget_micros=10_000_000, spent_micros=1_250_000)
+        AiLedger.objects.create(
+            call_uid="st-ledger-1",
+            stage="assistant-tools",
+            status=AiLedgerStatus.SETTLED,
+            reserved_micros=50000,
+            settled_micros=250000,
+            cost_basis="estimate",
+        )
+
+        self.client.force_login(self.staff)
+        resp = self.client.get(self.url)
+        self.assertEqual(resp.status_code, 200)
+        kpis = resp.context["kpis"]
+        # 全部总次数: 单日 4 + 跨日 2 + 助手 1 = 7
+        self.assertEqual(kpis["total_count"], 7)
+        # 正式分母: 单日 3 (不含 legacy) + 跨日 2 + 助手 1 = 6; 成功: 2 + 1 + 1 = 4 -> 66.7%
+        self.assertEqual(kpis["formal_terminal_count"], 6)
+        self.assertEqual(kpis["passed_count"], 4)
+        self.assertEqual(kpis["pass_rate_display"], "66.7%")
+        # 平均耗时: (300 + 100 + 200 + 400 + 500) / 5 = 300ms
+        self.assertEqual(kpis["avg_duration_ms"], 300)
+        self.assertEqual(kpis["ai_spend_yuan"], "1.25")
+
+        # Top 5 景点：岳麓山(5), 橘子洲(5), 烈士公园(3), 省博物馆(2), 靖港古镇(2)，铜官窑(1)排第6被截断，合成/起点不入榜
+        top_places = [item["name"] for item in resp.context["top_places"]]
+        self.assertEqual(len(top_places), 5)
+        self.assertIn("岳麓山", top_places)
+        self.assertIn("橘子洲", top_places)
+        self.assertNotIn("铜官窑", top_places)
+        self.assertNotIn("合成测试景点_ST", top_places)
+        self.assertNotIn("五一广场起点", top_places)
+
+        # Top 5 标签
+        top_tags = [item["name"] for item in resp.context["top_tags"]]
+        self.assertEqual(len(top_tags), 5)
+        self.assertEqual(top_tags[0], "历史")
+
+        # 技术细节默认折叠，且不包含私人行程名或对话全文
+        html = resp.content.decode("utf-8")
+        self.assertIn("展开技术详情", html)
+        self.assertNotIn("<details class=\"manage-tech-details\" open", html)
+        self.assertIn("snapfingerpr", html)
+        self.assertIn("12345", html)
+        visible_only = re.sub(r"<template\b.*?</template>", " ", re.sub(r"<details\b.*?</details>", " ", html, flags=re.S | re.I), flags=re.S | re.I)
+        for hidden_tech in ("snapfingerpr", "微元", "max_generations", "25 /", "12000"):
+            self.assertNotIn(hidden_tech, visible_only)
+        for secret in ("绝密私人行程_STATS", "绝密跨日行程_STATS", "绝密用户输入_STATS", "绝密请求摘要_STATS", "绝密回复摘要_STATS", "绝密聊天回复_STATS"):
+            self.assertNotIn(secret, html)
+
+        # 结果筛选（失败）仅过滤列表，不改变顶部成功率分母
+        failed_resp = self.client.get(self.url, {"outcome": "failed"})
+        self.assertEqual(failed_resp.context["kpis"]["pass_rate_display"], "66.7%")
+        self.assertEqual(failed_resp.context["page_obj"].paginator.count, 3)
+
+        # 切换类型到跨日
+        md_resp = self.client.get(self.url, {"type": "multiday"})
+        self.assertEqual(md_resp.context["kpis"]["total_count"], 2)
+        self.assertEqual(md_resp.context["kpis"]["pass_rate_display"], "50.0%")
+
+        # 日期筛选过滤空范围
+        future_resp = self.client.get(self.url, {"date_from": "2099-01-01"})
+        self.assertEqual(future_resp.context["kpis"]["total_count"], 0)
+        self.assertEqual(future_resp.context["kpis"]["pass_rate_display"], "不适用")
+
+    def test_pagination_across_merged_streams_without_overlap(self):
+        IdempotencyRecord.objects.bulk_create(
+            [
+                IdempotencyRecord(
+                    owner=self.user,
+                    scope="assistant-deepseek",
+                    key=f"st-page-{i}",
+                    payload_hash=f"h-{i}",
+                    response_json={"tool": "chat", "arguments": {"reply": f"绝密分页对话_{i}"}},
+                )
+                for i in range(25)
+            ]
+        )
+        self.client.force_login(self.staff)
+        p1 = self.client.get(self.url, {"page": 1})
+        p2 = self.client.get(self.url, {"page": 2})
+        self.assertEqual(len(p1.context["rows"]), 20)
+        self.assertEqual(len(p2.context["rows"]), 5)
+        uids_1 = {row.uid for row in p1.context["rows"]}
+        uids_2 = {row.uid for row in p2.context["rows"]}
+        self.assertFalse(uids_1 & uids_2)
+        self.assertNotIn("绝密分页对话_0", p1.content.decode("utf-8"))
+
+
+class ManageExperimentsTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user("exp-normal", password="Passw0rd!2026")
+        self.inactive_staff = User.objects.create_user(
+            "exp-inactive-staff", password="Passw0rd!2026", is_staff=True, is_active=False
+        )
+        self.staff = User.objects.create_user("exp-staff", password="Passw0rd!2026", is_staff=True)
+        self.url = reverse("management:experiments")
+
+    def test_permission_and_missing_batch_directory_graceful_empty_state(self):
+        for actor in (None, self.user, self.inactive_staff):
+            if actor is None:
+                self.client.logout()
+            else:
+                self.client.force_login(actor)
+            resp = self.client.get(self.url)
+            self.assertIn(resp.status_code, (302, 403))
+
+        self.client.force_login(self.staff)
+        with patch("management.experiment_services.FROZEN_BATCH_ROOT") as mock_root:
+            mock_root.exists.return_value = False
+            resp = self.client.get(self.url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("暂无已冻结的算法对照实验批次", resp.content.decode("utf-8"))
+
+    def test_frozen_batch_two_cards_collapsed_200_rows_and_paired_paging(self):
+        self.client.force_login(self.staff)
+        resp = self.client.get(self.url)
+        self.assertEqual(resp.status_code, 200)
+        body = resp.content.decode("utf-8")
+
+        # 首屏突出 2 张结论对比卡
+        self.assertEqual(len(resp.context["comparison_cards"]), 2)
+        card_a, card_b = resp.context["comparison_cards"]
+        self.assertEqual(card_a["count"], 100)
+        self.assertEqual(card_b["count"], 100)
+        self.assertEqual(card_a["pass_rate_display"], "80.0%")
+        self.assertEqual(card_b["pass_rate_display"], "80.0%")
+        self.assertIn("纯遗传算法", body)
+        self.assertIn("AI 初始化", body)
+        self.assertIn("80.0%", body)
+        self.assertIn("¥0.07", body)
+
+        # 200 条逐条明细默认折叠（不带 open 属性）
+        self.assertFalse(resp.context["details_open"])
+        self.assertIn('<details class="manage-panel manage-exp-details">', body)
+        self.assertNotIn('<details class="manage-panel manage-exp-details" open>', body)
+        visible_exp = re.sub(r"<details\b.*?</details>", " ", body, flags=re.S | re.I)
+        for hidden_exp in ("T01-initial-baseline", "20261025", "微元"):
+            self.assertNotIn(hidden_exp, visible_exp)
+        self.assertEqual(resp.context["total_runs_count"], 200)
+        self.assertEqual(resp.context["total_pairs_count"], 100)
+        self.assertEqual(len(resp.context["pair_page"].object_list), 10)
+        for pair in resp.context["pair_page"].object_list:
+            self.assertEqual(len(pair), 2)
+            self.assertEqual({item["group"] for item in pair}, {"random", "fixture"})
+
+        # 翻页与筛选时自动保持明细展开且 A/B 配对不拆页、无重叠
+        page2 = self.client.get(self.url, {"page": 2})
+        self.assertTrue(page2.context["details_open"])
+        self.assertIn('<details class="manage-panel manage-exp-details" open>', page2.content.decode("utf-8"))
+        keys_1 = {(pair[0]["task_id"], pair[0]["seed"]) for pair in resp.context["pair_page"].object_list}
+        keys_2 = {(pair[0]["task_id"], pair[0]["seed"]) for pair in page2.context["pair_page"].object_list}
+        self.assertFalse(keys_1 & keys_2)
+
+        filtered = self.client.get(self.url, {"task": "T01-initial-baseline", "seed": "20261025"})
+        self.assertTrue(filtered.context["details_open"])
+        self.assertEqual(filtered.context["filtered_pairs_count"], 1)
+        self.assertEqual(len(filtered.context["pair_page"].object_list[0]), 2)
