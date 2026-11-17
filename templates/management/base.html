@@ -1,0 +1,62 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}管理端 · 短途旅行规划{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/design.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/shell.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/management_portal.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="manage-portal page-manage-{{ request.resolver_match.url_name|default:'overview' }}">
+  <header class="site-header manage-header">
+    <div class="site-nav">
+      <a class="travel-brand" href="{% url 'management:overview' %}">
+        <span class="brand-mark">↗</span>短途<span>管理端</span>
+      </a>
+      <button class="menu-toggle" aria-label="展开管理导航" aria-expanded="false" aria-controls="travel-navigation" type="button">☰</button>
+      <nav id="travel-navigation" class="travel-links" aria-label="管理端导航">
+        <a href="{% url 'management:overview' %}"{% if request.resolver_match.url_name == 'overview' %} aria-current="page"{% endif %}>总览</a>
+        <a href="{% url 'management:places' %}"{% if request.resolver_match.url_name == 'places' %} aria-current="page"{% endif %}>景点管理</a>
+        <a href="{% url 'management:moderation' %}"{% if request.resolver_match.url_name == 'moderation' %} aria-current="page"{% endif %}>内容审核</a>
+        <a href="{% url 'management:stats' %}"{% if request.resolver_match.url_name == 'stats' %} aria-current="page"{% endif %}>运行统计</a>
+        <a href="{% url 'management:experiments' %}"{% if request.resolver_match.url_name == 'experiments' %} aria-current="page"{% endif %}>算法对比</a>
+        <a href="{% url 'management:users' %}"{% if request.resolver_match.url_name == 'users' %} aria-current="page"{% endif %}>用户管理</a>
+        <a class="manage-nav-site-link" href="{% url 'home' %}">返回前台</a>
+      </nav>
+      <div class="account-links">
+        <a class="manage-site-link" href="{% url 'home' %}">返回前台</a>
+        {% if user.is_authenticated %}
+          {% include "accounts/_account_menu.html" %}
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container travel-main manage-main">
+    {% for message in messages %}
+      <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'success' in message.tags %}alert-success{% else %}alert-info{% endif %}" role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer manage-footer">
+    <div>
+      <a class="travel-brand" href="{% url 'management:overview' %}">短途 · 轻量化管理门户</a>
+      <p>日常运营演示与内容维护工作台。</p>
+    </div>
+    <div class="manage-footer-links">
+      <a class="manage-fallback-link" href="{% url 'admin:index' %}">底层审计与数据底表（/admin/）</a>
+    </div>
+  </footer>
+
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'app.js' %}" defer></script>
+  <script src="{% static 'travel/design.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

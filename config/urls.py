@@ -26,5 +26,6 @@ urlpatterns = [
     path("execution/", include("execution.urls")),
     path("share/", include("sharing.urls")),
     path("maps/", include("maps.urls")),
+    path("manage/", include("management.urls")),
     path("admin/", admin.site.urls),
 ]

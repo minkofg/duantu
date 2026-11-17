@@ -1,0 +1,123 @@
+"""轻量化管理门户视图：统一受 staff_member_required 保护。"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_http_methods
+
+from . import services
+
+
+@dataclass(frozen=True)
+class PortalSection:
+    key: str
+    nav_label: str
+    title: str
+    summary: str
+    empty_title: str
+    empty_description: str
+    icon: str
+
+
+PORTAL_SECTIONS: tuple[PortalSection, ...] = (
+    PortalSection(
+        key="overview",
+        nav_label="总览",
+        title="日常运营概览",
+        summary="集中查看景点资料、公开内容、规划运行与 AI 预算摘要。",
+        empty_title="概览面板已就绪",
+        empty_description="日常运营概览与 AI 预算面板正在接入，后续将在此展示核心业务摘要与系统状态。",
+        icon="chart",
+    ),
+    PortalSection(
+        key="places",
+        nav_label="景点管理",
+        title="景点管理",
+        summary="维护真实景点与预设起点的票价、游玩时长、开放时段和启用状态。",
+        empty_title="景点维护工作台待接入",
+        empty_description="即将提供精简景点列表、快捷启停与不可变新版本表单；如需维护底表，可使用页脚备用入口。",
+        icon="pin",
+    ),
+    PortalSection(
+        key="moderation",
+        nav_label="内容审核",
+        title="内容审核",
+        summary="处理公开路线与用户评论的下架、隐藏与审核留痕。",
+        empty_title="内容审核工作台待接入",
+        empty_description="即将合并公开路线审核、评论审核与审核日志视图；如需立即处理，可使用页脚备用入口。",
+        icon="shield",
+    ),
+    PortalSection(
+        key="stats",
+        nav_label="运行统计",
+        title="运行统计",
+        summary="查看单日、跨日与 AI 助手规划的成功率、耗时与人民币估算花费。",
+        empty_title="合并运行统计页待接入",
+        empty_description="即将整合单日、跨日与 AI 助手规划统计及热门景点标签排行。",
+        icon="chart",
+    ),
+    PortalSection(
+        key="experiments",
+        nav_label="算法对比",
+        title="算法对比",
+        summary="只读回看冻结实验批次中纯遗传算法与 AI 初始化的对照结论。",
+        empty_title="算法对照结论页待接入",
+        empty_description="即将只读展示冻结实验批次的纯遗传算法与 AI 初始化对照结论。",
+        icon="search",
+    ),
+    PortalSection(
+        key="users",
+        nav_label="用户管理",
+        title="用户管理",
+        summary="管理普通用户与管理员账号的启用和停用状态，不查看任何私人行程或对话。",
+        empty_title="用户账号管理页待接入",
+        empty_description="即将提供精简用户列表与防自锁启停守卫；如需核对账号，可使用页脚备用入口。",
+        icon="person",
+    ),
+)
+
+SECTION_BY_KEY = {item.key: item for item in PORTAL_SECTIONS}
+
+
+@staff_member_required
+@require_http_methods(["GET", "POST"])
+def overview(request):
+    budget_error = ""
+    budget_input = ""
+    if request.method == "POST":
+        action = request.POST.get("action", "update")
+        budget_input = request.POST.get("budget_yuan", "")
+        ok, feedback = services.update_demo_budget(action=action, raw_yuan=budget_input)
+        if ok:
+            messages.success(request, feedback)
+            return redirect("management:overview")
+        budget_error = feedback
+
+    context = services.build_overview_context()
+    if not budget_error:
+        budget_input = context["status"]["budget"]["budget_yuan"]
+    context.update(
+        {
+            "section": SECTION_BY_KEY["overview"],
+            "budget_error": budget_error,
+            "budget_input": budget_input,
+        }
+    )
+    return render(request, "management/overview.html", context)
+
+
+@staff_member_required
+def section_placeholder(request, section: str = "overview"):
+    spec = SECTION_BY_KEY.get(section)
+    if spec is None:
+        raise Http404("管理板块不存在。")
+    return render(
+        request,
+        "management/placeholder.html",
+        {"section": spec},
+    )

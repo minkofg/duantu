@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "execution.apps.ExecutionConfig",
     "sharing.apps.SharingConfig",
     "maps.apps.MapsConfig",
+    "management.apps.ManagementConfig",
 ]
 
 MIDDLEWARE = [
