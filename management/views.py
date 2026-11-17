@@ -7,11 +7,13 @@ from dataclasses import dataclass
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import Http404
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
-from . import services, user_services
+from catalog.models import Place
+
+from . import moderation_services, place_services, services, user_services
 
 
 @dataclass(frozen=True)
@@ -114,6 +116,67 @@ def overview(request):
 
 @staff_member_required
 @require_http_methods(["GET", "POST"])
+def places(request):
+    if request.method == "POST":
+        ok, feedback = place_services.toggle_place_enabled(
+            place_id=request.POST.get("place_id", ""),
+            action=request.POST.get("action", ""),
+        )
+        if ok:
+            messages.success(request, feedback)
+        else:
+            messages.error(request, feedback)
+        query_string = place_services.build_places_query_string(
+            kind_filter=request.POST.get("kind", "all"),
+            query=request.POST.get("q", ""),
+            page=request.POST.get("page", ""),
+        )
+        target_url = reverse("management:places")
+        if query_string:
+            target_url = f"{target_url}?{query_string}"
+        return redirect(target_url)
+
+    context = place_services.build_places_context(
+        kind_filter=request.GET.get("kind", "all"),
+        query=request.GET.get("q", ""),
+        page_number=request.GET.get("page"),
+    )
+    context["section"] = SECTION_BY_KEY["places"]
+    return render(request, "management/places.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET", "POST"])
+def place_edit(request, place_id: int | None = None):
+    place = None
+    if place_id is not None:
+        place = get_object_or_404(Place, pk=place_id, is_synthetic=False)
+
+    form_errors: list[str] = []
+    if request.method == "POST":
+        ok, saved_place, messages_list = place_services.save_place_from_form(
+            place=place,
+            post_data=request.POST,
+        )
+        if ok and saved_place is not None:
+            messages.success(request, messages_list[0])
+            return redirect("management:places")
+        form_errors = messages_list
+        context = place_services.build_place_form_context(place=place, post_data=request.POST)
+    else:
+        context = place_services.build_place_form_context(place=place)
+
+    context.update(
+        {
+            "section": SECTION_BY_KEY["places"],
+            "form_errors": form_errors,
+        }
+    )
+    return render(request, "management/place_form.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET", "POST"])
 def users(request):
     if request.method == "POST":
         ok, feedback = user_services.set_user_active_status(
@@ -143,6 +206,41 @@ def users(request):
     )
     context["section"] = SECTION_BY_KEY["users"]
     return render(request, "management/users.html", context)
+
+
+@staff_member_required
+@require_http_methods(["GET", "POST"])
+def moderation(request):
+    if request.method == "POST":
+        ok, feedback = moderation_services.moderate_content(
+            actor=request.user,
+            action=request.POST.get("action", ""),
+            target_id=request.POST.get("target_id", ""),
+            reason=request.POST.get("reason", ""),
+        )
+        if ok:
+            messages.success(request, feedback)
+        else:
+            messages.error(request, feedback)
+        query_string = moderation_services.build_moderation_query_string(
+            tab=request.POST.get("tab", moderation_services.TAB_ROUTES),
+            status_filter=request.POST.get("status", "all"),
+            query=request.POST.get("q", ""),
+            page=request.POST.get("page", ""),
+        )
+        target_url = reverse("management:moderation")
+        if query_string:
+            target_url = f"{target_url}?{query_string}"
+        return redirect(target_url)
+
+    context = moderation_services.build_moderation_context(
+        tab=request.GET.get("tab", moderation_services.TAB_ROUTES),
+        status_filter=request.GET.get("status", "all"),
+        query=request.GET.get("q", ""),
+        page_number=request.GET.get("page"),
+    )
+    context["section"] = SECTION_BY_KEY["moderation"]
+    return render(request, "management/moderation.html", context)
 
 
 @staff_member_required

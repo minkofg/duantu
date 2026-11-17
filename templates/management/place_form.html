@@ -1,0 +1,171 @@
+{% extends "management/base.html" %}
+
+{% block title %}{% if is_create %}新增景点或起点{% else %}更新「{{ place.name }}」{% endif %} · 景点管理 · 管理端{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{% if is_create %}一步新增景点 / 起点{% else %}快捷更新：{{ place.name }}{% endif %}</h1>
+    <p>
+      {% if is_create %}
+        填写名称、类型、参考门票、游玩时长、开放时段与标签，保存后自动生成首个不可变资料版本（v1）。
+      {% else %}
+        修改票价、游玩时长或开放时间段时，系统将自动创建新版本（不可变版本原则，不覆盖历史行程已引用版本）。
+      {% endif %}
+    </p>
+  </div>
+  <div class="manage-page-actions">
+    <a href="{% url 'management:places' %}" class="btn btn-outline-secondary btn-sm">返回景点列表</a>
+  </div>
+</div>
+
+<section class="manage-panel manage-place-form-panel" aria-label="景点资料表单">
+  {% if not is_create and latest_version %}
+    <div class="manage-version-banner">
+      <span>当前最新资料版本：<strong>v{{ latest_version.version_no }}</strong></span>
+      <span>更新门票、游玩时长或开放时段后将自动递增至 <strong>v{{ latest_version.version_no|add:1 }}</strong>，历史版本保持只读不可改。</span>
+    </div>
+  {% endif %}
+
+  {% if form_errors %}
+    <div class="alert alert-danger" role="alert">
+      <strong>请先修正以下问题：</strong>
+      <ul class="mb-0 mt-1 ps-3">
+        {% for err in form_errors %}
+          <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" class="manage-place-form" novalidate>
+    {% csrf_token %}
+    <div class="manage-place-form-grid">
+      <div class="manage-form-field">
+        <label for="id_place_name" class="form-label">名称 <span class="text-danger">*</span></label>
+        <input id="id_place_name" name="name" type="text" maxlength="80" required class="form-control" value="{{ form_values.name }}" placeholder="例如：橘子洲景区">
+      </div>
+
+      <div class="manage-form-field">
+        <label for="id_place_kind" class="form-label">类型（景点/起点） <span class="text-danger">*</span></label>
+        <select id="id_place_kind" name="kind" class="form-select"{% if kind_locked %} disabled{% endif %}>
+          {% for value, label in kind_choices %}
+            <option value="{{ value }}"{% if form_values.kind == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {% if kind_locked %}
+          <input type="hidden" name="kind" value="{{ form_values.kind }}">
+          <div class="form-text">该节点已被行程或公开版本引用，不可变更类型。</div>
+        {% endif %}
+      </div>
+
+      <div class="manage-form-field">
+        <label for="id_ticket_yuan" class="form-label">参考门票（元）</label>
+        <div class="input-group">
+          <span class="input-group-text">¥</span>
+          <input id="id_ticket_yuan" name="ticket_yuan" type="text" inputmode="decimal" class="form-control" value="{{ form_values.ticket_yuan }}" placeholder="免费填 0，预设起点可留空">
+        </div>
+        <div class="form-text">普通成人基础票价，最多两位小数；预设起点留空将记为「不适用」。</div>
+      </div>
+
+      <div class="manage-form-field">
+        <label for="id_visit_duration_minutes" class="form-label">建议游玩时长（分钟）</label>
+        <div class="input-group">
+          <input id="id_visit_duration_minutes" name="visit_duration_minutes" type="number" min="0" max="1440" step="1" class="form-control" value="{{ form_values.visit_duration_minutes }}" placeholder="例如 90">
+          <span class="input-group-text">分钟</span>
+        </div>
+        <div class="form-text">整数分钟；预设起点留空将记为「不适用」。</div>
+      </div>
+    </div>
+
+    <div class="manage-form-field manage-form-section">
+      <div class="manage-window-head">
+        <div>
+          <span class="form-label d-block mb-0">开放时间段</span>
+          <div class="form-text mt-0">填写每日开放时段（如 09:00 至 17:00）；可添加多段，全部留空则标记为待核实/不适用。</div>
+        </div>
+        <button type="button" id="add-window-row-btn" class="btn btn-outline-secondary btn-sm">添加时段</button>
+      </div>
+      <div id="manage-window-rows" class="manage-window-rows">
+        {% for row in form_values.window_rows %}
+          <div class="manage-window-row">
+            <input type="time" name="window_start" value="{{ row.start }}" class="form-control form-control-sm" aria-label="开放开始时间">
+            <span class="manage-window-sep">至</span>
+            <input type="time" name="window_end" value="{{ row.end }}" class="form-control form-control-sm" aria-label="开放结束时间">
+            <button type="button" class="btn btn-outline-danger btn-sm manage-window-remove">删除</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="manage-form-field manage-form-section">
+      <span class="form-label d-block">兴趣标签</span>
+      {% if available_tags %}
+        <div class="manage-tag-selector">
+          {% for tag in available_tags %}
+            <label class="manage-tag-option">
+              <input type="checkbox" name="tags" value="{{ tag.pk }}"{% if tag.pk in form_values.selected_tag_ids %} checked{% endif %}>
+              <span>{{ tag.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="form-text mb-0">当前暂无可用兴趣标签。</p>
+      {% endif %}
+    </div>
+
+    <div class="manage-form-field manage-form-section">
+      <label class="manage-enable-check">
+        <input type="checkbox" name="is_enabled" value="on" class="form-check-input"{% if form_values.is_enabled %} checked{% endif %}>
+        <span>启用该节点（允许在对应数据集中参与日常展示与规划筛选）</span>
+      </label>
+    </div>
+
+    <div class="manage-form-actions">
+      <button type="submit" class="btn btn-primary">{% if is_create %}保存新增{% else %}保存更新{% endif %}</button>
+      <a href="{% url 'management:places' %}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+  const rowsContainer = document.getElementById("manage-window-rows");
+  const addButton = document.getElementById("add-window-row-btn");
+  if (!rowsContainer || !addButton) return;
+
+  function createRow() {
+    const row = document.createElement("div");
+    row.className = "manage-window-row";
+    row.innerHTML = [
+      '<input type="time" name="window_start" value="" class="form-control form-control-sm" aria-label="开放开始时间">',
+      '<span class="manage-window-sep">至</span>',
+      '<input type="time" name="window_end" value="" class="form-control form-control-sm" aria-label="开放结束时间">',
+      '<button type="button" class="btn btn-outline-danger btn-sm manage-window-remove">删除</button>'
+    ].join("");
+    return row;
+  }
+
+  addButton.addEventListener("click", () => {
+    const row = createRow();
+    rowsContainer.appendChild(row);
+    const firstInput = row.querySelector("input");
+    if (firstInput) firstInput.focus();
+  });
+
+  rowsContainer.addEventListener("click", (event) => {
+    const btn = event.target.closest(".manage-window-remove");
+    if (!btn) return;
+    const row = btn.closest(".manage-window-row");
+    if (!row) return;
+    if (rowsContainer.querySelectorAll(".manage-window-row").length <= 1) {
+      row.querySelectorAll("input").forEach((input) => { input.value = ""; });
+      return;
+    }
+    row.remove();
+  });
+})();
+</script>
+{% endblock %}

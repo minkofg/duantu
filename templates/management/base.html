@@ -21,7 +21,7 @@
       <button class="menu-toggle" aria-label="展开管理导航" aria-expanded="false" aria-controls="travel-navigation" type="button">☰</button>
       <nav id="travel-navigation" class="travel-links" aria-label="管理端导航">
         <a href="{% url 'management:overview' %}"{% if request.resolver_match.url_name == 'overview' %} aria-current="page"{% endif %}>总览</a>
-        <a href="{% url 'management:places' %}"{% if request.resolver_match.url_name == 'places' %} aria-current="page"{% endif %}>景点管理</a>
+        <a href="{% url 'management:places' %}"{% if request.resolver_match.url_name == 'places' or request.resolver_match.url_name == 'place_create' or request.resolver_match.url_name == 'place_edit' %} aria-current="page"{% endif %}>景点管理</a>
         <a href="{% url 'management:moderation' %}"{% if request.resolver_match.url_name == 'moderation' %} aria-current="page"{% endif %}>内容审核</a>
         <a href="{% url 'management:stats' %}"{% if request.resolver_match.url_name == 'stats' %} aria-current="page"{% endif %}>运行统计</a>
         <a href="{% url 'management:experiments' %}"{% if request.resolver_match.url_name == 'experiments' %} aria-current="page"{% endif %}>算法对比</a>

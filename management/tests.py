@@ -11,7 +11,17 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from catalog.models import CatalogDataset, Place, PlaceKind
+from catalog.models import (
+    CatalogDataset,
+    CatalogState,
+    DurationSourceKind,
+    Place,
+    PlaceKind,
+    PlaceVersion,
+    Tag,
+    ValueStatus,
+    VerificationStatus,
+)
 from execution.models import TripPayment
 from maps.config import AmapConfig
 from planning.models import (
@@ -23,15 +33,25 @@ from planning.models import (
     AiLedgerStatus,
     CandidateEntry,
     ConditionPatch,
+    ConditionVersion,
     GenerationOutcome,
     GenerationRequest,
     GenerationSource,
     IdempotencyRecord,
     MICROS_PER_CENT,
+    PlanVersion,
     Trip,
 )
 from accounts.models import Profile
-from sharing.models import CommentStatus, PublicRoute, PublicRouteComment, PublicStatus
+from sharing.models import (
+    CommentStatus,
+    PublicRoute,
+    PublicRouteComment,
+    PublicRouteVersion,
+    PublicStatus,
+    ReviewAction,
+    ReviewLog,
+)
 
 PORTAL_SECTIONS = (
     ("management:overview", "/manage/", "总览"),
@@ -99,6 +119,13 @@ class ManagePortalBaseTests(TestCase):
                 self.assertIn(label, body)
                 if route_name == "management:overview":
                     self.assertIn("日常运营概览", body)
+                elif route_name == "management:places":
+                    self.assertIn("景点管理", body)
+                    self.assertIn("启用状态", body)
+                elif route_name == "management:moderation":
+                    self.assertIn("内容审核", body)
+                    self.assertIn("公开路线", body)
+                    self.assertIn("审核日志", body)
                 elif route_name == "management:users":
                     self.assertIn("用户管理", body)
                     self.assertIn("账号状态", body)
@@ -518,3 +545,826 @@ class ManageUsersTests(TestCase):
             "/execution/",
         ):
             self.assertNotIn(secret, body)
+
+
+class ManagePlacesTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.password = "Passw0rd!2026"
+        self.user = User.objects.create_user("places-normal", password=self.password)
+        self.staff = User.objects.create_user("places-staff", password=self.password, is_staff=True)
+        self.list_url = reverse("management:places")
+        self.create_url = reverse("management:place_create")
+
+        self.tag_history = Tag.objects.create(slug="历史", name="历史", is_active=True)
+        self.tag_nature = Tag.objects.create(slug="自然", name="自然", is_active=True)
+        self.tag_inactive = Tag.objects.create(slug="已停用标签", name="已停用标签", is_active=False)
+
+        self.dataset = CatalogDataset.objects.create(
+            key="REAL-TEST-PLACES", title="真实景点测试集", is_synthetic=False, planning_ready=True
+        )
+        self.attraction = Place.objects.create(
+            code="REAL-P1",
+            name="岳麓书院",
+            kind=PlaceKind.ATTRACTION,
+            is_enabled=True,
+            is_synthetic=False,
+            dataset=self.dataset,
+            verification_status=VerificationStatus.VERIFIED,
+            planning_allowed=True,
+        )
+        self.attraction.tags.add(self.tag_history)
+        self.attraction_v1 = PlaceVersion.objects.create(
+            place=self.attraction,
+            version_no=1,
+            ticket_status=ValueStatus.KNOWN,
+            ticket_cents=4000,
+            duration_status=ValueStatus.KNOWN,
+            visit_duration_seconds=5400,
+            duration_source_kind=DurationSourceKind.ENGINEERING_PARAMETER,
+            window_status=ValueStatus.KNOWN,
+            open_windows=[[32400, 61200]],
+            requires_reservation=True,
+            requires_reservation_status=ValueStatus.KNOWN,
+            rest_allowed=False,
+            rest_allowed_status=ValueStatus.KNOWN,
+            closure_rules={"weekday_closed": [1], "closed_dates": [], "note": "周一闭馆"},
+            source_metadata={"provenance": {"source": "manual-test"}},
+            source_name="官网公告",
+        )
+
+        self.origin = Place.objects.create(
+            code="REAL-O1",
+            name="五一广场起点",
+            kind=PlaceKind.ORIGIN,
+            is_enabled=True,
+            is_synthetic=False,
+            dataset=self.dataset,
+            verification_status=VerificationStatus.VERIFIED,
+            planning_allowed=True,
+        )
+        PlaceVersion.objects.create(
+            place=self.origin,
+            version_no=1,
+            ticket_status=ValueStatus.NOT_APPLICABLE,
+            duration_status=ValueStatus.NOT_APPLICABLE,
+            window_status=ValueStatus.NOT_APPLICABLE,
+            rest_allowed=True,
+            rest_allowed_status=ValueStatus.KNOWN,
+        )
+
+        self.synthetic_place = Place.objects.create(
+            code="SYN-TEST-ONLY",
+            name="合成测试夹具景点_HIDDEN",
+            kind=PlaceKind.ATTRACTION,
+            is_enabled=True,
+            is_synthetic=True,
+        )
+        PlaceVersion.objects.create(
+            place=self.synthetic_place,
+            version_no=1,
+            ticket_status=ValueStatus.KNOWN,
+            ticket_cents=1000,
+            duration_status=ValueStatus.KNOWN,
+            visit_duration_seconds=3600,
+            duration_source_kind=DurationSourceKind.SYNTHETIC_FIXTURE,
+            window_status=ValueStatus.KNOWN,
+            open_windows=[[32400, 61200]],
+        )
+
+    def test_list_hides_synthetic_renders_exact_five_columns_and_supports_filters(self):
+        import re
+
+        self.client.force_login(self.staff)
+        response = self.client.get(self.list_url)
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+
+        # 严格校验表头只保留 5 列
+        headers = re.findall(r"<th\b[^>]*>(.*?)</th>", body, flags=re.S)
+        self.assertEqual(
+            [item.strip() for item in headers],
+            ["名称", "类型（景点/起点）", "参考门票与时长", "启用状态", "最近更新"],
+        )
+
+        # 默认隐藏合成测试数据
+        self.assertIn("岳麓书院", body)
+        self.assertIn("¥40.00 · 90 分钟", body)
+        self.assertIn("五一广场起点", body)
+        self.assertNotIn("合成测试夹具景点_HIDDEN", body)
+        self.assertNotIn("SYN-TEST-ONLY", body)
+
+        # 快捷切换：仅看景点 / 仅看预设起点
+        only_attractions = self.client.get(self.list_url, {"kind": "attraction"})
+        self.assertEqual([r.code for r in only_attractions.context["rows"]], ["REAL-P1"])
+
+        only_origins = self.client.get(self.list_url, {"kind": "origin"})
+        self.assertEqual([r.code for r in only_origins.context["rows"]], ["REAL-O1"])
+
+        # 按名称搜索
+        search_resp = self.client.get(self.list_url, {"q": "书院"})
+        self.assertEqual([r.code for r in search_resp.context["rows"]], ["REAL-P1"])
+
+        # 无结果空态
+        empty_resp = self.client.get(self.list_url, {"q": "不存在的景点名称"})
+        self.assertEqual(len(empty_resp.context["rows"]), 0)
+        self.assertIn("没有符合条件的真实景点或预设起点", empty_resp.content.decode("utf-8"))
+
+        # 分页保留筛选条件
+        for idx in range(21):
+            Place.objects.create(
+                code=f"REAL-PAGE-{idx:02d}",
+                name=f"分页景点-{idx:02d}",
+                kind=PlaceKind.ATTRACTION,
+                is_synthetic=False,
+            )
+        page1 = self.client.get(self.list_url, {"kind": "attraction", "q": "分页景点"})
+        self.assertEqual(page1.context["page_obj"].paginator.num_pages, 2)
+        self.assertEqual(len(page1.context["rows"]), 20)
+        self.assertIn("kind=attraction", page1.content.decode("utf-8"))
+
+        page2 = self.client.get(self.list_url, {"kind": "attraction", "q": "分页景点", "page": 2})
+        self.assertEqual(len(page2.context["rows"]), 1)
+
+    def test_quick_toggle_uses_catalog_maintenance_and_blocks_synthetic_and_non_staff(self):
+        before_rev = CatalogState.current()
+
+        # 非管理员不可操作
+        self.client.force_login(self.user)
+        denied = self.client.post(
+            self.list_url,
+            {"place_id": self.attraction.pk, "action": "disable"},
+        )
+        self.assertIn(denied.status_code, (302, 403))
+        self.attraction.refresh_from_db()
+        self.assertTrue(self.attraction.is_enabled)
+        self.assertEqual(CatalogState.current(), before_rev)
+
+        # 管理员列表一键停用，保留筛选条件并推进 1 次 revision
+        self.client.force_login(self.staff)
+        disable_resp = self.client.post(
+            self.list_url,
+            {"place_id": self.attraction.pk, "action": "disable", "kind": "attraction", "q": "书院"},
+            follow=True,
+        )
+        self.assertEqual(disable_resp.status_code, 200)
+        self.assertEqual(disable_resp.redirect_chain[-1][0], f"{self.list_url}?kind=attraction&q=%E4%B9%A6%E9%99%A2")
+        self.attraction.refresh_from_db()
+        self.assertFalse(self.attraction.is_enabled)
+        self.assertEqual(CatalogState.current(), before_rev + 1)
+        self.assertIn("已停用「岳麓书院」", disable_resp.content.decode("utf-8"))
+
+        # 重复提交相同状态不虚增 revision
+        noop_resp = self.client.post(
+            self.list_url,
+            {"place_id": self.attraction.pk, "action": "disable"},
+            follow=True,
+        )
+        self.assertEqual(noop_resp.status_code, 200)
+        self.assertEqual(CatalogState.current(), before_rev + 1)
+
+        # 一键重新启用
+        enable_resp = self.client.post(
+            self.list_url,
+            {"place_id": self.attraction.pk, "action": "enable"},
+            follow=True,
+        )
+        self.assertEqual(enable_resp.status_code, 200)
+        self.attraction.refresh_from_db()
+        self.assertTrue(self.attraction.is_enabled)
+        self.assertEqual(CatalogState.current(), before_rev + 2)
+
+        # 合成节点不可通过 /manage/places/ 切换或打开编辑
+        syn_toggle = self.client.post(
+            self.list_url,
+            {"place_id": self.synthetic_place.pk, "action": "disable"},
+            follow=True,
+        )
+        self.assertIn("未找到对应的真实景点或预设起点", syn_toggle.content.decode("utf-8"))
+        self.synthetic_place.refresh_from_db()
+        self.assertTrue(self.synthetic_place.is_enabled)
+        self.assertEqual(CatalogState.current(), before_rev + 2)
+        self.assertEqual(self.client.get(reverse("management:place_edit", args=[self.synthetic_place.pk])).status_code, 404)
+
+    def test_one_step_create_attraction_and_origin_generates_v1_and_bumps_revision(self):
+        self.client.force_login(self.staff)
+        get_resp = self.client.get(self.create_url)
+        self.assertEqual(get_resp.status_code, 200)
+
+        before_rev = CatalogState.current()
+        create_resp = self.client.post(
+            self.create_url,
+            {
+                "name": "湖南省植物园",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "0",
+                "visit_duration_minutes": "120",
+                "window_start": ["08:00", "13:30"],
+                "window_end": ["12:00", "17:30"],
+                "tags": [str(self.tag_nature.pk)],
+                "is_enabled": "on",
+            },
+            follow=True,
+        )
+        self.assertEqual(create_resp.status_code, 200)
+        self.assertEqual(CatalogState.current(), before_rev + 1)
+
+        created = Place.objects.get(name="湖南省植物园")
+        self.assertFalse(created.is_synthetic)
+        self.assertTrue(created.is_enabled)
+        self.assertEqual(created.kind, PlaceKind.ATTRACTION)
+        self.assertEqual(list(created.tags.values_list("slug", flat=True)), ["自然"])
+        v1 = created.latest_version()
+        self.assertIsNotNone(v1)
+        self.assertEqual(v1.version_no, 1)
+        self.assertEqual(v1.ticket_status, ValueStatus.KNOWN)
+        self.assertEqual(v1.ticket_cents, 0)
+        self.assertEqual(v1.duration_status, ValueStatus.KNOWN)
+        self.assertEqual(v1.visit_duration_seconds, 7200)
+        self.assertEqual(v1.duration_source_kind, DurationSourceKind.ENGINEERING_PARAMETER)
+        self.assertEqual(v1.window_status, ValueStatus.KNOWN)
+        self.assertEqual(v1.open_windows, [[28800, 43200], [48600, 63000]])
+
+        # 一步新增预设起点：门票与时长留空按 not_applicable 记录
+        origin_resp = self.client.post(
+            self.create_url,
+            {
+                "name": "长沙南站东广场",
+                "kind": PlaceKind.ORIGIN,
+                "ticket_yuan": "",
+                "visit_duration_minutes": "",
+                "window_start": [""],
+                "window_end": [""],
+                "is_enabled": "on",
+            },
+            follow=True,
+        )
+        self.assertEqual(origin_resp.status_code, 200)
+        self.assertEqual(CatalogState.current(), before_rev + 2)
+        created_origin = Place.objects.get(name="长沙南站东广场")
+        self.assertFalse(created_origin.is_synthetic)
+        origin_v1 = created_origin.latest_version()
+        self.assertEqual(origin_v1.ticket_status, ValueStatus.NOT_APPLICABLE)
+        self.assertIsNone(origin_v1.ticket_cents)
+        self.assertEqual(origin_v1.duration_status, ValueStatus.NOT_APPLICABLE)
+        self.assertIsNone(origin_v1.visit_duration_seconds)
+
+    def test_one_step_update_creates_immutable_new_version_without_overwriting_referenced_version(self):
+        # 构造历史行程与 PlanVersion 引用 v1
+        trip = Trip.objects.create(
+            owner=self.user,
+            name="历史行程",
+            trip_date=date(2026, 11, 18),
+            frozen_versions={self.attraction.code: str(self.attraction_v1.pk)},
+        )
+        condition_v1 = ConditionVersion.objects.create(
+            trip=trip,
+            version_no=1,
+            origin=self.origin,
+            trip_date=date(2026, 11, 18),
+            depart_sod=32400,
+            deadline_sod=64800,
+            budget_cents=10000,
+        )
+        plan = PlanVersion.objects.create(
+            trip=trip,
+            version_no=1,
+            condition_version=condition_v1,
+            order=[self.attraction.code],
+            used_versions={self.attraction.code: str(self.attraction_v1.pk)},
+        )
+
+        self.client.force_login(self.staff)
+        edit_url = reverse("management:place_edit", args=[self.attraction.pk])
+        get_resp = self.client.get(edit_url)
+        self.assertEqual(get_resp.status_code, 200)
+        self.assertTrue(get_resp.context["kind_locked"])
+
+        before_rev = CatalogState.current()
+
+        # 未改任何值提交不新建版本、不推进 revision
+        noop_resp = self.client.post(
+            edit_url,
+            {
+                "name": "岳麓书院",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "40.00",
+                "visit_duration_minutes": "90",
+                "window_start": ["09:00"],
+                "window_end": ["17:00"],
+                "tags": [str(self.tag_history.pk)],
+                "is_enabled": "on",
+            },
+            follow=True,
+        )
+        self.assertEqual(noop_resp.status_code, 200)
+        self.assertEqual(CatalogState.current(), before_rev)
+        self.assertEqual(self.attraction.versions.count(), 1)
+
+        # 被引用的节点不允许篡改 kind
+        tampered_kind = self.client.post(
+            edit_url,
+            {
+                "name": "岳麓书院",
+                "kind": PlaceKind.ORIGIN,
+                "ticket_yuan": "45.00",
+                "visit_duration_minutes": "100",
+                "window_start": ["09:00"],
+                "window_end": ["17:00"],
+                "tags": [str(self.tag_history.pk)],
+                "is_enabled": "on",
+            },
+        )
+        self.assertEqual(tampered_kind.status_code, 200)
+        self.assertTrue(tampered_kind.context["form_errors"])
+        self.assertEqual(CatalogState.current(), before_rev)
+        self.assertEqual(self.attraction.versions.count(), 1)
+
+        # 合法更新门票、时长、开放时段与标签：自动生成 v2，保留 v1 不被覆盖
+        update_resp = self.client.post(
+            edit_url,
+            {
+                "name": "岳麓书院（东门）",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "45.50",
+                "visit_duration_minutes": "105",
+                "window_start": ["08:30"],
+                "window_end": ["17:30"],
+                "tags": [str(self.tag_history.pk), str(self.tag_nature.pk)],
+                "is_enabled": "on",
+            },
+            follow=True,
+        )
+        self.assertEqual(update_resp.status_code, 200)
+        self.assertEqual(CatalogState.current(), before_rev + 1)
+
+        self.attraction.refresh_from_db()
+        self.assertEqual(self.attraction.name, "岳麓书院（东门）")
+        self.assertEqual(
+            sorted(self.attraction.tags.values_list("slug", flat=True)),
+            ["历史", "自然"],
+        )
+        self.assertEqual(self.attraction.versions.count(), 2)
+
+        # 校验新版本 v2
+        v2 = self.attraction.latest_version()
+        self.assertEqual(v2.version_no, 2)
+        self.assertEqual(v2.ticket_cents, 4550)
+        self.assertEqual(v2.visit_duration_seconds, 6300)
+        self.assertEqual(v2.open_windows, [[30600, 63000]])
+        # 保留既有未在简表编辑的约束与来源字段
+        self.assertTrue(v2.requires_reservation)
+        self.assertEqual(v2.requires_reservation_status, ValueStatus.KNOWN)
+        self.assertEqual(v2.closure_rules, {"weekday_closed": [1], "closed_dates": [], "note": "周一闭馆"})
+        self.assertEqual(v2.source_metadata, {"provenance": {"source": "manual-test"}})
+
+        # 校验历史引用版本 v1 丝毫未变
+        self.attraction_v1.refresh_from_db()
+        self.assertEqual(self.attraction_v1.version_no, 1)
+        self.assertEqual(self.attraction_v1.ticket_cents, 4000)
+        self.assertEqual(self.attraction_v1.visit_duration_seconds, 5400)
+        self.assertEqual(self.attraction_v1.open_windows, [[32400, 61200]])
+        trip.refresh_from_db()
+        plan.refresh_from_db()
+        self.assertEqual(trip.frozen_versions[self.attraction.code], str(self.attraction_v1.pk))
+        self.assertEqual(plan.used_versions[self.attraction.code], str(self.attraction_v1.pk))
+
+    def test_form_validation_rejects_invalid_inputs_without_bumping_revision(self):
+        self.client.force_login(self.staff)
+        before_rev = CatalogState.current()
+        before_places = Place.objects.count()
+
+        bad_payloads = [
+            {
+                "name": "",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "10",
+                "visit_duration_minutes": "60",
+            },
+            {
+                "name": "非法票价",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "-5",
+                "visit_duration_minutes": "60",
+            },
+            {
+                "name": "小数超位",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "12.345",
+                "visit_duration_minutes": "60",
+            },
+            {
+                "name": "非法时长",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "10",
+                "visit_duration_minutes": "30.5",
+            },
+            {
+                "name": "开放时间倒挂",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "10",
+                "visit_duration_minutes": "60",
+                "window_start": ["17:00"],
+                "window_end": ["09:00"],
+            },
+            {
+                "name": "开放时间缺结束",
+                "kind": PlaceKind.ATTRACTION,
+                "ticket_yuan": "10",
+                "visit_duration_minutes": "60",
+                "window_start": ["09:00"],
+                "window_end": [""],
+            },
+        ]
+        for payload in bad_payloads:
+            with self.subTest(payload=payload):
+                resp = self.client.post(self.create_url, payload)
+                self.assertEqual(resp.status_code, 200)
+                self.assertTrue(resp.context["form_errors"])
+
+        self.assertEqual(Place.objects.count(), before_places)
+        self.assertEqual(CatalogState.current(), before_rev)
+
+    def test_place_create_and_edit_reject_non_staff_on_get_and_post(self):
+        edit_url = reverse("management:place_edit", args=[self.attraction.pk])
+        for actor in (None, self.user):
+            if actor is None:
+                self.client.logout()
+            else:
+                self.client.force_login(actor)
+            for url in (self.create_url, edit_url):
+                get_resp = self.client.get(url)
+                self.assertIn(get_resp.status_code, (302, 403))
+                post_resp = self.client.post(
+                    url,
+                    {
+                        "name": "未授权篡改",
+                        "kind": PlaceKind.ATTRACTION,
+                        "ticket_yuan": "99",
+                        "visit_duration_minutes": "30",
+                    },
+                )
+                self.assertIn(post_resp.status_code, (302, 403))
+        self.attraction.refresh_from_db()
+        self.assertEqual(self.attraction.name, "岳麓书院")
+
+
+class ManageModerationTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.password = "Passw0rd!2026"
+        self.author = User.objects.create_user("mod-author", password=self.password)
+        Profile.objects.create(user=self.author, nickname="漫游作者")
+        self.commenter = User.objects.create_user("mod-commenter", password=self.password)
+        Profile.objects.create(user=self.commenter, nickname="热心游客")
+        self.inactive_staff = User.objects.create_user(
+            "mod-inactive-staff", password=self.password, is_staff=True, is_active=False
+        )
+        self.staff = User.objects.create_user("mod-staff", password=self.password, is_staff=True)
+        self.url = reverse("management:moderation")
+
+        self.private_trip = Trip.objects.create(
+            owner=self.author,
+            name="绝密私人行程_MOD_SECRET",
+            trip_date=date(2026, 11, 20),
+        )
+        self.route = PublicRoute.objects.create(
+            owner=self.author,
+            source_trip=self.private_trip,
+            title="橘子洲岳麓山经典一日游",
+            summary="从五一广场出发，串联岳麓山与橘子洲的轻松单日路线。",
+            author_nickname="漫游作者",
+            status=PublicStatus.PUBLISHED,
+        )
+        self.route_v1 = PublicRouteVersion.objects.create(
+            public_route=self.route,
+            version_no=1,
+            projection={"title": self.route.title, "stops": [{"code": "CS-01", "name": "岳麓山"}]},
+            basis={"catalog_revision": 1},
+        )
+        self.route.latest_version = self.route_v1
+        self.route.save(update_fields=["latest_version"])
+
+        self.hidden_route = PublicRoute.objects.create(
+            owner=self.author,
+            title="已下架测试路线",
+            summary="该路线已下架。",
+            author_nickname="漫游作者",
+            status=PublicStatus.HIDDEN,
+        )
+        self.deleted_route = PublicRoute.objects.create(
+            owner=self.author,
+            title="作者已删除路线",
+            author_nickname="漫游作者",
+            status=PublicStatus.DELETED,
+        )
+
+        self.comment = PublicRouteComment.objects.create(
+            public_route=self.route,
+            author=self.commenter,
+            body="这条路线节奏很舒服，周末实测可行。",
+            status=CommentStatus.VISIBLE,
+        )
+        self.hidden_comment = PublicRouteComment.objects.create(
+            public_route=self.route,
+            author=self.commenter,
+            body="先前已被隐藏的推广回复",
+            status=CommentStatus.HIDDEN,
+            hidden_reason="包含外链推广",
+        )
+
+    def test_tabs_search_status_filter_pagination_and_log_drawer(self):
+        self.client.force_login(self.staff)
+
+        # 默认进入公开路线页签
+        routes_resp = self.client.get(self.url)
+        self.assertEqual(routes_resp.status_code, 200)
+        routes_body = routes_resp.content.decode("utf-8")
+        self.assertEqual(routes_resp.context["active_tab"], "routes")
+        self.assertIn("公开路线", routes_body)
+        self.assertIn("用户评论", routes_body)
+        self.assertIn("审核日志", routes_body)
+        self.assertIn("橘子洲岳麓山经典一日游", routes_body)
+        self.assertIn("漫游作者", routes_body)
+        self.assertIn("下架路线", routes_body)
+        self.assertNotIn("这条路线节奏很舒服", routes_body)
+
+        # 切换到用户评论页签
+        comments_resp = self.client.get(self.url, {"tab": "comments"})
+        self.assertEqual(comments_resp.status_code, 200)
+        comments_body = comments_resp.content.decode("utf-8")
+        self.assertEqual(comments_resp.context["active_tab"], "comments")
+        self.assertIn("这条路线节奏很舒服", comments_body)
+        self.assertIn("热心游客", comments_body)
+        self.assertIn("隐藏评论", comments_body)
+        self.assertIn("逻辑删除评论", comments_body)
+
+        # 状态筛选与关键字搜索
+        only_hidden = self.client.get(self.url, {"tab": "routes", "status": PublicStatus.HIDDEN})
+        self.assertEqual([r.id for r in only_hidden.context["rows"]], [self.hidden_route.pk])
+
+        search_comment = self.client.get(self.url, {"tab": "comments", "q": "推广"})
+        self.assertEqual([r.id for r in search_comment.context["rows"]], [self.hidden_comment.pk])
+
+        # 评论分页保留 tab 与筛选条件
+        for idx in range(21):
+            PublicRouteComment.objects.create(
+                public_route=self.route,
+                author=self.commenter,
+                body=f"分页评论条目-{idx:02d}",
+                status=CommentStatus.VISIBLE,
+            )
+        page1 = self.client.get(self.url, {"tab": "comments", "q": "分页评论条目"})
+        self.assertEqual(page1.context["page_obj"].paginator.num_pages, 2)
+        self.assertEqual(len(page1.context["rows"]), 20)
+        page1_body = page1.content.decode("utf-8")
+        self.assertIn("tab=comments", page1_body)
+
+        page2 = self.client.get(self.url, {"tab": "comments", "q": "分页评论条目", "page": 2})
+        self.assertEqual(len(page2.context["rows"]), 1)
+
+    def test_reason_length_validation_and_empty_reason_rejection(self):
+        self.client.force_login(self.staff)
+        before_rev = self.route.revision
+        before_comment_rev = self.comment.revision
+
+        # 空理由 / 纯空白被拒绝，不写日志不改状态
+        for bad_reason in ("", "   "):
+            resp = self.client.post(
+                self.url,
+                {
+                    "action": "takedown_route",
+                    "target_id": self.route.pk,
+                    "reason": bad_reason,
+                    "tab": "routes",
+                },
+                follow=True,
+            )
+            self.assertEqual(resp.status_code, 200)
+            self.assertIn("请填写下架理由", resp.content.decode("utf-8"))
+
+            c_resp = self.client.post(
+                self.url,
+                {
+                    "action": "hide_comment",
+                    "target_id": self.comment.pk,
+                    "reason": bad_reason,
+                    "tab": "comments",
+                },
+                follow=True,
+            )
+            self.assertEqual(c_resp.status_code, 200)
+            self.assertIn("请填写处理理由", c_resp.content.decode("utf-8"))
+
+        # 超过 200 字被拒绝，不截断、不改状态、不写日志
+        too_long = "违" * 201
+        for action, target_id, tab in (
+            ("takedown_route", self.route.pk, "routes"),
+            ("hide_comment", self.comment.pk, "comments"),
+            ("delete_comment", self.comment.pk, "comments"),
+        ):
+            with self.subTest(action=action):
+                resp = self.client.post(
+                    self.url,
+                    {"action": action, "target_id": target_id, "reason": too_long, "tab": tab},
+                    follow=True,
+                )
+                self.assertEqual(resp.status_code, 200)
+                self.assertIn("审核理由最多填写 200 个字", resp.content.decode("utf-8"))
+
+        self.route.refresh_from_db()
+        self.comment.refresh_from_db()
+        self.assertEqual(self.route.status, PublicStatus.PUBLISHED)
+        self.assertEqual(self.route.revision, before_rev)
+        self.assertEqual(self.comment.status, CommentStatus.VISIBLE)
+        self.assertEqual(self.comment.revision, before_comment_rev)
+        self.assertEqual(ReviewLog.objects.count(), 0)
+
+        # 恰好 200 字允许提交并完整写入 ReviewLog
+        exact_200 = "规" * 200
+        ok_resp = self.client.post(
+            self.url,
+            {"action": "hide_comment", "target_id": self.comment.pk, "reason": exact_200, "tab": "comments"},
+            follow=True,
+        )
+        self.assertEqual(ok_resp.status_code, 200)
+        self.comment.refresh_from_db()
+        self.assertEqual(self.comment.status, CommentStatus.HIDDEN)
+        log = ReviewLog.objects.get(target_type="comment", target_id=self.comment.pk)
+        self.assertEqual(log.reason, exact_200)
+
+    def test_takedown_route_preserves_content_versions_and_writes_review_log(self):
+        self.client.force_login(self.staff)
+        before_title = self.route.title
+        before_summary = self.route.summary
+        before_versions_count = self.route.versions.count()
+
+        resp = self.client.post(
+            self.url,
+            {
+                "action": "takedown_route",
+                "target_id": self.route.pk,
+                "reason": "  包含广告引流链接  ",
+                "tab": "routes",
+                "q": "橘子洲",
+            },
+            follow=True,
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.redirect_chain[-1][0], f"{self.url}?q=%E6%A9%98%E5%AD%90%E6%B4%B2")
+        body = resp.content.decode("utf-8")
+        self.assertIn("已下架公开路线「橘子洲岳麓山经典一日游」", body)
+        self.assertIn("包含广告引流链接", body)
+
+        self.route.refresh_from_db()
+        self.assertEqual(self.route.status, PublicStatus.HIDDEN)
+        self.assertEqual(self.route.title, before_title)
+        self.assertEqual(self.route.summary, before_summary)
+        self.assertEqual(self.route.versions.count(), before_versions_count)
+        self.route_v1.refresh_from_db()
+        self.assertEqual(self.route_v1.projection["title"], before_title)
+
+        log = ReviewLog.objects.get(target_type="public_route", target_id=self.route.pk)
+        self.assertEqual(log.actor, self.staff)
+        self.assertEqual(log.action, ReviewAction.TAKEDOWN_ROUTE)
+        self.assertEqual(log.reason, "包含广告引流链接")
+        self.assertEqual((log.before_status, log.after_status), (PublicStatus.PUBLISHED, PublicStatus.HIDDEN))
+
+        # 公开详情不可再访问
+        self.assertEqual(self.client.get(reverse("sharing:public_detail", args=[self.route.pk])).status_code, 404)
+
+        # 重复下架已下架路线与下架已删除路线均被拦截，不产生多余日志
+        repeat_resp = self.client.post(
+            self.url,
+            {"action": "takedown_route", "target_id": self.route.pk, "reason": "重复下架", "tab": "routes"},
+            follow=True,
+        )
+        self.assertIn("已是下架状态", repeat_resp.content.decode("utf-8"))
+        deleted_resp = self.client.post(
+            self.url,
+            {"action": "takedown_route", "target_id": self.deleted_route.pk, "reason": "尝试下架已删除", "tab": "routes"},
+            follow=True,
+        )
+        self.assertIn("已删除的公开路线不能再下架", deleted_resp.content.decode("utf-8"))
+        self.assertEqual(ReviewLog.objects.count(), 1)
+
+    def test_hide_and_logical_delete_comment_write_logs_without_physical_delete(self):
+        self.client.force_login(self.staff)
+        original_body = self.comment.body
+
+        # 先隐藏评论
+        hide_resp = self.client.post(
+            self.url,
+            {
+                "action": "hide_comment",
+                "target_id": self.comment.pk,
+                "reason": "言语不文明",
+                "tab": "comments",
+            },
+            follow=True,
+        )
+        self.assertEqual(hide_resp.status_code, 200)
+        self.assertEqual(hide_resp.redirect_chain[-1][0], f"{self.url}?tab=comments")
+        self.comment.refresh_from_db()
+        self.assertEqual(self.comment.status, CommentStatus.HIDDEN)
+        self.assertEqual(self.comment.hidden_reason, "言语不文明")
+        self.assertEqual(self.comment.body, original_body)
+
+        hide_log = ReviewLog.objects.get(target_type="comment", target_id=self.comment.pk, action=ReviewAction.HIDE_COMMENT)
+        self.assertEqual((hide_log.before_status, hide_log.after_status), (CommentStatus.VISIBLE, CommentStatus.HIDDEN))
+        self.assertEqual(hide_log.reason, "言语不文明")
+
+        # 对已隐藏评论执行逻辑删除：保留数据库行与原文，不物理删除
+        del_resp = self.client.post(
+            self.url,
+            {
+                "action": "delete_comment",
+                "target_id": self.comment.pk,
+                "reason": "升级为逻辑删除",
+                "tab": "comments",
+            },
+            follow=True,
+        )
+        self.assertEqual(del_resp.status_code, 200)
+        self.comment.refresh_from_db()
+        self.assertEqual(self.comment.status, CommentStatus.DELETED)
+        self.assertEqual(self.comment.hidden_reason, "升级为逻辑删除")
+        self.assertEqual(self.comment.body, original_body)
+
+        del_log = ReviewLog.objects.get(target_type="comment", target_id=self.comment.pk, action=ReviewAction.DELETE_COMMENT)
+        self.assertEqual((del_log.before_status, del_log.after_status), (CommentStatus.HIDDEN, CommentStatus.DELETED))
+        self.assertEqual(del_log.actor, self.staff)
+
+        # 审核日志抽屉可渲染两条记录
+        body_html = del_resp.content.decode("utf-8")
+        self.assertIn("隐藏评论", body_html)
+        self.assertIn("删除评论", body_html)
+        self.assertIn("升级为逻辑删除", body_html)
+
+    def test_permission_isolation_and_privacy_boundary(self):
+        # 未登录、普通用户、停用员工均无法访问或提交审核动作
+        for actor in (None, self.author, self.inactive_staff):
+            if actor is None:
+                self.client.logout()
+            else:
+                self.client.force_login(actor)
+            get_resp = self.client.get(self.url)
+            self.assertIn(get_resp.status_code, (302, 403))
+            post_route = self.client.post(
+                self.url,
+                {"action": "takedown_route", "target_id": self.route.pk, "reason": "越权下架"},
+            )
+            self.assertIn(post_route.status_code, (302, 403))
+            post_comment = self.client.post(
+                self.url,
+                {"action": "delete_comment", "target_id": self.comment.pk, "reason": "越权删评"},
+            )
+            self.assertIn(post_comment.status_code, (302, 403))
+
+        self.route.refresh_from_db()
+        self.comment.refresh_from_db()
+        self.assertEqual(self.route.status, PublicStatus.PUBLISHED)
+        self.assertEqual(self.comment.status, CommentStatus.VISIBLE)
+        self.assertEqual(ReviewLog.objects.count(), 0)
+
+        # 构造私人对话与执行记录，确认工作台双页签均不泄漏私人内容
+        place = Place.objects.create(code="MOD-PRIV-P1", name="绝密景点_MOD_PLACE", kind=PlaceKind.ATTRACTION)
+        TripPayment.objects.create(trip=self.private_trip, place=place, amount_cents=1800)
+        batch = AiBatch.objects.create(
+            owner=self.author,
+            trip=self.private_trip,
+            kind=AiBatchKind.CLARIFY,
+            request_key="mod-secret-req",
+            input_snapshot={"user_message": "绝密AI输入_MOD_CHAT"},
+        )
+        AiCall.objects.create(
+            batch=batch,
+            stage="interpret",
+            request_excerpt="绝密AI请求_MOD_REQ",
+            response_excerpt="绝密AI回复_MOD_RESP",
+        )
+        ConditionPatch.objects.create(
+            owner=self.author,
+            trip=self.private_trip,
+            batch=batch,
+            reply="绝密AI确认_MOD_PATCH",
+            note="绝密笔记_MOD_NOTE",
+        )
+
+        self.client.force_login(self.staff)
+        for tab in ("routes", "comments"):
+            page = self.client.get(self.url, {"tab": tab})
+            self.assertEqual(page.status_code, 200)
+            html = page.content.decode("utf-8")
+            for secret in (
+                "绝密私人行程_MOD_SECRET",
+                "绝密景点_MOD_PLACE",
+                "绝密AI输入_MOD_CHAT",
+                "绝密AI请求_MOD_REQ",
+                "绝密AI回复_MOD_RESP",
+                "绝密AI确认_MOD_PATCH",
+                "绝密笔记_MOD_NOTE",
+                "/planning/trips/",
+                "/execution/",
+            ):
+                self.assertNotIn(secret, html)
