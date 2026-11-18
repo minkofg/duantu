@@ -1,0 +1,42 @@
+{% extends "admin/index.html" %}
+{% load management_ui %}
+
+{% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block bodyclass %}{{ block.super }} admin-overview{% endblock %}
+
+{% block content %}
+  {% management_menu as menu %}
+  <div class="task-entry-grid">
+    {% if menu.catalog_url %}
+    {% catalog_task_counts as counts %}
+    <a class="task-entry" href="{{ menu.catalog_url }}">
+      <span class="management-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
+      <h2>资料维护</h2>
+      <p>长沙 {{ counts.attractions }} 处真实景点及预设起点</p>
+      <strong>{% if perms.catalog.view_place or perms.catalog.change_place %}景点列表{% else %}景点和起点{% endif %}{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+    </a>
+    {% endif %}
+    {% if menu.sharing_url %}
+    <a class="task-entry" href="{{ menu.sharing_url }}">
+      <span class="management-icon">{% include "sharing/_route_icon.html" with icon="shield" %}</span>
+      <h2>内容审核</h2>
+      <p>公开路线、评论与审核记录</p>
+      <strong>审核列表{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+    </a>
+    {% endif %}
+    <a class="task-entry" href="{% url 'planning:stats_dashboard' %}">
+      <span class="management-icon">{% include "sharing/_route_icon.html" with icon="chart" %}</span>
+      <h2>运行统计</h2>
+      <p>规划通过率、失败原因与耗时</p>
+      <strong>查看规划结果{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+    </a>
+    <a class="task-entry" href="{% url 'planning:validation_index' %}">
+      <span class="management-icon">{% include "sharing/_route_icon.html" with icon="search" %}</span>
+      <h2>实验回查</h2>
+      <p>同场景、同随机种子的算法对照</p>
+      <strong>查看实验批次{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+    </a>
+  </div>
+{% endblock %}

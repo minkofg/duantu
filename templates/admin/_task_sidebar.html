@@ -1,0 +1,20 @@
+{% load management_ui %}
+{% management_menu as menu %}
+{% if menu.high %}
+<ul class="task-sidebar-links">
+  {% for item in menu.high %}
+  <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if menu.advanced %}
+<details class="task-advanced management-all">
+  <summary>{% include "sharing/_route_icon.html" with icon="stack" %}<span>底层数据快照与系统表（备查）</span></summary>
+  {% if native_nav %}
+  <input type="search" id="nav-filter" placeholder="查找备查项目" aria-label="筛选备查导航项目">
+  {% endif %}
+  {% include 'admin/app_list.html' with app_list=menu.advanced show_changelinks=False %}
+</details>
+{% elif native_nav %}
+<input type="search" id="nav-filter" hidden aria-label="筛选备查导航项目">
+{% endif %}

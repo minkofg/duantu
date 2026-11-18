@@ -1,0 +1,89 @@
+{% extends "management/base.html" %}
+
+{% block title %}删除用户「{{ account_summary.username }}」 · 用户管理 · 管理端{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>删除用户确认</h1>
+    <p>核对目标账号基础信息后确认是否永久删除；此页面不读取或展示用户的私人行程、收藏或对话内容。</p>
+  </div>
+  <div class="manage-page-actions">
+    <a href="{% url 'management:users' %}" class="btn btn-outline-secondary btn-sm">返回用户列表</a>
+  </div>
+</div>
+
+<section class="manage-panel manage-place-form-panel" aria-label="删除用户确认表单">
+  {% if delete_error %}
+    <div class="alert alert-danger" role="alert">{{ delete_error }}</div>
+  {% endif %}
+
+  <div class="alert alert-danger" role="alert">
+    <strong>高风险操作提醒：</strong>
+    删除后将永久移除该账号及其关联的私人行程、收藏清单、公开路线与评论，操作不可恢复。若目标账号曾执行过公开内容审核，已有下架/隐藏理由与时间仍会保留。
+  </div>
+
+  <div class="manage-user-overview manage-user-delete-summary" aria-label="目标账号基础信息">
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">账号 ID</span>
+      <strong class="manage-mono">#{{ account_summary.id }}</strong>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">用户名</span>
+      <strong>
+        {{ account_summary.username }}
+        {% if account_summary.is_self %}
+          <span class="manage-self-tag">当前账号</span>
+        {% endif %}
+      </strong>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">昵称</span>
+      <strong>{% if account_summary.nickname %}{{ account_summary.nickname }}{% else %}未设置{% endif %}</strong>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">角色</span>
+      <div>
+        <span class="manage-role-pill {% if account_summary.is_admin %}is-admin{% else %}is-normal{% endif %}">
+          {{ account_summary.role_label }}
+        </span>
+      </div>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">账号状态</span>
+      <div>
+        <span class="manage-pill {% if account_summary.is_active %}is-online{% else %}is-inactive{% endif %}">
+          {{ account_summary.status_label }}
+        </span>
+      </div>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">注册时间</span>
+      <strong>{{ account_summary.date_joined|date:"Y-m-d H:i" }}</strong>
+    </div>
+    <div class="manage-user-overview-item">
+      <span class="manage-user-overview-label">最近登录时间</span>
+      <strong>{% if account_summary.last_login %}{{ account_summary.last_login|date:"Y-m-d H:i" }}{% else %}从未登录{% endif %}</strong>
+    </div>
+  </div>
+
+  {% if not can_delete %}
+    <div class="alert alert-warning mb-3" role="alert">
+      <strong>不可删除：</strong>{{ guard_reason }}
+    </div>
+    <div class="manage-form-actions">
+      <button type="button" class="btn btn-secondary" disabled>确认永久删除</button>
+      <a href="{% url 'management:users' %}" class="btn btn-outline-secondary">返回用户列表</a>
+    </div>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="manage-form-actions">
+        <button type="submit" class="btn btn-danger">确认永久删除</button>
+        <a href="{% url 'management:user_edit' target_user.pk %}" class="btn btn-outline-primary">去编辑页</a>
+        <a href="{% url 'management:users' %}" class="btn btn-outline-secondary">取消</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

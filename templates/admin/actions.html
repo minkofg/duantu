@@ -1,0 +1,10 @@
+{% extends "admin/actions.html" %}
+{% load i18n %}
+
+{% block actions-submit %}
+  {% if cl.opts.app_label == 'sharing' and cl.opts.model_name == 'publicroute' or cl.opts.app_label == 'sharing' and cl.opts.model_name == 'publicroutecomment' %}
+  <button type="submit" class="button" title="{% translate 'Run the selected action' %}" name="index" value="{{ action_index|default:0 }}">执行审核操作</button>
+  {% else %}
+  {{ block.super }}
+  {% endif %}
+{% endblock %}

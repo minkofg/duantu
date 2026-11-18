@@ -1,0 +1,283 @@
+{% extends "management/base.html" %}
+
+{% block title %}运行统计 · 管理端 · 短途旅行规划{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{{ section.title }}</h1>
+  </div>
+</div>
+
+<section class="manage-kpi-section" aria-label="运行统计核心指标">
+  <div class="manage-kpi-grid">
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">规划总次数</div>
+      <div class="manage-kpi-value">{{ kpis.total_count }} <small>次</small></div>
+      <div class="manage-kpi-meta">
+        {% if filters.stream == "all" %}
+          单日 {{ kpis.counts_by_type.single }} · 跨日 {{ kpis.counts_by_type.multiday }} · AI 助手 {{ kpis.counts_by_type.assistant }}
+        {% else %}
+          当前类型范围内累计记录
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">规划成功率</div>
+      <div class="manage-kpi-value">{{ kpis.pass_rate_display }}</div>
+      <div class="manage-kpi-meta">
+        {% if kpis.formal_terminal_count %}
+          已成功 {{ kpis.passed_count }} / {{ kpis.formal_terminal_count }} 次
+        {% else %}
+          暂无已结束的正式记录
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">平均生成耗时</div>
+      <div class="manage-kpi-value">{{ kpis.avg_duration_display }}</div>
+      <div class="manage-kpi-meta">
+        {% if kpis.duration_samples %}
+          基于 {{ kpis.duration_samples }} 条有效耗时样本
+        {% else %}
+          暂无耗时样本记录
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">AI 累计估算花费（元）</div>
+      <div class="manage-kpi-value">¥{{ kpis.ai_spend_yuan }}</div>
+      <div class="manage-kpi-meta">{{ kpis.ai_spend_note }}</div>
+    </article>
+  </div>
+</section>
+
+<section class="manage-stats-top5-grid" aria-label="热门景点与兴趣标签排行">
+  <article class="manage-panel manage-rank-card">
+    <div class="manage-rank-head">
+      <h2>热门景点 Top 5</h2>
+      <span class="manage-rank-note">仅统计真实景点引用次数</span>
+    </div>
+    {% if top_places %}
+      <ol class="manage-rank-list">
+        {% for item in top_places %}
+          <li class="manage-rank-item">
+            <div class="manage-rank-row">
+              <span class="manage-rank-badge">{{ item.rank }}</span>
+              <span class="manage-rank-name">{{ item.name }}</span>
+              <span class="manage-rank-count">{{ item.count }} 次</span>
+            </div>
+            <div class="manage-rank-bar" aria-hidden="true">
+              <span style="width: {{ item.percent }}%"></span>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="manage-rank-empty mb-0">当前时间范围内暂无真实景点规划引用记录。</p>
+    {% endif %}
+  </article>
+
+  <article class="manage-panel manage-rank-card">
+    <div class="manage-rank-head">
+      <h2>兴趣标签 Top 5</h2>
+      <span class="manage-rank-note">仅聚合条件标签频次</span>
+    </div>
+    {% if top_tags %}
+      <ol class="manage-rank-list">
+        {% for item in top_tags %}
+          <li class="manage-rank-item">
+            <div class="manage-rank-row">
+              <span class="manage-rank-badge">{{ item.rank }}</span>
+              <span class="manage-rank-name">{{ item.name }}</span>
+              <span class="manage-rank-count">{{ item.count }} 次</span>
+            </div>
+            <div class="manage-rank-bar" aria-hidden="true">
+              <span style="width: {{ item.percent }}%"></span>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="manage-rank-empty mb-0">当前时间范围内暂无兴趣标签使用记录。</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="manage-panel manage-stats-toolbar" aria-label="运行记录筛选">
+  <div class="manage-places-tabs" role="navigation" aria-label="统计类型切换">
+    {% for tab in stream_tabs %}
+      <a
+        href="{% url 'management:stats' %}{% if tab.query_string %}?{{ tab.query_string }}{% endif %}"
+        class="manage-kind-tab{% if tab.active %} is-active{% endif %}"
+        {% if tab.active %}aria-current="page"{% endif %}
+      >
+        <span>{{ tab.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <form method="get" action="{% url 'management:stats' %}" class="manage-stats-filter-form">
+    {% if filters.stream != "all" %}
+      <input type="hidden" name="type" value="{{ filters.stream }}">
+    {% endif %}
+    <div class="manage-stats-date-field">
+      <label class="manage-stats-field-label" for="id_stats_from">开始日期</label>
+      <input id="id_stats_from" type="date" name="date_from" value="{{ filters.date_from }}" class="form-control form-control-sm">
+    </div>
+    <div class="manage-stats-date-field">
+      <label class="manage-stats-field-label" for="id_stats_to">结束日期</label>
+      <input id="id_stats_to" type="date" name="date_to" value="{{ filters.date_to }}" class="form-control form-control-sm">
+    </div>
+    <div class="manage-stats-outcome-field">
+      <label class="manage-stats-field-label" for="id_stats_outcome">结果筛选</label>
+      <select id="id_stats_outcome" name="outcome" class="form-select form-select-sm">
+        {% for value, label in filters.outcome_options %}
+          <option value="{{ value }}"{% if filters.outcome == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="manage-users-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">筛选</button>
+      {% if filters.has_active_filters %}
+        <a href="{% url 'management:stats' %}" class="btn btn-outline-secondary btn-sm">重置</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="manage-panel manage-stats-list-panel" aria-label="运行记录明细列表">
+  <div class="manage-users-list-head">
+    <h2>运行记录列表</h2>
+    <span class="manage-users-result-count">
+      当前展示 {{ page_obj.paginator.count }} 条{% if filters.outcome != "all" %}（同组共 {{ total_unfiltered_rows }} 条）{% endif %}
+    </span>
+  </div>
+
+  {% if rows %}
+    <div class="manage-table-wrap">
+      <table class="manage-stats-table">
+        <thead>
+          <tr>
+            <th scope="col">提交时间</th>
+            <th scope="col">类型</th>
+            <th scope="col">结果</th>
+            <th scope="col">耗时</th>
+            <th scope="col" class="manage-col-action">详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td data-label="提交时间" class="manage-cell-time">{{ row.created_at_display }}</td>
+              <td data-label="类型">
+                <span class="manage-type-badge">{{ row.type_label }}</span>
+              </td>
+              <td data-label="结果">
+                <span class="manage-pill {% if row.outcome_bucket == 'passed' %}is-online{% elif row.outcome_bucket == 'failed' %}is-danger{% else %}is-inactive{% endif %}">
+                  {{ row.status_label }}
+                </span>
+              </td>
+              <td data-label="耗时" class="manage-cell-num">{{ row.duration_display }}</td>
+              <td data-label="详情" class="manage-col-action">
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm manage-stats-detail-btn"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#statsDetailDrawer"
+                  data-detail-tpl="stats-detail-tpl-{{ row.uid }}"
+                  data-detail-title="{{ row.type_label }} · {{ row.created_at_display }}"
+                >
+                  详情
+                </button>
+                <template id="stats-detail-tpl-{{ row.uid }}">
+                  <dl class="manage-detail-summary-list">
+                    {% for field in row.summary_fields %}
+                      <div class="manage-detail-row">
+                        <dt>{{ field.label }}</dt>
+                        <dd{% if field.mono %} class="manage-mono"{% endif %}>{{ field.value }}</dd>
+                      </div>
+                    {% endfor %}
+                  </dl>
+                  <details class="manage-tech-details">
+                    <summary>展开技术详情</summary>
+                    <div class="manage-tech-body">
+                      {% for field in row.tech_fields %}
+                        <span>{{ field.label }}：<strong{% if field.mono %} class="manage-mono"{% endif %}>{{ field.value }}</strong></span>
+                      {% endfor %}
+                      {% if row.call_rows %}
+                        <div class="manage-tech-calls">
+                          <div class="manage-tech-calls-title">模型调用与微元明细</div>
+                          <ul class="manage-tech-call-list">
+                            {% for call in row.call_rows %}
+                              <li class="manage-mono">
+                                {{ call.source }} · {{ call.model_id }} · 预留 {{ call.estimated_micros }} 微元 · 结算 {{ call.settled_micros|default_if_none:"未知" }} 微元（{{ call.cost_basis }}）· {{ call.finish_reason }} · {{ call.duration_ms }}ms
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </details>
+                </template>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="manage-pagination" aria-label="运行记录分页">
+        <span class="manage-pagination-info">第 {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} 页（每页 {{ page_obj.paginator.per_page }} 条）</span>
+        <div class="manage-pagination-actions">
+          {% if page_obj.has_previous %}
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'management:stats' %}{% if prev_query %}?{{ prev_query }}{% endif %}">上一页</a>
+          {% endif %}
+          {% if page_obj.has_next %}
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'management:stats' %}{% if next_query %}?{{ next_query }}{% endif %}">下一页</a>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="manage-empty-inline">
+      <p class="mb-0">当前筛选条件下没有可展示的运行记录。</p>
+    </div>
+  {% endif %}
+</section>
+
+<div class="offcanvas offcanvas-end manage-log-drawer" tabindex="-1" id="statsDetailDrawer" aria-labelledby="statsDetailDrawerLabel">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title h5 mb-0" id="statsDetailDrawerLabel">运行详情</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p class="manage-log-drawer-intro">仅展示运行元数据摘要与按需展开的技术口径，不展示任何私人行程或对话内容。</p>
+    <div id="statsDetailDrawerBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener("click", function (event) {
+    const trigger = event.target.closest(".manage-stats-detail-btn");
+    if (!trigger) return;
+    const tplId = trigger.getAttribute("data-detail-tpl");
+    const title = trigger.getAttribute("data-detail-title");
+    const tpl = tplId ? document.getElementById(tplId) : null;
+    const body = document.getElementById("statsDetailDrawerBody");
+    const heading = document.getElementById("statsDetailDrawerLabel");
+    if (heading && title) {
+      heading.textContent = title;
+    }
+    if (body && tpl && tpl.content) {
+      body.replaceChildren(tpl.content.cloneNode(true));
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "management/base.html" %}
+
+{% block title %}{% if is_create %}新增用户{% else %}编辑用户「{{ target_user.username }}」{% endif %} · 用户管理 · 管理端{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{% if is_create %}新增用户{% else %}编辑用户：{{ target_user.username }}{% endif %}</h1>
+    <p>
+      {% if is_create %}
+        填写用户名、昵称、初始密码、角色与启用状态，创建后即可使用该账号登录。
+      {% else %}
+        维护账号基础信息、两档角色、启用状态与可选重置密码；不读取或展示任何私人行程或对话内容。
+      {% endif %}
+    </p>
+  </div>
+  <div class="manage-page-actions">
+    <a href="{% url 'management:users' %}" class="btn btn-outline-secondary btn-sm">返回用户列表</a>
+  </div>
+</div>
+
+<section class="manage-panel manage-place-form-panel" aria-label="用户账号表单">
+  {% if not is_create and account_overview %}
+    <div class="manage-user-overview" aria-label="账号基础概览">
+      <div class="manage-user-overview-item">
+        <span class="manage-user-overview-label">账号 ID</span>
+        <strong class="manage-mono">#{{ account_overview.id }}</strong>
+      </div>
+      <div class="manage-user-overview-item">
+        <span class="manage-user-overview-label">注册时间</span>
+        <strong>{{ account_overview.date_joined|date:"Y-m-d H:i" }}</strong>
+      </div>
+      <div class="manage-user-overview-item">
+        <span class="manage-user-overview-label">最近登录时间</span>
+        <strong>{% if account_overview.last_login %}{{ account_overview.last_login|date:"Y-m-d H:i" }}{% else %}从未登录{% endif %}</strong>
+      </div>
+      <div class="manage-user-overview-item">
+        <span class="manage-user-overview-label">当前状态</span>
+        <div>
+          <span class="manage-pill {% if account_overview.is_active %}is-online{% else %}is-inactive{% endif %}">
+            {{ account_overview.status_label }}
+          </span>
+          {% if account_overview.is_self %}
+            <span class="manage-self-tag">当前账号</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if form_errors %}
+    <div class="alert alert-danger" role="alert">
+      <strong>请先修正以下问题：</strong>
+      <ul class="mb-0 mt-1 ps-3">
+        {% for err in form_errors %}
+          <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" class="manage-place-form" novalidate>
+    {% csrf_token %}
+    <div class="manage-place-form-grid">
+      <div class="manage-form-field">
+        <label for="id_user_username" class="form-label">用户名 <span class="text-danger">*</span></label>
+        <input id="id_user_username" name="username" type="text" maxlength="150" required class="form-control" value="{{ form_values.username }}" placeholder="例如：traveler01" autocomplete="off">
+        <div class="form-text">用于登录的唯一账号名，仅支持字母、数字及 @/./+/-/_。</div>
+      </div>
+
+      <div class="manage-form-field">
+        <label for="id_user_nickname" class="form-label">昵称</label>
+        <input id="id_user_nickname" name="nickname" type="text" maxlength="40" class="form-control" value="{{ form_values.nickname }}" placeholder="可选，最多 40 个字符" autocomplete="off">
+        <div class="form-text">展示名称，留空则显示「未设置」。</div>
+      </div>
+
+      <div class="manage-form-field">
+        <label for="id_user_role" class="form-label">角色 <span class="text-danger">*</span></label>
+        <select id="id_user_role" name="role" class="form-select"{% if role_locked %} disabled{% endif %}>
+          {% for value, label in role_choices %}
+            <option value="{{ value }}"{% if form_values.role == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {% if role_locked %}
+          <input type="hidden" name="role" value="{{ form_values.role }}">
+          <div class="form-text">{{ lock_reason }}</div>
+        {% else %}
+          <div class="form-text">「管理员」可进入管理门户与底层审计入口；「普通用户」仅可使用前台功能。</div>
+        {% endif %}
+      </div>
+
+      <div class="manage-form-field manage-user-check-field">
+        <span class="form-label d-block">账号状态</span>
+        <label class="manage-enable-check">
+          <input type="checkbox" name="is_active" value="on" class="form-check-input"{% if form_values.is_active %} checked{% endif %}{% if active_locked %} disabled{% endif %}>
+          <span>启用该账号（允许登录系统）</span>
+        </label>
+        {% if active_locked %}
+          {% if form_values.is_active %}
+            <input type="hidden" name="is_active" value="on">
+          {% endif %}
+          <div class="form-text">{{ lock_reason }}</div>
+        {% else %}
+          <div class="form-text">取消勾选后该账号将被停用，无法登录。</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="manage-form-field manage-form-section">
+      {% if is_create %}
+        <div class="manage-place-form-grid">
+          <div class="manage-form-field">
+            <label for="id_user_password1" class="form-label">初始密码 <span class="text-danger">*</span></label>
+            <input id="id_user_password1" name="password1" type="password" required class="form-control" autocomplete="new-password">
+          </div>
+          <div class="manage-form-field">
+            <label for="id_user_password2" class="form-label">确认密码 <span class="text-danger">*</span></label>
+            <input id="id_user_password2" name="password2" type="password" required class="form-control" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="form-text mt-2">{{ password_help_text }}</div>
+      {% else %}
+        <div class="mb-2">
+          <span class="form-label d-block mb-0">重置密码（可选）</span>
+          <div class="form-text mt-0">两框均留空则保持原密码不变；如需重置，{{ password_help_text }}</div>
+        </div>
+        <div class="manage-place-form-grid">
+          <div class="manage-form-field">
+            <label for="id_user_new_password1" class="form-label">新密码</label>
+            <input id="id_user_new_password1" name="new_password1" type="password" class="form-control" autocomplete="new-password">
+          </div>
+          <div class="manage-form-field">
+            <label for="id_user_new_password2" class="form-label">确认新密码</label>
+            <input id="id_user_new_password2" name="new_password2" type="password" class="form-control" autocomplete="new-password">
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="manage-form-actions">
+      <button type="submit" class="btn btn-primary">{% if is_create %}保存新增{% else %}保存修改{% endif %}</button>
+      <a href="{% url 'management:users' %}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

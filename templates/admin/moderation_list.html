@@ -1,0 +1,21 @@
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+  {% if cl.opts.model_name == 'publicroute' %}
+    <h1>公开路线审核</h1>
+  {% else %}
+    <h1>公开评论审核</h1>
+  {% endif %}
+  {% if action_form %}
+  <div class="task-moderation" data-task-moderation hidden>
+    <p data-review-selection aria-live="polite">请先勾选记录</p>
+    <div class="task-moderation-buttons">
+    {% for value,label in action_form.fields.action.choices %}
+      {% if value == 'takedown_selected' %}<button type="button" class="task-action task-action-danger" data-review-action="{{ value }}" disabled>下架所选路线</button>{% endif %}
+      {% if value == 'hide_selected' %}<button type="button" class="task-action task-action-warning" data-review-action="{{ value }}" disabled>隐藏所选评论</button>{% endif %}
+      {% if value == 'delete_selected_logically' %}<button type="button" class="task-action task-action-danger" data-review-action="{{ value }}" disabled>删除所选评论</button>{% endif %}
+    {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}

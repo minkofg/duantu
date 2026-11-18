@@ -1,0 +1,5 @@
+{% extends "admin/change_form.html" %}
+{% block form_top %}
+  {{ block.super }}
+  {% if original %}<p class="console-dataset-scope">本页核验日期适用于「{{ original.title }}」中的 {{ dataset_place_count }} 个节点。</p>{% endif %}
+{% endblock %}

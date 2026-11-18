@@ -1,0 +1,10 @@
+<div id="user-tools">
+  <span class="console-user" title="{{ user.get_username }}">{{ user.get_username }}</span>
+  <a href="{% url 'home' %}">查看站点</a>
+  {% url 'django-admindocs-docroot' as docsroot %}{% if docsroot %}<a href="{{ docsroot }}">文档</a>{% endif %}
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">修改密码</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}<button type="submit">注销</button>
+  </form>
+  {% include "admin/color_theme_toggle.html" %}
+</div>

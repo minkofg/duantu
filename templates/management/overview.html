@@ -1,0 +1,173 @@
+{% extends "management/base.html" %}{% load static %}
+
+{% block title %}日常运营概览 · 管理端 · 短途旅行规划{% endblock %}
+
+{% block extra_head %}
+  {% for service in status.maps %}
+    {% if service.provider == "baidu" and service.configured %}
+      <meta name="referrer" content="strict-origin-when-cross-origin">
+    {% endif %}
+  {% endfor %}
+{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{{ section.title }}</h1>
+  </div>
+</div>
+
+<section class="manage-panel manage-status-panel" aria-labelledby="system-status-heading">
+  <div class="manage-status-grid">
+    <div class="manage-status-items">
+      <div class="manage-section-eyebrow" id="system-status-heading">系统运行状态</div>
+      <div class="manage-service-list">
+        {% for service in status.maps %}
+        <div class="manage-service-item" data-map-health data-health-url="{% url 'maps:health' service.provider %}">
+          <div class="manage-service-title">
+            <span>{{ service.name }}</span>
+            <span class="manage-pill {% if service.online %}is-online{% else %}is-offline{% endif %}" data-health-state>{{ service.state_label }}</span>
+          </div>
+          <p class="manage-service-note" data-health-note>{{ service.detail }}{% if service.checked_at %} · {{ service.checked_at|date:'m-d H:i' }}{% endif %}</p>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-health-check {% if not service.configured %}disabled{% endif %}>检测连接</button>
+          <div data-health-canvas hidden style="height:140px;margin-top:8px;border-radius:8px;overflow:hidden"></div>
+        </div>
+        {% endfor %}
+        <div class="manage-service-item">
+          <div class="manage-service-title">
+            <span>DeepSeek 模型</span>
+            <span class="manage-pill {% if status.ai.live_available %}is-online{% else %}is-offline{% endif %}">{{ status.ai.state_label }}</span>
+          </div>
+          <p class="manage-service-note">当前模型：<strong class="manage-mono">{{ status.ai.model_id }}</strong>{% if status.ai.blockers %} · {{ status.ai.blockers.0 }}{% endif %}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="manage-budget-box" aria-labelledby="budget-heading">
+      <div class="manage-budget-head">
+        <div>
+          <div class="manage-section-eyebrow" id="budget-heading">AI 演示预算额度</div>
+          <div class="manage-budget-balance">剩余 ¥{{ status.budget.remaining_yuan }} / ¥{{ status.budget.budget_yuan }}</div>
+        </div>
+        <span class="manage-budget-spent">已估算花费 ¥{{ status.budget.spent_yuan }}</span>
+      </div>
+
+      <div class="progress manage-progress" role="progressbar" aria-label="AI 演示预算已用比例" aria-valuenow="{{ status.budget.used_percent }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar {% if status.budget.exhausted %}bg-danger{% elif status.budget.used_percent >= 80 %}bg-warning{% endif %}" style="width: {{ status.budget.used_percent }}%"></div>
+      </div>
+
+      <p class="manage-budget-caption">
+        按模型用量与价表估算（非账户实扣）{% if cards.ai_spend.has_reserved %}，当前进行中预留 ¥{{ cards.ai_spend.reserved_yuan }}{% endif %}。
+      </p>
+
+      <form method="post" action="{% url 'management:overview' %}" class="manage-budget-form" novalidate>
+        {% csrf_token %}
+        <div class="manage-budget-controls">
+          <label class="manage-budget-label" for="id_budget_yuan">演示预算上限（元）</label>
+          <div class="manage-budget-input-row">
+            <div class="input-group input-group-sm manage-budget-input-group">
+              <span class="input-group-text">¥</span>
+              <input id="id_budget_yuan" name="budget_yuan" type="text" inputmode="decimal" class="form-control" value="{{ budget_input }}" placeholder="例如 15.00" autocomplete="off">
+            </div>
+            <button type="submit" name="action" value="update" class="btn btn-primary btn-sm">更新上限</button>
+            <button type="submit" name="action" value="reset" class="btn btn-outline-secondary btn-sm">恢复默认（¥{{ status.budget.default_budget_yuan }}）</button>
+          </div>
+        </div>
+        {% if budget_error %}
+          <div class="alert alert-danger py-2 px-3 mt-2 mb-0 small" role="alert">{{ budget_error }}</div>
+        {% endif %}
+      </form>
+
+      <details class="manage-tech-details">
+        <summary>查看技术口径</summary>
+        <div class="manage-tech-body">
+          <span>账本原始口径：上限 {{ status.budget.budget_micros }} 微元 / 已结算 {{ status.budget.spent_micros }} 微元 / 已预留 {{ status.budget.reserved_micros }} 微元</span>
+          <span>价表版本：{{ status.ai.effective_price_version }}{% if status.budget.unknown_calls %} · 未知用量账项 {{ status.budget.unknown_calls }} 笔{% endif %}</span>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="manage-kpi-section" aria-label="核心业务概览">
+  <div class="manage-kpi-grid">
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">真实景点与预设起点</div>
+      <div class="manage-kpi-value">{{ cards.places.attractions_total }} <small>处景点</small></div>
+      <div class="manage-kpi-meta">已启用景点 {{ cards.places.attractions_enabled }} 处 · 预设起点 {{ cards.places.origins_total }} 处（启用 {{ cards.places.origins_enabled }}）</div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">公开路线与评论</div>
+      <div class="manage-kpi-value">{{ cards.sharing.routes_published }} <small>条公开中</small></div>
+      <div class="manage-kpi-meta">累计发布 {{ cards.sharing.routes_total }} 条路线 · 可见评论 {{ cards.sharing.comments_visible }} / {{ cards.sharing.comments_total }} 条</div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">累计规划与成功率</div>
+      <div class="manage-kpi-value">{{ cards.planning.total }} <small>次单日</small> · {{ cards.planning.pass_rate_display }}</div>
+      <div class="manage-kpi-meta">已通过 {{ cards.planning.passed }} / {{ cards.planning.formal_terminal }} 次 · 跨日规划 {{ cards.multiday.total }} 次（{{ cards.multiday.pass_rate_display }}）</div>
+    </article>
+
+    <article class="manage-kpi-card">
+      <div class="manage-kpi-label">AI 累计估算花费</div>
+      <div class="manage-kpi-value">¥{{ cards.ai_spend.spent_yuan }}</div>
+      <div class="manage-kpi-meta">累计结算 {{ cards.ai_spend.settled_calls }} 次调用 · 统一按人民币元估算</div>
+    </article>
+  </div>
+</section>
+
+<section class="manage-entry-section" aria-labelledby="quick-entries-heading">
+  <div class="manage-section-head">
+    <h2 id="quick-entries-heading">常用操作入口</h2>
+  </div>
+  <div class="manage-entry-grid">
+    <a class="manage-entry-card" href="{% url 'management:places' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
+      <div class="manage-entry-body">
+        <h3>景点维护</h3>
+        <p>查看真实景点与预设起点，快捷启停并发布新资料版本。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+
+    <a class="manage-entry-card" href="{% url 'management:routes' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="shield" %}</span>
+      <div class="manage-entry-body">
+        <h3>公开路线</h3>
+        <p>查看用户发布的公开路线，对违规路线执行下架并记录处理理由与时间。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+
+    <a class="manage-entry-card" href="{% url 'management:comments' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="message" %}</span>
+      <div class="manage-entry-body">
+        <h3>用户评论</h3>
+        <p>查看公开路线下的用户评论，对违规评论执行隐藏并记录处理理由与时间。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+
+    <a class="manage-entry-card" href="{% url 'management:stats' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="chart" %}</span>
+      <div class="manage-entry-body">
+        <h3>运行统计</h3>
+        <p>按日期查看单日、跨日与 AI 助手规划的成功率与耗时。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+
+    <a class="manage-entry-card" href="{% url 'management:users' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="person" %}</span>
+      <div class="manage-entry-body">
+        <h3>用户管理</h3>
+        <p>账号创建、启停、密码重置与删除。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}<script src="{% static 'maps/providers.js' %}?v=2" defer></script><script src="{% static 'maps/health.js' %}?v=1" defer></script>{% endblock %}

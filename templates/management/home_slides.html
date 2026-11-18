@@ -1,0 +1,35 @@
+{% extends "management/base.html" %}
+{% load static %}
+{% block title %}首页轮播 · 管理端{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'travel/home_slides.css' %}?v=2">{% endblock %}
+{% block content %}
+<header class="manage-page-head">
+  <div>
+    <h1>首页轮播</h1>
+    <p>首页按顺序展示启用的图片，数字越小越靠前。新添加的轮播图片默认停用。</p>
+  </div>
+  <a href="{% url 'management:home_slide_create' %}" class="btn btn-primary">添加轮播图片</a>
+</header>
+<ul class="list-unstyled slide-list">
+  {% for slide in slides %}
+  <li class="panel slide-row">
+    <img src="{{ slide.url }}" width="144" height="81" alt="" loading="lazy">
+    <div>
+      <h2>{{ slide.name }}</h2>
+      <p class="mb-0">{{ slide.gallery_image.source }} · 顺序 {{ slide.position }} ·
+        {% if slide.enabled %}<span class="badge text-bg-success">已启用</span>{% else %}<span class="badge text-bg-secondary">已停用</span>{% endif %}
+      </p>
+    </div>
+    <div class="slide-actions">
+      <a class="btn btn-outline-primary" href="{% url 'management:home_slide_settings' slide.pk %}" aria-label="编辑设置：{{ slide.name }}">编辑设置</a>
+      <a class="btn btn-outline-primary" href="{% url 'management:home_slide_replace' slide.pk %}" aria-label="更换图片：{{ slide.name }}">更换图片</a>
+      {% if not slide.enabled %}
+      <a class="btn btn-outline-danger" href="{% url 'management:home_slide_delete' slide.pk %}" aria-label="移出轮播：{{ slide.name }}">移出轮播</a>
+      {% endif %}
+    </div>
+  </li>
+  {% empty %}
+  <li class="panel">暂无轮播图片。首页使用内置长沙夜景。</li>
+  {% endfor %}
+</ul>
+{% endblock %}

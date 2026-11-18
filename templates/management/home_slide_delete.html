@@ -1,0 +1,14 @@
+{% extends "management/base.html" %}
+{% block title %}移出轮播 · 首页轮播{% endblock %}
+{% block content %}
+<header class="manage-page-head"><h1>移出轮播</h1></header>
+<div class="panel">
+  <p>将「{{ slide.name }}」移出首页轮播？之后仍可从图库重新添加这张图片。</p>
+  <img class="img-fluid rounded mb-3" src="{{ slide.url }}" width="240" alt="">
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger" name="confirm" value="{{ confirmation }}">确认移出轮播</button>
+    <a class="btn btn-outline-primary" href="{% url 'management:home_slides' %}">取消</a>
+  </form>
+</div>
+{% endblock %}

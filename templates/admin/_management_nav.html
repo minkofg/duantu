@@ -1,0 +1,12 @@
+{% load management_ui %}
+{% management_menu as menu %}
+{% with path=request.path %}
+<nav class="console-nav" aria-label="管理端快捷导航">
+  <div class="console-nav-inner">
+    {% if menu.catalog_url %}<a href="{{ menu.catalog_url }}"{% if '/admin/catalog/' in path %} aria-current="page"{% endif %}>{% include "sharing/_route_icon.html" with icon="pin" %}资料维护</a>{% endif %}
+    {% if menu.sharing_url %}<a href="{{ menu.sharing_url }}"{% if '/admin/sharing/' in path %} aria-current="page"{% endif %}>{% include "sharing/_route_icon.html" with icon="shield" %}内容审核</a>{% endif %}
+    <a href="{% url 'planning:stats_dashboard' %}"{% if '/planning/stats/' in path and '/validation/' not in path or '/admin/planning/generationrequest/' in path %} aria-current="page"{% endif %}>{% include "sharing/_route_icon.html" with icon="chart" %}运行统计</a>
+    <a href="{% url 'planning:validation_index' %}"{% if '/planning/stats/validation/' in path %} aria-current="page"{% endif %}>{% include "sharing/_route_icon.html" with icon="search" %}实验回查</a>
+  </div>
+</nav>
+{% endwith %}

@@ -1,0 +1,101 @@
+{% extends "management/base.html" %}
+
+{% block title %}批量删除用户确认 · 用户管理 · 管理端{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>批量删除用户确认</h1>
+    <p>核对所选账号基础信息后确认是否永久删除；此页面不读取或展示用户的私人行程、收藏或对话内容。</p>
+  </div>
+  <div class="manage-page-actions">
+    <a href="{% url 'management:users' %}" class="btn btn-outline-secondary btn-sm">返回用户列表</a>
+  </div>
+</div>
+
+<section class="manage-panel manage-place-form-panel" aria-label="批量删除用户确认表单">
+  {% if delete_error %}
+    <div class="alert alert-danger" role="alert">{{ delete_error }}</div>
+  {% endif %}
+
+  <div class="alert alert-danger" role="alert">
+    <strong>高风险操作提醒：</strong>
+    确认后将永久删除以下 <strong>{{ items|length }}</strong> 个账号及其关联的私人行程、收藏清单、公开路线与评论，操作不可恢复。若其中管理员曾执行过公开内容审核，已有下架/隐藏理由与时间仍会保留。
+  </div>
+
+  {% if missing_count %}
+    <div class="alert alert-warning" role="alert">
+      有 {{ missing_count }} 个所选账号当前已不存在，请核对下方待删清单。
+    </div>
+  {% endif %}
+
+  {% if items %}
+    <div class="manage-table-wrap mb-3">
+      <table class="manage-users-table">
+        <thead>
+          <tr>
+            <th scope="col">账号 ID</th>
+            <th scope="col">用户名</th>
+            <th scope="col">昵称</th>
+            <th scope="col">角色</th>
+            <th scope="col">账号状态</th>
+            <th scope="col">注册时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td data-label="账号 ID" class="manage-mono">#{{ item.id }}</td>
+              <td data-label="用户名" class="manage-cell-username">
+                {{ item.username }}
+                {% if item.is_self %}
+                  <span class="manage-self-tag">当前账号</span>
+                {% endif %}
+              </td>
+              <td data-label="昵称">
+                {% if item.nickname %}{{ item.nickname }}{% else %}<span class="text-muted">未设置</span>{% endif %}
+              </td>
+              <td data-label="角色">
+                <span class="manage-role-pill {% if item.is_admin %}is-admin{% else %}is-normal{% endif %}">
+                  {{ item.role_label }}
+                </span>
+              </td>
+              <td data-label="账号状态">
+                <span class="manage-pill {% if item.is_active %}is-online{% else %}is-inactive{% endif %}">
+                  {{ item.status_label }}
+                </span>
+              </td>
+              <td data-label="注册时间" class="manage-cell-time">
+                {{ item.date_joined|date:"Y-m-d H:i" }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% if not can_delete %}
+    {% if guard_reason %}
+      <div class="alert alert-warning mb-3" role="alert">
+        <strong>不可批量删除：</strong>{{ guard_reason }}
+      </div>
+    {% endif %}
+    <div class="manage-form-actions">
+      <button type="button" class="btn btn-secondary" disabled>确认永久删除</button>
+      <a href="{% url 'management:users' %}" class="btn btn-outline-secondary">返回用户列表</a>
+    </div>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      {% for uid in selected_ids %}
+        <input type="hidden" name="user_ids" value="{{ uid }}">
+      {% endfor %}
+      <div class="manage-form-actions">
+        <button type="submit" class="btn btn-danger">确认永久删除这 {{ items|length }} 个账号</button>
+        <a href="{% url 'management:users' %}" class="btn btn-outline-secondary">取消</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}
