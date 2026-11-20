@@ -36,22 +36,8 @@ def format_yuan_from_micros(micros: int | None) -> str:
 
 
 def _amap_summary() -> dict:
-    raw = amap_config.load_config().public_status()
-    online = bool(raw.get("sdk_ready"))
-    if online and raw.get("service_host_ready"):
-        detail = "网页地图与同源代理配置就绪"
-    elif online:
-        detail = "网页地图脚本已就绪（未配置安全密钥）"
-    elif not raw.get("map_enabled"):
-        detail = "地图开关未启用，当前走离线降级展示"
-    else:
-        detail = "缺少必需的地图配置，当前走离线降级展示"
-    return {
-        "online": online,
-        "state_label": "在线" if online else "离线",
-        "detail": detail,
-        "service_host_ready": bool(raw.get("service_host_ready")),
-    }
+    from maps.providers import health_summary
+    return health_summary('amap')
 
 
 def _budget_summary() -> dict:
@@ -121,6 +107,7 @@ def build_overview_context() -> dict:
     """汇总 /manage/ 首页展示所需的系统状态、AI 额度、4 张业务卡与常用入口。"""
 
     amap = _amap_summary()
+    from maps.providers import health_summary
     ai = _ai_summary()
     budget = _budget_summary()
 
@@ -143,6 +130,7 @@ def build_overview_context() -> dict:
     return {
         "status": {
             "amap": amap,
+            "maps": [amap, health_summary('baidu')],
             "ai": ai,
             "budget": budget,
         },

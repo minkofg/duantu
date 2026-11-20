@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
+from datetime import timedelta
 
 from django.contrib.auth.models import User
+from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.core.exceptions import ValidationError
-from django.test import Client
+from django.test import Client, TestCase
 from django.urls import reverse
+from django.utils import timezone
+
+from accounts.models import Profile
 
 from catalog.models import CatalogState, Place, PlaceVersion
 from planning import request_log, stats_services
@@ -477,6 +484,621 @@ class CommentTests(SharingBase):
         html = page.content.decode("utf-8")
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertIn("&lt;script&gt;", html)
+
+    def test_public_detail_comment_ordering_pagination_count_and_visibility(self):
+        detail_url = reverse("sharing:public_detail", args=[self.route.pk])
+        Profile.objects.create(user=self.bob, nickname="湘江漫游者")
+
+        # 空态与未登录跳转（携带 %23public-route-comments）
+        guest = Client()
+        empty_resp = guest.get(detail_url)
+        self.assertEqual(empty_resp.status_code, 200)
+        empty_html = empty_resp.content.decode("utf-8")
+        self.assertIn("暂无评论", empty_html)
+        self.assertIn("还没有公开评论。", empty_html)
+        self.assertIn("登录后可发表评论", empty_html)
+        self.assertIn("%23public-route-comments", empty_html)
+        self.assertIn("workflow.css?v=3", empty_html)
+        self.assertIn("public-route.css?v=2", empty_html)
+        self.assertIn("place_reviews.js?v=2", empty_html)
+
+        # 构造 11 条可见 + 1 条他人被隐藏 + 1 条已删除 + 1 条本人被隐藏
+        for idx in range(11):
+            c = PublicRouteComment.objects.create(
+                public_route=self.route,
+                author=self.bob,
+                body=f"公开路线分页评论-{idx:02d}",
+                status=CommentStatus.VISIBLE,
+            )
+            PublicRouteComment.objects.filter(pk=c.pk).update(
+                created_at=timezone.now() - timedelta(minutes=30 - idx)
+            )
+        hidden_mine = PublicRouteComment.objects.create(
+            public_route=self.route,
+            author=self.bob,
+            body="本人被隐藏的路线评论",
+            status=CommentStatus.HIDDEN,
+            hidden_reason="包含外链引流",
+        )
+        PublicRouteComment.objects.filter(pk=hidden_mine.pk).update(
+            created_at=timezone.now() - timedelta(minutes=1)
+        )
+        hidden_other = PublicRouteComment.objects.create(
+            public_route=self.route,
+            author=self.alice,
+            body="他人被隐藏的路线评论",
+            status=CommentStatus.HIDDEN,
+            hidden_reason="他人违规理由",
+        )
+        deleted_mine = PublicRouteComment.objects.create(
+            public_route=self.route,
+            author=self.bob,
+            body="本人已删除的路线评论",
+            status=CommentStatus.DELETED,
+        )
+
+        # 访客视角：只统计 11 条 visible，倒序分页，隐藏与删除均不可见
+        p1_guest = guest.get(detail_url, {"tab": "all"})
+        self.assertEqual(p1_guest.context["public_comment_count"], 11)
+        self.assertEqual(len(p1_guest.context["comment_rows"]), 10)
+        self.assertEqual(p1_guest.context["comment_rows"][0]["body"], "公开路线分页评论-10")
+        self.assertEqual(p1_guest.context["comment_rows"][0]["author_nickname"], "湘江漫游者")
+        self.assertEqual(p1_guest.context["comment_rows"][0]["author_initial"], "湘")
+        p1_guest_html = p1_guest.content.decode("utf-8")
+        self.assertIn("共 11 条评论", p1_guest_html)
+        self.assertIn("tab=all&amp;page=2#public-route-comments", p1_guest_html)
+        self.assertNotIn("本人被隐藏的路线评论", p1_guest_html)
+        self.assertNotIn("他人被隐藏的路线评论", p1_guest_html)
+        self.assertNotIn("本人已删除的路线评论", p1_guest_html)
+        self.assertNotIn(self.bob.username, p1_guest_html)
+
+        p2_guest = guest.get(detail_url, {"tab": "all", "page": 2})
+        self.assertEqual([r["body"] for r in p2_guest.context["comment_rows"]], ["公开路线分页评论-00"])
+
+        # 作者 bob 登录：可见本人被隐藏评论与理由，仍只统计 11 条公开评论，他人隐藏与本人已删除仍不可见
+        bob_client = Client()
+        bob_client.force_login(self.bob)
+        p1_bob = bob_client.get(detail_url)
+        self.assertEqual(p1_bob.context["public_comment_count"], 11)
+        self.assertEqual(p1_bob.context["comment_rows"][0]["body"], "本人被隐藏的路线评论")
+        self.assertTrue(p1_bob.context["comment_rows"][0]["is_hidden"])
+        self.assertTrue(p1_bob.context["comment_rows"][0]["is_author"])
+        self.assertFalse(p1_bob.context["comment_needs_nickname_hint"])
+        bob_html = p1_bob.content.decode("utf-8")
+        self.assertIn("共 11 条评论", bob_html)
+        self.assertIn("已被管理员隐藏", bob_html)
+        self.assertIn("包含外链引流", bob_html)
+        self.assertNotIn("他人被隐藏的路线评论", bob_html)
+        self.assertNotIn("他人违规理由", bob_html)
+        self.assertNotIn("本人已删除的路线评论", bob_html)
+
+        # 未设置昵称的 alice 登录：显示「当前将以“旅行者”展示」与个人资料链接，不暴露登录用户名
+        alice_client = Client()
+        alice_client.force_login(self.alice)
+        alice_resp = alice_client.get(detail_url)
+        self.assertTrue(alice_resp.context["comment_needs_nickname_hint"])
+        alice_html = alice_resp.content.decode("utf-8")
+        self.assertIn("当前将以“旅行者”展示", alice_html)
+        self.assertIn(reverse("accounts:profile"), alice_html)
+        section_match = re.search(r'<section[^>]*id="public-route-comments".*?</section>', alice_html, flags=re.S)
+        self.assertIsNotNone(section_match)
+        self.assertNotIn(self.alice.username, section_match.group(0))
+        self.assertNotIn("本人被隐藏的路线评论", alice_html)
+
+        # 不存在/已撤回公开路线：public_route_comment_context 仍拒绝
+        services.withdraw_route(user=self.alice, route=self.route, expected_revision=self.route.revision, request_key="wd-ctx")
+        self.route.refresh_from_db()
+        with self.assertRaises(Exception):
+            services.public_route_comment_context(route=self.route, user=self.bob)
+
+    def test_detail_edit_delete_revision_safe_redirect_and_my_comments_compat(self):
+        detail_url = reverse("sharing:public_detail", args=[self.route.pk])
+        my_comments_url = reverse("sharing:my_comments")
+        bob_client = Client()
+        bob_client.force_login(self.bob)
+
+        # 发表评论后跳转至详情页 #public-route-comments
+        add_resp = bob_client.post(
+            reverse("sharing:add_comment", args=[self.route.pk]),
+            {"body": "从详情页新发表的评论", "request_key": "http-add-1"},
+        )
+        self.assertEqual(add_resp.status_code, 302)
+        self.assertEqual(add_resp["Location"], f"{detail_url}#public-route-comments")
+        comment = PublicRouteComment.objects.get(public_route=self.route, author=self.bob)
+
+        # 非作者在详情页/接口越权编辑或删除返回 404
+        alice_client = Client()
+        alice_client.force_login(self.alice)
+        self.assertEqual(
+            alice_client.post(
+                reverse("sharing:edit_comment", args=[comment.pk]),
+                {"body": "越权", "expected_revision": comment.revision, "request_key": "hijack-e"},
+            ).status_code,
+            404,
+        )
+        self.assertEqual(
+            alice_client.post(
+                reverse("sharing:delete_comment", args=[comment.pk]),
+                {"expected_revision": comment.revision, "request_key": "hijack-d"},
+            ).status_code,
+            404,
+        )
+
+        # 过期修订号编辑/删除被拒绝
+        stale_edit = bob_client.post(
+            reverse("sharing:edit_comment", args=[comment.pk]),
+            {
+                "body": "过期编辑",
+                "expected_revision": comment.revision + 5,
+                "request_key": "stale-e",
+                "source": "public_detail",
+            },
+        )
+        self.assertEqual(stale_edit.status_code, 400)
+        stale_del = bob_client.post(
+            reverse("sharing:delete_comment", args=[comment.pk]),
+            {
+                "expected_revision": comment.revision + 5,
+                "request_key": "stale-d",
+                "source": "public_detail",
+            },
+        )
+        self.assertEqual(stale_del.status_code, 409)
+
+        # 从详情页编辑（携带 next 与 page）安全回跳到详情页原页码与锚点
+        edit_resp = bob_client.post(
+            reverse("sharing:edit_comment", args=[comment.pk]),
+            {
+                "body": "详情页编辑后的正文",
+                "expected_revision": comment.revision,
+                "request_key": "detail-edit-1",
+                "source": "public_detail",
+                "page": "2",
+                "next": f"{detail_url}?page=2#public-route-comments",
+            },
+        )
+        self.assertEqual(edit_resp.status_code, 302)
+        self.assertEqual(edit_resp["Location"], f"{detail_url}?page=2#public-route-comments")
+        comment.refresh_from_db()
+        self.assertEqual(comment.body, "详情页编辑后的正文")
+        self.assertIsNotNone(comment.edited_at)
+
+        # 被管理员隐藏后从详情页编辑，仍保持 hidden 且不恢复公开
+        services.review_hide_comment(actor=self.admin_user(), comment=comment, reason="广告内容")
+        comment.refresh_from_db()
+        edit_hidden_resp = bob_client.post(
+            reverse("sharing:edit_comment", args=[comment.pk]),
+            {
+                "body": "隐藏后再次编辑",
+                "expected_revision": comment.revision,
+                "request_key": "detail-edit-hidden",
+                "source": "public_detail",
+                "next": f"{detail_url}#public-route-comments",
+            },
+            follow=True,
+        )
+        self.assertEqual(edit_hidden_resp.status_code, 200)
+        comment.refresh_from_db()
+        self.assertEqual(comment.status, CommentStatus.HIDDEN)
+        self.assertIn("仍处于管理员隐藏状态，不会恢复公开", edit_hidden_resp.content.decode("utf-8"))
+
+        # 恶意/跨站/跨路线 next 回跳一律被拦截并回落到 sharing:my_comments
+        other_trip, _ = self.publish_trip(key="pub-other-route", title="另一条路线")
+        other_route = self.route_of(other_trip)
+        for bad_next in (
+            "https://evil.com/phish",
+            "//evil.com/phish",
+            "/admin/",
+            reverse("sharing:public_detail", args=[other_route.pk]),
+        ):
+            with self.subTest(bad_next=bad_next):
+                bad_resp = bob_client.post(
+                    reverse("sharing:edit_comment", args=[comment.pk]),
+                    {
+                        "body": "安全回跳测试",
+                        "expected_revision": comment.revision,
+                        "request_key": f"bad-next-{hash(bad_next)}",
+                        "next": bad_next,
+                    },
+                )
+                self.assertEqual(bad_resp.status_code, 302)
+                self.assertEqual(bad_resp["Location"], my_comments_url)
+                comment.refresh_from_db()
+
+        # 未传 next / source 时保持原有 /share/mine/comments/ 流程兼容
+        my_page = bob_client.get(my_comments_url)
+        self.assertEqual(my_page.status_code, 200)
+        self.assertIn("安全回跳测试", my_page.content.decode("utf-8"))
+
+        my_edit_resp = bob_client.post(
+            reverse("sharing:edit_comment", args=[comment.pk]),
+            {
+                "body": "在我的评论页修改",
+                "expected_revision": comment.revision,
+                "request_key": "my-comments-edit",
+            },
+        )
+        self.assertEqual(my_edit_resp.status_code, 302)
+        self.assertEqual(my_edit_resp["Location"], my_comments_url)
+        comment.refresh_from_db()
+
+        # 详情页删除后跳回详情页锚点；删除后 my_comments 仍可访问且不可再在详情页编辑
+        del_resp = bob_client.post(
+            reverse("sharing:delete_comment", args=[comment.pk]),
+            {
+                "expected_revision": comment.revision,
+                "request_key": "detail-del-1",
+                "source": "public_detail",
+                "page": "1",
+                "next": f"{detail_url}#public-route-comments",
+            },
+        )
+        self.assertEqual(del_resp.status_code, 302)
+        self.assertEqual(del_resp["Location"], f"{detail_url}#public-route-comments")
+        comment.refresh_from_db()
+        self.assertEqual(comment.status, CommentStatus.DELETED)
+
+        # my_comments 删除另一条评论（不传 expected_revision / next）保持原有兼容跳转
+        c2_res, _ = services.add_comment(user=self.bob, route=self.route, body="第二条测试评论", request_key="c2-compat")
+        my_del_resp = bob_client.post(
+            reverse("sharing:delete_comment", args=[c2_res["comment_id"]]),
+            {"request_key": "my-comments-del"},
+        )
+        self.assertEqual(my_del_resp.status_code, 302)
+        self.assertEqual(my_del_resp["Location"], my_comments_url)
+
+
+class MyCommentsTests(TestCase):
+    def setUp(self):
+        self.author = User.objects.create_user("my-comment-author")
+        self.other = User.objects.create_user("other-comment-author")
+        self.route = PublicRoute.objects.create(owner=self.other, title="山间一日路线")
+        self.url = reverse("sharing:my_comments")
+
+    def test_login_and_empty_state(self):
+        self.assertRedirects(self.client.get(self.url), f"{reverse('accounts:login')}?next={self.url}")
+        PublicRouteComment.objects.create(public_route=self.route, author=self.other, body="他人的评论")
+        self.client.force_login(self.author)
+        page = self.client.get(self.url)
+        self.assertContains(page, "还没有发表过评论")
+        self.assertContains(page, reverse("sharing:public_list"))
+        self.assertNotContains(page, "他人的评论")
+
+    def test_status_and_default_disclosures(self):
+        for status in CommentStatus:
+            PublicRouteComment.objects.create(
+                public_route=self.route, author=self.author, body=f"{status.label}正文",
+                status=status, hidden_reason="管理员处理说明" if status == CommentStatus.HIDDEN else "",
+            )
+        self.client.force_login(self.author)
+        page = self.client.get(self.url)
+        self.assertContains(page, self.route.title, count=3)
+        self.assertContains(page, "<time ", count=3)
+        for status in CommentStatus:
+            self.assertContains(page, status.label)
+            self.assertContains(page, f"{status.label}正文")
+        self.assertContains(page, "管理员处理说明")
+        self.assertContains(page, '<details class="comment-feed-disclosure', count=4)
+        self.assertNotRegex(page.content.decode(), r"<details[^>]*\sopen(?:[\s=>])")
+        self.assertContains(page, 'name="expected_revision"', count=4)
+        self.assertContains(page, 'name="request_key"', count=4)
+        self.assertNotContains(page, "修订号")
+        for field in ("source", "page", "next"):
+            self.assertNotContains(page, f'name="{field}"')
+
+    def test_edit_hidden_and_confirm_delete_return_to_my_comments(self):
+        comment = PublicRouteComment.objects.create(
+            public_route=self.route, author=self.author, body="原始正文", status=CommentStatus.HIDDEN,
+            hidden_reason="处理说明",
+        )
+        self.client.force_login(self.author)
+        edit_url = reverse("sharing:edit_comment", args=[comment.pk])
+        delete_url = reverse("sharing:delete_comment", args=[comment.pk])
+        edited = self.client.post(edit_url, {
+            "body": "修改正文", "expected_revision": comment.revision, "request_key": "mine-edit",
+        }, follow=True)
+        self.assertRedirects(edited, self.url)
+        self.assertContains(edited, "修改正文")
+        self.assertContains(edited, "仍处于管理员隐藏状态")
+        comment.refresh_from_db()
+        self.assertEqual(comment.status, CommentStatus.HIDDEN)
+
+        deleted = self.client.post(delete_url, {
+            "expected_revision": comment.revision, "request_key": "mine-delete",
+        }, follow=True)
+        self.assertRedirects(deleted, self.url)
+        self.assertContains(deleted, "评论已删除。")
+        self.assertContains(deleted, "修改正文")
+        self.assertNotContains(deleted, 'data-review-toggle=')
+        comment.refresh_from_db()
+        self.assertEqual(comment.status, CommentStatus.DELETED)
+
+
+class PublicRouteCommentBrowserTests(StaticLiveServerTestCase):
+    def test_public_detail_comments_desktop_and_mobile_interactions(self):
+        from django.core.management import call_command
+
+        call_command("import_synthetic_catalog", verbosity=0)
+        author = User.objects.create_user("pub-ui-author", password=PASSWORD)
+        Profile.objects.create(user=author, nickname="路线作者")
+        commenter = User.objects.create_user("pub-ui-commenter", password=PASSWORD)
+        Profile.objects.create(user=commenter, nickname="江边骑行者")
+        no_nick_user = User.objects.create_user("pub-ui-nonick", password=PASSWORD)
+
+        route = PublicRoute.objects.create(
+            owner=author,
+            title="长沙江滩慢行一日线",
+            summary="轻松看江景与老街。",
+            author_nickname="路线作者",
+            status=PublicStatus.PUBLISHED,
+        )
+        version = PublicRouteVersion.objects.create(
+            public_route=route,
+            version_no=1,
+            projection={
+                "title": route.title,
+                "summary": route.summary,
+                "author_nickname": "路线作者",
+                "origin_code": "SYN-O0",
+                "origin_name": "合成起点",
+                "depart": "09:00",
+                "deadline": "18:00",
+                "standard_ticket_cents": 3000,
+                "version_date": "2026-10-31",
+                "source_note": "测试投影",
+                "stops": [
+                    {"code": "SYN-A", "name": "合成甲景点", "standard_ticket_cents": 3000, "version_no": 1, "source_name": "测试"}
+                ],
+            },
+            basis={"catalog_revision": 1},
+        )
+        route.latest_version = version
+        route.save(update_fields=["latest_version"])
+
+        empty_route = PublicRoute.objects.create(
+            owner=author,
+            title="空评论示例路线",
+            summary="测试空态与未设昵称提示。",
+            author_nickname="路线作者",
+            status=PublicStatus.PUBLISHED,
+        )
+        empty_version = PublicRouteVersion.objects.create(
+            public_route=empty_route,
+            version_no=1,
+            projection={
+                "title": empty_route.title,
+                "summary": empty_route.summary,
+                "author_nickname": "路线作者",
+                "origin_code": "SYN-O0",
+                "origin_name": "合成起点",
+                "depart": "09:00",
+                "deadline": "18:00",
+                "standard_ticket_cents": 0,
+                "version_date": "2026-10-31",
+                "source_note": "测试投影",
+                "stops": [],
+            },
+            basis={"catalog_revision": 1},
+        )
+        empty_route.latest_version = empty_version
+        empty_route.save(update_fields=["latest_version"])
+
+        for idx in range(11):
+            PublicRouteComment.objects.create(
+                public_route=route,
+                author=commenter,
+                body=f"预置路线浏览器评论-{idx:02d}",
+                status=CommentStatus.VISIBLE,
+            )
+
+        long_route = PublicRoute.objects.create(owner=author, title="LongRoute" * 8)
+        for width in (1440, 390):
+            PublicRouteComment.objects.create(public_route=long_route, author=commenter, body=f"我的评论 {width}")
+
+        script = r"""
+const assert = require('node:assert/strict');
+const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
+const [base, commenterUser, noNickUser, password, detailUrl, emptyUrl, profileUrl, myCommentsUrl] = process.argv.slice(1);
+
+(async () => {
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', err => errors.push(String(err)));
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+
+    async function assertNoOverflow(label) {
+      for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(vp);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        assert.equal(overflow, false, `${label} overflow at ${vp.width}px`);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
+
+    async function assertHeaderActionsInline(label) {
+      for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(vp);
+        const firstCard = page.locator('.comment-feed-card').first();
+        const headBox = await firstCard.locator('.comment-feed-card-head').boundingBox();
+        const editBox = await firstCard.locator('[data-review-toggle="edit"]').boundingBox();
+        const delBox = await firstCard.locator('[data-review-toggle="delete"]').boundingBox();
+        assert.ok(headBox && editBox && delBox, `${label} missing action boxes at ${vp.width}px`);
+        assert.ok(Math.abs(editBox.y - delBox.y) < 6, `${label} actions stacked vertically at ${vp.width}px`);
+        assert.ok(editBox.x + editBox.width <= delBox.x + 2, `${label} edit not left of delete at ${vp.width}px`);
+        assert.ok(delBox.x + delBox.width <= headBox.x + headBox.width + 2, `${label} actions overflow head at ${vp.width}px`);
+        assert.ok(editBox.width + delBox.width < headBox.width * 0.55, `${label} actions should stay compact at ${vp.width}px`);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
+
+    // 1. 空评论状态 + 未设昵称提示 + 无横向溢出
+    await page.goto(base + '/accounts/login/');
+    await page.locator('[name=username]').fill(noNickUser);
+    await page.locator('[name=password]').fill(password);
+    await Promise.all([page.waitForNavigation(), page.locator('button[type=submit]').click()]);
+
+    await page.goto(base + emptyUrl);
+    await page.locator('#public-route-comments.is-enhanced').waitFor();
+    assert.match(await page.locator('.comment-feed-empty').innerText(), /还没有公开评论/);
+    assert.equal(await page.locator('.comment-feed-empty-icon svg').count(), 1);
+    const nickHint = page.locator('.comment-feed-nickname-hint');
+    assert.match(await nickHint.innerText(), /当前将以“旅行者”展示/);
+    assert.equal(await nickHint.locator('a').getAttribute('href'), profileUrl);
+    assert.equal((await page.locator('#public-route-comments').innerText()).includes(noNickUser), false);
+    await assertNoOverflow('public-route-empty-and-nickname-hint');
+
+    // 2. 有昵称评论者：头像首字、卡片头部同行操作、字数统计、发表、编辑取消/保存、删除二次确认、分页
+    await context.clearCookies();
+    await page.goto(base + '/accounts/login/');
+    await page.locator('[name=username]').fill(commenterUser);
+    await page.locator('[name=password]').fill(password);
+    await Promise.all([page.waitForNavigation(), page.locator('button[type=submit]').click()]);
+
+    await page.goto(base + detailUrl);
+    await page.locator('#public-route-comments.is-enhanced').waitFor();
+    await assertNoOverflow('public-route-comments-initial');
+    await assertHeaderActionsInline('public-route-comments-initial');
+    assert.equal(await page.locator('.comment-feed-card').first().locator('.comment-feed-avatar').innerText(), '江');
+    assert.equal(await page.locator('.comment-feed-card').first().locator('.comment-feed-badge.is-mine').innerText(), '我的');
+    assert.equal(await page.locator('.comment-feed-nickname-hint').count(), 0);
+
+    const composerArea = page.locator('#public-comment-body');
+    const counter = page.locator('.comment-feed-form [data-review-counter]');
+    assert.equal(await counter.innerText(), '0 / 1000');
+    await composerArea.fill('路线节奏刚好');
+    assert.equal(await counter.innerText(), '6 / 1000');
+    await composerArea.fill('赞'.repeat(905));
+    assert.match(await counter.innerText(), /905 \/ 1000（接近字数上限）/);
+    await composerArea.fill('路线详情页实测发表评论');
+    await Promise.all([page.waitForNavigation(), page.getByRole('button', { name: '发表评论' }).click()]);
+    assert.match(page.url(), /#public-route-comments$/);
+    assert.match(await page.locator('#public-route-comments').innerText(), /共 12 条评论/);
+    assert.match(await page.locator('.comment-feed-list').innerText(), /路线详情页实测发表评论/);
+
+    // 原地编辑 + 取消还原
+    const firstCard = page.locator('.comment-feed-card').first();
+    await firstCard.locator('[data-review-toggle="edit"]').click();
+    assert.equal(await firstCard.locator('.comment-feed-edit').evaluate(el => el.open), true);
+    await firstCard.locator('.comment-feed-edit-form textarea').fill('临时取消修改');
+    await assertNoOverflow('public-route-edit-open');
+    await firstCard.locator('[data-review-cancel="edit"]').click();
+    assert.equal(await firstCard.locator('.comment-feed-edit').evaluate(el => el.open), false);
+    assert.equal(await firstCard.locator('.comment-feed-edit-form textarea').inputValue(), '路线详情页实测发表评论');
+
+    // 原地编辑 + 保存
+    await firstCard.locator('[data-review-toggle="edit"]').click();
+    await firstCard.locator('.comment-feed-edit-form textarea').fill('路线详情页修改后评论');
+    await Promise.all([page.waitForNavigation(), firstCard.getByRole('button', { name: '保存修改' }).click()]);
+    assert.match(page.url(), /#public-route-comments$/);
+    assert.match(await page.locator('.comment-feed-list').innerText(), /路线详情页修改后评论/);
+    assert.match(await page.locator('.comment-feed-list').innerText(), /已编辑/);
+
+    // 行内二次确认删除（先取消，再确认）
+    const editedCard = page.locator('.comment-feed-card').first();
+    await editedCard.locator('[data-review-toggle="delete"]').click();
+    assert.equal(await editedCard.locator('.comment-feed-delete').evaluate(el => el.open), true);
+    assert.match(await editedCard.locator('.comment-feed-delete-confirm').innerText(), /确认删除这条评论吗/);
+    await assertNoOverflow('public-route-delete-confirm-open');
+    await editedCard.locator('[data-review-cancel="delete"]').click();
+    assert.equal(await editedCard.locator('.comment-feed-delete').evaluate(el => el.open), false);
+    assert.match(await page.locator('#public-route-comments').innerText(), /共 12 条评论/);
+
+    await editedCard.locator('[data-review-toggle="delete"]').click();
+    await Promise.all([page.waitForNavigation(), editedCard.getByRole('button', { name: '确认删除' }).click()]);
+    assert.match(page.url(), /#public-route-comments$/);
+    assert.match(await page.locator('#public-route-comments').innerText(), /共 11 条评论/);
+
+    // 分页到第 2 页
+    await Promise.all([page.waitForNavigation(), page.locator('.comment-feed-pagination-links a', { hasText: '下一页' }).click()]);
+    assert.match(page.url(), /page=2#public-route-comments$/);
+    assert.equal(await page.locator('.comment-feed-card').count(), 1);
+    await assertNoOverflow('public-route-comments-page2');
+
+    // 我的评论页使用同一套折叠控件。取消前后应没有 POST。
+    let minePosts = 0;
+    page.on('request', request => {
+      if (request.method() === 'POST' && new URL(request.url()).pathname.startsWith(myCommentsUrl)) {
+        minePosts++;
+      }
+    });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(base + myCommentsUrl);
+      await page.locator('[data-comment-feed].is-enhanced').waitFor();
+      assert.equal(await page.locator('details[open]').count(), 0);
+      const card = page.locator('.comment-feed-card').filter({ hasText: '我的评论 ' + width });
+      const edit = card.getByRole('button', { name: '编辑', exact: true });
+      const del = card.getByRole('button', { name: '删除', exact: true });
+      const body = card.getByRole('textbox', { name: '编辑评论内容' });
+      const previousPosts = minePosts;
+      await page.keyboard.press('Tab');
+      await edit.focus();
+      assert.equal(await edit.evaluate(el => getComputedStyle(el).outlineStyle === 'solid'), true);
+      await page.keyboard.press('Enter');
+      assert.equal(await body.inputValue(), '我的评论 ' + width);
+      assert.equal(await body.evaluate(el => el === document.activeElement), true);
+      await body.fill('取消的正文');
+      await card.getByRole('button', { name: '取消', exact: true }).click();
+      assert.equal(await edit.evaluate(el => el === document.activeElement), true);
+      assert.equal(await body.isVisible(), false);
+
+      await del.click();
+      await card.getByRole('button', { name: '确认删除', exact: true }).waitFor();
+      await card.getByRole('button', { name: '取消', exact: true }).click();
+      assert.equal(await del.evaluate(el => el === document.activeElement), true);
+      assert.equal(minePosts, previousPosts);
+
+      await edit.click();
+      const savedBody = '保存' + 'LongComment'.repeat(70);
+      await body.fill(savedBody);
+      await Promise.all([page.waitForNavigation(), card.getByRole('button', { name: '保存修改' }).click()]);
+      assert.equal(new URL(page.url()).pathname, myCommentsUrl);
+      const savedCard = page.locator('.comment-feed-card').filter({ hasText: savedBody }).filter({
+        has: page.getByRole('button', { name: '删除', exact: true }),
+      });
+      await savedCard.locator('.comment-feed-body').waitFor();
+      await savedCard.getByRole('button', { name: '删除', exact: true }).click();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await Promise.all([page.waitForNavigation(), savedCard.getByRole('button', { name: '确认删除' }).click()]);
+      assert.equal(new URL(page.url()).pathname, myCommentsUrl);
+      assert.equal(await savedCard.count(), 0);
+      assert.equal(minePosts, previousPosts + 2);
+      console.log('My comments ' + width + 'px passed');
+    }
+
+    assert.deepEqual(errors, [], 'Unexpected browser errors: ' + errors.join('; '));
+    console.log(JSON.stringify({ passed: true }));
+  } finally {
+    await browser.close();
+  }
+})().catch(err => { console.error(err); process.exit(1); });
+"""
+        run = subprocess.run(
+            [
+                "node",
+                "-e",
+                script,
+                self.live_server_url,
+                commenter.username,
+                no_nick_user.username,
+                PASSWORD,
+                reverse("sharing:public_detail", args=[route.pk]),
+                reverse("sharing:public_detail", args=[empty_route.pk]),
+                reverse("accounts:profile"),
+                reverse("sharing:my_comments"),
+            ],
+            cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertTrue(json.loads(run.stdout.strip().splitlines()[-1])["passed"])
 
 
 class ReviewTests(SharingBase):

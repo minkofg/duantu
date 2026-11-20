@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
-from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db.models import Case, IntegerField, Q, Value, When
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_GET, require_POST
 
+from planning.shortcuts import handle_domain_errors, int_field
+
+from . import reviews as catalog_reviews
 from . import rules
-from .models import CatalogDataset, Place, PlaceVersion, Tag, TransportLeg
+from .models import CatalogDataset, Place, PlaceVersion, ReviewStatus, Tag, TransportLeg
 from .presentation import planning_catalogs
 from .reservations import reservation_entry
 
@@ -33,7 +41,10 @@ def place_list(request):
     )
     if keyword:
         places = places.filter(
-            Q(name__icontains=keyword) | Q(code__icontains=keyword) | Q(summary__icontains=keyword)
+            Q(name__icontains=keyword)
+            | Q(address__icontains=keyword)
+            | Q(code__icontains=keyword)
+            | Q(summary__icontains=keyword)
         )
     if tag_slug:
         places = places.filter(tags__slug=tag_slug)
@@ -143,4 +154,127 @@ def place_detail(request, code: str):
     if place.is_enabled and place.planning_allowed:
         from maps import panels as map_panels
         context.update(map_panels.place_panel(place))
+    context.update(
+        catalog_reviews.place_review_context(
+            place=place,
+            user=request.user,
+            page_number=request.GET.get("page"),
+            query_dict=request.GET,
+        )
+    )
     return render(request, "catalog/place_detail.html", context)
+
+
+def _new_review_key() -> str:
+    import uuid
+
+    return uuid.uuid4().hex
+
+
+def _place_reviews_redirect(place: Place, *, page: str | None = None):
+    url = reverse("catalog:place_detail", args=[place.code])
+    if page:
+        try:
+            page_num = int(str(page).strip())
+        except (TypeError, ValueError):
+            page_num = 1
+        if page_num > 1:
+            url = f"{url}?page={page_num}"
+    return redirect(f"{url}#place-reviews")
+
+
+@login_required
+@handle_domain_errors
+@require_POST
+def add_review(request, code: str):
+    place = get_object_or_404(Place, code=code)
+    catalog_reviews.add_review(
+        user=request.user,
+        place=place,
+        body=request.POST.get("body") or "",
+        request_key=str(request.POST.get("request_key") or _new_review_key()),
+    )
+    messages.success(request, "景点评价已发表。")
+    return _place_reviews_redirect(place)
+
+
+@login_required
+@handle_domain_errors
+@require_POST
+def edit_review(request, code: str, review_id: int):
+    place = get_object_or_404(Place, code=code)
+    review = catalog_reviews.own_review(request.user, place=place, review_id=review_id)
+    result, _ = catalog_reviews.edit_review(
+        user=request.user,
+        review=review,
+        body=request.POST.get("body") or "",
+        expected_revision=int_field(request.POST, "expected_revision", "预期修订号"),
+        request_key=str(request.POST.get("request_key") or _new_review_key()),
+    )
+    if result["status"] == ReviewStatus.HIDDEN:
+        messages.warning(request, "评价已更新，但仍处于管理员隐藏状态，不会恢复公开。")
+    else:
+        messages.success(request, "评价已更新。")
+    return _place_reviews_redirect(place, page=request.POST.get("page"))
+
+
+@login_required
+@handle_domain_errors
+@require_POST
+def delete_review(request, code: str, review_id: int):
+    place = get_object_or_404(Place, code=code)
+    review = catalog_reviews.own_review(request.user, place=place, review_id=review_id)
+    expected_revision = int_field(request.POST, "expected_revision", "预期修订号", required=False)
+    catalog_reviews.delete_review(
+        user=request.user,
+        review=review,
+        request_key=str(request.POST.get("request_key") or _new_review_key()),
+        expected_revision=expected_revision,
+    )
+    messages.success(request, "评价已删除。")
+    return _place_reviews_redirect(place, page=request.POST.get("page"))
+
+
+@require_GET
+def place_suggest(request):
+    """首页景点搜索框轻量联想接口，仅返回启用的真实景点（显式 source=demo 时查演示景点）。"""
+
+    source = "demo" if request.GET.get("source") == "demo" else "real"
+    keyword = str(request.GET.get("q") or "").strip()
+    if not keyword:
+        return JsonResponse({"items": []}, json_dumps_params={"ensure_ascii": False})
+
+    places = (
+        Place.objects.filter(
+            kind="attraction",
+            is_enabled=True,
+            planning_allowed=True,
+            is_synthetic=(source == "demo"),
+        )
+        .filter(
+            Q(name__icontains=keyword)
+            | Q(address__icontains=keyword)
+            | Q(summary__icontains=keyword)
+            | Q(code__icontains=keyword)
+        )
+        .annotate(
+            match_rank=Case(
+                When(name__istartswith=keyword, then=Value(0)),
+                When(name__icontains=keyword, then=Value(1)),
+                When(address__icontains=keyword, then=Value(2)),
+                default=Value(3),
+                output_field=IntegerField(),
+            )
+        )
+        .order_by("match_rank", "code")[:8]
+    )
+    items = [
+        {
+            "code": place.code,
+            "name": place.name,
+            "address": place.address or "",
+            "url": reverse("catalog:place_detail", args=[place.code]),
+        }
+        for place in places
+    ]
+    return JsonResponse({"items": items}, json_dumps_params={"ensure_ascii": False})

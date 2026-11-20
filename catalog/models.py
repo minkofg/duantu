@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 
@@ -113,6 +114,7 @@ class Place(models.Model):
     code = models.CharField(max_length=40, unique=True, verbose_name="稳定身份编码")
     name = models.CharField(max_length=80, verbose_name="名称")
     kind = models.CharField(max_length=16, choices=PlaceKind.choices, verbose_name="类型")
+    address = models.CharField(max_length=200, blank=True, default="", verbose_name="地址")
     summary = models.CharField(max_length=200, blank=True, verbose_name="简介")
     is_enabled = models.BooleanField(default=True, verbose_name="当前启用")
     is_synthetic = models.BooleanField(default=True, verbose_name="合成数据")
@@ -461,3 +463,52 @@ class CatalogState(models.Model):
             cls.objects.get_or_create(pk=1)
             cls.objects.filter(pk=1).update(revision=models.F("revision") + 1)
         return cls.objects.get(pk=1).revision
+
+
+class ReviewStatus(models.TextChoices):
+    VISIBLE = "visible", "可见"
+    HIDDEN = "hidden", "已被管理员隐藏"
+    DELETED = "deleted", "作者已删除"
+
+
+class PlaceReview(models.Model):
+    """景点纯文字评价：独立于资料版本与路线核算，不设星级/评分。"""
+
+    place = models.ForeignKey(
+        Place,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+        verbose_name="景点",
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="place_reviews",
+        verbose_name="作者",
+    )
+    body = models.TextField(max_length=1000, verbose_name="评价内容")
+    status = models.CharField(
+        max_length=16,
+        choices=ReviewStatus.choices,
+        default=ReviewStatus.VISIBLE,
+        verbose_name="状态",
+    )
+    revision = models.PositiveIntegerField(default=0, verbose_name="修订号")
+    hidden_reason = models.CharField(max_length=200, blank=True, verbose_name="隐藏理由")
+    edited_at = models.DateTimeField(null=True, blank=True, verbose_name="编辑时间")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="创建时间")
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [
+            models.Index(fields=["place", "status", "-created_at", "-id"], name="catalog_rev_place_stat_idx"),
+        ]
+        verbose_name = "景点评价"
+        verbose_name_plural = "景点评价"
+
+    def __str__(self) -> str:
+        return f"{self.place.code} 评价 #{self.pk}（{self.get_status_display()}）"
+
+    @property
+    def is_public(self) -> bool:
+        return self.status == ReviewStatus.VISIBLE

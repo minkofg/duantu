@@ -9,6 +9,7 @@ from django.db import models
 class Profile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile")
     nickname = models.CharField(max_length=40, blank=True, verbose_name="昵称")
+    map_provider = models.CharField(max_length=8, default="amap", choices=[("amap", "高德地图"), ("baidu", "百度地图")], verbose_name="地图偏好")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

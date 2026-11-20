@@ -75,6 +75,11 @@ body {
   --bs-btn-active-border-color: var(--brand-primary);
 }
 
+.site-header .account-links > a.btn,
+.account-login-modes > a.btn {
+  text-decoration: none;
+}
+
 .site-header :is(a, button, summary):focus-visible,
 .travel-main :is(a, button, summary, input, select):focus-visible {
   outline: 2px solid var(--brand-primary);

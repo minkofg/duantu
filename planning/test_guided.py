@@ -23,6 +23,9 @@ class GuidedFlowTests(V8ImportedCatalogMixin, TestCase):
         result=self.client.get(response.url)
         self.assertEqual(result.status_code,200)
         self.assertContains(result,'使用这条路线')
+        self.assertNotContains(result,'data-trip-action="record"')
+        self.assertContains(result,reverse('catalog:place_detail',args=['CS-REAL-26'])+'#place-reviews')
+        self.assertContains(result,reverse('catalog:place_detail',args=['CS-REAL-32'])+'#place-reviews')
         trip.refresh_from_db()
         adopted=self.client.post(reverse('planning:guided_adopt',args=[trip.pk]),{'preview_id':result.context['latest_preview'].pk,'expected_revision':trip.revision,'request_key':'guided-adoption-test'})
         self.assertEqual(adopted.status_code,302)
@@ -30,6 +33,23 @@ class GuidedFlowTests(V8ImportedCatalogMixin, TestCase):
         current=self.client.get(adopted.url)
         self.assertContains(current,'为你推荐的路线')
         self.assertNotContains(current,'这次暂未找到通过的路线')
+        self.assertContains(current,reverse('catalog:place_detail',args=['CS-REAL-26'])+'#place-reviews')
+        exec_not_started=self.client.get(reverse('execution:detail',args=[trip.pk]))
+        self.assertContains(exec_not_started,reverse('catalog:place_detail',args=['CS-REAL-26'])+'#place-reviews')
+        self.assertContains(exec_not_started,reverse('catalog:place_detail',args=['CS-REAL-32'])+'#place-reviews')
+        self.assertNotContains(exec_not_started,'data-trip-action="record"')
+        self.assertEqual(self.client.post(reverse('execution:start',args=[trip.pk]),{'expected_revision':trip.revision,'request_key':'guided-start-review-check'}).status_code,302)
+        exec_running=self.client.get(reverse('execution:detail',args=[trip.pk]))
+        self.assertContains(exec_running,'data-dialog-open="record-dialog"')
+        self.assertContains(exec_running,'data-trip-action="time"')
+        self.assertContains(exec_running,'data-trip-action="skip"')
+        self.assertNotContains(exec_running,'data-trip-action="record"')
+        self.assertContains(exec_running,reverse('catalog:place_detail',args=['CS-REAL-26'])+'#place-reviews')
+        trip.refresh_from_db()
+        self.assertEqual(self.client.post(reverse('execution:finish',args=[trip.pk]),{'expected_revision':trip.revision,'request_key':'guided-finish-review-check'}).status_code,302)
+        exec_finished=self.client.get(reverse('execution:detail',args=[trip.pk]))
+        self.assertContains(exec_finished,reverse('catalog:place_detail',args=['CS-REAL-26'])+'#place-reviews')
+        self.assertNotContains(exec_finished,'data-trip-action="record"')
         self.assertEqual(len(self.client.get(reverse('planning:guided_map',args=[trip.pk])).json()['payload']['points']),3)
         count=Trip.objects.count();runs=SearchRun.objects.count()
         repeat=self.client.post(reverse('planning:guided_plan'),self.payload())
@@ -170,3 +190,52 @@ class RoutePresentationTests(T2TestCase):
         trip=self.adopted_started_trip(order='SYN-A,SYN-B',rests=(),budget='100')
         response=self.client.get(reverse('planning:guided_edit',args=[trip.pk]))
         self.assertEqual(set(response.context['interest_values']),set(trip.current_condition.interest_tags))
+
+    def test_route_cards_review_eligibility_excludes_synthetic_origin_and_non_plannable_stops(self):
+        from catalog.models import Place, PlaceKind, VerificationStatus
+        from .presentation import route_cards
+        trip = self.adopted_started_trip(order='SYN-A,SYN-B', rests=(), budget='100')
+        cards = route_cards(trip, trip.adopted_plan)
+        self.assertFalse(any(card.get('can_review') for card in cards))
+
+        real = Place.objects.create(
+            code='REAL-REV-OK', name='真实可评价点', kind=PlaceKind.ATTRACTION,
+            is_enabled=True, planning_allowed=True, is_synthetic=False,
+            verification_status=VerificationStatus.VERIFIED,
+        )
+        pending = Place.objects.create(
+            code='REAL-REV-PEND', name='待核实测试点', kind=PlaceKind.ATTRACTION,
+            is_enabled=True, planning_allowed=True, is_synthetic=False,
+            verification_status=VerificationStatus.PENDING,
+        )
+        disabled = Place.objects.create(
+            code='REAL-REV-DIS', name='停用测试点', kind=PlaceKind.ATTRACTION,
+            is_enabled=False, planning_allowed=True, is_synthetic=False,
+            verification_status=VerificationStatus.VERIFIED,
+        )
+        unplannable = Place.objects.create(
+            code='REAL-REV-UNP', name='不可规划测试点', kind=PlaceKind.ATTRACTION,
+            is_enabled=True, planning_allowed=False, is_synthetic=False,
+            verification_status=VerificationStatus.VERIFIED,
+        )
+        plan = trip.adopted_plan
+        plan.order = ['REAL-REV-OK', 'REAL-REV-PEND', 'REAL-REV-DIS', 'REAL-REV-UNP']
+        plan.result_snapshot = {
+            'segments': [
+                {'kind': 'visit', 'node_id': code, 'start_sod': 36000, 'end_sod': 39600}
+                for code in (*plan.order, 'SYN-O0', 'SYN-A')
+            ]
+        }
+        plan.save(update_fields=['order', 'result_snapshot'])
+        cards_by_code = {c.get('code'): c for c in route_cards(trip, plan) if c.get('code')}
+        self.assertTrue(cards_by_code['REAL-REV-OK']['can_review'])
+        self.assertFalse(cards_by_code['REAL-REV-PEND']['can_review'])
+        self.assertFalse(cards_by_code['REAL-REV-DIS']['can_review'])
+        self.assertFalse(cards_by_code['REAL-REV-UNP']['can_review'])
+        self.assertFalse(cards_by_code['SYN-O0']['can_review'])
+        self.assertFalse(cards_by_code['SYN-A']['can_review'])
+        detail = self.client.get(reverse('execution:detail', args=[trip.pk]))
+        self.assertContains(detail, reverse('catalog:place_detail', args=['REAL-REV-OK']) + '#place-reviews')
+        self.assertNotContains(detail, reverse('catalog:place_detail', args=['REAL-REV-PEND']) + '#place-reviews')
+        self.assertNotContains(detail, reverse('catalog:place_detail', args=['SYN-O0']) + '#place-reviews')
+        self.assertNotContains(detail, reverse('catalog:place_detail', args=['SYN-A']) + '#place-reviews')

@@ -50,7 +50,7 @@ function Open-HomePage {
     if(-not $NoBrowser) { Start-Process $url | Out-Null }
 }
 function Get-LatestSourceTime {
-    $paths = @('manage.py', 'start-local.ps1', 'config', 'accounts', 'catalog', 'planning', 'execution', 'sharing', 'maps', 'tripcalc', 'routesearch', 'aiadapter', 'templates', 'static')
+    $paths = @('manage.py', 'start-local.ps1', 'config', 'accounts', 'catalog', 'planning', 'execution', 'sharing', 'maps', 'management', 'tripcalc', 'routesearch', 'aiadapter', 'templates', 'static')
     $latest = [DateTime]::MinValue
     foreach($relative in $paths) {
         $path = Join-Path $projectRoot $relative

@@ -1,8 +1,8 @@
-"""/manage/moderation/ 内容审核合并工作台服务（路线审核、评论审核与审核日志）。
+"""/manage/routes/ 与 /manage/comments/ 内容审核板块服务。
 
 严守业务与隐私边界：
-- 仅读取公开路线摘要、评论正文与审核日志，不访问或展开任何私人行程、AI 对话或执行记录；
-- 所有下架/隐藏/逻辑删除复用 `sharing/services.py` 审计接口并强制 ≤200 字审核理由校验。
+- 仅读取公开路线摘要、评论正文与行内留痕所需理由/时间，不访问或展开任何私人行程、AI 对话或执行记录；
+- 所有下架/隐藏复用 `sharing/services.py` 审计接口并强制 ≤200 字处理理由校验，继续写入 `ReviewLog`。
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
 
+from catalog.models import PlaceReview, ReviewStatus
 from planning.errors import DomainError
 from sharing import services as sharing_services
 from sharing.models import (
@@ -22,17 +23,16 @@ from sharing.models import (
     PublicRoute,
     PublicRouteComment,
     PublicStatus,
-    ReviewAction,
     ReviewLog,
 )
 
 TAB_ROUTES = "routes"
 TAB_COMMENTS = "comments"
-VALID_TABS = {TAB_ROUTES, TAB_COMMENTS}
+COMMENT_TAB_ROUTES = "route_comments"
+COMMENT_TAB_PLACE_REVIEWS = "place_reviews"
 
 MAX_REVIEW_REASON_LENGTH = 200
 DEFAULT_MODERATION_PAGE_SIZE = 20
-DEFAULT_LOG_DRAWER_LIMIT = 50
 
 ROUTE_STATUS_OPTIONS: tuple[tuple[str, str], ...] = (
     ("all", "全部状态"),
@@ -47,6 +47,9 @@ COMMENT_STATUS_OPTIONS: tuple[tuple[str, str], ...] = (
     (CommentStatus.HIDDEN, "已被管理员隐藏"),
     (CommentStatus.DELETED, "已删除"),
 )
+
+VALID_ROUTE_STATUSES = {key for key, _label in ROUTE_STATUS_OPTIONS}
+VALID_COMMENT_STATUSES = {key for key, _label in COMMENT_STATUS_OPTIONS}
 
 ROUTE_STATUS_LABELS: dict[str, str] = {
     PublicStatus.PUBLISHED: "已公开",
@@ -63,7 +66,7 @@ COMMENT_STATUS_LABELS: dict[str, str] = {
 
 @dataclass(frozen=True)
 class RouteModerationRow:
-    """公开路线审核列表行。"""
+    """公开路线列表行。"""
 
     id: int
     title: str
@@ -71,6 +74,8 @@ class RouteModerationRow:
     author_display: str
     status: str
     status_label: str
+    moderation_reason: str
+    moderation_at: datetime | None
     published_at: datetime
     version_no: int | None
     can_takedown: bool
@@ -79,7 +84,7 @@ class RouteModerationRow:
 
 @dataclass(frozen=True)
 class CommentModerationRow:
-    """用户评论审核列表行。"""
+    """用户评论列表行。"""
 
     id: int
     route_id: int
@@ -88,29 +93,29 @@ class CommentModerationRow:
     author_display: str
     status: str
     status_label: str
-    hidden_reason: str
+    moderation_reason: str
+    moderation_at: datetime | None
     created_at: datetime
     can_hide: bool
-    can_delete: bool
     status_hint: str
 
 
 @dataclass(frozen=True)
-class ReviewLogRow:
-    """审核日志抽屉行。"""
+class PlaceReviewModerationRow:
+    """景点评价列表行。"""
 
     id: int
-    action: str
-    action_label: str
-    target_type: str
-    target_type_label: str
-    target_id: int
-    target_summary: str
-    before_label: str
-    after_label: str
-    reason: str
-    actor_username: str
+    place_code: str
+    place_name: str
+    body_excerpt: str
+    author_display: str
+    status: str
+    status_label: str
+    moderation_reason: str
+    moderation_at: datetime | None
     created_at: datetime
+    can_hide: bool
+    status_hint: str
 
 
 def _truncate_text(text: str, limit: int) -> str:
@@ -133,40 +138,49 @@ def _safe_user_display(user) -> str:
     return (getattr(user, "username", "") or "").strip() or f"用户 #{user.pk}"
 
 
-def normalize_moderation_filters(
+def _latest_review_logs(*, target_type: str, target_ids: list[int]) -> dict[int, tuple[str, datetime]]:
+    """批量查询每个审核对象最新一条处理理由与时间（不返回操作人）。"""
+
+    if not target_ids:
+        return {}
+    latest_by_target: dict[int, tuple[str, datetime]] = {}
+    logs = (
+        ReviewLog.objects.filter(target_type=target_type, target_id__in=target_ids)
+        .order_by("-created_at", "-id")
+        .values_list("target_id", "reason", "created_at")
+    )
+    for target_id, reason, created_at in logs:
+        if target_id not in latest_by_target:
+            latest_by_target[target_id] = ((reason or "").strip(), created_at)
+    return latest_by_target
+
+
+def _normalize_list_filters(
     *,
-    tab: str = TAB_ROUTES,
     status_filter: str = "all",
     query: str = "",
-) -> tuple[str, str, str]:
-    clean_tab = (tab or TAB_ROUTES).strip().lower()
-    if clean_tab not in VALID_TABS:
-        clean_tab = TAB_ROUTES
-
-    valid_statuses = {
-        key for key, _label in (ROUTE_STATUS_OPTIONS if clean_tab == TAB_ROUTES else COMMENT_STATUS_OPTIONS)
-    }
+    valid_statuses: set[str],
+) -> tuple[str, str]:
     clean_status = (status_filter or "all").strip().lower()
     if clean_status not in valid_statuses:
         clean_status = "all"
-
     clean_query = (query or "").strip()
-    return clean_tab, clean_status, clean_query
+    return clean_status, clean_query
 
 
-def build_moderation_query_string(
+def _build_list_query_string(
     *,
-    tab: str = TAB_ROUTES,
     status_filter: str = "all",
     query: str = "",
     page: int | str | None = None,
+    valid_statuses: set[str],
 ) -> str:
-    clean_tab, clean_status, clean_query = normalize_moderation_filters(
-        tab=tab, status_filter=status_filter, query=query
+    clean_status, clean_query = _normalize_list_filters(
+        status_filter=status_filter,
+        query=query,
+        valid_statuses=valid_statuses,
     )
     params: list[tuple[str, str]] = []
-    if clean_tab != TAB_ROUTES:
-        params.append(("tab", clean_tab))
     if clean_status != "all":
         params.append(("status", clean_status))
     if clean_query:
@@ -179,6 +193,47 @@ def build_moderation_query_string(
         if page_num > 1:
             params.append(("page", str(page_num)))
     return urlencode(params)
+
+
+def build_routes_query_string(
+    *,
+    status_filter: str = "all",
+    query: str = "",
+    page: int | str | None = None,
+) -> str:
+    return _build_list_query_string(
+        status_filter=status_filter,
+        query=query,
+        page=page,
+        valid_statuses=VALID_ROUTE_STATUSES,
+    )
+
+
+def normalize_comments_tab(tab: str | None = None) -> str:
+    clean = (tab or "").strip().lower()
+    if clean == COMMENT_TAB_PLACE_REVIEWS:
+        return COMMENT_TAB_PLACE_REVIEWS
+    return COMMENT_TAB_ROUTES
+
+
+def build_comments_query_string(
+    *,
+    tab: str = COMMENT_TAB_ROUTES,
+    status_filter: str = "all",
+    query: str = "",
+    page: int | str | None = None,
+) -> str:
+    clean_tab = normalize_comments_tab(tab)
+    base = _build_list_query_string(
+        status_filter=status_filter,
+        query=query,
+        page=page,
+        valid_statuses=VALID_COMMENT_STATUSES,
+    )
+    if clean_tab != COMMENT_TAB_PLACE_REVIEWS:
+        return base
+    prefix = urlencode([("tab", COMMENT_TAB_PLACE_REVIEWS)])
+    return f"{prefix}&{base}" if base else prefix
 
 
 def _build_route_rows(
@@ -215,12 +270,20 @@ def _build_route_rows(
         )
 
     page_obj = Paginator(qs, page_size).get_page(page_number)
+    routes = list(page_obj.object_list)
+    hidden_ids = [route.pk for route in routes if route.status == PublicStatus.HIDDEN]
+    latest_logs = _latest_review_logs(target_type="public_route", target_ids=hidden_ids)
+
     rows: list[RouteModerationRow] = []
-    for route in page_obj.object_list:
+    for route in routes:
         author_display = (route.author_nickname or "").strip() or _safe_user_display(route.owner)
         can_takedown = route.status == PublicStatus.PUBLISHED
+        moderation_reason = ""
+        moderation_at = None
         if route.status == PublicStatus.HIDDEN:
             status_hint = "已被管理员下架"
+            if route.pk in latest_logs:
+                moderation_reason, moderation_at = latest_logs[route.pk]
         elif route.status == PublicStatus.WITHDRAWN:
             status_hint = "作者已撤回，当前未公开"
         elif route.status == PublicStatus.DELETED:
@@ -235,6 +298,8 @@ def _build_route_rows(
                 author_display=author_display,
                 status=route.status,
                 status_label=ROUTE_STATUS_LABELS.get(route.status, route.get_status_display()),
+                moderation_reason=moderation_reason,
+                moderation_at=moderation_at,
                 published_at=route.published_at,
                 version_no=route.latest_version.version_no if route.latest_version is not None else None,
                 can_takedown=can_takedown,
@@ -278,14 +343,29 @@ def _build_comment_rows(
         )
 
     page_obj = Paginator(qs, page_size).get_page(page_number)
+    comments = list(page_obj.object_list)
+    traced_ids = [
+        comment.pk
+        for comment in comments
+        if comment.status in (CommentStatus.HIDDEN, CommentStatus.DELETED)
+    ]
+    latest_logs = _latest_review_logs(target_type="comment", target_ids=traced_ids)
+
     rows: list[CommentModerationRow] = []
-    for comment in page_obj.object_list:
+    for comment in comments:
         can_hide = comment.status == CommentStatus.VISIBLE
-        can_delete = comment.status in (CommentStatus.VISIBLE, CommentStatus.HIDDEN)
-        if comment.status == CommentStatus.DELETED:
+        moderation_reason = ""
+        moderation_at = None
+        if comment.status == CommentStatus.HIDDEN:
+            status_hint = "已被管理员隐藏"
+            if comment.pk in latest_logs:
+                moderation_reason, moderation_at = latest_logs[comment.pk]
+            else:
+                moderation_reason = (comment.hidden_reason or "").strip()
+        elif comment.status == CommentStatus.DELETED:
             status_hint = "已删除"
-        elif comment.status == CommentStatus.HIDDEN:
-            status_hint = "已隐藏（可进一步逻辑删除）"
+            if comment.pk in latest_logs:
+                moderation_reason, moderation_at = latest_logs[comment.pk]
         else:
             status_hint = ""
         rows.append(
@@ -297,153 +377,120 @@ def _build_comment_rows(
                 author_display=_safe_user_display(comment.author),
                 status=comment.status,
                 status_label=COMMENT_STATUS_LABELS.get(comment.status, comment.get_status_display()),
-                hidden_reason=(comment.hidden_reason or "").strip(),
+                moderation_reason=moderation_reason,
+                moderation_at=moderation_at,
                 created_at=comment.created_at,
                 can_hide=can_hide,
-                can_delete=can_delete,
                 status_hint=status_hint,
             )
         )
     return rows, page_obj
 
 
-def _build_review_log_rows(*, limit: int = DEFAULT_LOG_DRAWER_LIMIT) -> tuple[list[ReviewLogRow], int]:
-    total_count = ReviewLog.objects.count()
-    logs = list(
-        sharing_services.review_logs(limit=limit)
-        .select_related("actor")
+def _build_place_review_rows(
+    *,
+    status_filter: str,
+    query: str,
+    page_number: int | str | None,
+    page_size: int,
+):
+    qs = (
+        PlaceReview.objects.select_related("place", "author", "author__profile")
         .only(
             "id",
-            "target_type",
-            "target_id",
-            "action",
-            "reason",
-            "before_status",
-            "after_status",
+            "body",
+            "status",
+            "hidden_reason",
             "created_at",
-            "actor__id",
-            "actor__username",
+            "place__code",
+            "place__name",
+            "author__id",
+            "author__username",
+            "author__profile__nickname",
         )
+        .order_by("-created_at", "-id")
     )
-    route_ids = [log.target_id for log in logs if log.target_type == "public_route"]
-    comment_ids = [log.target_id for log in logs if log.target_type == "comment"]
+    if status_filter != "all":
+        qs = qs.filter(status=status_filter)
+    if query:
+        qs = qs.filter(
+            Q(body__icontains=query)
+            | Q(place__name__icontains=query)
+            | Q(author__username__icontains=query)
+            | Q(author__profile__nickname__icontains=query)
+        )
 
-    route_titles = (
-        dict(PublicRoute.objects.filter(pk__in=route_ids).values_list("id", "title"))
-        if route_ids
-        else {}
-    )
-    comment_info = (
-        {
-            row["id"]: (row["body"], row["public_route__title"])
-            for row in PublicRouteComment.objects.filter(pk__in=comment_ids).values(
-                "id", "body", "public_route__title"
-            )
-        }
-        if comment_ids
-        else {}
-    )
+    page_obj = Paginator(qs, page_size).get_page(page_number)
+    reviews = list(page_obj.object_list)
+    traced_ids = [
+        item.pk
+        for item in reviews
+        if item.status in (ReviewStatus.HIDDEN, ReviewStatus.DELETED)
+    ]
+    latest_logs = _latest_review_logs(target_type="place_review", target_ids=traced_ids)
 
-    rows: list[ReviewLogRow] = []
-    for log in logs:
-        if log.target_type == "public_route":
-            type_label = "公开路线"
-            title = route_titles.get(log.target_id)
-            target_summary = f"{title}" if title else f"公开路线 #{log.target_id}"
-            status_map = ROUTE_STATUS_LABELS
-        else:
-            type_label = "用户评论"
-            pair = comment_info.get(log.target_id)
-            if pair is not None:
-                body_text, route_title = pair
-                target_summary = f"「{_truncate_text(body_text, 36)}」（{route_title}）"
+    rows: list[PlaceReviewModerationRow] = []
+    for item in reviews:
+        can_hide = item.status == ReviewStatus.VISIBLE
+        moderation_reason = ""
+        moderation_at = None
+        if item.status == ReviewStatus.HIDDEN:
+            status_hint = "已被管理员隐藏"
+            if item.pk in latest_logs:
+                moderation_reason, moderation_at = latest_logs[item.pk]
             else:
-                target_summary = f"评论 #{log.target_id}"
-            status_map = COMMENT_STATUS_LABELS
-
+                moderation_reason = (item.hidden_reason or "").strip()
+        elif item.status == ReviewStatus.DELETED:
+            status_hint = "已删除"
+            if item.pk in latest_logs:
+                moderation_reason, moderation_at = latest_logs[item.pk]
+        else:
+            status_hint = ""
         rows.append(
-            ReviewLogRow(
-                id=log.pk,
-                action=log.action,
-                action_label=log.get_action_display(),
-                target_type=log.target_type,
-                target_type_label=type_label,
-                target_id=log.target_id,
-                target_summary=target_summary,
-                before_label=status_map.get(log.before_status, log.before_status or "未知"),
-                after_label=status_map.get(log.after_status, log.after_status or "未知"),
-                reason=log.reason,
-                actor_username=log.actor.username if log.actor_id else "系统",
-                created_at=log.created_at,
+            PlaceReviewModerationRow(
+                id=item.pk,
+                place_code=item.place.code,
+                place_name=item.place.name,
+                body_excerpt=_truncate_text(item.body, 110),
+                author_display=_safe_user_display(item.author),
+                status=item.status,
+                status_label=COMMENT_STATUS_LABELS.get(item.status, item.get_status_display()),
+                moderation_reason=moderation_reason,
+                moderation_at=moderation_at,
+                created_at=item.created_at,
+                can_hide=can_hide,
+                status_hint=status_hint,
             )
         )
-    return rows, total_count
+    return rows, page_obj
 
 
-def build_moderation_context(
+def build_routes_context(
     *,
-    tab: str = TAB_ROUTES,
     status_filter: str = "all",
     query: str = "",
     page_number: int | str | None = None,
     page_size: int = DEFAULT_MODERATION_PAGE_SIZE,
 ) -> dict:
-    """构建 /manage/moderation/ 合并工作台上下文。"""
+    """构建 /manage/routes/ 公开路线板块上下文。"""
 
-    clean_tab, clean_status, clean_query = normalize_moderation_filters(
-        tab=tab, status_filter=status_filter, query=query
+    clean_status, clean_query = _normalize_list_filters(
+        status_filter=status_filter,
+        query=query,
+        valid_statuses=VALID_ROUTE_STATUSES,
     )
-
     route_stats = PublicRoute.objects.aggregate(
         total=Count("pk"),
         published=Count("pk", filter=Q(status=PublicStatus.PUBLISHED)),
         hidden=Count("pk", filter=Q(status=PublicStatus.HIDDEN)),
     )
-    comment_stats = PublicRouteComment.objects.aggregate(
-        total=Count("pk"),
-        visible=Count("pk", filter=Q(status=CommentStatus.VISIBLE)),
-        hidden=Count("pk", filter=Q(status=CommentStatus.HIDDEN)),
+    rows, page_obj = _build_route_rows(
+        status_filter=clean_status,
+        query=clean_query,
+        page_number=page_number,
+        page_size=page_size,
     )
-
-    if clean_tab == TAB_COMMENTS:
-        rows, page_obj = _build_comment_rows(
-            status_filter=clean_status,
-            query=clean_query,
-            page_number=page_number,
-            page_size=page_size,
-        )
-        status_options = COMMENT_STATUS_OPTIONS
-    else:
-        rows, page_obj = _build_route_rows(
-            status_filter=clean_status,
-            query=clean_query,
-            page_number=page_number,
-            page_size=page_size,
-        )
-        status_options = ROUTE_STATUS_OPTIONS
-
-    log_rows, logs_total_count = _build_review_log_rows()
-
-    tabs = (
-        {
-            "key": TAB_ROUTES,
-            "label": "公开路线",
-            "count": int(route_stats["total"] or 0),
-            "active": clean_tab == TAB_ROUTES,
-            "query_string": build_moderation_query_string(tab=TAB_ROUTES),
-        },
-        {
-            "key": TAB_COMMENTS,
-            "label": "用户评论",
-            "count": int(comment_stats["total"] or 0),
-            "active": clean_tab == TAB_COMMENTS,
-            "query_string": build_moderation_query_string(tab=TAB_COMMENTS),
-        },
-    )
-
     return {
-        "active_tab": clean_tab,
-        "tabs": tabs,
         "rows": rows,
         "page_obj": page_obj,
         "current_page": page_obj.number,
@@ -451,90 +498,235 @@ def build_moderation_context(
             "routes_total": int(route_stats["total"] or 0),
             "routes_published": int(route_stats["published"] or 0),
             "routes_hidden": int(route_stats["hidden"] or 0),
-            "comments_total": int(comment_stats["total"] or 0),
-            "comments_visible": int(comment_stats["visible"] or 0),
-            "comments_hidden": int(comment_stats["hidden"] or 0),
-            "logs_total": logs_total_count,
         },
         "filters": {
-            "tab": clean_tab,
             "status": clean_status,
             "query": clean_query,
-            "status_options": status_options,
+            "status_options": ROUTE_STATUS_OPTIONS,
             "has_active_filters": bool(clean_query or clean_status != "all"),
         },
-        "filter_query": build_moderation_query_string(
-            tab=clean_tab, status_filter=clean_status, query=clean_query
-        ),
-        "reset_query": build_moderation_query_string(tab=clean_tab),
-        "review_logs": log_rows,
-        "logs_total_count": logs_total_count,
+        "filter_query": build_routes_query_string(status_filter=clean_status, query=clean_query),
         "max_reason_length": MAX_REVIEW_REASON_LENGTH,
     }
 
 
-def moderate_content(
+def build_comments_context(
+    *,
+    tab: str = COMMENT_TAB_ROUTES,
+    status_filter: str = "all",
+    query: str = "",
+    page_number: int | str | None = None,
+    page_size: int = DEFAULT_MODERATION_PAGE_SIZE,
+) -> dict:
+    """构建 /manage/comments/ 用户评论与景点评价审核上下文。"""
+
+    clean_tab = normalize_comments_tab(tab)
+    clean_status, clean_query = _normalize_list_filters(
+        status_filter=status_filter,
+        query=query,
+        valid_statuses=VALID_COMMENT_STATUSES,
+    )
+    comment_stats = PublicRouteComment.objects.aggregate(
+        total=Count("pk"),
+        visible=Count("pk", filter=Q(status=CommentStatus.VISIBLE)),
+        hidden=Count("pk", filter=Q(status=CommentStatus.HIDDEN)),
+    )
+    review_stats = PlaceReview.objects.aggregate(
+        total=Count("pk"),
+        visible=Count("pk", filter=Q(status=ReviewStatus.VISIBLE)),
+        hidden=Count("pk", filter=Q(status=ReviewStatus.HIDDEN)),
+    )
+    comment_tabs = [
+        {
+            "key": COMMENT_TAB_ROUTES,
+            "label": "公开路线评论",
+            "count": int(comment_stats["total"] or 0),
+            "query_string": "",
+            "active": clean_tab == COMMENT_TAB_ROUTES,
+        },
+        {
+            "key": COMMENT_TAB_PLACE_REVIEWS,
+            "label": "景点评价",
+            "count": int(review_stats["total"] or 0),
+            "query_string": urlencode([("tab", COMMENT_TAB_PLACE_REVIEWS)]),
+            "active": clean_tab == COMMENT_TAB_PLACE_REVIEWS,
+        },
+    ]
+
+    if clean_tab == COMMENT_TAB_PLACE_REVIEWS:
+        rows, page_obj = _build_place_review_rows(
+            status_filter=clean_status,
+            query=clean_query,
+            page_number=page_number,
+            page_size=page_size,
+        )
+    else:
+        rows, page_obj = _build_comment_rows(
+            status_filter=clean_status,
+            query=clean_query,
+            page_number=page_number,
+            page_size=page_size,
+        )
+
+    return {
+        "active_tab": clean_tab,
+        "is_place_reviews_tab": clean_tab == COMMENT_TAB_PLACE_REVIEWS,
+        "comment_tabs": comment_tabs,
+        "rows": rows,
+        "page_obj": page_obj,
+        "current_page": page_obj.number,
+        "summary": {
+            "comments_total": int(comment_stats["total"] or 0),
+            "comments_visible": int(comment_stats["visible"] or 0),
+            "comments_hidden": int(comment_stats["hidden"] or 0),
+            "reviews_total": int(review_stats["total"] or 0),
+            "reviews_visible": int(review_stats["visible"] or 0),
+            "reviews_hidden": int(review_stats["hidden"] or 0),
+        },
+        "filters": {
+            "status": clean_status,
+            "query": clean_query,
+            "status_options": COMMENT_STATUS_OPTIONS,
+            "has_active_filters": bool(clean_query or clean_status != "all"),
+        },
+        "filter_query": build_comments_query_string(
+            tab=clean_tab,
+            status_filter=clean_status,
+            query=clean_query,
+        ),
+        "max_reason_length": MAX_REVIEW_REASON_LENGTH,
+    }
+
+
+def _validate_moderation_input(
+    *,
+    target_id: int | str,
+    reason: str,
+    empty_reason_message: str,
+) -> tuple[int | None, str, str]:
+    try:
+        pk = int(str(target_id).strip())
+    except (TypeError, ValueError):
+        return None, "", "无效的审核对象标识。"
+    if pk <= 0:
+        return None, "", "无效的审核对象标识。"
+
+    clean_reason = str(reason or "").strip()
+    if not clean_reason:
+        return None, "", empty_reason_message
+    if len(clean_reason) > MAX_REVIEW_REASON_LENGTH:
+        return None, "", f"处理理由最多填写 {MAX_REVIEW_REASON_LENGTH} 个字。"
+    return pk, clean_reason, ""
+
+
+def moderate_route(
     *,
     actor,
     action: str,
     target_id: int | str,
     reason: str,
 ) -> tuple[bool, str]:
-    """执行内容审核动作（下架路线 / 隐藏评论 / 逻辑删除评论），严格校验理由长度并写审计。"""
+    """执行公开路线下架操作，校验理由长度并记录处理理由与时间。"""
 
-    clean_action = (action or "").strip()
-    if clean_action not in {"takedown_route", "hide_comment", "delete_comment"}:
+    if (action or "").strip() != "takedown_route":
         return False, "不支持的审核操作。"
 
+    pk, clean_reason, err = _validate_moderation_input(
+        target_id=target_id,
+        reason=reason,
+        empty_reason_message="请填写下架理由。",
+    )
+    if pk is None:
+        return False, err
+
+    route = PublicRoute.objects.filter(pk=pk).first()
+    if route is None:
+        return False, "未找到对应的公开路线。"
+    if route.status == PublicStatus.HIDDEN:
+        return False, "该公开路线当前已是下架状态，无需重复下架。"
+    if route.status == PublicStatus.DELETED:
+        return False, "已删除的公开路线不能再下架。"
     try:
-        pk = int(str(target_id).strip())
-    except (TypeError, ValueError):
-        return False, "无效的审核对象标识。"
-    if pk <= 0:
-        return False, "无效的审核对象标识。"
+        sharing_services.review_takedown_route(actor=actor, route=route, reason=clean_reason)
+    except DomainError as exc:
+        return False, exc.message
+    return True, f"已下架公开路线「{route.title}」，已记录处理理由与时间。"
 
-    clean_reason = str(reason or "").strip()
-    if not clean_reason:
-        return False, "请填写下架理由。" if clean_action == "takedown_route" else "请填写处理理由。"
-    if len(clean_reason) > MAX_REVIEW_REASON_LENGTH:
-        return False, f"审核理由最多填写 {MAX_REVIEW_REASON_LENGTH} 个字。"
 
-    if clean_action == "takedown_route":
-        route = PublicRoute.objects.filter(pk=pk).first()
-        if route is None:
-            return False, "未找到对应的公开路线。"
-        if route.status == PublicStatus.HIDDEN:
-            return False, "该公开路线当前已是下架状态，无需重复下架。"
-        if route.status == PublicStatus.DELETED:
-            return False, "已删除的公开路线不能再下架。"
-        try:
-            sharing_services.review_takedown_route(actor=actor, route=route, reason=clean_reason)
-        except DomainError as exc:
-            return False, exc.message
-        return True, f"已下架公开路线「{route.title}」，并写入审核日志。"
+def moderate_comment(
+    *,
+    actor,
+    action: str,
+    target_id: int | str,
+    reason: str,
+) -> tuple[bool, str]:
+    """执行用户评论隐藏操作，校验理由长度并记录处理理由与时间。"""
+
+    if (action or "").strip() != "hide_comment":
+        return False, "不支持的审核操作。"
+
+    pk, clean_reason, err = _validate_moderation_input(
+        target_id=target_id,
+        reason=reason,
+        empty_reason_message="请填写处理理由。",
+    )
+    if pk is None:
+        return False, err
 
     comment = PublicRouteComment.objects.filter(pk=pk).first()
     if comment is None:
         return False, "未找到对应的用户评论。"
-    delete_flag = clean_action == "delete_comment"
-    if not delete_flag:
-        if comment.status == CommentStatus.HIDDEN:
-            return False, "该评论当前已是隐藏状态，无需重复隐藏。"
-        if comment.status == CommentStatus.DELETED:
-            return False, "已删除的评论无需再隐藏。"
-    elif comment.status == CommentStatus.DELETED:
-        return False, "该评论当前已是删除状态，无需重复操作。"
+    if comment.status == CommentStatus.HIDDEN:
+        return False, "该评论当前已是隐藏状态，无需重复隐藏。"
+    if comment.status == CommentStatus.DELETED:
+        return False, "已删除的评论无需再隐藏。"
 
     try:
         sharing_services.review_hide_comment(
             actor=actor,
             comment=comment,
             reason=clean_reason,
-            delete=delete_flag,
+            delete=False,
         )
     except DomainError as exc:
         return False, exc.message
+    return True, f"已隐藏评论 #{comment.pk}，已记录处理理由与时间。"
 
-    if delete_flag:
-        return True, f"已逻辑删除评论 #{comment.pk}，并写入审核日志。"
-    return True, f"已隐藏评论 #{comment.pk}，并写入审核日志。"
+
+def moderate_place_review(
+    *,
+    actor,
+    action: str,
+    target_id: int | str,
+    reason: str,
+) -> tuple[bool, str]:
+    """执行景点评价隐藏操作，校验理由长度并记录处理理由与时间。"""
+
+    if (action or "").strip() != "hide_place_review":
+        return False, "不支持的审核操作。"
+
+    pk, clean_reason, err = _validate_moderation_input(
+        target_id=target_id,
+        reason=reason,
+        empty_reason_message="请填写处理理由。",
+    )
+    if pk is None:
+        return False, err
+
+    review = PlaceReview.objects.filter(pk=pk).first()
+    if review is None:
+        return False, "未找到对应的景点评价。"
+    if review.status == ReviewStatus.HIDDEN:
+        return False, "该评价当前已是隐藏状态，无需重复隐藏。"
+    if review.status == ReviewStatus.DELETED:
+        return False, "已删除的评价无需再隐藏。"
+
+    try:
+        sharing_services.review_hide_place_review(
+            actor=actor,
+            review=review,
+            reason=clean_reason,
+        )
+    except DomainError as exc:
+        return False, exc.message
+    return True, f"已隐藏景点评价 #{review.pk}，已记录处理理由与时间。"

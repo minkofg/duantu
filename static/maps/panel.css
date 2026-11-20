@@ -1,4 +1,9 @@
 /* 地图面板：只做在线显示；不隐藏官方 logo / 版权。390px 下不横溢。 */
+.map-provider-picker { max-width: 9rem; }
+.map-provider-picker select { min-height: 34px; border-radius: 9px; color: var(--brand-primary, #4f46e5); }
+.baidu-map-marker { position: absolute; transform: translate(-50%, -50%); cursor: pointer; }
+.baidu-map-marker-label { white-space: nowrap; padding: 5px 9px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; color: #0f172a; }
+.baidu-map-marker-label.is-selected { border-color: #4f46e5; background: #eef2ff; }
 .map-panel .map-canvas {
   width: 100%;
   max-width: 100%;

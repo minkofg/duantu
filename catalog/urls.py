@@ -10,5 +10,9 @@ app_name = "catalog"
 
 urlpatterns = [
     path("", views.place_list, name="place_list"),
+    path("suggest/", views.place_suggest, name="place_suggest"),
     path("place/<str:code>/", views.place_detail, name="place_detail"),
+    path("place/<str:code>/reviews/", views.add_review, name="add_review"),
+    path("place/<str:code>/reviews/<int:review_id>/edit/", views.edit_review, name="edit_review"),
+    path("place/<str:code>/reviews/<int:review_id>/delete/", views.delete_review, name="delete_review"),
 ]

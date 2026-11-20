@@ -24,7 +24,7 @@ function fixture(immediate) {
       setMap(){} setPosition(p){this.position=p} getPosition(){return this.position}
     }}
   }};
-  vm.runInNewContext(fn+'\nenableLiveLocation(panel,map);',{...globals,panel,map});
+  vm.runInNewContext(fn+'\nenableLiveLocation(panel,map);',{...globals,panel,map,AbortController,state:{api:globals.window.AMap}});
   return {button,recenter,status,callbacks,cleared,markers};
 }
 for (const code of [1,2,3]) {

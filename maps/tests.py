@@ -912,11 +912,10 @@ class WebServiceGateTests(ConfigFileMixin, TestCase):
         self.assertFalse(fake.called)
         self.assertFalse(web_service.TRANSPORT_COLLECTION_IMPLEMENTED)
 
-    def test_no_models_and_no_persistence_in_maps_app(self):
-        """地图应用不写库：没有模型、没有迁移目录。"""
-
-        import maps
-
-        app_dir = Path(maps.__file__).parent
-        self.assertFalse((app_dir / "models.py").exists())
-        self.assertFalse((app_dir / "migrations").exists())
+    def test_only_health_metadata_is_persisted_not_provider_data(self):
+        """Only explicit staff connection-check metadata may be stored here."""
+        from django.apps import apps
+        models = list(apps.get_app_config('maps').get_models())
+        self.assertEqual([model.__name__ for model in models], ['MapServiceHealth'])
+        self.assertEqual({field.name for field in models[0]._meta.fields},
+                         {'id', 'provider', 'state', 'config_stamp', 'checked_at'})

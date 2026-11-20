@@ -1,6 +1,6 @@
 {% load travel %}
 {% comment %}
-地图面板：**手动加载**、明确状态、不自动重试、不使用浏览器存储。
+地图面板：手动加载；仅保存用户地图偏好，不保存坐标、地图数据或定位轨迹。
 
 - 只有 `state == "ready"` 时才渲染官方 SDK 地址（含官方要求的公开 JS Key）；
 - 安全密钥不出现：需要时由同源代理 `/maps/_AMapService` 在服务端注入 `jscode`；
@@ -9,6 +9,9 @@
 {% endcomment %}
 <section class="panel map-panel"
          data-map-panel
+         data-map-preference-url="{% url 'maps:preference' %}"
+         data-map-authenticated="{{ request.user.is_authenticated|yesno:'1,0' }}"
+         data-map-preferred="{{ request.user.profile.map_provider|default:'amap' }}"
          {% if workspace_map or public_route_map %}data-route-map{% endif %}
          {% if public_route_map %}data-public-route-map id="public-route-map"{% endif %}
          data-map-state="{{ map_panel.state }}"
@@ -19,6 +22,7 @@
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h2 class="mb-0">{% if workspace_map or public_route_map %}路线地图{% else %}景点位置{% endif %}</h2>
     <div class="d-flex flex-wrap gap-2">
+      <label class="map-provider-picker"><span class="visually-hidden">地图服务</span><select class="form-select form-select-sm" data-map-provider aria-label="选择地图服务"><option value="amap">高德地图</option><option value="baidu">百度地图</option></select></label>
       <button type="button" class="btn btn-sm btn-outline-primary" data-map-load
               {% if map_panel.state != "ready" %}disabled{% endif %}>加载地图</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-map-refresh hidden>刷新数据</button>
@@ -34,7 +38,7 @@
   {% if live_location and trip.status == 'in_progress' %}<div class="map-location-status" data-map-location-status role="status"></div>{% endif %}
 
   <div class="map-canvas" data-map-canvas hidden></div>
-  {% if workspace_map %}{% route_atlas map_panel.payload as route_atlas_preview %}{% endif %}
+  {% if map_panel.payload.points and not public_route_map %}{% route_atlas map_panel.payload as route_atlas_preview %}{% endif %}
   {% if route_atlas_preview %}
     {% include "sharing/_public_map_preview.html" with public_map_preview=route_atlas_preview %}
   {% endif %}
@@ -86,4 +90,6 @@
 
   <p class="small text-muted mt-2">{% if workspace_map %}静态驾车估算 · 景点参考位置{% else %}参考位置，非停车入口；不提供实时导航。{% endif %}</p>
   {{ map_panel.payload|json_script:"map-panel-data" }}
+  {{ map_panel.providers|json_script:"map-provider-settings" }}
+  {% csrf_token %}
 </section>

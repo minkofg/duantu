@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth import get_user_model, update_session_auth_hash
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -47,13 +48,22 @@ PORTAL_SECTIONS: tuple[PortalSection, ...] = (
         icon="pin",
     ),
     PortalSection(
-        key="moderation",
-        nav_label="内容审核",
-        title="内容审核",
-        summary="处理公开路线与用户评论的下架、隐藏与审核留痕。",
-        empty_title="内容审核工作台待接入",
-        empty_description="即将合并公开路线审核、评论审核与审核日志视图；如需立即处理，可使用页脚备用入口。",
+        key="routes",
+        nav_label="公开路线",
+        title="公开路线",
+        summary="查看用户发布的公开路线列表与状态，对违规路线执行下架并记录处理理由与时间。",
+        empty_title="公开路线工作台已就绪",
+        empty_description="展示公开路线摘要与状态，支持关键词搜索、状态筛选与下架留痕。",
         icon="shield",
+    ),
+    PortalSection(
+        key="comments",
+        nav_label="用户评论",
+        title="用户评论",
+        summary="查看公开路线下的用户评论列表与状态，对违规评论执行隐藏并记录处理理由与时间。",
+        empty_title="用户评论工作台已就绪",
+        empty_description="展示用户评论正文摘要与状态，支持关键词搜索、状态筛选与隐藏留痕。",
+        icon="message",
     ),
     PortalSection(
         key="stats",
@@ -77,9 +87,9 @@ PORTAL_SECTIONS: tuple[PortalSection, ...] = (
         key="users",
         nav_label="用户管理",
         title="用户管理",
-        summary="管理普通用户与管理员账号的启用和停用状态，不查看任何私人行程或对话。",
-        empty_title="用户账号管理页待接入",
-        empty_description="即将提供精简用户列表与防自锁启停守卫；如需核对账号，可使用页脚备用入口。",
+        summary="维护普通用户与管理员账号的创建、编辑、启停与删除，不查看任何私人行程或对话。",
+        empty_title="用户账号管理页已就绪",
+        empty_description="提供普通用户与管理员账号的增删改查及防自锁守卫；如需核对底表，可使用页脚备用入口。",
         icon="person",
     ),
 )
@@ -87,7 +97,7 @@ PORTAL_SECTIONS: tuple[PortalSection, ...] = (
 SECTION_BY_KEY = {item.key: item for item in PORTAL_SECTIONS}
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET", "POST"])
 def overview(request):
     budget_error = ""
@@ -114,7 +124,7 @@ def overview(request):
     return render(request, "management/overview.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET", "POST"])
 def places(request):
     if request.method == "POST":
@@ -145,7 +155,7 @@ def places(request):
     return render(request, "management/places.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET", "POST"])
 def place_edit(request, place_id: int | None = None):
     place = None
@@ -175,32 +185,13 @@ def place_edit(request, place_id: int | None = None):
     return render(request, "management/place_form.html", context)
 
 
-@staff_member_required
-@require_http_methods(["GET", "POST"])
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET"])
 def users(request):
-    if request.method == "POST":
-        ok, feedback = user_services.set_user_active_status(
-            actor=request.user,
-            target_user_id=request.POST.get("user_id", ""),
-            action=request.POST.get("action", ""),
-        )
-        if ok:
-            messages.success(request, feedback)
-        else:
-            messages.error(request, feedback)
-        query_string = user_services.build_users_query_string(
-            query=request.POST.get("q", ""),
-            status_filter=request.POST.get("status", "all"),
-            page=request.POST.get("page", ""),
-        )
-        target_url = reverse("management:users")
-        if query_string:
-            target_url = f"{target_url}?{query_string}"
-        return redirect(target_url)
-
     context = user_services.build_users_context(
         actor=request.user,
         query=request.GET.get("q", ""),
+        role_filter=request.GET.get("role", "all"),
         status_filter=request.GET.get("status", "all"),
         page_number=request.GET.get("page"),
     )
@@ -208,11 +199,148 @@ def users(request):
     return render(request, "management/users.html", context)
 
 
-@staff_member_required
+def _get_target_user_or_404(user_id: int):
+    User = get_user_model()
+    return get_object_or_404(
+        User.objects.select_related("profile").only(
+            "id",
+            "username",
+            "password",
+            "is_staff",
+            "is_superuser",
+            "is_active",
+            "date_joined",
+            "last_login",
+            "profile__nickname",
+        ),
+        pk=user_id,
+    )
+
+
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET", "POST"])
-def moderation(request):
+def user_create(request):
+    form_errors: list[str] = []
     if request.method == "POST":
-        ok, feedback = moderation_services.moderate_content(
+        ok, saved_user, messages_list = user_services.create_user_from_form(post_data=request.POST)
+        if ok and saved_user is not None:
+            messages.success(request, messages_list[0])
+            return redirect("management:users")
+        form_errors = messages_list
+        context = user_services.build_user_form_context(actor=request.user, post_data=request.POST)
+    else:
+        context = user_services.build_user_form_context(actor=request.user)
+
+    context.update(
+        {
+            "section": SECTION_BY_KEY["users"],
+            "form_errors": form_errors,
+        }
+    )
+    return render(request, "management/user_form.html", context)
+
+
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET", "POST"])
+def user_edit(request, user_id: int):
+    target_user = _get_target_user_or_404(user_id)
+    form_errors: list[str] = []
+    if request.method == "POST":
+        ok, saved_user, password_changed, messages_list = user_services.update_user_from_form(
+            actor=request.user,
+            target_user_id=target_user.pk,
+            post_data=request.POST,
+        )
+        if ok and saved_user is not None:
+            if password_changed and saved_user.pk == request.user.pk:
+                update_session_auth_hash(request, saved_user)
+            messages.success(request, messages_list[0])
+            return redirect("management:users")
+        form_errors = messages_list
+        context = user_services.build_user_form_context(
+            actor=request.user,
+            target_user=target_user,
+            post_data=request.POST,
+        )
+    else:
+        context = user_services.build_user_form_context(actor=request.user, target_user=target_user)
+
+    context.update(
+        {
+            "section": SECTION_BY_KEY["users"],
+            "form_errors": form_errors,
+        }
+    )
+    return render(request, "management/user_form.html", context)
+
+
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET", "POST"])
+def user_delete(request, user_id: int):
+    target_user = _get_target_user_or_404(user_id)
+    delete_error = ""
+    if request.method == "POST":
+        ok, feedback = user_services.delete_user_account(
+            actor=request.user,
+            target_user_id=target_user.pk,
+        )
+        if ok:
+            messages.success(request, feedback)
+            return redirect("management:users")
+        delete_error = feedback
+
+    context = user_services.build_user_delete_context(actor=request.user, target_user=target_user)
+    context.update(
+        {
+            "section": SECTION_BY_KEY["users"],
+            "delete_error": delete_error,
+        }
+    )
+    return render(request, "management/user_delete.html", context)
+
+
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET", "POST"])
+def user_batch_delete(request):
+    delete_error = ""
+    if request.method == "POST":
+        raw_ids = request.POST.getlist("user_ids")
+        ok, feedback = user_services.delete_users_batch(
+            actor=request.user,
+            raw_user_ids=raw_ids,
+        )
+        if ok:
+            messages.success(request, feedback)
+            return redirect("management:users")
+        delete_error = feedback
+    else:
+        raw_ids = request.GET.getlist("user_ids")
+
+    context = user_services.build_users_batch_delete_context(
+        actor=request.user,
+        raw_user_ids=raw_ids,
+    )
+    if request.method == "GET" and not context["items"]:
+        messages.error(
+            request,
+            "包含无效的用户标识。" if context["has_invalid"] else "请先勾选至少一个要删除的用户账号。",
+        )
+        return redirect("management:users")
+
+    context.update(
+        {
+            "section": SECTION_BY_KEY["users"],
+            "delete_error": delete_error,
+        }
+    )
+    return render(request, "management/user_batch_delete.html", context)
+
+
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET", "POST"])
+def routes(request):
+    if request.method == "POST":
+        ok, feedback = moderation_services.moderate_route(
             actor=request.user,
             action=request.POST.get("action", ""),
             target_id=request.POST.get("target_id", ""),
@@ -222,28 +350,98 @@ def moderation(request):
             messages.success(request, feedback)
         else:
             messages.error(request, feedback)
-        query_string = moderation_services.build_moderation_query_string(
-            tab=request.POST.get("tab", moderation_services.TAB_ROUTES),
+        query_string = moderation_services.build_routes_query_string(
             status_filter=request.POST.get("status", "all"),
             query=request.POST.get("q", ""),
             page=request.POST.get("page", ""),
         )
-        target_url = reverse("management:moderation")
+        target_url = reverse("management:routes")
         if query_string:
             target_url = f"{target_url}?{query_string}"
         return redirect(target_url)
 
-    context = moderation_services.build_moderation_context(
-        tab=request.GET.get("tab", moderation_services.TAB_ROUTES),
+    context = moderation_services.build_routes_context(
         status_filter=request.GET.get("status", "all"),
         query=request.GET.get("q", ""),
         page_number=request.GET.get("page"),
     )
-    context["section"] = SECTION_BY_KEY["moderation"]
-    return render(request, "management/moderation.html", context)
+    context["section"] = SECTION_BY_KEY["routes"]
+    return render(request, "management/routes.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET", "POST"])
+def comments(request):
+    if request.method == "POST":
+        active_tab = moderation_services.normalize_comments_tab(
+            request.POST.get("tab") or request.GET.get("tab")
+        )
+        if active_tab == moderation_services.COMMENT_TAB_PLACE_REVIEWS:
+            ok, feedback = moderation_services.moderate_place_review(
+                actor=request.user,
+                action=request.POST.get("action", ""),
+                target_id=request.POST.get("target_id", ""),
+                reason=request.POST.get("reason", ""),
+            )
+        else:
+            ok, feedback = moderation_services.moderate_comment(
+                actor=request.user,
+                action=request.POST.get("action", ""),
+                target_id=request.POST.get("target_id", ""),
+                reason=request.POST.get("reason", ""),
+            )
+        if ok:
+            messages.success(request, feedback)
+        else:
+            messages.error(request, feedback)
+        query_string = moderation_services.build_comments_query_string(
+            tab=active_tab,
+            status_filter=request.POST.get("status", "all"),
+            query=request.POST.get("q", ""),
+            page=request.POST.get("page", ""),
+        )
+        target_url = reverse("management:comments")
+        if query_string:
+            target_url = f"{target_url}?{query_string}"
+        return redirect(target_url)
+
+    active_tab = moderation_services.normalize_comments_tab(request.GET.get("tab"))
+    context = moderation_services.build_comments_context(
+        tab=active_tab,
+        status_filter=request.GET.get("status", "all"),
+        query=request.GET.get("q", ""),
+        page_number=request.GET.get("page"),
+    )
+    context["section"] = SECTION_BY_KEY["comments"]
+    return render(request, "management/comments.html", context)
+
+
+@staff_member_required(login_url="accounts:admin_login")
+@require_http_methods(["GET"])
+def moderation(request):
+    """兼容旧 /manage/moderation/ 入口：按 tab 重定向至公开路线或用户评论独立板块。"""
+
+    tab = (request.GET.get("tab") or "").strip().lower()
+    if tab == moderation_services.TAB_COMMENTS:
+        target_url = reverse("management:comments")
+        query_string = moderation_services.build_comments_query_string(
+            status_filter=request.GET.get("status", "all"),
+            query=request.GET.get("q", ""),
+            page=request.GET.get("page"),
+        )
+    else:
+        target_url = reverse("management:routes")
+        query_string = moderation_services.build_routes_query_string(
+            status_filter=request.GET.get("status", "all"),
+            query=request.GET.get("q", ""),
+            page=request.GET.get("page"),
+        )
+    if query_string:
+        target_url = f"{target_url}?{query_string}"
+    return redirect(target_url)
+
+
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET"])
 def stats(request):
     context = stats_services.build_stats_context(
@@ -257,7 +455,7 @@ def stats(request):
     return render(request, "management/stats.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
 @require_http_methods(["GET"])
 def experiments(request):
     context = experiment_services.build_experiments_context(
@@ -271,7 +469,7 @@ def experiments(request):
     return render(request, "management/experiments.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:admin_login")
 def section_placeholder(request, section: str = "overview"):
     spec = SECTION_BY_KEY.get(section)
     if spec is None:

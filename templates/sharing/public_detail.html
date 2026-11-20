@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load ui static %}
 {% block title %}{{ projection.title }} · 公开路线{% endblock %}
+{% block extra_head %}<script src="{% static 'travel/place_reviews.js' %}?v=2" defer></script>{% endblock %}
 {% block content %}
 <article class="public-route public-route-atlas">
   <header class="public-route-header">
@@ -83,28 +84,7 @@
     </div>
   </details>
 
-  <section class="public-route-comments" aria-labelledby="public-route-comments">
-    <header class="public-route-section-head"><h2 id="public-route-comments">评论</h2></header>
-    {% for comment in comments %}
-      <div class="public-route-comment">
-        <div class="small text-muted">{{ comment.author.profile.nickname|default:"旅行者" }} · {{ comment.created_at|date:"Y-m-d H:i" }}</div>
-        <p>{{ comment.body }}</p>
-      </div>
-    {% empty %}
-      <p class="public-route-empty">还没有公开评论。</p>
-    {% endfor %}
-    {% if user.is_authenticated %}
-      <form method="post" action="{% url 'sharing:add_comment' route.pk %}">
-        {% csrf_token %}
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <label class="visually-hidden" for="public-comment-body">评论内容</label>
-        <textarea class="form-control mb-2" id="public-comment-body" name="body" rows="2" maxlength="1000" placeholder="写下你的看法"></textarea>
-        <button class="btn btn-outline-primary" type="submit">发表评论</button>
-      </form>
-    {% else %}
-      <p class="public-route-empty">登录后可发表评论。</p>
-    {% endif %}
-  </section>
+  {% include "sharing/_public_comments.html" %}
 </article>
 <script src="{% static 'travel/public-route.js' %}" defer></script>
 {% endblock %}

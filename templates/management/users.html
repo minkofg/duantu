@@ -8,6 +8,9 @@
     <h1>{{ section.title }}</h1>
     <p>{{ section.summary }}</p>
   </div>
+  <div class="manage-page-actions">
+    <a href="{% url 'management:user_create' %}" class="btn btn-primary btn-sm">新增用户</a>
+  </div>
 </div>
 
 <section class="manage-panel manage-users-toolbar" aria-label="账号概览与筛选">
@@ -35,6 +38,14 @@
       <label class="visually-hidden" for="id_user_q">搜索用户名或昵称</label>
       <input id="id_user_q" type="search" name="q" value="{{ filters.query }}" class="form-control form-control-sm" placeholder="搜索用户名或昵称" autocomplete="off">
     </div>
+    <div class="manage-users-role-field">
+      <label class="visually-hidden" for="id_user_role">账号角色筛选</label>
+      <select id="id_user_role" name="role" class="form-select form-select-sm">
+        {% for value, label in filters.role_options %}
+          <option value="{{ value }}"{% if filters.role == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
     <div class="manage-users-status-field">
       <label class="visually-hidden" for="id_user_status">账号状态筛选</label>
       <select id="id_user_status" name="status" class="form-select form-select-sm">
@@ -52,93 +63,98 @@
   </form>
 
   <p class="manage-users-privacy-note mb-0">
-    隐私保护：仅展示账号基础信息与启停状态，不读取或展示任何用户的私人行程、收藏清单、执行记录或 AI 对话内容。
+    隐私保护：仅展示账号基础信息与两档角色状态，不读取或展示任何用户的私人行程、收藏清单、执行记录或 AI 对话内容。
   </p>
 </section>
 
 <section class="manage-panel manage-users-list-panel" aria-label="用户账号列表">
-  <div class="manage-users-list-head">
-    <h2>账号列表</h2>
-    <span class="manage-users-result-count">
-      {% if filters.has_active_filters %}当前筛选命中 {{ page_obj.paginator.count }} 个账号{% else %}共 {{ page_obj.paginator.count }} 个账号{% endif %}
-    </span>
-  </div>
-
   {% if rows %}
-    <div class="manage-table-wrap">
-      <table class="manage-users-table">
-        <thead>
-          <tr>
-            <th scope="col">用户名</th>
-            <th scope="col">昵称</th>
-            <th scope="col">角色</th>
-            <th scope="col">注册时间</th>
-            <th scope="col">账号状态</th>
-            <th scope="col" class="manage-col-action">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in rows %}
+    <form id="batch-users-form" method="get" action="{% url 'management:user_batch_delete' %}">
+      <div class="manage-users-list-head">
+        <div class="manage-users-list-title">
+          <h2>账号列表</h2>
+          <span class="manage-users-result-count">
+            {% if filters.has_active_filters %}当前筛选命中 {{ page_obj.paginator.count }} 个账号{% else %}共 {{ page_obj.paginator.count }} 个账号{% endif %}
+          </span>
+        </div>
+        <div class="manage-users-batch-bar">
+          <span class="manage-users-selected-count">已选 <strong id="selected-users-count">0</strong> 个账号</span>
+          <button type="submit" id="batch-delete-btn" class="btn btn-outline-danger btn-sm" disabled>批量删除所选</button>
+        </div>
+      </div>
+
+      <div class="manage-table-wrap">
+        <table class="manage-users-table">
+          <thead>
             <tr>
-              <td data-label="用户名" class="manage-cell-username">
-                <span class="manage-username-text">{{ row.username }}</span>
-                {% if row.is_self %}
-                  <span class="manage-self-tag">当前账号</span>
-                {% endif %}
-              </td>
-              <td data-label="昵称">
-                {% if row.nickname %}
-                  {{ row.nickname }}
-                {% else %}
-                  <span class="text-muted">未设置</span>
-                {% endif %}
-              </td>
-              <td data-label="角色">
-                <span class="manage-role-pill {% if row.is_superuser %}is-super{% elif row.is_admin %}is-admin{% else %}is-normal{% endif %}">
-                  {{ row.role_label }}
-                </span>
-              </td>
-              <td data-label="注册时间" class="manage-cell-time">
-                {{ row.date_joined|date:"Y-m-d H:i" }}
-              </td>
-              <td data-label="账号状态">
-                <span class="manage-pill {% if row.is_active %}is-online{% else %}is-inactive{% endif %}">
-                  {{ row.status_label }}
-                </span>
-              </td>
-              <td data-label="操作" class="manage-cell-action">
-                {% if row.is_active %}
-                  {% if row.can_deactivate %}
-                    <form method="post" action="{% url 'management:users' %}" class="manage-inline-form">
-                      {% csrf_token %}
-                      <input type="hidden" name="user_id" value="{{ row.id }}">
-                      <input type="hidden" name="q" value="{{ filters.query }}">
-                      <input type="hidden" name="status" value="{{ filters.status }}">
-                      <input type="hidden" name="page" value="{{ current_page }}">
-                      <button type="submit" name="action" value="deactivate" class="btn btn-outline-danger btn-sm">停用</button>
-                    </form>
-                  {% else %}
-                    <div class="manage-guard-cell">
-                      <button type="button" class="btn btn-outline-secondary btn-sm" disabled title="{{ row.guard_reason }}">停用</button>
-                      <span class="manage-guard-hint">{{ row.guard_reason }}</span>
-                    </div>
-                  {% endif %}
-                {% else %}
-                  <form method="post" action="{% url 'management:users' %}" class="manage-inline-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="user_id" value="{{ row.id }}">
-                    <input type="hidden" name="q" value="{{ filters.query }}">
-                    <input type="hidden" name="status" value="{{ filters.status }}">
-                    <input type="hidden" name="page" value="{{ current_page }}">
-                    <button type="submit" name="action" value="activate" class="btn btn-outline-success btn-sm">启用</button>
-                  </form>
-                {% endif %}
-              </td>
+              <th scope="col" class="manage-col-check">
+                <input type="checkbox" id="select-all-users" class="form-check-input" aria-label="全选本页可删除账号">
+              </th>
+              <th scope="col">用户名</th>
+              <th scope="col">昵称</th>
+              <th scope="col">角色</th>
+              <th scope="col">注册时间</th>
+              <th scope="col">账号状态</th>
+              <th scope="col" class="manage-col-action">操作</th>
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td data-label="选择" class="manage-cell-check">
+                  {% if row.can_delete %}
+                    <input type="checkbox" name="user_ids" value="{{ row.id }}" class="form-check-input js-user-checkbox" aria-label="选择账号 {{ row.username }}">
+                  {% else %}
+                    <input type="checkbox" class="form-check-input" disabled title="{{ row.guard_reason }}" aria-label="{{ row.username }} 不可删除">
+                  {% endif %}
+                </td>
+                <td data-label="用户名" class="manage-cell-username">
+                  <span class="manage-username-text">{{ row.username }}</span>
+                  {% if row.is_self %}
+                    <span class="manage-self-tag">当前账号</span>
+                  {% endif %}
+                </td>
+                <td data-label="昵称">
+                  {% if row.nickname %}
+                    {{ row.nickname }}
+                  {% else %}
+                    <span class="text-muted">未设置</span>
+                  {% endif %}
+                </td>
+                <td data-label="角色">
+                  <span class="manage-role-pill {% if row.is_admin %}is-admin{% else %}is-normal{% endif %}">
+                    {{ row.role_label }}
+                  </span>
+                </td>
+                <td data-label="注册时间" class="manage-cell-time">
+                  {{ row.date_joined|date:"Y-m-d H:i" }}
+                </td>
+                <td data-label="账号状态">
+                  <span class="manage-pill {% if row.is_active %}is-online{% else %}is-inactive{% endif %}">
+                    {{ row.status_label }}
+                  </span>
+                </td>
+                <td data-label="操作" class="manage-cell-action">
+                  <div class="manage-guard-cell">
+                    <div class="manage-user-actions">
+                      <a href="{% url 'management:user_edit' row.id %}" class="btn btn-outline-primary btn-sm">编辑</a>
+                      {% if row.can_delete %}
+                        <a href="{% url 'management:user_delete' row.id %}" class="btn btn-outline-danger btn-sm">删除</a>
+                      {% else %}
+                        <button type="button" class="btn btn-outline-secondary btn-sm" disabled title="{{ row.guard_reason }}">删除</button>
+                      {% endif %}
+                    </div>
+                    {% if not row.can_delete and row.guard_reason %}
+                      <span class="manage-guard-hint">{{ row.guard_reason }}</span>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </form>
 
     {% if page_obj.paginator.num_pages > 1 %}
       <nav class="manage-pagination" aria-label="用户列表分页">
@@ -154,12 +170,71 @@
       </nav>
     {% endif %}
   {% else %}
+    <div class="manage-users-list-head">
+      <h2>账号列表</h2>
+      <span class="manage-users-result-count">
+        {% if filters.has_active_filters %}当前筛选命中 {{ page_obj.paginator.count }} 个账号{% else %}共 {{ page_obj.paginator.count }} 个账号{% endif %}
+      </span>
+    </div>
     <div class="manage-users-empty">
       <p class="mb-2">{% if filters.has_active_filters %}没有符合条件的用户账号。{% else %}暂无可展示的用户账号。{% endif %}</p>
       {% if filters.has_active_filters %}
         <a href="{% url 'management:users' %}" class="btn btn-outline-primary btn-sm">查看全部账号</a>
+      {% else %}
+        <a href="{% url 'management:user_create' %}" class="btn btn-primary btn-sm">新增首个用户</a>
       {% endif %}
     </div>
   {% endif %}
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+  const form = document.getElementById("batch-users-form");
+  const selectAll = document.getElementById("select-all-users");
+  const countEl = document.getElementById("selected-users-count");
+  const batchBtn = document.getElementById("batch-delete-btn");
+  if (!form || !countEl || !batchBtn) return;
+
+  const checkboxes = Array.from(form.querySelectorAll(".js-user-checkbox:not(:disabled)"));
+
+  function syncState() {
+    const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+    countEl.textContent = String(checkedCount);
+    batchBtn.disabled = checkedCount === 0;
+    if (selectAll) {
+      if (checkboxes.length === 0) {
+        selectAll.disabled = true;
+        selectAll.checked = false;
+        selectAll.indeterminate = false;
+      } else {
+        selectAll.checked = checkedCount === checkboxes.length;
+        selectAll.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
+      }
+    }
+  }
+
+  if (selectAll) {
+    selectAll.addEventListener("change", () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = selectAll.checked;
+      });
+      syncState();
+    });
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener("change", syncState);
+  });
+
+  form.addEventListener("submit", (event) => {
+    if (checkboxes.filter((cb) => cb.checked).length === 0) {
+      event.preventDefault();
+    }
+  });
+
+  syncState();
+})();
+</script>
 {% endblock %}

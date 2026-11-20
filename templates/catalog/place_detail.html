@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load ui static %}
 {% block title %}{{ place.name }} · 景点资料{% endblock %}
+{% block extra_head %}<script src="{% static 'travel/place_reviews.js' %}?v=2" defer></script>{% endblock %}
 {% block content %}
 <article class="venue-guide">
   <header class="venue-hero">
@@ -63,6 +64,7 @@
   {% endif %}
 
   {% if map_panel %}{% include "maps/_map_panel.html" %}{% endif %}
+  {% include "catalog/_place_reviews.html" %}
   <details class="public-route-metadata venue-metadata">
     <summary>{% include "sharing/_route_icon.html" with icon="data" %}<span>场馆数据来源与建模参数说明</span>{% include "sharing/_route_icon.html" with icon="chevron" %}</summary>
     <div class="public-route-metadata-body">

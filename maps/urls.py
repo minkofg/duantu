@@ -9,6 +9,8 @@ from . import proxy, views
 app_name = "maps"
 
 urlpatterns = [
+    path('preference/', views.preference, name='preference'),
+    path('health/<str:provider>/', views.health, name='health'),
     path("status/", views.map_status_view, name="status"),
     # 官方建议的同源服务代理：serviceHost = /maps/_AMapService
     path("_AMapService/<path:upstream>", proxy.service_host, name="service_host"),

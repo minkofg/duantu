@@ -3,7 +3,8 @@
 {% block title %}短途旅行规划{% endblock %}
 {% block extra_head %}
 
-  <link rel="stylesheet" href="{% static 'travel/home.css' %}">
+  <link rel="stylesheet" href="{% static 'travel/home.css' %}?v=2">
+  <script src="{% static 'travel/home_suggest.js' %}?v=2" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -21,7 +22,10 @@
 
   <div class="home-command">
     <form class="home-search" method="get" action="{% url 'catalog:place_list' %}" role="search" aria-label="搜索景点">
-      <label class="home-query" for="home-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input id="home-query" type="search" name="q" placeholder="搜索景点名称或简介"></label>
+      <div class="home-search-field">
+        <label class="home-query" for="home-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input id="home-query" type="search" name="q" placeholder="搜索景点名称、地址或简介" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="home-suggest-list" data-suggest-url="{% url 'catalog:place_suggest' %}"></label>
+        <div id="home-suggest-list" class="home-suggest" role="listbox" aria-label="匹配景点" hidden></div>
+      </div>
       <button class="btn btn-primary" type="submit">探索景点{% include "sharing/_route_icon.html" with icon="arrow" %}</button>
     </form>
     <nav class="home-quick" aria-label="按兴趣探索">

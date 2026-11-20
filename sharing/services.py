@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from catalog.models import CatalogState, Place, PlaceKind, PlaceVersion
@@ -23,7 +24,7 @@ from catalog.presentation import dataset_public_note
 from planning import calc_adapter
 from planning import services as planning_services
 from planning.calc_adapter import result_to_dict, run_calculation
-from planning.errors import InvalidInput, NotFoundOrForbidden, StateNotAllowed
+from planning.errors import InvalidInput, NotFoundOrForbidden, StaleRevision, StateNotAllowed
 from planning.idempotency import run_idempotent
 from planning.models import CandidateEntry, PlanKind, PlanMode, Trip, TripStatus
 
@@ -859,12 +860,27 @@ def edit_comment(*, user, comment: PublicRouteComment, body: str, expected_revis
     )
 
 
-def delete_comment(*, user, comment: PublicRouteComment, request_key: str) -> tuple[dict, bool]:
+def delete_comment(
+    *,
+    user,
+    comment: PublicRouteComment,
+    request_key: str,
+    expected_revision: int | None = None,
+) -> tuple[dict, bool]:
+    payload: dict[str, object] = {"action": "delete-comment", "comment": comment.pk}
+    if expected_revision is not None:
+        payload["revision"] = int(expected_revision)
+
     def action(_prepared=None) -> dict:
         with transaction.atomic():
             fresh = PublicRouteComment.objects.get(pk=comment.pk)
             if fresh.author_id != user.pk:
                 raise NotFoundOrForbidden("评论不存在或不属于当前用户。")
+            if expected_revision is not None:
+                if fresh.status == CommentStatus.DELETED:
+                    raise StateNotAllowed("该评论已经删除。")
+                if fresh.revision != expected_revision:
+                    raise StaleRevision("页面已过期，请刷新后重试。")
             fresh.status = CommentStatus.DELETED
             fresh.revision += 1
             fresh.save(update_fields=["status", "revision"])
@@ -874,7 +890,7 @@ def delete_comment(*, user, comment: PublicRouteComment, request_key: str) -> tu
         owner=user,
         scope=f"comment:{comment.pk}",
         key=request_key,
-        payload={"action": "delete-comment", "comment": comment.pk},
+        payload=payload,
         action=action,
     )
 
@@ -888,6 +904,55 @@ def route_comments(route: PublicRoute, *, include_hidden: bool = False):
     if not include_hidden:
         query = query.filter(status=CommentStatus.VISIBLE)
     return query
+
+
+def public_route_comment_context(
+    *,
+    route: PublicRoute,
+    user,
+    page_number: int | str | None = None,
+    query_dict=None,
+) -> dict:
+    """构造公开路线详情页评论区渲染上下文（倒序分页、本人可见隐藏评论与理由）。"""
+
+    from catalog.reviews import build_comment_feed_context
+
+    if not route.is_visible:
+        raise NotFoundOrForbidden("公开路线不存在或当前不可见。")
+
+    visible_count = PublicRouteComment.objects.filter(
+        public_route=route,
+        status=CommentStatus.VISIBLE,
+    ).count()
+
+    is_authenticated = bool(getattr(user, "is_authenticated", False))
+    if is_authenticated:
+        qs = PublicRouteComment.objects.filter(public_route=route).filter(
+            Q(status=CommentStatus.VISIBLE) | Q(status=CommentStatus.HIDDEN, author=user)
+        )
+    else:
+        qs = PublicRouteComment.objects.filter(public_route=route, status=CommentStatus.VISIBLE)
+
+    qs = qs.select_related("author", "author__profile").order_by("-created_at", "-id")
+    feed = build_comment_feed_context(
+        queryset=qs,
+        user=user,
+        page_number=page_number,
+        query_dict=query_dict,
+        can_post=True,
+        readonly=False,
+        hidden_status=CommentStatus.HIDDEN,
+        deleted_status=CommentStatus.DELETED,
+    )
+    return {
+        "public_comment_count": visible_count,
+        "comment_rows": feed["rows"],
+        "comment_page_obj": feed["page_obj"],
+        "comment_base_query": feed["base_query"],
+        "comment_request_key": feed["request_key"],
+        "comment_max_length": feed["max_length"],
+        "comment_needs_nickname_hint": feed["needs_nickname_hint"],
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -944,6 +1009,39 @@ def review_hide_comment(*, actor, comment: PublicRouteComment, reason: str, dele
             after_status=fresh.status,
         )
     return {"ok": True, "comment_id": fresh.pk, "before": before, "after": fresh.status}
+
+
+def review_hide_place_review(*, actor, review, reason: str) -> dict:
+    """管理员隐藏景点评价，并写入 ReviewLog 留痕。"""
+
+    from catalog.models import PlaceReview, ReviewStatus
+
+    text = str(reason or "").strip()
+    if not text:
+        raise InvalidInput("请填写处理理由。")
+    if len(text) > 200:
+        raise InvalidInput("处理理由最多填写 200 个字。")
+    with transaction.atomic():
+        fresh = PlaceReview.objects.get(pk=review.pk)
+        before = fresh.status
+        if before == ReviewStatus.HIDDEN:
+            raise StateNotAllowed("该评价当前已是隐藏状态，无需重复隐藏。")
+        if before == ReviewStatus.DELETED:
+            raise StateNotAllowed("已删除的评价无需再隐藏。")
+        fresh.status = ReviewStatus.HIDDEN
+        fresh.hidden_reason = text
+        fresh.revision += 1
+        fresh.save(update_fields=["status", "hidden_reason", "revision"])
+        ReviewLog.objects.create(
+            actor=actor,
+            target_type="place_review",
+            target_id=fresh.pk,
+            action=ReviewAction.HIDE_PLACE_REVIEW,
+            reason=text,
+            before_status=before,
+            after_status=fresh.status,
+        )
+    return {"ok": True, "review_id": fresh.pk, "before": before, "after": fresh.status}
 
 
 def review_logs(limit: int = 50):

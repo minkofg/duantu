@@ -12,7 +12,8 @@ from urllib.parse import urlsplit
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-from django.urls import reverse
+from django.urls import Resolver404, resolve, reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from planning import services as planning_services
@@ -39,6 +40,52 @@ def _public_context(request, *, extra: dict | None = None) -> dict:
     }
     context.update(extra or {})
     return context
+
+
+def _public_detail_comments_url(route_id: int, *, page: str | None = None) -> str:
+    url = reverse("sharing:public_detail", args=[route_id])
+    if page:
+        try:
+            page_num = int(str(page).strip())
+        except (TypeError, ValueError):
+            page_num = 1
+        if page_num > 1:
+            url = f"{url}?page={page_num}"
+    return f"{url}#public-route-comments"
+
+
+def _comment_redirect(request, *, comment):
+    next_url = str(request.POST.get("next") or "").strip()
+    if next_url:
+        if url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure(),
+        ):
+            parsed = urlsplit(next_url)
+            if not parsed.scheme and not parsed.netloc and parsed.path.startswith("/"):
+                try:
+                    match = resolve(parsed.path)
+                except Resolver404:
+                    match = None
+                if match is not None and match.view_name == "sharing:public_detail":
+                    if int(match.kwargs.get("route_id", -1)) == comment.public_route_id:
+                        target = parsed.path
+                        if parsed.query:
+                            target = f"{target}?{parsed.query}"
+                        fragment = parsed.fragment or "public-route-comments"
+                        return redirect(f"{target}#{fragment}")
+                if match is not None and match.view_name == "sharing:my_comments":
+                    target = parsed.path
+                    if parsed.query:
+                        target = f"{target}?{parsed.query}"
+                    return redirect(target)
+        return redirect("sharing:my_comments")
+
+    if str(request.POST.get("source") or "").strip() == "public_detail":
+        return redirect(_public_detail_comments_url(comment.public_route_id, page=request.POST.get("page")))
+
+    return redirect("sharing:my_comments")
 
 
 # --------------------------------------------------------------------------- #
@@ -86,7 +133,6 @@ def public_detail(request, route_id: int):
     route = services.get_visible_route(route_id)
     version = route.latest_version
     projection = version.projection if version is not None else {}
-    comments = services.route_comments(route)
     from maps import panels as map_panels
 
     context = _public_context(
@@ -95,9 +141,16 @@ def public_detail(request, route_id: int):
             "route": route,
             "projection": projection,
             "version": version,
-            "comments": comments,
             "map_notice": "地图为在线显示：需手动点击加载，关闭或断网时不会显示成功状态。",
         },
+    )
+    context.update(
+        services.public_route_comment_context(
+            route=route,
+            user=request.user,
+            page_number=request.GET.get("page"),
+            query_dict=request.GET,
+        )
     )
     # 公开页只读公开投影（坐标与核实状态本身是公共资料，不是私人数据）
     context.update(map_panels.public_panel(route, projection))
@@ -179,7 +232,7 @@ def add_comment(request, route_id: int):
         request_key=str(request.POST.get("request_key") or _new_key()),
     )
     messages.success(request, "评论已发表。")
-    return redirect("sharing:public_detail", route_id=route.pk)
+    return redirect(_public_detail_comments_url(route.pk))
 
 
 # --------------------------------------------------------------------------- #
@@ -404,7 +457,7 @@ def edit_comment(request, comment_id: int):
         messages.warning(request, "评论已更新，但仍处于管理员隐藏状态，不会恢复公开。")
     else:
         messages.success(request, "评论已更新。")
-    return redirect("sharing:my_comments")
+    return _comment_redirect(request, comment=comment)
 
 
 @login_required
@@ -412,10 +465,12 @@ def edit_comment(request, comment_id: int):
 @require_POST
 def delete_comment(request, comment_id: int):
     comment = services.own_comment(request.user, comment_id)
+    expected_revision = int_field(request.POST, "expected_revision", "预期修订号", required=False)
     services.delete_comment(
         user=request.user,
         comment=comment,
         request_key=str(request.POST.get("request_key") or _new_key()),
+        expected_revision=expected_revision,
     )
     messages.success(request, "评论已删除。")
-    return redirect("sharing:my_comments")
+    return _comment_redirect(request, comment=comment)

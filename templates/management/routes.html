@@ -1,0 +1,156 @@
+{% extends "management/base.html" %}
+
+{% block title %}公开路线 · 管理端 · 短途旅行规划{% endblock %}
+
+{% block content %}
+<div class="manage-page-head">
+  <div>
+    <h1>{{ section.title }}</h1>
+    <p>{{ section.summary }}</p>
+  </div>
+</div>
+
+<section class="manage-panel manage-moderation-toolbar" aria-label="公开路线筛选与搜索">
+  <form method="get" action="{% url 'management:routes' %}" class="manage-users-filter-form" role="search">
+    <div class="manage-users-search-field">
+      <label class="visually-hidden" for="id_routes_q">搜索路线标题、简介或作者</label>
+      <input
+        id="id_routes_q"
+        type="search"
+        name="q"
+        value="{{ filters.query }}"
+        class="form-control form-control-sm"
+        placeholder="搜索路线标题、简介或作者"
+        autocomplete="off"
+      >
+    </div>
+    <div class="manage-users-status-field">
+      <label class="visually-hidden" for="id_routes_status">状态筛选</label>
+      <select id="id_routes_status" name="status" class="form-select form-select-sm">
+        {% for value, label in filters.status_options %}
+          <option value="{{ value }}"{% if filters.status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="manage-users-filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">搜索</button>
+      {% if filters.has_active_filters %}
+        <a href="{% url 'management:routes' %}" class="btn btn-outline-secondary btn-sm">重置</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <p class="manage-users-privacy-note mb-0">
+    仅展示公开路线摘要，不展开私人行程或对话；下架操作保留不可变公开版本，并记录处理理由与时间（理由限 {{ max_reason_length }} 字以内）。
+  </p>
+</section>
+
+<section class="manage-panel manage-moderation-list-panel" aria-label="公开路线列表">
+  <div class="manage-users-list-head">
+    <h2>公开路线列表</h2>
+    <span class="manage-users-result-count">
+      {% if filters.has_active_filters %}
+        当前筛选命中 {{ page_obj.paginator.count }} 条
+      {% else %}
+        共 {{ page_obj.paginator.count }} 条路线（已公开 {{ summary.routes_published }} 条）
+      {% endif %}
+    </span>
+  </div>
+
+  {% if rows %}
+    <div class="manage-table-wrap">
+      <table class="manage-moderation-table">
+        <thead>
+          <tr>
+            <th scope="col">路线标题与摘要</th>
+            <th scope="col">作者</th>
+            <th scope="col">状态</th>
+            <th scope="col">发布时间</th>
+            <th scope="col" class="manage-col-action">审核操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td data-label="路线标题与摘要" class="manage-mod-cell-main">
+                <div class="manage-mod-title">
+                  <span>{{ row.title }}</span>
+                  {% if row.version_no %}
+                    <span class="manage-version-badge">v{{ row.version_no }}</span>
+                  {% endif %}
+                </div>
+                {% if row.summary_excerpt %}
+                  <div class="manage-mod-submeta">{{ row.summary_excerpt }}</div>
+                {% endif %}
+              </td>
+              <td data-label="作者">{{ row.author_display }}</td>
+              <td data-label="状态">
+                <span class="manage-pill {% if row.status == 'published' %}is-online{% elif row.status == 'hidden' %}is-danger{% elif row.status == 'withdrawn' %}is-offline{% else %}is-inactive{% endif %}">
+                  {{ row.status_label }}
+                </span>
+                {% if row.moderation_reason or row.moderation_at %}
+                  <div class="manage-mod-reason-note">
+                    {% if row.moderation_reason %}<div>处理理由：{{ row.moderation_reason }}</div>{% endif %}
+                    {% if row.moderation_at %}<div class="manage-mod-reason-time">处理时间：{{ row.moderation_at|date:"Y-m-d H:i" }}</div>{% endif %}
+                  </div>
+                {% endif %}
+              </td>
+              <td data-label="发布时间" class="manage-cell-time">{{ row.published_at|date:"Y-m-d H:i" }}</td>
+              <td data-label="审核操作" class="manage-mod-cell-action">
+                {% if row.can_takedown %}
+                  <form method="post" action="{% url 'management:routes' %}" class="manage-mod-action-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="target_id" value="{{ row.id }}">
+                    <input type="hidden" name="status" value="{{ filters.status }}">
+                    <input type="hidden" name="q" value="{{ filters.query }}">
+                    <input type="hidden" name="page" value="{{ current_page }}">
+                    <input
+                      type="text"
+                      name="reason"
+                      class="form-control form-control-sm manage-reason-input"
+                      placeholder="填写下架理由（≤{{ max_reason_length }}字）"
+                      aria-label="公开路线「{{ row.title }}」下架理由"
+                    >
+                    <div class="manage-mod-btn-group">
+                      <button type="submit" name="action" value="takedown_route" class="btn btn-outline-danger btn-sm">下架路线</button>
+                    </div>
+                  </form>
+                {% else %}
+                  <span class="manage-guard-hint">{{ row.status_hint }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="manage-pagination" aria-label="公开路线列表分页">
+        <span>第 {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} 页 · 共 {{ page_obj.paginator.count }} 条</span>
+        <div class="manage-pagination-links">
+          {% if page_obj.has_previous %}
+            <a class="btn btn-outline-secondary btn-sm" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">上一页</a>
+          {% endif %}
+          {% if page_obj.has_next %}
+            <a class="btn btn-outline-primary btn-sm" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">下一页</a>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="manage-users-empty">
+      <p class="mb-2">
+        {% if filters.has_active_filters %}
+          没有符合条件的公开路线。
+        {% else %}
+          暂无公开路线记录。
+        {% endif %}
+      </p>
+      {% if filters.has_active_filters %}
+        <a href="{% url 'management:routes' %}" class="btn btn-outline-primary btn-sm">查看全部</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

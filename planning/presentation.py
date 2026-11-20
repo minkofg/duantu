@@ -1,5 +1,6 @@
 """Read-only route cards shared by the result and day views."""
 from catalog.models import Place, PlaceVersion
+from catalog.reviews import can_post_review
 
 
 def route_feedback(condition, result, display_order, search_run, names):
@@ -79,7 +80,8 @@ def route_cards(trip, plan):
                        number=(list(plan.order).index(code) + 1) if code in plan.order else None,
                        must=code in must, visit=visit,
                        can_record=trip.status == 'in_progress' and not ended,
-                       can_skip=trip.status == 'in_progress' and not ended and visit is None and code in plan.order and code not in must)
+                       can_skip=trip.status == 'in_progress' and not ended and visit is None and code in plan.order and code not in must,
+                       can_review=bool(place and can_post_review(place)))
         else:
             row['name'] = names.get(segment.get('to_node_id') or code, segment.get('to_node_id') or code)
         rows.append(row)

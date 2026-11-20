@@ -6,7 +6,7 @@
     <span class="account-chevron">{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
   </summary>
   <div class="account-menu-panel">
-    <a href="{% url 'accounts:profile' %}">{% include "sharing/_route_icon.html" with icon="person" %}<span>个人资料</span></a>
+    <a href="{% url 'accounts:profile' %}">{% include "sharing/_route_icon.html" with icon="person" %}<span>个人中心</span></a>
     <a href="{% url 'sharing:my_routes' %}">{% include "sharing/_route_icon.html" with icon="stack" %}<span>我的发布</span></a>
     <a href="{% url 'sharing:my_comments' %}">{% include "sharing/_route_icon.html" with icon="message" %}<span>我的评论</span></a>
     {% if user.is_staff %}<a href="{% url 'management:overview' %}">{% include "sharing/_route_icon.html" with icon="stack" %}<span>管理后台</span></a>{% endif %}

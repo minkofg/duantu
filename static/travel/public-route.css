@@ -402,16 +402,6 @@
 .public-route-metadata-body table caption { caption-side: top; color: var(--text-secondary); }
 .public-route-metadata-body .table-responsive { max-width: 100%; }
 
-.public-route-comments {
-  padding: 1.15rem;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-}
-
-.public-route-comment { padding: .8rem 0; border-bottom: 1px solid var(--border-light); }
-.public-route-comment p { margin: .35rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.public-route-comments form { margin-top: 1rem; }
 .public-route-empty { margin: .55rem 0 0; color: var(--text-secondary); font-size: .88rem; }
 
 @media (max-width: 840px) {

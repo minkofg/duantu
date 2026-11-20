@@ -144,12 +144,19 @@ class ReviewAction(models.TextChoices):
     TAKEDOWN_ROUTE = "takedown_route", "下架路线"
     HIDE_COMMENT = "hide_comment", "隐藏评论"
     DELETE_COMMENT = "delete_comment", "删除评论"
+    HIDE_PLACE_REVIEW = "hide_place_review", "隐藏景点评价"
 
 
 class ReviewLog(models.Model):
     """审核审计：只记录下架/隐藏与前后状态，不冒写内容。"""
 
-    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="review_logs")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="review_logs",
+    )
     target_type = models.CharField(max_length=24)
     target_id = models.PositiveIntegerField()
     action = models.CharField(max_length=24, choices=ReviewAction.choices)

@@ -9,6 +9,9 @@ from __future__ import annotations
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_POST
+from django.contrib.admin.views.decorators import staff_member_required
+from . import providers
 
 from catalog.models import Place
 from django.shortcuts import get_object_or_404
@@ -32,6 +35,39 @@ def map_status_view(request):
     """状态查询（只读、无凭据）。"""
 
     return JsonResponse({"ok": True, "status": map_status()})
+
+
+@login_required
+@require_POST
+def preference(request):
+    provider = request.POST.get('provider')
+    if provider not in providers.NAMES:
+        return JsonResponse({'ok': False}, status=400)
+    from accounts.models import Profile
+    profile = Profile.for_user(request.user)
+    profile.map_provider = provider
+    profile.save(update_fields=['map_provider'])
+    return JsonResponse({'ok': True, 'provider': provider})
+
+
+@staff_member_required
+@require_POST
+def health(request, provider):
+    if provider not in providers.NAMES:
+        return JsonResponse({'ok': False}, status=400)
+    cfg = providers.provider_settings(provider)
+    if not cfg['ready']:
+        return JsonResponse({'ok': False, 'message': '请先在本机配置文件中启用并配置此地图。'}, status=400)
+    if request.POST.get('action') == 'start':
+        return JsonResponse({'ok': True, 'config': cfg})
+    if request.POST.get('state') not in ('online', 'failed') or request.POST.get('stamp') != cfg['stamp']:
+        return JsonResponse({'ok': False}, status=400)
+    from .models import MapServiceHealth
+    MapServiceHealth.objects.update_or_create(provider=provider, defaults={
+        'state': request.POST['state'], 'config_stamp': cfg['stamp']})
+    summary = providers.health_summary(provider)
+    summary['checked_at'] = summary['checked_at'].isoformat()
+    return JsonResponse({'ok': True, 'status': summary})
 
 
 @login_required

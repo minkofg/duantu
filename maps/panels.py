@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from . import config as amap_config
 from . import places as map_places
+from .providers import all_settings
 
 #: 同源代理挂载点（与官方建议一致：`window._AMapSecurityConfig.serviceHost`）
 SERVICE_HOST_PATH = "/maps/_AMapService"
@@ -42,6 +43,7 @@ def panel_context(*, payload: dict, data_url: str) -> dict:
             "payload": payload,
             "notice": payload["notice"],
             "region": payload["region"],
+            "providers": all_settings(),
         }
     }
 

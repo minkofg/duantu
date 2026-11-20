@@ -175,6 +175,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     check(await page.locator('#adjust-dialog').isVisible(), 'skip dialog');
     check(await page.locator('[name=skip_codes][value="CS-REAL-32"]').isChecked(), 'skip not preselected');
     check(await page.locator('[name=skip_codes][value="CS-REAL-26"]').isDisabled(), 'must visit skippable');
+    await page.locator('#adjust-dialog .action-time > summary').click();
     await page.locator('#adjust-time').fill('09:30:00'); await shot('adjust-mobile');
     await submit('预览调整后的路线');
     check(await page.getByText('调整后的路线预览', { exact: true }).isVisible(), 'adjustment preview');
@@ -183,9 +184,17 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     await page.locator('[data-stop-code="CS-REAL-26"] [data-trip-action=time]').click();
     check(await page.locator('#adjust-dialog').isVisible(), 'time dialog');
     await page.locator('[aria-label="关闭路线调整"]').click();
-    await page.locator('[data-stop-code="CS-REAL-26"] [data-trip-action=record]').click();
+    check(await page.locator('[data-trip-action=record]').count() === 0, 'card record button still rendered');
+    check(await page.locator('[data-stop-code="CS-REAL-26"] a[href$="#place-reviews"]').count() === 1, 'place review link missing');
+    await Promise.all([
+      page.waitForNavigation(),
+      page.locator('[data-stop-code="CS-REAL-26"] a[href$="#place-reviews"]').click(),
+    ]);
+    check(page.url().endsWith('#place-reviews') && await page.locator('#place-reviews').isVisible(), 'place reviews anchor did not open');
+    await Promise.all([page.waitForNavigation(), page.goBack()]);
+    await page.locator('[data-dialog-open="record-dialog"]').click();
     check(await page.locator('#record-place').inputValue() === 'CS-REAL-26', 'wrong record target');
-    await page.locator('#event-time').fill('10:40:00'); await submit('游览完成');
+    await submit('游览完成');
     check(await page.getByText('✓ 已确认完成', { exact: true }).isVisible(), 'direct completion');
     check(await page.locator('[data-stop-code="CS-REAL-26"] .stop-navigation').count() === 0, 'navigation remains on completed stop');
     const completedStop = page.locator('[data-stop-code="CS-REAL-26"]');
@@ -196,7 +205,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     await page.locator('#trip-records > summary').click();
     check(await page.locator('#trip-records').getByText('0.00 元', { exact: true }).isVisible(), 'payment missing from trip records');
     await page.locator('[data-stop-code="CS-REAL-32"] [data-trip-action=skip]').click();
-    await page.locator('#adjust-time').fill('10:45:00'); await submit('预览调整后的路线');
+    await submit('预览调整后的路线');
     await shot('adjustment-preview-mobile'); await submit('使用这条路线');
     check(await page.locator('.day-stop').count() === 0, 'return route not adopted');
     check(await page.getByRole('button', { name: '更多 ···', exact: true }).count() === 0, 'old actions menu still visible');

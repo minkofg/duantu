@@ -3,7 +3,7 @@
  *
  * 约束（与派发一致）：
  * - 只有用户点击「加载地图」才请求官方 SDK；刷新按钮只重新取一次服务端数据；
- * - 不使用 localStorage / sessionStorage / indexedDB / service worker / Cache API；
+ * - 访客仅用 localStorage 记住地图服务名称，不存坐标、地图数据或定位轨迹；
  * - 仅执行页允许用户主动开启定位，实时坐标只用于当前页面的标记；
  * - 加载失败或就绪超时只显示失败状态，**不自动重试**，并恢复手动重试按钮；
  * - 只有真实收到地图 `complete` 事件才显示「已加载」；
@@ -23,7 +23,8 @@
     pinsByCode: {},
     routeLines: [],
     selectedCode: null,
-    targetsBound: false
+    targetsBound: false,
+    api: null, provider: "amap", providerConfigs: {}, locationCleanup: null
   };
 
   function setState(panel, value, text) {
@@ -153,7 +154,7 @@
     var segments = payload.route_segments || [];
     var names = Object.fromEntries(payload.points.map(function (point) { return [point.code, point.name]; }));
     segments.forEach(function (segment) {
-      var line = new window.AMap.Polyline({
+      var line = new state.api.Polyline({
         path: segment.path,
         strokeColor: segment.returning ? '#c26b18' : '#2869df',
         strokeWeight: segment.returning ? 5 : 7,
@@ -215,7 +216,7 @@
       } else {
         options.label = { content: point.name, direction: 'right' };
       }
-      var marker = new window.AMap.Marker(options);
+      var marker = new state.api.Marker(options);
       marker.setMap(state.map);
       if (typeof marker.on === 'function') {
         marker.on('click', function () {
@@ -284,38 +285,15 @@
   }
 
   function loadSdk(panel) {
-    var url = panel.getAttribute('data-map-sdk-url') || '';
-    if (!url) {
-      return Promise.reject(new Error('SDK_NOT_CONFIGURED'));
-    }
-    if (window.AMap) {
-      return Promise.resolve();
-    }
-    return new Promise(function (resolve, reject) {
-      // 官方要求：安全配置必须在 SDK 脚本之前设置（服务端注入 jscode 由同源代理完成）
-      if (panel.getAttribute('data-map-service-ready') === '1') {
-        window._AMapSecurityConfig = {
-          serviceHost: panel.getAttribute('data-map-service-host') || ''
-        };
-      }
-      var script = document.createElement('script');
-      script.src = url;
-      script.async = true;
-      script.onload = function () {
-        resolve();
-      };
-      script.onerror = function () {
-        reject(new Error('SDK_LOAD_FAILED'));
-      };
-      document.head.appendChild(script);
-    });
+    var config = state.providerConfigs[state.provider];
+    return window.TravelMapProviders.load(config).then(function (api) { state.api = api; });
   }
 
-  function initialiseMap(panel) {
+  function initialiseMap(panel, latestPayload) {
     return new Promise(function (resolve, reject) {
       var payload;
       try {
-        payload = validatePayload(payloadFromPage());
+        payload = validatePayload(latestPayload || payloadFromPage());
       } catch (error) {
         reject(error);
         return;
@@ -346,7 +324,7 @@
           options.mapStyle = 'amap://styles/whitesmoke';
           options.features = ['bg', 'road', 'building'];
         }
-        state.map = new window.AMap.Map(container, options);
+        state.map = new state.api.Map(container, options);
         renderUnlocatable(panel, payload);
         renderPoints(panel, payload);
         bindTargets(panel);
@@ -425,6 +403,7 @@
     if (!button) return;
     var recenter = panel.querySelector('[data-map-recenter]');
     var status = panel.querySelector('[data-map-location-status]');
+    var controller = new AbortController();
     var watchId = null;
     var tracking = false;
     var generation = 0;
@@ -477,7 +456,7 @@
           dot.className = 'map-location-dot';
           dot.setAttribute('role', 'img');
           dot.setAttribute('aria-label', '我的位置');
-          marker = new window.AMap.Marker({
+          marker = new state.api.Marker({
             position: coords, content: dot, title: '我的位置', anchor: 'center', zIndex: 300
           });
           marker.setMap(map);
@@ -501,15 +480,16 @@
       }, { enableHighAccuracy: true, timeout: 12000 });
       if (tracking && token === generation) watchId = requestId;
       else window.navigator.geolocation.clearWatch(requestId);
-    });
+    }, { signal: controller.signal });
     recenter.addEventListener('click', function () {
       following = true;
       recenter.hidden = true;
-      map.setCenter(marker.getPosition());
-    });
+      if (marker) map.setCenter(marker.getPosition());
+    }, { signal: controller.signal });
     map.on('dragstart', pauseFollowing);
-    panel.querySelector('[data-map-fit]').addEventListener('click', pauseFollowing);
+    panel.querySelector('[data-map-fit]').addEventListener('click', pauseFollowing, { signal: controller.signal });
     window.addEventListener('pagehide', stop);
+    return function () { stop(); controller.abort(); window.removeEventListener('pagehide', stop); };
   }
 
   function reasonOf(error) {
@@ -518,12 +498,76 @@
 
   function init(panel) {
     bindTargets(panel);
+    var providerSelect = panel.querySelector('[data-map-provider]');
+    var settingsNode = document.getElementById('map-provider-settings');
+    state.providerConfigs = settingsNode ? JSON.parse(settingsNode.textContent) : {};
+    var authenticated = panel.getAttribute('data-map-authenticated') === '1';
+    var preferred = panel.getAttribute('data-map-preferred') || 'amap';
+    if (!authenticated) {
+      try { preferred = localStorage.getItem('short-trip.map-provider') || 'amap'; } catch (ignore) {}
+    }
+    state.provider = preferred === 'baidu' ? 'baidu' : 'amap';
+    providerSelect.value = state.provider;
     var loadButton = panel.querySelector('[data-map-load]');
     var refreshButton = panel.querySelector('[data-map-refresh]');
     var fitButton = panel.querySelector('[data-map-fit]');
     var publicPreview = panel.querySelector('[data-public-map-preview]');
     var initialState = panel.getAttribute('data-map-state');
     var lastPayload;
+
+    function applyProvider() {
+      var config = state.providerConfigs[state.provider];
+      if (!config) return;
+      panel.setAttribute('data-map-provider-active', state.provider);
+      loadButton.disabled = !config.ready;
+      loadButton.hidden = false;
+      if (refreshButton) refreshButton.hidden = true;
+      if (fitButton) fitButton.hidden = true;
+      setState(panel, config.state, config.ready ? '点击加载' + config.name : config.name + '尚未配置或未启用，显示本地底图。');
+      document.querySelectorAll('[data-map-navigation]').forEach(function (link) {
+        link.href = link.getAttribute('data-' + state.provider + '-url');
+        var label = config.name.replace('地图', '') + '导航';
+        link.querySelector('[data-map-nav-label]').textContent = label + ' ↗';
+        link.setAttribute('aria-label', label + '到' + link.getAttribute('data-place-name') + '的参考位置');
+      });
+    }
+    applyProvider();
+    providerSelect.addEventListener('change', function () {
+      var next = providerSelect.value;
+      var previous = state.provider;
+      var wasLoaded = Boolean(state.map);
+      providerSelect.disabled = true;
+      var saved;
+      if (authenticated) {
+        var token = panel.querySelector('[name="csrfmiddlewaretoken"]').value;
+        saved = fetch(panel.getAttribute('data-map-preference-url'), {
+          method: 'POST', credentials: 'same-origin', headers: {'X-CSRFToken': token},
+          body: new URLSearchParams({provider: next})
+        }).then(function (response) { if (!response.ok) throw new Error('PREFERENCE_FAILED'); return response.json(); })
+          .then(function (body) { if (!body.ok) throw new Error('PREFERENCE_FAILED'); });
+      } else {
+        try { localStorage.setItem('short-trip.map-provider', next); } catch (ignore) {}
+        saved = Promise.resolve();
+      }
+      saved.then(function () {
+        if (state.locationCleanup) { state.locationCleanup(); state.locationCleanup = null; }
+        clearMarkers();
+        if (state.map && state.map.destroy) state.map.destroy();
+        state.map = null;
+        panel.querySelector('[data-map-canvas]').hidden = true;
+        if (publicPreview) publicPreview.hidden = false;
+        var legend = panel.querySelector('[data-map-route-legend]');
+        if (legend) legend.hidden = true;
+        state.provider = next;
+        applyProvider();
+        providerSelect.disabled = false;
+        if (wasLoaded && !loadButton.disabled) loadButton.click();
+      }).catch(function () {
+        providerSelect.value = previous;
+        providerSelect.disabled = false;
+        setState(panel, 'failed', '地图偏好保存失败，请重试；当前选择保持不变。');
+      });
+    });
 
     if (fitButton) {
       fitButton.addEventListener('click', function () {
@@ -537,10 +581,11 @@
     if (loadButton) {
       loadButton.addEventListener('click', function () {
         loadButton.disabled = true;
+        providerSelect.disabled = true;
         setState(panel, 'loading', '正在加载地图…');
         loadSdk(panel)
           .then(function () {
-            return initialiseMap(panel);
+            return initialiseMap(panel, lastPayload);
           })
           .then(function (payload) {
             lastPayload = payload;
@@ -554,7 +599,8 @@
             if (refreshButton) {
               refreshButton.hidden = false;
             }
-            enableLiveLocation(panel, state.map);
+            state.locationCleanup = enableLiveLocation(panel, state.map);
+            providerSelect.disabled = false;
           })
           .catch(function (error) {
             setState(
@@ -562,14 +608,14 @@
               'failed',
               '地图加载失败，请检查网络后重试。'
             );
-            if (publicPreview) {
-              panel.querySelector('[data-map-canvas]').hidden = true;
-              clearMarkers();
-              if (state.map && typeof state.map.destroy === 'function') state.map.destroy();
-              state.map = null;
-            }
+            panel.querySelector('[data-map-canvas]').hidden = true;
+            clearMarkers();
+            if (state.map && typeof state.map.destroy === 'function') state.map.destroy();
+            state.map = null;
+            if (publicPreview) publicPreview.hidden = false;
             // 失败后恢复手动重试按钮（不是自动重试）
             loadButton.disabled = false;
+            providerSelect.disabled = false;
           });
       });
     }
@@ -599,9 +645,7 @@
       });
     }
 
-    if (initialState !== 'ready') {
-      setState(panel, initialState, null);
-    }
+
   }
 
   function boot() {

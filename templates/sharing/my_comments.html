@@ -1,39 +1,81 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}我的评论{% endblock %}
+{% block extra_head %}<script src="{% static 'travel/place_reviews.js' %}?v=2" defer></script>{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-  <div>
-    <h1 class="h4 mb-1">我的评论</h1>
-    <div class="small text-muted">评论归属按作者；被管理员隐藏的评论不会因为编辑而恢复公开。</div>
-  </div>
-  <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:my_routes' %}">我的发布</a>
-</div>
+<section class="comment-feed-section col-lg-9 col-xl-8 mx-auto p-0 border-0 bg-transparent shadow-none"
+         data-comment-feed aria-labelledby="my-comments-title">
+  <header class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h1 id="my-comments-title" class="h4 mb-0">我的评论</h1>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'sharing:my_routes' %}">我的发布</a>
+  </header>
 
-<div class="panel">
-  {% for comment in comments %}
-    <div class="border-bottom pb-3 mb-3">
-      <div class="small text-muted mb-1">
-        #{{ comment.pk }} · {{ comment.get_status_display }} ·
-        父路线：{{ comment.public_route.title }} · 修订号 {{ comment.revision }}
-        {% if comment.hidden_reason %}· 处理理由：{{ comment.hidden_reason }}{% endif %}
+  <div class="comment-feed-list">
+    {% for comment in comments %}
+      <article class="comment-feed-card{% if comment.status == 'hidden' %} is-hidden{% endif %}">
+        <header class="comment-feed-card-head flex-wrap">
+          <div class="comment-feed-author-line">
+            <h2 class="comment-feed-author mb-0">{{ comment.public_route.title }}</h2>
+            <span class="comment-feed-badge {% if comment.status == 'hidden' %}is-hidden{% else %}is-mine{% endif %}">{{ comment.get_status_display }}</span>
+          </div>
+          {% if comment.status != 'deleted' %}
+            <div class="comment-feed-head-actions" data-review-head-actions hidden>
+              <button type="button" class="comment-feed-text-action" data-review-toggle="edit"
+                      aria-expanded="false" aria-controls="my-comment-edit-{{ comment.pk }}">编辑</button>
+              <button type="button" class="comment-feed-text-action is-danger" data-review-toggle="delete"
+                      aria-expanded="false" aria-controls="my-comment-delete-{{ comment.pk }}">删除</button>
+            </div>
+          {% endif %}
+        </header>
+
+        <p class="comment-feed-body">{{ comment.body }}</p>
+        <time class="comment-feed-time" datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"Y-m-d H:i" }}</time>
+
+        {% if comment.hidden_reason or comment.status == 'hidden' %}
+          <p class="comment-feed-hidden-reason"><strong>处理理由：</strong>{{ comment.hidden_reason|default:"由管理员隐藏，仅本人可见。" }}</p>
+        {% endif %}
+
+        {% if comment.status != 'deleted' %}
+          <div class="comment-feed-manage-panels">
+            <details class="comment-feed-disclosure comment-feed-edit" id="my-comment-edit-{{ comment.pk }}">
+              <summary class="comment-feed-fallback-trigger">编辑</summary>
+              <form method="post" action="{% url 'sharing:edit_comment' comment.pk %}" class="comment-feed-edit-form">
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ comment.revision }}">
+                <input type="hidden" name="request_key" value="{{ request_key }}-edit-{{ comment.pk }}">
+                <label class="visually-hidden" for="my-comment-body-{{ comment.pk }}">编辑评论内容</label>
+                <textarea class="form-control form-control-sm" id="my-comment-body-{{ comment.pk }}" name="body"
+                          rows="3" required maxlength="1000" data-review-textarea>
+{{ comment.body }}</textarea>
+                <div class="comment-feed-edit-btns justify-content-end">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="edit">取消</button>
+                  <button class="btn btn-sm btn-primary" type="submit">保存修改</button>
+                </div>
+              </form>
+            </details>
+
+            <details class="comment-feed-disclosure comment-feed-delete" id="my-comment-delete-{{ comment.pk }}">
+              <summary class="comment-feed-fallback-trigger is-danger">删除</summary>
+              <form method="post" action="{% url 'sharing:delete_comment' comment.pk %}" class="comment-feed-delete-confirm">
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ comment.revision }}">
+                <input type="hidden" name="request_key" value="{{ request_key }}-del-{{ comment.pk }}">
+                <span class="comment-feed-delete-prompt">确认删除这条评论吗？</span>
+                <div class="comment-feed-delete-btns">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="delete">取消</button>
+                  <button class="btn btn-sm btn-danger" type="submit">确认删除</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="comment-feed-empty">
+        <p class="comment-feed-empty-title">还没有发表过评论</p>
+        <a class="btn btn-sm btn-outline-primary mt-1" href="{% url 'sharing:public_list' %}">去路线广场</a>
       </div>
-      <form method="post" action="{% url 'sharing:edit_comment' comment.pk %}" class="mb-2">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ comment.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <textarea class="form-control form-control-sm mb-1" name="body" rows="2" maxlength="1000">{{ comment.body }}</textarea>
-        <button class="btn btn-sm btn-outline-primary" type="submit"
-                {% if comment.status == "deleted" %}disabled{% endif %}>保存修改</button>
-      </form>
-      <form method="post" action="{% url 'sharing:delete_comment' comment.pk %}">
-        {% csrf_token %}
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <button class="btn btn-sm btn-outline-danger" type="submit"
-                {% if comment.status == "deleted" %}disabled{% endif %}>删除评论</button>
-      </form>
-    </div>
-  {% empty %}
-    <p class="small text-muted mb-0">还没有发表过评论。</p>
-  {% endfor %}
-</div>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}

@@ -22,10 +22,11 @@
       <nav id="travel-navigation" class="travel-links" aria-label="管理端导航">
         <a href="{% url 'management:overview' %}"{% if request.resolver_match.url_name == 'overview' %} aria-current="page"{% endif %}>总览</a>
         <a href="{% url 'management:places' %}"{% if request.resolver_match.url_name == 'places' or request.resolver_match.url_name == 'place_create' or request.resolver_match.url_name == 'place_edit' %} aria-current="page"{% endif %}>景点管理</a>
-        <a href="{% url 'management:moderation' %}"{% if request.resolver_match.url_name == 'moderation' %} aria-current="page"{% endif %}>内容审核</a>
+        <a href="{% url 'management:routes' %}"{% if request.resolver_match.url_name == 'routes' %} aria-current="page"{% endif %}>公开路线</a>
+        <a href="{% url 'management:comments' %}"{% if request.resolver_match.url_name == 'comments' %} aria-current="page"{% endif %}>用户评论</a>
         <a href="{% url 'management:stats' %}"{% if request.resolver_match.url_name == 'stats' %} aria-current="page"{% endif %}>运行统计</a>
         <a href="{% url 'management:experiments' %}"{% if request.resolver_match.url_name == 'experiments' %} aria-current="page"{% endif %}>算法对比</a>
-        <a href="{% url 'management:users' %}"{% if request.resolver_match.url_name == 'users' %} aria-current="page"{% endif %}>用户管理</a>
+        <a href="{% url 'management:users' %}"{% if request.resolver_match.url_name == 'users' or request.resolver_match.url_name == 'user_create' or request.resolver_match.url_name == 'user_edit' or request.resolver_match.url_name == 'user_delete' or request.resolver_match.url_name == 'user_batch_delete' %} aria-current="page"{% endif %}>用户管理</a>
         <a class="manage-nav-site-link" href="{% url 'home' %}">返回前台</a>
       </nav>
       <div class="account-links">

@@ -1,6 +1,14 @@
-{% extends "management/base.html" %}
+{% extends "management/base.html" %}{% load static %}
 
 {% block title %}日常运营概览 · 管理端 · 短途旅行规划{% endblock %}
+
+{% block extra_head %}
+  {% for service in status.maps %}
+    {% if service.provider == "baidu" and service.configured %}
+      <meta name="referrer" content="strict-origin-when-cross-origin">
+    {% endif %}
+  {% endfor %}
+{% endblock %}
 
 {% block content %}
 <div class="manage-page-head">
@@ -15,13 +23,17 @@
     <div class="manage-status-items">
       <div class="manage-section-eyebrow" id="system-status-heading">系统运行状态</div>
       <div class="manage-service-list">
-        <div class="manage-service-item">
+        {% for service in status.maps %}
+        <div class="manage-service-item" data-map-health data-health-url="{% url 'maps:health' service.provider %}">
           <div class="manage-service-title">
-            <span>高德地图</span>
-            <span class="manage-pill {% if status.amap.online %}is-online{% else %}is-offline{% endif %}">{{ status.amap.state_label }}</span>
+            <span>{{ service.name }}</span>
+            <span class="manage-pill {% if service.online %}is-online{% else %}is-offline{% endif %}" data-health-state>{{ service.state_label }}</span>
           </div>
-          <p class="manage-service-note">{{ status.amap.detail }}</p>
+          <p class="manage-service-note" data-health-note>{{ service.detail }}{% if service.checked_at %} · {{ service.checked_at|date:'m-d H:i' }}{% endif %}</p>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-health-check {% if not service.configured %}disabled{% endif %}>检测连接</button>
+          <div data-health-canvas hidden style="height:140px;margin-top:8px;border-radius:8px;overflow:hidden"></div>
         </div>
+        {% endfor %}
         <div class="manage-service-item">
           <div class="manage-service-title">
             <span>DeepSeek 模型</span>
@@ -121,11 +133,20 @@
       <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
     </a>
 
-    <a class="manage-entry-card" href="{% url 'management:moderation' %}">
+    <a class="manage-entry-card" href="{% url 'management:routes' %}">
       <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="shield" %}</span>
       <div class="manage-entry-body">
-        <h3>内容审核</h3>
-        <p>处理公开路线下架、评论隐藏或删除，并保留完整审核留痕。</p>
+        <h3>公开路线</h3>
+        <p>查看用户发布的公开路线，对违规路线执行下架并记录处理理由与时间。</p>
+      </div>
+      <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
+    </a>
+
+    <a class="manage-entry-card" href="{% url 'management:comments' %}">
+      <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="message" %}</span>
+      <div class="manage-entry-body">
+        <h3>用户评论</h3>
+        <p>查看公开路线下的用户评论，对违规评论执行隐藏并记录处理理由与时间。</p>
       </div>
       <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
     </a>
@@ -152,10 +173,12 @@
       <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="person" %}</span>
       <div class="manage-entry-body">
         <h3>用户管理</h3>
-        <p>管理账号启用与停用状态，内置防自锁守卫且不窥探私人数据。</p>
+        <p>新增、编辑、启停与删除用户账号，统一两档角色与防自锁守卫，不窥探私人数据。</p>
       </div>
       <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
     </a>
   </div>
 </section>
 {% endblock %}
+
+{% block extra_scripts %}<script src="{% static 'maps/providers.js' %}?v=1" defer></script><script src="{% static 'maps/health.js' %}?v=1" defer></script>{% endblock %}
