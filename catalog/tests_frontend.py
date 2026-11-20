@@ -185,7 +185,7 @@ class HomeSuggestTests(TestCase):
         self.assertIn(f'data-suggest-url="{self.suggest_url}"', body)
         self.assertIn('id="home-suggest-list"', body)
         self.assertIn('role="listbox"', body)
-        self.assertIn("travel/home.css?v=2", body)
+        self.assertIn("travel/home.css?v=4", body)
         self.assertIn("travel/home_suggest.js?v=2", body)
         self.assertIn(f'action="{reverse("catalog:place_list")}"', body)
 

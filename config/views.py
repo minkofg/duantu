@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.shortcuts import render
 
 from catalog.presentation import active_real_catalog
+from management.models import HomeSlide
 from planning.saved_places import saved_codes
 
 
@@ -15,7 +16,10 @@ def home(request):
     if catalog:
         for place in sorted(catalog["attractions"], key=lambda p: ({"CS-REAL-24": 0, "CS-REAL-04": 1, "CS-REAL-32": 2}.get(p.code, 3), p.code))[:3]:
             featured.append({"place": place, "version": place.latest_version(), "saved": place.code in saved})
-    return render(request, "home.html", {"featured": featured})
+    slides = list(HomeSlide.objects.filter(enabled=True))
+    if not slides:
+        slides = [HomeSlide(builtin="changsha", name="长沙夜景")]
+    return render(request, "home.html", {"featured": featured, "slides": slides})
 
 
 def guide(request):

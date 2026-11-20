@@ -10,3 +10,4 @@
 #
 # 完整传递依赖与 wheel 校验值见 requirements.lock.txt
 Django==5.2.18
+Pillow==12.2.0

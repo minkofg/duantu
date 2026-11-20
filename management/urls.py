@@ -4,12 +4,17 @@ from __future__ import annotations
 
 from django.urls import path
 
-from . import views
+from . import carousel, views
 
 app_name = "management"
 
 urlpatterns = [
     path("", views.overview, name="overview"),
+    path("home-carousel/", carousel.slide_list, name="home_slides"),
+    path("home-carousel/new/", carousel.slide_image_form, name="home_slide_upload"),
+    path("home-carousel/<int:pk>/", carousel.slide_settings, name="home_slide_settings"),
+    path("home-carousel/<int:pk>/replace/", carousel.slide_image_form, name="home_slide_replace"),
+    path("home-carousel/<int:pk>/delete/", carousel.slide_delete, name="home_slide_delete"),
     path("places/", views.places, name="places"),
     path("places/new/", views.place_edit, name="place_create"),
     path("places/<int:place_id>/", views.place_edit, name="place_edit"),

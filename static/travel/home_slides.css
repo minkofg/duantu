@@ -1,0 +1,17 @@
+.slide-list { display: grid; gap: 12px; }
+.slide-row {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+.slide-row img { object-fit: cover; border-radius: 8px; }
+.slide-row h2 { margin-bottom: .25rem; overflow-wrap: anywhere; }
+.slide-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.slide-actions .btn { min-height: 44px; }
+
+@media (max-width: 820px) {
+  .slide-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .slide-row img { width: 96px; height: 60px; }
+  .slide-actions { grid-column: 1 / -1; }
+}

@@ -5,6 +5,8 @@ from __future__ import annotations
 from django.contrib import admin
 from django.urls import include, path
 
+from management.carousel import uploaded_image
+
 from . import views
 
 handler400 = "config.errors.bad_request"
@@ -19,6 +21,7 @@ admin.site.index_template = "admin/management_index.html"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("media/home-carousel/<str:filename>", uploaded_image, name="home_slide_image"),
     path("guide/", views.guide, name="guide"),
     path("accounts/", include("accounts.urls")),
     path("catalog/", include("catalog.urls")),

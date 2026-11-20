@@ -1,0 +1,28 @@
+{% extends "management/base.html" %}
+{% block title %}{{ title }} · 首页轮播{% endblock %}
+{% block content %}
+<header class="manage-page-head"><h1>{{ title }}</h1></header>
+<div class="panel">
+  {% if slide %}
+  <h2>{{ slide.name }}</h2>
+  <img class="img-fluid rounded mb-3" src="{{ slide.url }}" width="240" alt="当前图片">
+  {% endif %}
+  <form method="post"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {% if form.is_multipart %}<p>支持 JPEG、PNG、WebP，最大 12 MB、2400 万像素。</p>{% endif %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="mb-3">
+      {% if field.name == "enabled" %}
+      <div class="form-check">{{ field }} {{ field.label_tag }}</div>
+      {% else %}
+      {{ field.label_tag }} {{ field }}
+      {% endif %}
+      {{ field.errors }}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">保存图片</button>
+    <a class="btn btn-outline-primary" href="{% url 'management:home_slides' %}">返回列表</a>
+  </form>
+</div>
+{% endblock %}

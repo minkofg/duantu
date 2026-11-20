@@ -1,0 +1,14 @@
+{% extends "management/base.html" %}
+{% block title %}删除图片 · 首页轮播{% endblock %}
+{% block content %}
+<header class="manage-page-head"><h1>删除图片</h1></header>
+<div class="panel">
+  <p>永久删除「{{ slide.name }}」及其上传文件？</p>
+  <img class="img-fluid rounded mb-3" src="{{ slide.url }}" width="240" alt="将要删除的图片">
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger" name="confirm" value="{{ confirmation }}">永久删除</button>
+    <a class="btn btn-outline-primary" href="{% url 'management:home_slides' %}">取消</a>
+  </form>
+</div>
+{% endblock %}

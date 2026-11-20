@@ -3,13 +3,19 @@
 {% block title %}短途旅行规划{% endblock %}
 {% block extra_head %}
 
-  <link rel="stylesheet" href="{% static 'travel/home.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'travel/home.css' %}?v=4">
   <script src="{% static 'travel/home_suggest.js' %}?v=2" defer></script>
 {% endblock %}
 
 {% block content %}
 <div class="travel-home">
-  <section class="home-intro" aria-labelledby="home-title">
+  <section class="home-intro" aria-labelledby="home-title"{% if slides|length > 1 %} data-home-carousel{% endif %}>
+    <div class="home-background" aria-hidden="true">
+      <img src="{{ slides.0.url }}" alt="" fetchpriority="high">
+    </div>
+    {% if slides|length > 1 %}
+    <script src="{% static 'travel/home_carousel.js' %}?v=2" defer></script>
+    {% endif %}
     <div class="home-intro-copy">
       <h1 id="home-title">离日常近一点<br>离风景，也近一点。</h1>
       <p>告诉行程助手你想去哪、何时出发。<br>核对时间和预算，安排好这一天。</p>
@@ -18,6 +24,17 @@
         <a class="btn home-secondary" href="{% url 'catalog:place_list' %}">先逛逛景点</a>
       </div>
     </div>
+    {% if slides|length > 1 %}
+    <div class="home-carousel-controls" role="group" aria-label="首页背景轮播" hidden>
+      <button type="button" data-carousel-prev aria-label="上一张背景"></button>
+      <button type="button" data-carousel-next aria-label="下一张背景"></button>
+      <div class="home-carousel-dots">
+        {% for slide in slides %}
+        <button type="button" data-slide-url="{{ slide.url }}" aria-label="第 {{ forloop.counter }} 张：{{ slide.name }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </section>
 
   <div class="home-command">
