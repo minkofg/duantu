@@ -79,10 +79,22 @@ class FormalV10PipelineTests(TestCase):
         old_dir = realdata_taskprep_v9.DEFAULT_PACKAGE_DIR
         old_rows, _, old_manifest = realdata_taskprep_v9.load_preparation_package(old_dir)
         self.assertEqual(manifest["source_dataset"], old_manifest["source_dataset"])
-        self.assertEqual(manifest["matrix"], old_manifest["matrix"])
+        # Relocation changes the source-file root, not the matrix or its provenance.
+        def local_provenance(value):
+            if isinstance(value, dict):
+                return {key: local_provenance(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [local_provenance(item) for item in value]
+            if isinstance(value, str):
+                path = value.replace('\\', '/')
+                for root in ('D:/ai/gpt-code/毕业设计/', str(realdata_taskprep_v9.DOCS_ROOT.parents[2]).replace('\\', '/') + '/'):
+                    if path.startswith(root):
+                        return path[len(root):]
+            return value
+        self.assertEqual(local_provenance(manifest["matrix"]), local_provenance(old_manifest["matrix"]))
         self.assertEqual(
-            json.loads((self.preparation / "member-source-basis.json").read_text(encoding="utf8")),
-            json.loads((old_dir / "member-source-basis.json").read_text(encoding="utf8")),
+            local_provenance(json.loads((self.preparation / "member-source-basis.json").read_text(encoding="utf8"))),
+            local_provenance(json.loads((old_dir / "member-source-basis.json").read_text(encoding="utf8"))),
         )
         old_by_id = {row["task_binding"]["task_id"]: row for row in old_rows}
         for row in task_rows:
