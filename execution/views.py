@@ -140,13 +140,11 @@ def _context(request, trip: Trip) -> dict:
             row["payment"] = payments_by_code.get(row.get("code"))
             point = map_points.get(row.get('code'))
             if row.get('can_record') and point:
-                query = urlencode({
-                    'to': f"{point['display_longitude']},{point['display_latitude']},{point['name']}",
-                    'mode': 'car',
-                    'callnative': 1,
-                    'src': 'short-trip-planner',
-                })
-                row['navigation_url'] = f'https://uri.amap.com/navigation?{query}'
+                from maps.providers import navigation_urls, user_provider
+                provider = user_provider(request.user)
+                row['navigation_urls'] = navigation_urls(point)
+                row['navigation_url'] = row['navigation_urls'][provider]
+                row['navigation_label'] = '百度导航' if provider == 'baidu' else '高德导航'
     context['route_rows'] = route_rows
     context['route_stop_count']=len(order)
     if adopted and trip.status != TripStatus.FINISHED:
@@ -196,8 +194,13 @@ def _report_payload(request) -> dict:
         from django.utils import timezone
         trip=_own_trip(request,request.resolver_match.kwargs['pk'])
         now=timezone.localtime()
-        if trip.trip_date!=now.date():raise InvalidInput('请填写该日的当前时间。')
-        current=now.hour*3600+now.minute*60+now.second
+        clock=now.hour*3600+now.minute*60+now.second
+        if trip.reported_current_sod is not None:
+            current=trip.reported_current_sod
+        elif trip.current_condition_id and trip.current_condition.depart_sod is not None:
+            current=trip.current_condition.depart_sod
+        else:
+            current=clock
     if request.POST.get('record_payment') and not payment_yuan and not bool_field(request.POST,'payment_unknown'):
         raise InvalidInput('请填写已付门票金额，或勾选金额未知。')
     return {

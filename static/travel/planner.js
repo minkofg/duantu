@@ -173,12 +173,9 @@
     document.querySelectorAll('[data-dialog-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
     document.querySelectorAll('[data-trip-action]').forEach(button => button.addEventListener('click', () => {
       const action = button.dataset.tripAction;
-      const dialog = openDialog(action === 'record' ? 'record-dialog' : 'adjust-dialog');
+      const dialog = openDialog('adjust-dialog');
       if (!dialog) return;
-      if (action === 'record') {
-        const select = dialog.querySelector('[name=place_code]');
-        if (select) select.value = button.dataset.placeCode;
-      } else if (action === 'skip') {
+      if (action === 'skip') {
         dialog.querySelectorAll('[name=skip_codes]').forEach(input => { input.checked = !input.disabled && input.value === button.dataset.placeCode; });
       } else if (action === 'time') {
         dialog.querySelector('[name=adjust_leave]')?.focus();

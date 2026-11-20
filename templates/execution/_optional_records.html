@@ -9,7 +9,7 @@
     <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
     <input type="hidden" name="request_key" value="{{ request_key }}-rest">
     <input type="hidden" name="compact_report" value="1">
-    {% if historical_date %}<label>当前时间<input class="form-control" type="time" name="current" value="{{ form_values.current }}" required></label>{% endif %}
+    <details class="action-time" {% if form_values.current %}open{% endif %}><summary>修改当前时间（可选，不填则自动使用合理默认时刻）</summary><input class="form-control" type="time" name="current" step="1" value="{{ form_values.current }}" aria-label="当前时间"></details>
     <div class="guided-times">
       <label>开始<input class="form-control" type="time" name="rest_start" value="{{ form_values.rest_start }}" required></label>
       <label>结束<input class="form-control" type="time" name="rest_end" value="{{ form_values.rest_end }}" required></label>

@@ -2,6 +2,6 @@
       <form method="post" action="{% url 'execution:quick_action' trip.pk %}" class="compact-report" data-busy-form>
         {% csrf_token %}<input type="hidden" name="expected_revision" value="{{ trip.revision }}"><input type="hidden" name="request_key" value="{{ request_key }}">
         <label for="record-place">景点<select id="record-place" class="form-select" name="place_code">{% for stop in pending_stops %}<option value="{{ stop.code }}" {% if form_values.place_code == stop.code or not form_values.place_code and quick_place.code == stop.code %}selected{% endif %}>{{ stop.name }}</option>{% endfor %}</select></label>
-        {% if historical_date %}<label for="event-time">实际离开时间</label><input class="form-control" id="event-time" name="event_time" type="time" step="1" value="{{ form_values.event_time }}" required>{% else %}<details class="action-time"><summary>修改记录时间</summary><input class="form-control" name="event_time" type="time" step="1" value="{{ form_values.event_time }}" aria-label="实际离开时间"></details>{% endif %}
+        <details class="action-time" {% if form_values.event_time %}open{% endif %}><summary>修改记录时间（可选，不填则自动使用合理默认时刻）</summary><input class="form-control" id="event-time" name="event_time" type="time" step="1" value="{{ form_values.event_time }}" aria-label="实际离开时间"></details>
         <div class="execution-actions"><button class="btn btn-primary" name="quick_action" value="complete" type="submit">游览完成</button><button class="btn btn-outline-secondary" name="quick_action" value="left" type="submit">提前离开</button></div>
       </form>

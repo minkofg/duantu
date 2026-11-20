@@ -37,13 +37,91 @@ class QuickExecutionTests(T2TestCase):
         self.click('arrive','a');self.click('start','s',clock='10:05:00')
         self.assertEqual(self.click('left','l',clock='10:15:00').status_code,302)
         self.assertEqual(TripVisit.objects.get(trip=self.trip,place__code='SYN-A').result,'left_early')
-    def test_historical_date_requires_explicit_time(self):
-        response=self.client.post(reverse('execution:quick_action',args=[self.trip.pk]),{'expected_revision':self.trip.revision,'request_key':'old-date','place_code':'SYN-A','quick_action':'arrive'})
-        self.assertEqual(response.status_code,400);self.assertContains(response,'请选择该日的实际时间',status_code=400)
-        self.assertFalse(self.trip.visits.exists())
-    def test_future_actual_time_rejected(self):
-        self.assertEqual(self.click('arrive','future',event_time='11:00').status_code,400)
-        self.assertFalse(self.trip.visits.exists())
+    def test_historical_and_future_dates_allow_one_click_without_explicit_time(self):
+        planned_end = next(
+            s['end_sod']
+            for s in self.trip.adopted_plan.result_snapshot['segments']
+            if s.get('kind') == 'visit' and s.get('node_id') == 'SYN-A'
+        )
+        past_clock = datetime.fromisoformat('2026-11-19T08:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.quick.timezone.localtime', return_value=past_clock):
+            response = self.client.post(
+                reverse('execution:quick_action', args=[self.trip.pk]),
+                {'expected_revision': self.trip.revision, 'request_key': 'old-date', 'place_code': 'SYN-A', 'quick_action': 'complete'},
+            )
+        self.assertEqual(response.status_code, 302)
+        visit = TripVisit.objects.get(trip=self.trip, place__code='SYN-A')
+        self.assertEqual(visit.result, 'completed')
+        self.assertEqual(visit.leave_sod, planned_end)
+
+        future_trip = self.adopted_started_trip(order='SYN-A,SYN-B', budget='100.00', rests=())
+        planned_future_end = next(
+            s['end_sod']
+            for s in future_trip.adopted_plan.result_snapshot['segments']
+            if s.get('kind') == 'visit' and s.get('node_id') == 'SYN-A'
+        )
+        early_clock = datetime.fromisoformat('2026-09-01T08:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.quick.timezone.localtime', return_value=early_clock):
+            response = self.client.post(
+                reverse('execution:quick_action', args=[future_trip.pk]),
+                {'expected_revision': future_trip.revision, 'request_key': 'future-date', 'place_code': 'SYN-A', 'quick_action': 'complete'},
+            )
+        self.assertEqual(response.status_code, 302)
+        future_visit = TripVisit.objects.get(trip=future_trip, place__code='SYN-A')
+        self.assertEqual(future_visit.result, 'completed')
+        self.assertEqual(future_visit.leave_sod, planned_future_end)
+
+    def test_same_day_allows_explicit_time_later_than_clock_and_early_time_does_not_bump_to_clock(self):
+        response = self.click('complete', 'future-clock', clock='10:00:00', event_time='14:00')
+        self.assertEqual(response.status_code, 302)
+        visit = TripVisit.objects.get(trip=self.trip, place__code='SYN-A')
+        self.assertEqual(visit.result, 'completed')
+        self.assertEqual(visit.leave_sod, 14 * 3600)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, 14 * 3600)
+
+        evening_trip = self.adopted_started_trip(order='SYN-A,SYN-B', budget='100.00', rests=())
+        evening_clock = datetime.fromisoformat('2026-10-24T20:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.quick.timezone.localtime', return_value=evening_clock):
+            ok = self.client.post(
+                reverse('execution:quick_action', args=[evening_trip.pk]),
+                {
+                    'expected_revision': evening_trip.revision,
+                    'request_key': 'evening-explicit-morning',
+                    'place_code': 'SYN-A',
+                    'quick_action': 'complete',
+                    'event_time': '10:30',
+                },
+            )
+        self.assertEqual(ok.status_code, 302)
+        evening_trip.refresh_from_db()
+        self.assertEqual(evening_trip.reported_current_sod, 10 * 3600 + 1800)
+
+    def test_auto_fallback_respects_prior_visit_times_and_explicit_inversion_rejected(self):
+        later_than_plan = datetime.fromisoformat('2026-11-19T08:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        planned_end = next(
+            s['end_sod']
+            for s in self.trip.adopted_plan.result_snapshot['segments']
+            if s.get('kind') == 'visit' and s.get('node_id') == 'SYN-A'
+        )
+        start_sod = planned_end + 1800
+        start_hhmm = f'{start_sod // 3600:02d}:{start_sod % 3600 // 60:02d}'
+        self.report(self.trip, request_key='late-start', current=start_hhmm, place_code='SYN-A', visit_start=start_hhmm)
+        self.trip.refresh_from_db()
+        bad = self.client.post(
+            reverse('execution:quick_action', args=[self.trip.pk]),
+            {'expected_revision': self.trip.revision, 'request_key': 'bad-explicit', 'place_code': 'SYN-A', 'quick_action': 'complete', 'event_time': '09:50'},
+        )
+        self.assertEqual(bad.status_code, 400)
+        with patch('execution.quick.timezone.localtime', return_value=later_than_plan):
+            ok = self.client.post(
+                reverse('execution:quick_action', args=[self.trip.pk]),
+                {'expected_revision': self.trip.revision, 'request_key': 'auto-after-start', 'place_code': 'SYN-A', 'quick_action': 'complete'},
+            )
+        self.assertEqual(ok.status_code, 302)
+        visit = TripVisit.objects.get(trip=self.trip, place__code='SYN-A')
+        self.assertEqual(visit.leave_sod, start_sod)
+        self.assertEqual(visit.result, 'completed')
     def test_foreign_user_cannot_record(self):
         self.client.force_login(self.bob)
         self.assertIn(self.click('arrive','foreign').status_code,(403,404))
@@ -166,16 +244,20 @@ class AdjustmentTests(T2TestCase):
         self.client.force_login(self.bob)
         self.assertIn(self.adjust().status_code,(403,404))
 
-    def test_today_adjustment_uses_current_time_and_replays_stably(self):
-        now=datetime.fromisoformat('2026-10-24T10:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+    def test_today_adjustment_uses_trip_progress_time_and_replays_stably(self):
+        now=datetime.fromisoformat('2026-10-24T20:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        expected_sod = self.trip.current_condition.depart_sod
         with patch('execution.adjustment.timezone.localtime',return_value=now):
-            response=self.adjust(adjust_time='')
+            response=self.adjust(adjust_time='', skip_codes=['SYN-B'])
         self.assertEqual(response.status_code,302)
         self.trip.refresh_from_db();revision=self.trip.revision
-        self.assertEqual(self.trip.reported_current_sod,36000)
+        self.assertEqual(self.trip.reported_current_sod,expected_sod)
+        preview = self.trip.previews.latest('pk')
+        self.assertEqual(preview.order, ['SYN-A'])
+        self.assertTrue(preview.result_snapshot['formally_passed'])
         later=now.replace(minute=10)
         with patch('execution.adjustment.timezone.localtime',return_value=later):
-            self.assertEqual(self.adjust(adjust_time='').status_code,302)
+            self.assertEqual(self.adjust(adjust_time='', skip_codes=['SYN-B']).status_code,302)
         self.trip.refresh_from_db();self.assertEqual(self.trip.revision,revision)
         self.assertFalse(self.trip.visits.exists())
 
@@ -222,3 +304,120 @@ class AdjustmentTests(T2TestCase):
         self.trip.refresh_from_db();revision=self.trip.revision
         self.assertEqual(self.adjust(adjust_leave='09:00').status_code,400)
         self.trip.refresh_from_db();self.assertEqual(self.trip.revision,revision)
+
+    def test_future_and_historical_adjustment_allow_blank_time_and_late_same_day_time(self):
+        early_now = datetime.fromisoformat('2026-09-01T08:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.adjustment.timezone.localtime', return_value=early_now):
+            future_res = self.adjust(key='future-blank', adjust_time='', skip_codes=['SYN-B'])
+        self.assertEqual(future_res.status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, self.trip.current_condition.depart_sod)
+
+        late_now = datetime.fromisoformat('2026-11-19T08:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.adjustment.timezone.localtime', return_value=late_now):
+            hist_res = self.adjust(key='hist-blank', adjust_time='', skip_codes=['SYN-B'])
+        self.assertEqual(hist_res.status_code, 302)
+
+        same_day_now = datetime.fromisoformat('2026-10-24T10:00:00').replace(tzinfo=ZoneInfo('Asia/Shanghai'))
+        with patch('execution.adjustment.timezone.localtime', return_value=same_day_now):
+            later_res = self.adjust(key='same-day-later', adjust_time='14:00', skip_codes=['SYN-B'])
+        self.assertEqual(later_res.status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, 14 * 3600)
+
+    def test_compact_report_on_non_today_allows_blank_current(self):
+        self.report(self.trip, request_key='start-visit', current='10:00', place_code='SYN-A', visit_start='10:00')
+        self.trip.refresh_from_db()
+        res = self.client.post(
+            reverse('execution:report', args=[self.trip.pk]),
+            {
+                'expected_revision': self.trip.revision,
+                'request_key': 'compact-est-blank',
+                'place_code': 'SYN-A',
+                'compact_report': '1',
+                'estimated_leave': '11:30',
+            },
+        )
+        self.assertEqual(res.status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.estimated_leave_sod, 11 * 3600 + 1800)
+
+    def test_execution_detail_uses_toolbar_record_and_optional_time_without_card_record(self):
+        page = self.client.get(reverse('execution:detail', args=[self.trip.pk]))
+        self.assertContains(page, 'data-dialog-open="record-dialog"')
+        self.assertNotContains(page, 'data-trip-action="record"')
+        self.assertNotContains(page, '#place-reviews')
+        self.assertNotContains(page, 'id="event-time" name="event_time" type="time" step="1" value="" required')
+
+    def test_adjustment_reanchors_reported_time_when_no_later_actual_records_exist(self):
+        self.report(self.trip, request_key='push-clock', current='15:51', current_location_code='SYN-O0')
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, 15 * 3600 + 51 * 60)
+
+        bad = self.adjust(key='reanchor-bad-ready', adjust_time='10:00', adjust_leave='09:50', skip_codes=['SYN-B'])
+        self.assertEqual(bad.status_code, 400)
+
+        ok = self.adjust(key='reanchor-ok', adjust_time='10:00', adjust_leave='10:30', skip_codes=['SYN-B'])
+        self.assertEqual(ok.status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, 10 * 3600)
+        self.assertEqual(self.trip.estimated_leave_sod, 10 * 3600 + 1800)
+        preview = self.trip.previews.latest('pk')
+        self.assertTrue(preview.result_snapshot['formally_passed'])
+        self.assertEqual(preview.result_snapshot['timeline_start_sod'], 10 * 3600 + 1800)
+
+    def test_adjustment_rejects_time_earlier_than_confirmed_visit_or_rest_with_readable_hhmm(self):
+        self.report(
+            self.trip,
+            request_key='visit-a',
+            current='11:30',
+            current_location_code='SYN-A',
+            place_code='SYN-A',
+            arrive='10:00',
+            visit_start='10:05',
+            leave='11:30',
+            result='completed',
+        )
+        self.report(self.trip, request_key='push-late', current='15:51', current_location_code='SYN-A')
+        bad_visit = self.adjust(
+            key='before-visit',
+            location_code='SYN-A',
+            adjust_time='10:30',
+            skip_codes=['SYN-B'],
+        )
+        self.assertEqual(bad_visit.status_code, 400)
+        self.assertContains(bad_visit, '11:30', status_code=400)
+        self.assertNotContains(bad_visit, '秒', status_code=400)
+
+        self.report(
+            self.trip,
+            request_key='rest-done',
+            current='15:51',
+            rest_start='12:00',
+            rest_end='13:00',
+            rest_kind='done',
+        )
+        bad_rest = self.adjust(
+            key='before-rest',
+            location_code='SYN-A',
+            adjust_time='12:30',
+            skip_codes=['SYN-B'],
+        )
+        self.assertEqual(bad_rest.status_code, 400)
+        self.assertContains(bad_rest, '13:00', status_code=400)
+        self.assertNotContains(bad_rest, '秒', status_code=400)
+
+    def test_direct_report_facts_still_rejects_backward_current_sod(self):
+        from execution import services as exec_services
+        from planning.errors import InvalidInput
+        self.report(self.trip, request_key='set-12', current='12:00', current_location_code='SYN-O0')
+        self.trip.refresh_from_db()
+        with self.assertRaises(InvalidInput) as ctx:
+            exec_services.report_facts(
+                user=self.alice,
+                trip=self.trip,
+                expected_revision=self.trip.revision,
+                request_key='direct-back',
+                data={'current_sod': 10 * 3600},
+            )
+        self.assertIn('当前时刻不能回退', ctx.exception.message)

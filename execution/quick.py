@@ -43,13 +43,28 @@ def record(*,user,trip,expected_revision,key,action,place_code,event_sod=None):
             allowed={'travelling':{'arrive'},'arrived':{'start'}}
             if action not in allowed.get(stage,set()):raise InvalidInput('进度已变化，请按当前显示的操作继续。')
         now=timezone.localtime();today=now.date();clock=now.hour*3600+now.minute*60+now.second
-        if trip.trip_date>today:raise InvalidInput('尚未到行程日期。')
         if event_sod is None:
-            if trip.trip_date!=today:raise InvalidInput('请选择该日的实际时间。')
-            when=clock
-        else:when=event_sod
-        if trip.trip_date==today and when>clock:raise InvalidInput('实际时间不能晚于现在。')
-        current=max(trip.reported_current_sod or 0,when,clock if trip.trip_date==today else 0)
+            if trip.trip_date==today:
+                when=clock
+            else:
+                segments=(trip.adopted_plan.result_snapshot or {}).get('segments',[]) if trip.adopted_plan else []
+                segment=next(
+                    (
+                        s for s in segments
+                        if s.get('kind') in ('visit','fixed_activity')
+                        and s.get('node_id')==place.code
+                        and s.get('end_sod') is not None
+                    ),
+                    None,
+                )
+                when=segment['end_sod'] if segment else max(trip.reported_current_sod or 0,clock)
+            if visit is not None:
+                for prior in (visit.arrive_sod,visit.visit_start_sod):
+                    if prior is not None:
+                        when=max(when,prior)
+        else:
+            when=event_sod
+        current=max(trip.reported_current_sod or 0,when)
         data={'place_code':place.code,'current_sod':current,'current_location_code':place.code}
         if action=='arrive':data['arrive_sod']=when
         elif action=='start':data['visit_start_sod']=when

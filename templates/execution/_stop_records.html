@@ -25,7 +25,7 @@
       <input type="hidden" name="request_key" value="{{ request_key }}-estimate">
       <input type="hidden" name="place_code" value="{{ stop.code }}">
       <input type="hidden" name="compact_report" value="1">
-      {% if historical_date %}<label>当前时间<input class="form-control" type="time" name="current" value="{{ form_values.current }}" required></label>{% endif %}
+      <details class="action-time" {% if form_values.current %}open{% endif %}><summary>修改当前时间（可选，不填则自动使用合理默认时刻）</summary><input class="form-control" type="time" name="current" step="1" value="{{ form_values.current }}" aria-label="当前时间"></details>
       <label>预计离开<input class="form-control" type="time" name="estimated_leave" value="{% if form_values.place_code == stop.code and form_values.estimated_leave %}{{ form_values.estimated_leave }}{% elif trip.estimated_leave_sod != None %}{{ trip.estimated_leave_sod|hhmm }}{% endif %}" required></label>
       <button class="btn btn-primary" type="submit">保存预计时间</button>
     </form>

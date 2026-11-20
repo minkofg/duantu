@@ -24,12 +24,14 @@ def preview_adjustment(*,user,trip,expected_revision,key,location_code,current_s
         if not skipped<=set(pending):raise InvalidInput('可跳过的景点已变化，请刷新后重试。')
         if skipped & set(condition.must_visit_codes):raise InvalidInput('该景点设为必去，请先修改行程要求。')
         now=timezone.localtime();clock=now.hour*3600+now.minute*60+now.second
-        if trip.trip_date>now.date():raise InvalidInput('尚未到行程日期。')
         when=current_sod
         if when is None:
-            if trip.trip_date!=now.date():raise InvalidInput('请填写该日的当前时间。')
-            when=clock
-        if trip.trip_date==now.date() and when>clock:raise InvalidInput('当前时间不能晚于现在。')
+            if trip.reported_current_sod is not None:
+                when=trip.reported_current_sod
+            elif condition.depart_sod is not None:
+                when=condition.depart_sod
+            else:
+                when=clock
         data={'current_sod':when,'current_location_code':location_code}
         if trip.current_activity_place_id:
             if location_code!=trip.current_activity_place.code:
@@ -38,7 +40,14 @@ def preview_adjustment(*,user,trip,expected_revision,key,location_code,current_s
             data.update(place_code=location_code,estimated_leave_sod=estimated_leave)
         elif estimated_leave is not None:
             data['ready_sod']=estimated_leave
-        response,_=services.report_facts(user=user,trip=trip,expected_revision=expected_revision,request_key='position-'+key[:65],data=data)
+        response,_=services.report_facts(
+            user=user,
+            trip=trip,
+            expected_revision=expected_revision,
+            request_key='position-'+key[:65],
+            data=data,
+            allow_reanchor_current=current_sod is not None,
+        )
         return {'revision':response['trip_revision'],'order':[c for c in pending if c not in skipped]}
 
     confirmed,_=run_idempotent(owner=user,scope=f'execution-position:{trip.pk}',key=key,payload=intent,action=confirm)

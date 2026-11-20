@@ -79,7 +79,7 @@
 {% if adjustment %}
   <section class="assistant-attachment" aria-labelledby="assistant-adjust-title">
     <h2 class="h5" id="assistant-adjust-title">核对当前位置和时间</h2>
-    {% include "execution/_adjust_route.html" with trip=adjustment.trip condition=adjustment.condition origin_label=adjustment.origin_label request_key=adjustment.request_key form_values=adjustment.form_values historical_date=adjustment.historical_date position_choices=adjustment.position_choices remaining_order=adjustment.remaining_order route_stops=adjustment.route_stops skip_codes=adjustment.skip_codes show_adjust_time=True %}
+    {% include "execution/_adjust_route.html" with trip=adjustment.trip condition=adjustment.condition origin_label=adjustment.origin_label request_key=adjustment.request_key form_values=adjustment.form_values historical_date=adjustment.historical_date position_choices=adjustment.position_choices remaining_order=adjustment.remaining_order route_stops=adjustment.route_stops skip_codes=adjustment.skip_codes %}
   </section>
 {% endif %}
 {% if error %}<p class="assistant-bubble assistant-bubble-error" role="alert">{{ error }}</p>{% elif not provider_available %}<p class="assistant-bubble assistant-bubble-error" role="status">助手暂不可用</p>{% endif %}

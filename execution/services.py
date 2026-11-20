@@ -194,14 +194,27 @@ def _do_start(*, prepared: dict) -> dict:
 # --------------------------------------------------------------------------- #
 
 
-def report_facts(*, user, trip: Trip, expected_revision: int, request_key: str, data: dict) -> tuple[dict, bool]:
+def report_facts(
+    *,
+    user,
+    trip: Trip,
+    expected_revision: int,
+    request_key: str,
+    data: dict,
+    allow_reanchor_current: bool = False,
+) -> tuple[dict, bool]:
     payload = {"action": "report", "data": _hashable(data)}
     return run_idempotent(
         owner=user,
         scope=f"report:{trip.pk}",
         key=request_key,
         payload=payload,
-        action=lambda prepared: _do_report(trip=trip, expected_revision=expected_revision, data=data),
+        action=lambda prepared: _do_report(
+            trip=trip,
+            expected_revision=expected_revision,
+            data=data,
+            allow_reanchor_current=allow_reanchor_current,
+        ),
     )
 
 
@@ -209,7 +222,33 @@ def _hashable(data: dict) -> dict:
     return {key: ("" if value is None else value) for key, value in sorted(data.items())}
 
 
-def _do_report(*, trip: Trip, expected_revision: int, data: dict) -> dict:
+def _format_sod(sod: int) -> str:
+    hours, rem = divmod(sod, 3600)
+    minutes, seconds = divmod(rem, 60)
+    if seconds:
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+    return f"{hours:02d}:{minutes:02d}"
+
+
+def _latest_actual_sod(trip: Trip) -> int | None:
+    stamps = []
+    for visit in trip.visits.all():
+        for value in (visit.arrive_sod, visit.visit_start_sod, visit.leave_sod):
+            if value is not None:
+                stamps.append(value)
+    for rest in trip.rest_facts.all():
+        if rest.end_sod is not None:
+            stamps.append(rest.end_sod)
+    return max(stamps) if stamps else None
+
+
+def _do_report(
+    *,
+    trip: Trip,
+    expected_revision: int,
+    data: dict,
+    allow_reanchor_current: bool = False,
+) -> dict:
     current_sod = _opt_sod(data.get("current_sod"), "当前时刻")
 
     with transaction.atomic():
@@ -221,11 +260,18 @@ def _do_report(*, trip: Trip, expected_revision: int, data: dict) -> dict:
         if current_sod is not None:
             previous = trip.reported_current_sod
             if previous is not None and current_sod < previous:
-                raise InvalidInput(
-                    f"当前时刻不能回退：已报告 {previous} 秒，本次为 {current_sod} 秒。"
-                    "如需修正已确认的时刻，请使用纠错入口。"
-                )
-            if previous is None or current_sod > previous:
+                if not allow_reanchor_current:
+                    raise InvalidInput(
+                        f"当前时刻不能回退：已报告 {previous} 秒，本次为 {current_sod} 秒。"
+                        "如需修正已确认的时刻，请使用纠错入口。"
+                    )
+                latest_actual = _latest_actual_sod(trip)
+                if latest_actual is not None and current_sod < latest_actual:
+                    raise InvalidInput(
+                        f"当前时间不能早于已记录的实际游览或休息时刻（{_format_sod(latest_actual)}）。"
+                    )
+                trip.reported_current_sod = current_sod
+            elif previous is None or current_sod > previous:
                 trip.reported_current_sod = current_sod
         if data.get("current_location_code"):
             location = Place.objects.filter(code=data["current_location_code"]).first()
