@@ -166,7 +166,6 @@ def main() -> int:
             check(f"首页有入口「{label}」", label in home)
         check("首页不再说「尚未开放」", "尚未开放" not in home)
         check("首页写明 AI 与分享已实现", "已实现" in home and "AI" in home)
-        check("首页说明地图可手动加载且合成点无真实路线", "可手动加载" in home and "不会显示真实路线" in home)
         check("首页有六步流程", all(word in home for word in ("加入候选", "创建行程", "确认条件", "生成方案", "比较采用", "开始执行")))
 
         status, _headers, guide = browser.get("/guide/")
@@ -359,7 +358,8 @@ def main() -> int:
         # ---- 9. 不触发外部服务 ----
         status, _headers, workbench = browser.get(trip_path)
         check("工作台未显示 AI 就绪（无 Key 时降级）", "当前不可用" in workbench or "已就绪" in workbench)
-        check("地图面板默认未加载", "加载地图" in workbench)
+        check("地图面板自动加载，合成点不定位", "地图进入视口时自动加载" in workbench and "合成点不定位" in workbench)
+        check("地图面板只在加载失败后提供重试", "data-map-retry" in workbench and "data-map-load" not in workbench)
     finally:
         server.terminate()
         try:

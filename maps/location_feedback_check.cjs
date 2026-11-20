@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'static', 'maps', 'panel.js'), 'utf8');
 const start = source.indexOf('  function enableLiveLocation(');
-const fn = source.slice(start, source.indexOf('\n  function reasonOf(', start));
+const fn = source.slice(start, source.indexOf('\n  function init(', start));
 function element() {
   return {hidden: true, textContent: '', handlers: {}, addEventListener(name, fn) {this.handlers[name]=fn},
     click() {this.handlers.click()}, setAttribute() {}};

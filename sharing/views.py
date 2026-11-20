@@ -141,7 +141,7 @@ def public_detail(request, route_id: int):
             "route": route,
             "projection": projection,
             "version": version,
-            "map_notice": "地图为在线显示：需手动点击加载，关闭或断网时不会显示成功状态。",
+            "map_notice": "地图进入视口时自动加载，失败时可继续查看位置参考。",
         },
     )
     context.update(

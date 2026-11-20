@@ -23,7 +23,7 @@ def panel_context(*, payload: dict, data_url: str) -> dict:
     if cfg.sdk_ready:
         sdk_url = SDK_SCRIPT_TEMPLATE.format(key=cfg.js_api_key.strip())
         state = "ready"
-        state_note = "点击「加载地图」后才会请求官方 SDK；不会自动加载，也不会自动重试。"
+        state_note = "地图进入视口时自动请求官方 SDK；加载失败后可手动重试。"
     elif not cfg.map_enabled:
         sdk_url = ""
         state = "disabled"

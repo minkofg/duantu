@@ -293,7 +293,7 @@
         <p class="small text-muted">
           模型只产出「待确认条件变更」或「一条候选顺序」，没有直接写业务表的能力；
           生成的方案不自动采用，仍需你在比较页确认。AI 与地图是两套独立接入：
-          AI 需要服务端配置 Key，地图需要手动点击加载。
+          AI 需要服务端配置 Key，地图进入视口时自动加载。
         </p>
         <form method="post" action="{% url 'planning:ai_clarify' trip.pk %}" class="mb-2" data-busy-form
               data-busy-title="正在整理你的需求…" data-busy-text="模型返回后会给出待确认变更，请稍候。">
@@ -614,7 +614,7 @@
 
     <h3 class="h6">顺序与地图联动</h3>
     <p class="small text-muted mb-2">
-      <strong>地图可手动加载</strong>：点下面的「加载地图」才会请求官方 SDK；关闭或断网时不会显示成功状态，也不会自动重试。
+      <strong>地图进入视口时自动加载</strong>。若加载失败，仍可查看位置参考，或点「重试」。
       点击顺序项可高亮对应位置（仅对<strong>已有已核实坐标</strong>的节点生效）。
     </p>
     <div class="d-flex flex-wrap gap-2 mb-2">

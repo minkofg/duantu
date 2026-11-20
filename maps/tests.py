@@ -349,7 +349,7 @@ class MapPanelPageTests(T2TestCase):
         self.assertNotIn(PRIVATE_WS_KEY, html)
         self.assertNotIn(PRIVATE_JS_CODE, html)
         # 手动加载：面板初始是 ready 但需要点击
-        self.assertIn("点击加载，查看景点位置", html)
+        self.assertIn("地图进入视口时自动加载", html)
 
     def test_status_endpoint_is_credential_free(self):
         self._set_config(FULL_CONFIG)

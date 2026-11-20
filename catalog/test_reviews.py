@@ -498,7 +498,15 @@ const [base, authorUser, noNickUser, staffUser, password, placeUrl, emptyPlaceUr
     const errors = [];
     page.on('pageerror', err => errors.push(String(err)));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === base) return route.continue();
+      // Keep comment tests offline while allowing the map fallback to render.
+      if (url.hostname === 'webapi.amap.com' || url.hostname === 'api.map.baidu.com') {
+        return route.fulfill({contentType:'application/javascript', body:'/* SDK omitted */'});
+      }
+      return route.abort();
+    });
 
     async function assertNoOverflow(label) {
       for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {

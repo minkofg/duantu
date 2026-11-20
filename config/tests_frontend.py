@@ -190,10 +190,10 @@ class WorkbenchDisplayTests(TestCase):
         self.assertNotIn("秒", text, "主视图仍出现秒")
         self.assertIn("技术详情：时间线的内部编号与精确秒数", body)
 
-    def test_map_block_explains_manual_load_and_no_real_route(self):
+    def test_map_block_explains_visible_load_and_no_real_route(self):
         body = self.client.get(self.url).content.decode("utf8")
-        self.assertIn("地图可手动加载", body)
-        self.assertIn("data-map-load", body)
+        self.assertIn("地图进入视口时自动加载", body)
+        self.assertIn("data-map-retry", body)
         self.assertIn("data-map-canvas hidden", body)
         self.assertIn("data-map-sources", body)
         self.assertIn("OpenStreetMap", body)

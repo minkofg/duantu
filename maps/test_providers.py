@@ -115,11 +115,14 @@ def map_fixture(request):
                    {'from': 'P0', 'to': 'P1', 'path': [[112.98, 28.19], [112.987, 28.213]],
                     'returning': False, 'seconds': 600}], 'drive_leg_count': 1}
     context = panel_context(payload=payload, data_url=request.path)
-    context.update(workspace_map=True, live_location=True, trip=SimpleNamespace(status='in_progress'))
+    context.update(placement=request.GET.get("placement"), workspace_map=True, live_location=True, trip=SimpleNamespace(status='in_progress'))
     template = engines['django'].from_string('''{% extends "base.html" %}{% block content %}
       <button data-map-target="P1">查看湖南烈士公园</button>
       <a data-map-navigation data-place-name="湖南烈士公园" data-amap-url="https://uri.amap.com/navigation" data-baidu-url="https://api.map.baidu.com/direction" href="https://uri.amap.com/navigation"><span data-map-nav-label>高德导航</span></a>
-      {% include "maps/_map_panel.html" %}{% endblock %}''')
+      {% if placement == "below" %}<div style="height: 150vh"></div>{% endif %}
+      {% if placement == "hidden" %}<details><summary>显示地图</summary>{% endif %}
+      {% include "maps/_map_panel.html" %}
+      {% if placement == "hidden" %}</details>{% endif %}{% endblock %}''')
     return HttpResponse(template.render(context, request))
 
 

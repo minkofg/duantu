@@ -112,3 +112,22 @@
 .route-map-estimate { margin-left: auto; }
 .route-map-credit { font-size: 10px; color: #63738a; }
 [data-map-panel] button[hidden] { display: none; }
+
+.map-panel-toolbar { margin-bottom: .5rem; }
+.map-panel-actions { flex: 0 0 100%; }
+.map-panel-actions:not(:has(button:not([hidden]))),
+.map-panel-feedback:has(.map-state:empty):not(:has(button:not([hidden]))),
+.map-panel .map-state:empty,
+.map-panel [data-map-placeholder][hidden] { display: none !important; }
+.map-panel-feedback { margin-bottom: .5rem; }
+.map-panel-feedback .map-state { flex: 1 1 12rem; min-width: 0; }
+.map-panel-toolbar :is(button, select):focus-visible,
+.map-panel-feedback button:focus-visible {
+  outline: 2px solid var(--brand-primary, #215ed4);
+  outline-offset: 2px;
+}
+.map-preference-status:not(:empty) { margin-bottom: .5rem; color: #a61e1e; font-size: .875rem; }
+@media (pointer: coarse) {
+  .map-panel-toolbar :is(button, select),
+  .map-panel-feedback button { min-height: 44px; }
+}

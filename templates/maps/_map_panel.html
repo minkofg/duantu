@@ -1,6 +1,6 @@
 {% load travel %}
 {% comment %}
-地图面板：手动加载；仅保存用户地图偏好，不保存坐标、地图数据或定位轨迹。
+地图面板：进入视口时加载；仅保存用户地图偏好，不保存坐标、地图数据或定位轨迹。
 
 - 只有 `state == "ready"` 时才渲染官方 SDK 地址（含官方要求的公开 JS Key）；
 - 安全密钥不出现：需要时由同源代理 `/maps/_AMapService` 在服务端注入 `jscode`；
@@ -19,12 +19,10 @@
          data-map-service-ready="{{ map_panel.service_host_ready|yesno:'1,0' }}"
          data-map-data-url="{{ map_panel.data_url }}"
          {% if map_panel.sdk_url %}data-map-sdk-url="{{ map_panel.sdk_url }}"{% endif %}>
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div class="map-panel-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h2 class="mb-0">{% if workspace_map or public_route_map %}路线地图{% else %}景点位置{% endif %}</h2>
-    <div class="d-flex flex-wrap gap-2">
-      <label class="map-provider-picker"><span class="visually-hidden">地图服务</span><select class="form-select form-select-sm" data-map-provider aria-label="选择地图服务"><option value="amap">高德地图</option><option value="baidu">百度地图</option></select></label>
-      <button type="button" class="btn btn-sm btn-outline-primary" data-map-load
-              {% if map_panel.state != "ready" %}disabled{% endif %}>加载地图</button>
+    <label class="map-provider-picker"><span class="visually-hidden">地图服务</span><select class="form-select form-select-sm" data-map-provider aria-label="选择地图服务"><option value="amap">高德地图</option><option value="baidu">百度地图</option></select></label>
+    <div class="map-panel-actions d-flex flex-wrap gap-2">
       <button type="button" class="btn btn-sm btn-outline-secondary" data-map-refresh hidden>刷新数据</button>
       {% if workspace_map %}<button type="button" class="btn btn-sm btn-outline-secondary" data-map-fit hidden>查看全程</button>{% endif %}
       {% if live_location and trip.status == 'in_progress' %}
@@ -34,7 +32,11 @@
     </div>
   </div>
 
-  <div class="map-state" data-map-status role="status" aria-live="polite">{% if public_route_map and public_map_preview %}{{ public_map_preview.pins|length }} 处参考位置{% elif map_panel.state == "ready" %}{% if workspace_map %}{{ map_panel.payload.points|length }} 处参考位置{% else %}点击加载，查看景点位置{% endif %}{% elif workspace_map and map_panel.payload.points %}可先查看本地位置概览{% else %}地图暂不可用{% endif %}</div>
+  <div class="map-panel-feedback d-flex flex-wrap align-items-center gap-2">
+    <div class="map-state" data-map-status role="status" aria-live="polite">{% if public_route_map and public_map_preview %}{{ public_map_preview.pins|length }} 处参考位置{% elif map_panel.payload.points %}{{ map_panel.payload.points|length }} 处参考位置{% else %}地图暂不可用{% endif %}</div>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-map-retry hidden>重试</button>
+  </div>
+  <div class="map-preference-status" data-map-preference-status role="status"></div>
   {% if live_location and trip.status == 'in_progress' %}<div class="map-location-status" data-map-location-status role="status"></div>{% endif %}
 
   <div class="map-canvas" data-map-canvas hidden></div>

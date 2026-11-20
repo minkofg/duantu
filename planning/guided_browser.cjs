@@ -53,11 +53,12 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     check(await page.getByRole('button', { name: '使用这条路线', exact: true }).isVisible(), 'result not usable');
     check(await page.locator('.route-stop').count() === 2, 'route count');
     check(!await page.locator('[data-route-pane=map]').isVisible(), 'mobile map not collapsed');
+    check(external.length === 0, 'hidden map requested an SDK');
     await page.locator('[data-route-view=map]').click();
     check(await page.locator('[data-route-pane=map]').isVisible(), 'mobile map switch');
     check(!await page.locator('[data-route-pane=route]').isVisible(), 'mobile route not hidden');
     await shot('map-mobile'); await noOverflow();
-    check(external.length === 0, 'map loaded without clicking load');
+
     await page.locator('[data-route-view=route]').click();
     await page.locator('[data-stop-code="CS-REAL-26"] summary').click();
     check(await page.locator('[data-stop-code="CS-REAL-26"] .stop-content').isVisible(), 'stop details');
@@ -67,7 +68,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
       const live = await page.context().newPage();
       try {
         await live.goto(page.url());
-        await live.locator('[data-map-load]').click({ timeout: 5000 });
+        await live.locator('[data-map-panel]').scrollIntoViewIfNeeded({ timeout: 5000 });
         await live.getByText('3 段驾车路线', { exact: true }).waitFor({ timeout: 20000 });
         await live.locator('.route-map-pin').first().waitFor({ timeout: 5000 });
         await live.locator('[data-map-panel]').screenshot({ path: out + '/map-live-desktop.png' });
@@ -77,13 +78,12 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
       } finally { await live.close(); }
     }
     // Fail once without contacting a provider; switching views must not trigger retries.
-    await page.evaluate(() => { const panel = document.querySelector('[data-map-panel]'); panel.setAttribute('data-map-sdk-url', 'https://offline.invalid/sdk.js'); panel.querySelector('[data-map-load]').disabled = false; });
-    await page.locator('[data-map-load]').click();
+    await page.locator('[data-map-panel]').scrollIntoViewIfNeeded();
     await page.locator('[data-map-panel][data-map-state=failed]').waitFor();
     check(await page.getByRole('button', { name: '使用这条路线', exact: true }).isVisible(), 'map failure blocks route');
     // Local SDK doubles verify interaction only; they are never installed in the product.
     const installMapFixture = () => {
-      window.__mapFixture = { markers: [], lines: [], centers: [], resize: 0, fit: 0 };
+      window.__mapFixture = { markers: [], lines: [], centers: [], resize: 0, fit: 0, maps: 0 };
       window.AMap = {
         LngLat: function (lng, lat) { this.lng = lng; this.lat = lat; },
         convertFrom: (items, type, callback) => callback('error', { info: 'DAILY_LIMIT_REACHED' }),
@@ -101,6 +101,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
           window.__mapFixture.lines.push(this);
         },
         Map: function () {
+          window.__mapFixture.maps++;
           this.on = (name, cb) => { if (name === 'complete') setTimeout(cb, 20); };
           this.setCenter = position => window.__mapFixture.centers.push(position);
           this.setFitView = () => { window.__mapFixture.fit++; };
@@ -109,7 +110,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
       };
     };
     await page.evaluate(installMapFixture);
-    await page.locator('[data-map-load]').click();
+    await page.locator('[data-map-retry]').click();
     await page.getByText('3 段驾车路线', { exact: true }).waitFor({ timeout: 5000 });
     const drawing = await page.evaluate(() => ({
       paths: window.__mapFixture.lines.map(line => line.options.path.length),
@@ -154,7 +155,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     await context.setGeolocation({longitude: firstStop.longitude, latitude: firstStop.latitude, accuracy: 10});
     await page.evaluate(installMapFixture);
     await page.locator('[data-route-view=map]').click();
-    await page.locator('[data-map-load]').click();
+    await page.locator('[data-map-panel]').scrollIntoViewIfNeeded();
     await page.locator('[data-map-location]').waitFor({timeout:5000});
     check(await page.evaluate(() => window.__mapFixture.markers.length === 3), 'location was enabled before click');
     await page.locator('[data-map-location]').click();
@@ -289,6 +290,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     await submit('按原顺序核算');
     check((await page.locator('.route-stop .stop-summary > strong').allTextContents()).join(',') === plannedNames.join(','), 'exact preview changed the stop order');
     await submit('使用这条路线');
+    const resultMapUrl = page.url();
     await page.getByRole('link', {name: '分享路线', exact: true}).click();
     await page.locator('#cf-fields').check();
     await page.locator('#cf-review').check();
@@ -303,8 +305,67 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
     check(page.url() === publishedLink, 'publish page link opened the wrong route');
     await noOverflow();
 
+    const tripId = new URL(executionUrl).pathname.match(/trips\/(\d+)/)[1];
+    const mapEntries = {
+      place: base + '/catalog/place/CS-REAL-26/',
+      public: publishedLink,
+      result: resultMapUrl,
+      trip: base + '/planning/trips/' + tripId + '/',
+      execution: executionUrl
+    };
+    for (const width of [1440, 390]) {
+      const mapPage = await context.newPage();
+      await mapPage.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+      let sdkRequests = 0;
+      mapPage.on('pageerror', error => errors.push(error.message));
+      await mapPage.addInitScript(() => {
+        window.__locationRequests = 0;
+        navigator.geolocation.getCurrentPosition = navigator.geolocation.watchPosition = () => ++window.__locationRequests;
+      });
+      await mapPage.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin === base) return route.continue();
+        if (url.hostname !== 'webapi.amap.com') return route.abort();
+        sdkRequests++;
+        return route.fulfill({contentType:'application/javascript', body:'(' + installMapFixture.toString() + ')();'});
+      });
+      for (const [entry, url] of Object.entries(mapEntries)) {
+        const initialRequests = sdkRequests;
+        const response = await mapPage.goto(url);
+        check(response.ok(), entry + ' HTTP ' + response.status());
+        const panel = mapPage.locator('[data-map-panel]');
+        const tab = mapPage.locator('[data-route-view=map]:visible');
+        if (await tab.count() && !await panel.isVisible()) {
+          check(sdkRequests === initialRequests, entry + ' loaded in hidden tab');
+          await tab.click();
+        }
+        await panel.scrollIntoViewIfNeeded();
+        await panel.locator('[data-map-canvas]:visible').waitFor();
+        await panel.locator('[data-map-refresh]:visible').waitFor();
+        check(sdkRequests === initialRequests + 1, entry + ' SDK request count');
+        check(await mapPage.evaluate(() => window.__locationRequests === 0), entry + ' requested location');
+        const toolbar = panel.locator('.map-panel-toolbar');
+        const picker = toolbar.locator('select');
+        await picker.focus();
+        await mapPage.keyboard.press('Shift+Tab');
+        await mapPage.keyboard.press('Tab');
+        check(await picker.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineWidth === '2px'), entry + ' keyboard focus');
+        check(await toolbar.evaluate(el => {
+          const outer = el.getBoundingClientRect();
+          const title = el.querySelector('h2').getBoundingClientRect();
+          const picker = el.querySelector('select').getBoundingClientRect();
+          return title.right <= picker.left && picker.right <= outer.right + 1 && outer.right <= innerWidth;
+        }), entry + ' toolbar alignment at ' + width);
+        await mapPage.evaluate(() => scrollTo(0,0));
+        await panel.scrollIntoViewIfNeeded();
+        check(await mapPage.evaluate(() => window.__mapFixture.maps === 1), entry + ' initialized twice');
+        await panel.screenshot({path: out + '/map-' + entry + '-' + width + '.png'});
+      }
+      await mapPage.close();
+    }
+
     check(!errors.length, errors.join(';'));
-    const result = { passed: true, desktopAndMobile: true, noPageErrors: true, batchRows: 200, defaultLocalAlgorithm: true, defaultRestOff: true, selectionFilters: true, mapSwitchAndLinkedMarkers: 'local SDK fixture', mapFailureKeepsRouteUsable: true, directCardActions: true };
+    const result = { passed: true, desktopAndMobile: true, mapEntries: Object.keys(mapEntries), noPageErrors: true, batchRows: 200, defaultLocalAlgorithm: true, defaultRestOff: true, selectionFilters: true, mapSwitchAndLinkedMarkers: 'local SDK fixture', mapFailureKeepsRouteUsable: true, directCardActions: true };
     fs.writeFileSync(out + '/browser-result.json', JSON.stringify(result, null, 2)); console.log(JSON.stringify(result));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

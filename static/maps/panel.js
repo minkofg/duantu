@@ -1,8 +1,8 @@
 /*
- * 地图面板：手动加载、明确状态、不自动重试。
+ * 地图面板：可见时自动加载、明确状态、不自动重试。
  *
  * 约束（与派发一致）：
- * - 只有用户点击「加载地图」才请求官方 SDK；刷新按钮只重新取一次服务端数据；
+ * - 地图面板可见时才请求官方 SDK；刷新按钮只重新取一次服务端数据；
  * - 访客仅用 localStorage 记住地图服务名称，不存坐标、地图数据或定位轨迹；
  * - 仅执行页允许用户主动开启定位，实时坐标只用于当前页面的标记；
  * - 加载失败或就绪超时只显示失败状态，**不自动重试**，并恢复手动重试按钮；
@@ -260,10 +260,10 @@
       node.addEventListener('click', function () {
         var code = node.getAttribute('data-map-target');
         window.dispatchEvent(new CustomEvent('travel:show-map'));
-        if (!state.map) {
+        if (!state.map && panel.getAttribute('data-map-state') === 'idle') {
           var payload = payloadFromPage();
           var known = payload && payload.points.some(function (point) { return point.code === code; });
-          var message = known ? '加载地图后查看这个景点的位置。' : '这个景点暂时没有可用的参考位置。';
+          var message = known ? '地图可见时会自动加载。' : '这个景点暂时没有可用的参考位置。';
           var box = panel.querySelector('[data-map-status]');
           if (box) { box.textContent = message; }
         }
@@ -277,9 +277,8 @@
         var card = node.closest('[data-stop-code]');
         if (card) { card.classList.add('is-highlighted'); }
         var canvas = panel.querySelector('[data-map-canvas]');
-        if (canvas && canvas.scrollIntoView) {
-          canvas.scrollIntoView({ block: 'nearest' });
-        }
+        var destination = canvas && !canvas.hidden ? canvas : panel;
+        if (destination.scrollIntoView) destination.scrollIntoView({ block: 'nearest' });
       });
     });
   }
@@ -492,10 +491,6 @@
     return function () { stop(); controller.abort(); window.removeEventListener('pagehide', stop); };
   }
 
-  function reasonOf(error) {
-    return error && error.message ? error.message : '未知原因';
-  }
-
   function init(panel) {
     bindTargets(panel);
     var providerSelect = panel.querySelector('[data-map-provider]');
@@ -508,22 +503,26 @@
     }
     state.provider = preferred === 'baidu' ? 'baidu' : 'amap';
     providerSelect.value = state.provider;
-    var loadButton = panel.querySelector('[data-map-load]');
+    var retryButton = panel.querySelector('[data-map-retry]');
+    var preferenceStatus = panel.querySelector('[data-map-preference-status]');
     var refreshButton = panel.querySelector('[data-map-refresh]');
     var fitButton = panel.querySelector('[data-map-fit]');
     var publicPreview = panel.querySelector('[data-public-map-preview]');
-    var initialState = panel.getAttribute('data-map-state');
+    var loadState = 'idle';
+    var visible = false;
+    var resumeInitialisation;
+    var saving = false;
     var lastPayload;
 
     function applyProvider() {
       var config = state.providerConfigs[state.provider];
       if (!config) return;
       panel.setAttribute('data-map-provider-active', state.provider);
-      loadButton.disabled = !config.ready;
-      loadButton.hidden = false;
+      loadState = 'idle';
+      retryButton.hidden = true;
       if (refreshButton) refreshButton.hidden = true;
       if (fitButton) fitButton.hidden = true;
-      setState(panel, config.state, config.ready ? '点击加载' + config.name : config.name + '尚未配置或未启用，显示本地底图。');
+      setState(panel, config.ready ? 'idle' : config.state, config.ready ? '' : config.name + '尚未配置或未启用，可查看下方位置参考。');
       document.querySelectorAll('[data-map-navigation]').forEach(function (link) {
         link.href = link.getAttribute('data-' + state.provider + '-url');
         var label = config.name.replace('地图', '') + '导航';
@@ -535,7 +534,8 @@
     providerSelect.addEventListener('change', function () {
       var next = providerSelect.value;
       var previous = state.provider;
-      var wasLoaded = Boolean(state.map);
+      saving = true;
+      preferenceStatus.textContent = '';
       providerSelect.disabled = true;
       var saved;
       if (authenticated) {
@@ -546,26 +546,32 @@
         }).then(function (response) { if (!response.ok) throw new Error('PREFERENCE_FAILED'); return response.json(); })
           .then(function (body) { if (!body.ok) throw new Error('PREFERENCE_FAILED'); });
       } else {
-        try { localStorage.setItem('short-trip.map-provider', next); } catch (ignore) {}
-        saved = Promise.resolve();
+        saved = Promise.resolve().then(function () { localStorage.setItem('short-trip.map-provider', next); });
       }
       saved.then(function () {
         if (state.locationCleanup) { state.locationCleanup(); state.locationCleanup = null; }
+        var locationButton = panel.querySelector('[data-map-location]');
+        if (locationButton) locationButton.hidden = true;
         clearMarkers();
         if (state.map && state.map.destroy) state.map.destroy();
         state.map = null;
         panel.querySelector('[data-map-canvas]').hidden = true;
         if (publicPreview) publicPreview.hidden = false;
+        var placeholder = panel.querySelector('[data-map-placeholder]');
+        if (placeholder) placeholder.hidden = false;
         var legend = panel.querySelector('[data-map-route-legend]');
         if (legend) legend.hidden = true;
         state.provider = next;
         applyProvider();
+        saving = false;
         providerSelect.disabled = false;
-        if (wasLoaded && !loadButton.disabled) loadButton.click();
+        loadWhenVisible();
       }).catch(function () {
         providerSelect.value = previous;
         providerSelect.disabled = false;
-        setState(panel, 'failed', '地图偏好保存失败，请重试；当前选择保持不变。');
+        saving = false;
+        preferenceStatus.textContent = '地图偏好保存失败，请重新选择。';
+        loadWhenVisible();
       });
     });
 
@@ -578,51 +584,66 @@
       });
     }
 
-    if (loadButton) {
-      loadButton.addEventListener('click', function () {
-        loadButton.disabled = true;
-        providerSelect.disabled = true;
-        setState(panel, 'loading', '正在加载地图…');
-        loadSdk(panel)
-          .then(function () {
-            return initialiseMap(panel, lastPayload);
-          })
-          .then(function (payload) {
-            lastPayload = payload;
-            setState(panel, 'ready', routeStatus(payload));
-            if (publicPreview) publicPreview.hidden = true;
-            if (fitButton) {
-              fitButton.hidden = false;
-              loadButton.hidden = true;
-            }
-            if ((fitButton || publicPreview) && state.selectedCode) selectMarker(panel, state.selectedCode, true);
-            if (refreshButton) {
-              refreshButton.hidden = false;
-            }
-            state.locationCleanup = enableLiveLocation(panel, state.map);
-            providerSelect.disabled = false;
-          })
-          .catch(function (error) {
-            setState(
-              panel,
-              'failed',
-              '地图加载失败，请检查网络后重试。'
-            );
-            panel.querySelector('[data-map-canvas]').hidden = true;
-            clearMarkers();
-            if (state.map && typeof state.map.destroy === 'function') state.map.destroy();
-            state.map = null;
-            if (publicPreview) publicPreview.hidden = false;
-            // 失败后恢复手动重试按钮（不是自动重试）
-            loadButton.disabled = false;
-            providerSelect.disabled = false;
-          });
-      });
+    function loadWhenVisible() {
+      var config = state.providerConfigs[state.provider];
+      if (!visible || saving || loadState !== 'idle' || !config || !config.ready) return;
+      loadState = 'loading';
+      retryButton.hidden = true;
+      providerSelect.disabled = true;
+      setState(panel, 'loading', '正在加载地图…');
+      loadSdk(panel)
+        .then(function () {
+          if (panel.getClientRects().length && visible) return;
+          return new Promise(function (resolve) { resumeInitialisation = resolve; });
+        })
+        .then(function () { return initialiseMap(panel, lastPayload); })
+        .then(function (payload) {
+          lastPayload = payload;
+          loadState = 'ready';
+          setState(panel, 'ready', routeStatus(payload));
+          if (publicPreview) publicPreview.hidden = true;
+          var placeholder = panel.querySelector('[data-map-placeholder]');
+          if (placeholder) placeholder.hidden = true;
+          if (fitButton) fitButton.hidden = false;
+          if (state.selectedCode) selectMarker(panel, state.selectedCode, true);
+          if (refreshButton) refreshButton.hidden = false;
+          state.locationCleanup = enableLiveLocation(panel, state.map);
+        })
+        .catch(function () {
+          loadState = 'failed';
+          setState(panel, 'failed', '地图加载失败，请重试。');
+          panel.querySelector('[data-map-canvas]').hidden = true;
+          var legend = panel.querySelector('[data-map-route-legend]');
+          if (legend) legend.hidden = true;
+          clearMarkers();
+          if (state.map && typeof state.map.destroy === 'function') state.map.destroy();
+          state.map = null;
+          retryButton.hidden = false;
+        })
+        .finally(function () { providerSelect.disabled = false; });
     }
+
+    retryButton.addEventListener('click', function () {
+      if (loadState !== 'failed' || saving) return;
+      loadState = 'idle';
+      loadWhenVisible();
+    });
+
+    new IntersectionObserver(function (entries) {
+      var rect = entries[entries.length - 1].intersectionRect;
+      visible = rect.width > 0 && rect.height > 0;
+      if (!visible) return;
+      if (resumeInitialisation) {
+        resumeInitialisation();
+        resumeInitialisation = null;
+      }
+      loadWhenVisible();
+    }).observe(panel);
 
     if (refreshButton) {
       refreshButton.addEventListener('click', function () {
         refreshButton.disabled = true;
+        providerSelect.disabled = true;
         setState(panel, 'loading', '正在刷新地图数据…');
         refreshData(panel)
           .then(function (payload) {
@@ -641,6 +662,7 @@
           })
           .then(function () {
             refreshButton.disabled = false;
+            providerSelect.disabled = false;
           });
       });
     }

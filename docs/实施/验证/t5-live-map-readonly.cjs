@@ -30,7 +30,7 @@ const ev={timeUtc:new Date().toISOString(),realModelCallsAllowed:false,providerP
  await page.goto(meta.URL+'admin/');await page.locator('[name=username]').fill(username);await page.locator('[name=password]').fill(password);await page.locator('input[type=submit]').click();await page.waitForLoadState('networkidle');assert(!page.url().includes('/login/'),'登录未完成');
  assert.equal((await page.goto(meta.URL+`planning/trips/${old.trip_id}/`)).status(),200);
  let html=await page.content();assert(![cfg.web_service_key,cfg.js_security_code].some(k=>k&&html.includes(k)),'PRIVATE_MAP_CREDENTIAL_LEAK');html=null;
- assert.equal(ev.sdkScriptsRequested,0,'页面自动请求SDK');await page.locator('[data-map-load]').click();
+ await page.locator('[data-map-panel]').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>['ready','failed'].includes(document.querySelector('[data-map-panel]').getAttribute('data-map-state')),null,{timeout:25000});
  ev.mapState=await page.locator('[data-map-panel]').getAttribute('data-map-state');
  ev.mapComplete=ev.mapState==='ready';if(!ev.mapComplete)ev.failureNote=redact(await page.locator('[data-map-status]').innerText());

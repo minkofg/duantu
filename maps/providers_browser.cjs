@@ -38,7 +38,8 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
   await context.route('**/*',route);
   await context.addInitScript(()=>{
    window.__clearedWatches=0;
-   navigator.geolocation.watchPosition=ok=>{setTimeout(()=>ok({coords:{longitude:112.98,latitude:28.19}}),20);return 42};
+   window.__watchRequests=0;
+   navigator.geolocation.watchPosition=ok=>{window.__watchRequests++;setTimeout(()=>ok({coords:{longitude:112.98,latitude:28.19}}),20);return 42};
    navigator.geolocation.clearWatch=()=>window.__clearedWatches++;
   });
   const page=await context.newPage();
@@ -47,19 +48,35 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
   await page.locator('[name=username]').fill(username);await page.locator('[name=password]').fill(password);
   await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'登录',exact:true}).click()]);
   const picker=page.locator('[data-map-provider]');
-  const load=page.locator('[data-map-load]');
+  const panel=page.locator('[data-map-panel]');
+  const retry=page.locator('[data-map-retry]');
   const ready=()=>page.locator('[data-map-refresh]').waitFor({state:'visible'});
-  assert.equal(await picker.inputValue(),'amap');assert.equal(sdkCalls,0);
-  await picker.selectOption('baidu');await page.waitForFunction(()=>!document.querySelector('[data-map-provider]').disabled);
-  assert.equal(sdkCalls,0,'selecting an unloaded map must not request SDK until Load');
-  await page.reload();assert.equal(await picker.inputValue(),'baidu');
-  await load.click();await ready();
+  await ready();
+  assert.equal(await picker.inputValue(),'amap');
+  assert.equal(sdkCalls,1,'first screen loads without clicking');
+  assert.equal(await page.evaluate(()=>window.__watchRequests),0);
+  assert.equal(await retry.isVisible(),false);
+  const beforeSwitch=sdkCalls;
+  await picker.selectOption('baidu');
+  await page.waitForFunction(()=>window.__lastMap==='baidu'&&!document.querySelector('[data-map-provider]').disabled);
+  assert.equal(sdkCalls,beforeSwitch+1);
+  await page.route('**/maps/preference/',r=>r.fulfill({status:500,body:'save failed'}));
+  await picker.selectOption('amap');
+  await page.locator('[data-map-preference-status]').filter({hasText:'保存失败'}).waitFor();
+  assert.equal(await picker.inputValue(),'baidu');
+  assert.equal(await page.evaluate(()=>window.__lastMap),'baidu');
+  assert.equal(await panel.getAttribute('data-map-state'),'ready');
+  await page.unroute('**/maps/preference/');
+  await page.reload();
+  await ready();
+  assert.equal(await picker.inputValue(),'baidu');
   await page.locator('[data-map-target=P1]').click();
   assert.equal(await page.locator('.route-map-pin.is-selected').count(),1);
   assert.match(await page.locator('[data-map-navigation]').getAttribute('href'),/api.map.baidu.com/);
   const bd=await page.evaluate(()=>({center:window.__baiduCenter,path:window.__baiduPath}));
   assert.ok(bd.center.lng>112.99&&bd.center.lng<113.0,'GCJ point must be projected to BD09');
   assert.ok(bd.path[0].lng>112.986&&bd.path[0].lng<112.988,'road shape uses same projection');
+  assert.equal(await page.evaluate(()=>window.__watchRequests),0);
   await page.locator('[data-map-location]').click();
   await page.waitForFunction(()=>document.querySelector('[data-map-location-status]').textContent.includes('位置已更新'));
   await picker.selectOption('amap');
@@ -81,6 +98,35 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
   assert.equal(await page.evaluate(()=>window.__mapCreates.filter(x=>x==='amap').length),amapCount);
   if(output)await page.screenshot({path:path.join(output,'map-failure-390.png')});
   await page.clock.resume();
+  const failedCount=await page.evaluate(()=>window.__mapCreates.length);
+  await page.clock.fastForward(13000);
+  assert.equal(await page.evaluate(()=>window.__mapCreates.length),failedCount);
+  await page.evaluate(()=>window.__failBaidu=false);
+  await retry.click();
+  await ready();
+  assert.equal(await retry.isVisible(),false);
+  assert.equal(await page.evaluate(()=>window.__mapCreates.length),failedCount+1);
+  for(const placement of ['below','hidden']){
+   const before=sdkCalls;
+   await page.goto(base+'/__map_fixture__/?placement='+placement);
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   assert.equal(sdkCalls,before);
+   if(placement==='hidden')await page.getByText('显示地图',{exact:true}).click();
+   else await panel.scrollIntoViewIfNeeded();
+   await ready();
+   if(placement==='hidden'){
+    const toggle=page.getByText('显示地图',{exact:true});
+    await toggle.click();
+    await toggle.click();
+   }else{
+    await page.evaluate(()=>scrollTo(0,0));
+    await panel.scrollIntoViewIfNeeded();
+   }
+   assert.deepEqual(await page.evaluate(()=>window.__mapCreates),['baidu']);
+   assert.equal(await page.evaluate(()=>window.__watchRequests),0);
+   assert.equal(sdkCalls,before+1);
+  }
+
   await page.goto(base+'/manage/');
   const cards=page.locator('[data-map-health]');assert.equal(await cards.count(),2);
   for(let i=0;i<2;i++){
@@ -98,6 +144,7 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
   assert.equal(await guest.locator('[data-map-provider]').inputValue(),'amap');
   await guest.locator('[data-map-provider]').selectOption('baidu');
   await guest.waitForFunction(()=>!document.querySelector('[data-map-provider]').disabled);
+  await guest.waitForFunction(()=>window.__lastMap==='baidu');
   await guest.reload();assert.equal(await guest.locator('[data-map-provider]').inputValue(),'baidu');
   await guest.locator('[data-map-provider]').selectOption('amap');
   await guest.waitForFunction(()=>!document.querySelector('[data-map-provider]').disabled);

@@ -233,10 +233,10 @@ def run_mode(mode: str, checks_for_mode: list[dict]) -> None:
         payload = payload_from_page(workbench)
         checks_for_mode.append(
             {
-                "check": "工作台有真实地图容器与手动加载按钮",
+                "check": "工作台有地图容器与失败重试入口",
                 "ok": status == 200
                 and 'data-map-canvas' in workbench
-                and 'data-map-load' in workbench
+                and 'data-map-retry' in workbench
                 and 'data-map-refresh' in workbench,
             }
         )
