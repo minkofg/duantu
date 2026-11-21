@@ -1,0 +1,8 @@
+<button type="button" class="btn btn-sm btn-outline-danger" data-dialog-open="delete-multiday-{{ plan.pk }}">删除行程</button>
+<dialog id="delete-multiday-{{ plan.pk }}" class="trip-dialog" aria-labelledby="delete-multiday-title-{{ plan.pk }}">
+  <div class="dialog-heading"><h2 id="delete-multiday-title-{{ plan.pk }}">删除这份跨日行程？</h2></div>
+  <p>「{{ plan.name }}」及每天的路线和记录将被永久删除。</p>
+  <form method="post" action="{% url 'planning:multiday_delete' plan.pk %}" class="d-flex justify-content-end gap-2" data-busy-form>
+    {% csrf_token %}<button type="button" class="btn btn-outline-secondary" data-dialog-close autofocus>取消</button><button type="submit" class="btn btn-danger">确认删除</button>
+  </form>
+</dialog>

@@ -1,0 +1,116 @@
+{% load ui %}
+<section class="assistant-plan-card" aria-labelledby="assistant-plan-title">
+  <div class="assistant-plan-heading">
+    <h2 id="assistant-plan-title">出游安排</h2>
+    <span class="assistant-plan-status {% if can_generate %}is-ready{% endif %}">{% if can_generate %}可生成{% else %}待补充{% endif %}</span>
+  </div>
+  {% if card_notice %}<p class="assistant-plan-notice" role="status" data-assistant-card-notice>{{ card_notice }}</p>{% endif %}
+  <button type="button" class="assistant-details-toggle" data-assistant-details-toggle aria-controls="assistant-plan-details" aria-expanded="true" hidden><span data-assistant-details-label>收起条件与景点</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div id="assistant-plan-details" data-assistant-plan-details>
+  {% if plan_card.facts %}
+  <dl class="assistant-facts">
+    {% for label, value in plan_card.facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  {% if plan_card.tags %}<div class="assistant-plan-tags">{% for tag in plan_card.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}
+  {% if plan_card.places %}
+  <h3 class="assistant-places-title">{% if plan_card.all_recommended %}推荐景点{% else %}候选景点{% endif %}</h3>
+  <ol class="assistant-plan-places" aria-label="候选景点">
+    {% for row in plan_card.places %}
+    <li data-place-code="{{ row.place.code }}">
+      <span class="assistant-place-number" aria-hidden="true">{{ forloop.counter }}</span>
+      <a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a>
+      <span class="assistant-place-price{% if row.ticket == 0 %} is-free{% endif %}">{% if row.ticket == 0 %}免费{% else %}{{ row.ticket|cents }}{% endif %}</span>
+      <span class="assistant-place-flags">
+        {% if row.recommended and not plan_card.all_recommended %}<span>推荐</span>{% endif %}
+        {% if row.must %}<span class="must-visit">必去</span>{% endif %}
+        {% if row.reserved %}<span class="reservation-confirmed">已确认预约{% if row.booked_dates %} · {{ row.booked_dates|join:"、" }}{% endif %}</span>
+        {% elif row.booking_date_pending %}<span class="reservation-pending">已预约 · 日期待确认</span>
+        {% elif row.reservation == 'required' %}<span class="reservation-pending">需预约 · 尚未确认</span>
+        {% elif row.reservation == 'unknown' %}<span class="reservation-pending">预约要求待核实</span>
+        {% else %}<span>无需预约</span>{% endif %}
+      </span>
+      {% if not row.reserved and row.reservation != 'not_required' %}
+        {% include "catalog/_reservation_entry.html" with entry=row.reservation_entry %}
+      {% endif %}
+      <div class="assistant-place-actions" aria-label="{{ row.place.name }}快捷微调">
+        <form method="post" data-assistant-card-action>
+          {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+          <input type="hidden" name="draft_version" value="{{ draft_version }}">
+          <input type="hidden" name="place_code" value="{{ row.place.code }}">
+          <input type="hidden" name="action" value="card_toggle_must">
+          <button type="submit" class="assistant-chip-action{% if row.must %} is-active{% endif %}" data-assistant-action="card_toggle_must" aria-label="{% if row.must %}取消{{ row.place.name }}必去{% else %}将{{ row.place.name }}设为必去{% endif %}">{% if row.must %}取消必去{% else %}设为必去{% endif %}</button>
+        </form>
+        {% if row.can_confirm_reservation %}
+          {% if row.reservation_date_choices %}
+          <form method="post" class="assistant-reserve-form" data-assistant-card-action>
+            {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+            <input type="hidden" name="draft_version" value="{{ draft_version }}">
+            <input type="hidden" name="place_code" value="{{ row.place.code }}">
+            <input type="hidden" name="action" value="card_confirm_reservation">
+            <label class="visually-hidden" for="reserve-date-{{ row.place.code }}">{{ row.place.name }}预约日期</label>
+            <select id="reserve-date-{{ row.place.code }}" name="reservation_date" class="assistant-date-select" aria-label="{{ row.place.name }}预约日期" required>
+              <option value="" disabled selected>请选择预约日期</option>
+              {% for day in row.reservation_date_choices %}<option value="{{ day }}">{{ day }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="assistant-chip-action" data-assistant-action="card_confirm_reservation" aria-label="确认{{ row.place.name }}预约日期">确认预约</button>
+          </form>
+          {% else %}
+          <form method="post" data-assistant-card-action>
+            {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+            <input type="hidden" name="draft_version" value="{{ draft_version }}">
+            <input type="hidden" name="place_code" value="{{ row.place.code }}">
+            <input type="hidden" name="action" value="card_confirm_reservation">
+            <button type="submit" class="assistant-chip-action" data-assistant-action="card_confirm_reservation" aria-label="确认{{ row.place.name }}已预约">已确认预约</button>
+          </form>
+          {% endif %}
+        {% endif %}
+        {% if row.can_cancel_reservation %}
+        <form method="post" data-assistant-card-action>
+          {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+          <input type="hidden" name="draft_version" value="{{ draft_version }}">
+          <input type="hidden" name="place_code" value="{{ row.place.code }}">
+          <input type="hidden" name="action" value="card_cancel_reservation">
+          <button type="submit" class="assistant-chip-action is-active" data-assistant-action="card_cancel_reservation" aria-label="取消{{ row.place.name }}预约">取消预约</button>
+        </form>
+        {% endif %}
+        <form method="post" data-assistant-card-action>
+          {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+          <input type="hidden" name="draft_version" value="{{ draft_version }}">
+          <input type="hidden" name="place_code" value="{{ row.place.code }}">
+          <input type="hidden" name="action" value="card_remove_place">
+          <button type="submit" class="assistant-chip-action is-danger" data-assistant-action="card_remove_place" aria-label="移除{{ row.place.name }}">移除</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% if plan_card.excluded_places %}
+  <h3 class="assistant-places-title">本次已排除</h3>
+  <ul class="assistant-plan-places" aria-label="本次已排除">
+    {% for place in plan_card.excluded_places %}
+    <li data-excluded-place-code="{{ place.code }}">
+      <a href="{% url 'catalog:place_detail' place.code %}">{{ place.name }}</a>
+      <div class="assistant-place-actions">
+        <form method="post" data-assistant-card-action>
+          {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+          <input type="hidden" name="draft_version" value="{{ draft_version }}">
+          <input type="hidden" name="place_code" value="{{ place.code }}">
+          <input type="hidden" name="action" value="card_restore_place">
+          <button type="submit" class="assistant-chip-action" data-assistant-action="card_restore_place" aria-label="恢复{{ place.name }}">恢复</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  </div>
+  {% if can_generate %}
+  <form method="post" class="assistant-generate" data-busy-form>
+    {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+    <input type="hidden" name="draft_version" value="{{ draft_version }}"><input type="hidden" name="action" value="generate">
+    <button class="btn btn-primary" type="submit" data-assistant-action="generate">确认并生成路线 <span aria-hidden="true">→</span></button>
+  </form>
+  {% endif %}
+</section>

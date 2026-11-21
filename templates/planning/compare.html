@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}预览比较 · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">比较：这份预览与当前计划</h1>
+    <p class="small text-muted mb-0">看清变化和完整时间线后再决定是否采用</p>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
+</div>
+
+{% include "_steps.html" with current_step=5 trip=trip %}
+
+<div class="sc-card mb-3">
+  <div class="sc-head">
+    <div class="sc-head-copy">
+      <h2 class="sc-title">{% if preview.is_valid %}确认采用这份路线预览？{% else %}这份预览已失效{% endif %}</h2>
+      <p class="sc-desc">
+        {% if preview.is_valid %}
+          采用后会成为本次行程的当前计划，并更新后续执行基准。
+        {% else %}
+          {{ preview.invalid_reason|default:"条件或记录已变化，需要重新生成一份预览。" }}
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="sc-body">
+    <div class="workflow-actions">
+      {% if preview.is_valid %}
+        <form method="post" action="{% url 'planning:adopt' trip.pk %}" data-busy-form
+              data-busy-title="正在采用这份计划…" data-busy-text="采用会生成新的计划版本，请稍候。">
+          {% csrf_token %}
+          <input type="hidden" name="preview_id" value="{{ preview.pk }}">
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}">
+          <button class="btn btn-primary" type="submit">确认采用该预览</button>
+        </form>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'planning:trip_detail' trip.pk %}#generate">回工作台重新生成</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="sc-card h-100">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h2 class="sc-title">变化对比</h2>
+          <p class="sc-desc">{% if diff.has_adopted %}对比当前计划 v{{ diff.adopted_version_no }}{% else %}还没有采用过计划，以下为新方案概览{% endif %}</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-diff-list">
+          <div class="sc-diff-row {% if diff.order_changed %}is-changed{% endif %}">
+            <div class="sc-diff-label">景点顺序</div>
+            <div class="sc-diff-values">
+              {% if before_names %}<span class="sc-diff-before">{{ before_names|join:" → " }}</span><span class="sc-diff-arrow">→</span>{% endif %}
+              <span class="sc-diff-after">{{ after_names|join:" → "|default:"—" }}</span>
+            </div>
+          </div>
+          <div class="sc-diff-row">
+            <div class="sc-diff-label">新增 / 移除景点</div>
+            <div class="sc-diff-values">
+              <span>新增：{{ added_names|join:"、"|default:"无" }}</span>
+              <span>· 移除：{{ removed_names|join:"、"|default:"无" }}</span>
+            </div>
+          </div>
+          <div class="sc-diff-row">
+            <div class="sc-diff-label">结束时刻</div>
+            <div class="sc-diff-values">
+              <span class="sc-diff-before">{{ diff.before_finish_sod|hhmm }}</span>
+              <span class="sc-diff-arrow">→</span>
+              <span class="sc-diff-after">{{ diff.after_finish_sod|hhmm }}</span>
+            </div>
+          </div>
+          <div class="sc-diff-row">
+            <div class="sc-diff-label">累计门票</div>
+            <div class="sc-diff-values">
+              <span class="sc-diff-before">{{ diff.before_ticket_cents|cents }}</span>
+              <span class="sc-diff-arrow">→</span>
+              <span class="sc-diff-after">{{ diff.after_ticket_cents|cents }}</span>
+            </div>
+          </div>
+          <div class="sc-diff-row">
+            <div class="sc-diff-label">是否正式通过</div>
+            <div class="sc-diff-values">
+              <span class="sc-diff-before">{{ diff.before_formally_passed|yesno_cn }}</span>
+              <span class="sc-diff-arrow">→</span>
+              <span class="sc-diff-after">{{ diff.after_formally_passed|yesno_cn }}</span>
+            </div>
+          </div>
+        </div>
+        <details class="tech mt-0">
+          <summary>技术详情：内部编码顺序</summary>
+          <div class="tech-body">
+            <div>原顺序：<span class="mono">{{ diff.before_order|join:","|default:"—" }}</span></div>
+            <div>预览顺序：<span class="mono">{{ diff.after_order|join:","|default:"—" }}</span></div>
+            <div>预览编号：<span class="mono">{{ preview.pk }}</span> · 行程修订号：<span class="mono">{{ trip.revision }}</span></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="sc-card h-100">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h2 class="sc-title">预览的完整核算</h2>
+          <p class="sc-desc">逐段交通、游览时段与门票支出明细</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        {% include "planning/_result.html" with result=preview.result_snapshot %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

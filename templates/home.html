@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}短途旅行规划{% endblock %}
+{% block extra_head %}
+
+  <link rel="stylesheet" href="{% static 'travel/home.css' %}?v=4">
+  <script src="{% static 'travel/home_suggest.js' %}?v=2" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="travel-home">
+  <section class="home-intro" aria-labelledby="home-title"{% if slides|length > 1 %} data-home-carousel{% endif %}>
+    <div class="home-intro-copy">
+      <h1 id="home-title">一日自驾，<br>去想去的地方。</h1>
+      <p>挑几个想去的景点，按出发时间和门票预算排出当天路线。</p>
+      <div class="home-actions">
+        <a class="btn btn-primary home-start" href="{% url 'planning:assistant' %}">开始我的行程{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+        <a class="btn btn-outline-primary home-secondary" href="{% url 'catalog:place_list' %}">先逛逛景点</a>
+      </div>
+      <div class="home-command">
+        <form class="home-search" method="get" action="{% url 'catalog:place_list' %}" role="search" aria-label="搜索景点">
+          <div class="home-search-field">
+            <label class="home-query" for="home-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input id="home-query" type="search" name="q" placeholder="搜景点或地址" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="home-suggest-list" data-suggest-url="{% url 'catalog:place_suggest' %}"></label>
+            <div id="home-suggest-list" class="home-suggest" role="listbox" aria-label="匹配景点" hidden></div>
+          </div>
+          <button class="btn btn-primary" type="submit">查找</button>
+        </form>
+        <nav class="home-quick" aria-label="按兴趣探索">
+          <a href="{% url 'catalog:place_list' %}?tag={{ '自然'|urlencode }}">自然</a>
+          <a href="{% url 'catalog:place_list' %}?tag={{ '历史'|urlencode }}">历史</a>
+          <a href="{% url 'catalog:place_list' %}?tag={{ '亲子'|urlencode }}">亲子</a>
+        </nav>
+      </div>
+    </div>
+    <div class="home-photo-frame">
+      <div class="home-background" aria-hidden="true">
+        <img src="{{ slides.0.url }}" alt="" fetchpriority="high">
+      </div>
+      {% if slides|length > 1 %}
+      <script src="{% static 'travel/home_carousel.js' %}?v=2" defer></script>
+      <div class="home-carousel-controls" role="group" aria-label="风景照片轮播" hidden>
+        <button type="button" data-carousel-prev aria-label="上一张照片"></button>
+        <button type="button" data-carousel-next aria-label="下一张照片"></button>
+        <div class="home-carousel-dots">
+          {% for slide in slides %}
+          <button type="button" data-slide-url="{{ slide.url }}" aria-label="第 {{ forloop.counter }} 张：{{ slide.name }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="home-discover" aria-labelledby="home-discover-title">
+    <div class="home-discover-head">
+      <div>
+        <h2 id="home-discover-title">精选景点</h2>
+      </div>
+      <a class="home-text-link" href="{% url 'catalog:place_list' %}">查看全部景点{% include "sharing/_route_icon.html" with icon="arrow" %}</a>
+    </div>
+    <div class="destination-grid">
+      {% for row in featured %}
+        {% include "catalog/_destination_card.html" %}
+      {% empty %}
+        <p class="home-empty">景点资料正在准备中，请稍后再来看看。</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

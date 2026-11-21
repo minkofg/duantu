@@ -1,0 +1,143 @@
+/* 地图面板：只做在线显示；不隐藏官方 logo / 版权。390px 下不横溢。 */
+.map-provider-picker { max-width: 9rem; }
+.map-provider-picker select { min-height: 34px; border-radius: 9px; color: var(--brand-primary); }
+.baidu-map-marker { position: absolute; transform: translate(-50%, -50%); cursor: pointer; }
+.baidu-map-marker-label { white-space: nowrap; padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 8px; background: white; color: var(--text-primary); }
+.baidu-map-marker-label.is-selected { border-color: var(--brand-primary); background: var(--brand-primary-soft); }
+.map-panel .map-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 320px;
+  min-height: 240px;
+  border: 1px solid var(--border-light);
+  border-radius: 0.375rem;
+  background: var(--bg-app);
+  overflow: hidden;
+}
+
+.map-panel .map-state {
+  font-size: 0.875rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.map-panel[data-map-state="ready"] .map-state {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.map-panel[data-map-state="loading"] .map-state {
+  background: var(--warn-050);
+  color: var(--brand-accent);
+}
+
+.map-panel[data-map-state="failed"] .map-state {
+  background: var(--danger-050);
+  color: var(--danger);
+}
+
+.map-panel .map-legend ul {
+  padding-left: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.map-target {
+  cursor: pointer;
+}
+
+.map-target.is-highlighted {
+  background: var(--warn-050);
+}
+
+.route-map-pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  background: var(--brand-primary);
+  box-shadow: 0 2px 7px #172f6a5c;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+
+.route-map-pin.is-origin { background: var(--brand-dark); font-size: 12px; }
+.route-map-pin.is-current { background: var(--brand-primary); font-size: 12px; }
+.route-map-pin.is-selected { outline: 3px solid rgb(30 91 79 / 40%); }
+
+.map-location-dot {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  box-shadow: 0 0 0 5px rgb(30 91 79 / 26%);
+}
+
+.map-location-status:not(:empty) {
+  margin: 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.route-workspace .stop-actions { flex-wrap: wrap; }
+.route-workspace .stop-navigation { color: var(--brand-primary); font-weight: 600; }
+
+.route-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 0 3px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.route-map-legend[hidden], .route-map-legend [hidden] { display: none; }
+.route-map-legend i {
+  display: inline-block;
+  width: 17px;
+  height: 4px;
+  margin-right: 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: var(--brand-primary);
+}
+.route-map-legend [data-map-return] i { background: var(--brand-accent); }
+.route-map-estimate { margin-left: auto; }
+.route-map-credit { font-size: 12px; color: var(--text-secondary); }
+[data-map-panel] button[hidden] { display: none; }
+
+.map-panel-toolbar { margin-bottom: .5rem; }
+.map-panel-actions { flex: 0 0 100%; }
+.map-panel-actions:not(:has(button:not([hidden]))),
+.map-panel-feedback:has(.map-state:empty):not(:has(button:not([hidden]))),
+.map-panel .map-state:empty,
+.map-panel [data-map-placeholder][hidden] { display: none !important; }
+.map-panel-feedback { margin-bottom: .5rem; }
+.map-panel-feedback .map-state { flex: 1 1 12rem; min-width: 0; }
+.map-panel-toolbar :is(button, select):focus-visible,
+.map-panel-feedback button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+.map-preference-status:not(:empty) { margin-bottom: .5rem; color: var(--danger); font-size: .875rem; }
+@media (pointer: coarse) {
+  .map-panel-toolbar :is(button, select),
+  .map-panel-feedback button { min-height: 44px; }
+}
+
+.map-panel .map-state { padding-inline: 0; background: transparent; color: var(--text-secondary); }
+.map-panel[data-map-state="ready"] .map-state { background: transparent; }
+.map-panel[data-map-state="loading"] .map-state { background: transparent; }
+.map-panel[data-map-state="failed"] .map-state { background: transparent; }
+.map-panel .map-canvas { border-radius: var(--radius-md); }
+.map-placeholder-icon { display: inline-flex; color: var(--brand-primary); }
+.map-placeholder-icon svg { width: 3rem; height: 3rem; stroke-width: 1; }
+.map-panel .map-placeholder strong { color: var(--text-secondary); }
+.baidu-map-marker-label.is-selected { color: var(--brand-dark); }

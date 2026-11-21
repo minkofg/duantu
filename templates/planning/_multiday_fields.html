@@ -1,0 +1,71 @@
+{% load ui %}
+<div class="sc-stack">
+  <section class="sc-card" aria-labelledby="md-schedule-title">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title" id="md-schedule-title">日期、起终点与每日作息</h2>
+        <p class="sc-desc">设置出发返程日期、落脚住宿点、每天的出行时间段和全程门票预算</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="multiday-fields">
+        {% for field in form %}
+          {% if not field.is_hidden and field.name != 'candidates' and field.name != 'required' and field.name != 'reservation_text' %}
+            <div class="sc-field-group">
+              <label class="form-label mb-0" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-card" aria-labelledby="md-candidates-title">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title" id="md-candidates-title">{{ form.candidates.label }}</h2>
+        <p class="sc-desc">勾选这几天想逛的景点，系统会按开放时段和交通顺路自动分天排班</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if form.candidates.errors %}<div class="text-danger small">{{ form.candidates.errors }}</div>{% endif %}
+      <div class="multiday-choices">
+        {% for option in form.candidate_options %}
+          <div class="multiday-choice-card">
+            {{ option.control }}
+            <div class="multiday-choice-facts">
+              <span>{% if option.ticket != None %}{{ option.ticket|cents }}{% elif option.ticket_status == 'not_applicable' %}门票不适用{% else %}门票待核实{% endif %}</span>
+              <span>{% if option.duration_seconds != None %}参考时长 {{ option.duration_seconds|minutes }}{% elif option.duration_status == 'not_applicable' %}时长不适用{% else %}时长待核实{% endif %}</span>
+              <span class="{% if option.reservation == 'not_required' %}is-free{% else %}is-pending{% endif %}">{% if option.reservation == 'required' %}需要预约{% elif option.reservation == 'unknown' %}预约要求待核实{% else %}无需预约{% endif %}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <details class="sc-card sc-disclosure" {% if form.reservation_text.errors or form.required.errors %}open{% endif %}>
+    <summary class="sc-head">
+      <div class="sc-head-copy">
+        <span class="sc-title">必去景点与已预约日期（可选）</span>
+        <p class="sc-desc">指定一定要去的景点，或锁定某个已经预约好日期的场馆</p>
+      </div>
+      <span class="sc-chevron">展开设置{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
+    </summary>
+    <div class="sc-body">
+      <div class="sc-field-group">
+        <label class="form-label mb-0" for="{{ form.required.id_for_label }}">{{ form.required.label }}</label>
+        {{ form.required }}
+        {% if form.required.errors %}<div class="text-danger small">{{ form.required.errors }}</div>{% endif %}
+      </div>
+      <div class="sc-field-group">
+        <label class="form-label mb-0" for="{{ form.reservation_text.id_for_label }}">{{ form.reservation_text.label }}</label>
+        {{ form.reservation_text }}
+        <p class="sc-field-hint">{{ form.reservation_text.help_text }}</p>
+        {% if form.reservation_text.errors %}<div class="text-danger small">{{ form.reservation_text.errors }}</div>{% endif %}
+      </div>
+    </div>
+  </details>
+</div>

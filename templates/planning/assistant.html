@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load ui static %}
+{% block title %}AI 行程助手{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'travel/assistant.css' %}?v=8">{% endblock %}
+{% block content %}
+<div class="assistant-layout" data-assistant-root>
+<header class="assistant-heading">
+  <div>
+    {% if trip %}<a class="planner-back" href="{% if trip.adopted_plan %}{% url 'execution:detail' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">← {{ trip.name }}</a>
+    {% else %}<a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a>{% endif %}
+    <h1>AI 行程助手</h1>
+  </div>
+  <div class="assistant-heading-actions" data-assistant-heading-actions>
+    {% include "planning/_assistant_heading_actions.html" %}
+  </div>
+</header>
+<section class="assistant-chat{% if plan_card %} assistant-chat-split{% endif %}" data-assistant-chat aria-label="行程对话">
+<div class="assistant-transcript" data-assistant-transcript role="log" aria-label="对话记录">
+  {% include "planning/_assistant_transcript.html" %}
+</div>
+{% if provider_available %}
+<div class="assistant-dock">
+<form method="post" action="{% if trip %}{% url 'planning:assistant_trip' trip.pk %}{% else %}{% url 'planning:assistant' %}{% endif %}" class="assistant-composer" data-assistant-composer>
+  {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+  <input type="hidden" name="draft_version" value="{{ draft_version }}"><input type="hidden" name="action" value="message">
+  <label for="assistant-message" class="visually-hidden">发消息给行程助手</label>
+  <textarea id="assistant-message" name="message" maxlength="1000" rows="2" required placeholder="{{ composer_placeholder }}">{{ message_text }}</textarea>
+  <button type="submit" data-assistant-action="message" aria-label="发送给助手">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</form>
+</div>
+{% endif %}
+{% if plan_card %}
+  {% include "planning/_assistant_plan_card.html" %}
+{% endif %}
+</section>
+
+</div>
+<script src="{% static 'travel/assistant.js' %}?v=8" defer></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% load ui %}
+{% for turn in chat_turns %}
+  <p class="assistant-bubble assistant-bubble-user"><span class="visually-hidden">你：</span>{{ turn.user }}</p>
+    <div class="assistant-reply">
+      <div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ turn.reply }}</p></div>
+    </div>
+{% empty %}
+  {% if plan_reply %}<div class="assistant-reply"><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ plan_reply }}</p></div></div>
+  {% elif provider_available and not trip %}
+    <div class="assistant-welcome" data-assistant-welcome>
+      <div class="assistant-cover">
+        <div><h2>这趟想去哪儿？</h2><p>告诉我你的时间、预算，或者想去的地方。</p></div>
+      </div>
+      <div class="assistant-starters">
+        <button type="button" data-prompt="周六想带孩子在长沙玩，帮我推荐景点。">安排亲子游</button>
+        <button type="button" data-prompt="长沙世界之窗的成人门票多少钱？">查景点门票</button>
+        <button type="button" data-prompt="想从五一广场出发，预算100元，帮我推荐一日游。">按预算规划</button>
+      </div>
+    </div>
+  {% elif provider_available %}
+    <div class="assistant-reply"><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{% if execution_summary %}{{ execution_summary }}{% else %}这趟行程想改哪些安排？{% endif %}</p></div></div>
+  {% endif %}
+{% endfor %}
+{% if place_results %}
+<section class="assistant-attachment" aria-labelledby="assistant-place-title">
+  <h2 class="h5" id="assistant-place-title">查到的景点</h2>
+  <div class="assistant-grid">
+    {% for row in place_results %}
+    <article class="assistant-place">
+      <h3 class="h6"><a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a></h3>
+      {% if row.hours %}<dl>
+        <div><dt>成人门票</dt><dd>{{ row.ticket|cents }}</dd></div>
+        <div><dt>{% if row.day %}{{ row.day|date:'m月d日' }}{% endif %}开放时间</dt><dd>{{ row.hours }}</dd></div>
+        <div><dt>预约</dt><dd>{{ row.reservation }}</dd></div>
+        {% if row.source_date %}<div><dt>资料日期</dt><dd>{{ row.source_date|date:'Y-m-d' }}</dd></div>{% endif %}
+      </dl>{% else %}<p>门票与开放时间待核实。</p>{% endif %}
+      {% if row.reservation != '无需预约' %}{% include "catalog/_reservation_entry.html" with entry=row.reservation_entry %}{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if trip_results %}
+<section class="assistant-attachment" aria-labelledby="assistant-trips-title">
+  <h2 class="h5" id="assistant-trips-title">我的行程</h2>
+  <ul class="list-unstyled mb-0">{% for item in trip_results %}
+    <li class="assistant-trip-row"><strong>{{ item.name }}</strong>
+      <span>{{ item.trip_date|date:'Y-m-d' }} · {{ item.get_status_display }}{% if item.adopted_plan %} · {{ item.adopted_plan.order|length }} 处景点{% endif %}</span>
+      <a href="{% url 'planning:assistant_trip' item.pk %}">在助手中打开</a>
+      <a href="{% if item.adopted_plan %}{% url 'execution:detail' item.pk %}{% else %}{% url 'planning:guided_result' item.pk %}{% endif %}">查看行程</a>
+    </li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if next_url %}<div class="assistant-attachment"><a class="btn btn-primary" href="{{ next_url }}">{{ next_label }}</a></div>{% endif %}
+{% if adjustment %}
+  <section class="assistant-attachment" aria-labelledby="assistant-adjust-title" data-assistant-adjustment>
+    <div class="assistant-attachment-heading">
+      <h2 class="h5" id="assistant-adjust-title">核对当前位置和时间</h2>
+      <form method="post" action="{% url 'planning:assistant_trip' trip.pk %}" data-assistant-close-adjust>
+        {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+        <input type="hidden" name="draft_version" value="{{ draft_version }}"><input type="hidden" name="action" value="close_adjust">
+        <button type="submit" data-assistant-action="close_adjust" class="btn btn-sm btn-outline-secondary">收起核对区</button>
+      </form>
+    </div>
+    {% include "execution/_adjust_route.html" with trip=adjustment.trip condition=adjustment.condition origin_label=adjustment.origin_label request_key=adjustment.request_key form_values=adjustment.form_values historical_date=adjustment.historical_date position_choices=adjustment.position_choices remaining_order=adjustment.remaining_order route_stops=adjustment.route_stops skip_codes=adjustment.skip_codes adjustment_receipt=adjustment.adjustment_receipt form_error=adjustment.form_error adjust_error=adjustment.adjust_error return_to_assistant=True %}
+  </section>
+{% endif %}
+{% if error %}<p class="assistant-bubble assistant-bubble-error" role="alert">{{ error }}</p>{% endif %}
+{% if not provider_available or show_fallback_links %}
+<section class="assistant-attachment" aria-labelledby="assistant-fallback-title">
+  <h2 class="h5" id="assistant-fallback-title">助手暂不可用</h2>
+  {% if not trip %}
+    <p>可以通过引导规划逐步确认条件，或使用跨日规划安排多天行程。</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{% url 'planning:guided_plan' %}">引导规划</a>
+      <a class="btn btn-outline-secondary" href="{% url 'planning:multiday_create' %}">跨日规划</a>
+    </div>
+  {% elif editable %}
+    <p>可以编辑当前行程条件，或新建一份跨日规划继续安排。</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{% if not trip.multiday_id %}{% url 'planning:guided_edit' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">编辑当前行程条件</a>
+      <a class="btn btn-outline-secondary" href="{% url 'planning:multiday_create' %}">新建跨日规划</a>
+    </div>
+  {% else %}
+    <p>请返回当前行程，查看安排并继续操作。</p>
+    <a class="btn btn-primary" href="{% if trip.adopted_plan %}{% url 'execution:detail' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">返回当前行程</a>
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,698 @@
+/* Shared C-end settings & form UI: scenario cards, segmented pills, switches, progressive disclosure.
+ * Strictly honors tokens.css (light-dark() warm paper & forest green) and Operate craft floor.
+ */
+
+.sc-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.sc-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.sc-card.is-danger {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border-light));
+}
+
+.sc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding: .9rem 1.15rem;
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sc-card.is-collapsed .sc-head,
+.sc-card.sc-disclosure:not([open]) > summary.sc-head {
+  border-bottom: 0;
+}
+
+.sc-head-copy {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+
+.sc-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  letter-spacing: -.015em;
+}
+
+.sc-desc {
+  margin: .22rem 0 0;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.sc-body {
+  padding: 1.05rem 1.15rem;
+  display: grid;
+  gap: .95rem;
+  min-width: 0;
+}
+
+.sc-card[data-sc-toggle-card]:has([data-sc-toggle-input]:not(:checked)) .sc-body {
+  display: none;
+}
+
+.sc-card[data-sc-toggle-card]:has([data-sc-toggle-input]:not(:checked)) .sc-head {
+  border-bottom: 0;
+}
+
+/* Native <details> scenario card (works with zero JS) */
+details.sc-disclosure > summary.sc-head {
+  cursor: pointer;
+  list-style: none;
+}
+
+details.sc-disclosure > summary.sc-head::-webkit-details-marker {
+  display: none;
+}
+
+.sc-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  flex: none;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sc-chevron svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .18s ease;
+}
+
+details.sc-disclosure[open] > summary .sc-chevron svg {
+  transform: rotate(180deg);
+}
+
+/* Toggle Switch */
+.sc-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 36px;
+  cursor: pointer;
+  user-select: none;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sc-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.sc-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  transition: background .18s ease, border-color .18s ease;
+  flex: none;
+}
+
+.sc-switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.sc-switch-input:checked + .sc-switch-track {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.sc-switch-input:checked + .sc-switch-track .sc-switch-thumb {
+  transform: translateX(20px);
+  background: var(--on-brand);
+}
+
+.sc-switch-input:focus-visible + .sc-switch-track {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.sc-switch-input:disabled + .sc-switch-track {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Segmented Pill Radio */
+.sc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  padding: .28rem;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-paper);
+  max-width: 100%;
+}
+
+.sc-seg-item {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sc-seg-item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.sc-seg-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: .35rem .85rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  white-space: nowrap;
+}
+
+.sc-seg-item input:hover + span {
+  color: var(--text-primary);
+}
+
+.sc-seg-item input:checked + span {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--brand-dark);
+}
+
+.sc-seg-item input:focus-visible + span {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.sc-seg-item input:disabled + span {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Chip Selectors (Places / Tags / Stops) */
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.sc-chip {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sc-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.sc-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 38px;
+  padding: .38rem .85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: .86rem;
+  font-weight: 500;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.sc-chip input:checked + span {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+  color: var(--brand-dark);
+  font-weight: 650;
+}
+
+.sc-chip input:focus-visible + span {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.sc-chip input:disabled + span {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Fieldset & Grid Helpers */
+.sc-field-group {
+  display: grid;
+  gap: .4rem;
+}
+
+.sc-field-label {
+  font-size: .86rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sc-field-hint {
+  font-size: .8rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.sc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.sc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .75rem;
+  margin: 0;
+}
+
+.sc-stat-tile {
+  padding: .75rem .9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  min-width: 0;
+}
+
+.sc-stat-tile dt {
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.sc-stat-tile dd {
+  margin: .22rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sc-stat-tile dd.is-positive { color: var(--brand-primary); }
+.sc-stat-tile dd.is-warn { color: var(--brand-accent); }
+.sc-stat-tile dd.is-danger { color: var(--danger); }
+
+/* Confirmation & Choice Cards */
+.sc-confirm-list {
+  display: grid;
+  gap: .6rem;
+}
+
+.sc-confirm-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  cursor: pointer;
+}
+
+.sc-confirm-item:has(:checked) {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.sc-confirm-item input {
+  margin-top: .22rem;
+  accent-color: var(--brand-primary);
+  flex: none;
+}
+
+.sc-confirm-item label {
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex: 1;
+}
+
+.sc-provider-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.sc-provider-card {
+  display: grid;
+  gap: .2rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.sc-provider-card.is-active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.sc-provider-card strong {
+  font-size: .92rem;
+  color: var(--brand-dark);
+}
+
+.sc-provider-card span {
+  font-size: .78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Subdisclosure */
+.sc-subdisclosure {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  padding: .65rem .9rem;
+}
+
+.sc-subdisclosure > summary {
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  list-style: none;
+}
+
+.sc-subdisclosure > summary::-webkit-details-marker { display: none; }
+.sc-subdisclosure > summary::before { content: "▸ "; color: var(--brand-primary); }
+.sc-subdisclosure[open] > summary::before { content: "▾ "; }
+.sc-subdisclosure[open] > summary { margin-bottom: .65rem; }
+
+/* Progressive reveal helpers (CSS :has() for zero-JS + JS-only controls) */
+html:not(.sc-js) [data-sc-js-only] {
+  display: none;
+}
+
+.sc-report-form:not(:has(#stage-visiting:checked)) [data-sc-reveal="visiting"] {
+  display: none;
+}
+
+.sc-js .sc-report-form [data-sc-payment-fallback] {
+  display: none;
+}
+
+.sc-js .sc-report-form:not(:has([data-sc-pay-mode="paid"]:checked)) [data-sc-reveal="paid"] {
+  display: none;
+}
+
+/* Correction tab switching (works with zero JS via :has()) */
+.sc-corr-editor:not(:has(#corr-tab-visit:checked)) [data-sc-corr-panel="visit"],
+.sc-corr-editor:not(:has(#corr-tab-payment:checked)) [data-sc-corr-panel="payment"],
+.sc-corr-editor:not(:has(#corr-tab-rest:checked)) [data-sc-corr-panel="rest"] {
+  display: none;
+}
+
+.sc-corr-visit-form:not(:has([data-sc-corr-field="result"]:checked)) [data-sc-corr-input="result"] {
+  display: none;
+}
+.sc-corr-visit-form:has([data-sc-corr-field="result"]:checked) [data-sc-corr-input="time"] {
+  display: none;
+}
+
+.sc-corr-rest-form:not(:has([data-sc-corr-field="kind"]:checked)) [data-sc-corr-input="kind"] {
+  display: none;
+}
+.sc-corr-rest-form:has([data-sc-corr-field="kind"]:checked) [data-sc-corr-input="time"] {
+  display: none;
+}
+
+/* Manual stop order builder */
+.sc-order-list {
+  display: grid;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+
+.sc-order-row {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.sc-order-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-dark);
+  font-size: .78rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.sc-order-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-order-btns {
+  display: inline-flex;
+  gap: .25rem;
+  flex: none;
+}
+
+.sc-order-btns button {
+  min-width: 30px;
+  min-height: 32px;
+  padding: 0 .35rem;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: .82rem;
+}
+
+.sc-order-btns button:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.sc-order-btns button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+/* Status pills */
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .22rem .62rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 650;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.sc-badge.is-ok {
+  background: var(--brand-primary-soft);
+  color: var(--brand-dark);
+}
+
+.sc-badge.is-warn {
+  background: var(--warn-050);
+  color: var(--brand-accent);
+}
+
+.sc-badge.is-danger {
+  background: var(--danger-050);
+  color: var(--danger);
+}
+
+/* Diff card list */
+.sc-diff-list {
+  display: grid;
+  gap: .65rem;
+}
+
+.sc-diff-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .9fr) minmax(0, 1fr);
+  gap: .5rem .85rem;
+  align-items: baseline;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+}
+
+.sc-diff-row.is-changed {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.sc-diff-label {
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.sc-diff-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  font-size: .88rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sc-diff-before {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.sc-diff-arrow {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.sc-diff-after {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+/* Empty state inside settings cards */
+.sc-empty {
+  padding: 1.25rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: .88rem;
+}
+
+/* Dark mode harmony for pages where color-scheme: light dark is active */
+:is(.page-trip_detail, .page-review_conditions, .page-compare, .page-ga_runs,
+    .page-ga_run_detail, .page-ai_batches, .page-ai_batch_detail,
+    .page-ai_patch_detail, .page-catalog_diff) {
+  & .site-header,
+  & .panel,
+  & .trip-dialog {
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+  & .form-control,
+  & .form-select {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+  & .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-light);
+  }
+  & .table-warning {
+    --bs-table-bg: var(--warn-050);
+    --bs-table-color: var(--text-primary);
+  }
+  & .alert-secondary {
+    background: var(--bg-paper);
+    color: var(--text-secondary);
+    border-color: var(--border-light);
+  }
+}
+
+.trip-dialog {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Responsive adjustments for 390px mobile */
+@media (max-width: 640px) {
+  .sc-head { padding: .8rem .95rem; }
+  .sc-body { padding: .9rem .95rem; }
+  .sc-grid-2,
+  .sc-grid-3,
+  .sc-provider-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sc-diff-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+  .sc-seg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    width: 100%;
+  }
+  .sc-seg-item span {
+    width: 100%;
+    padding-inline: .45rem;
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-switch-track,
+  .sc-switch-thumb,
+  .sc-seg-item span,
+  .sc-chip span,
+  .sc-chevron svg {
+    transition: none;
+  }
+}

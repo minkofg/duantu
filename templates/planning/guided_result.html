@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load ui static %}
+{% block title %}{{ trip.name }} · 推荐路线{% endblock %}
+{% block content %}
+<div class="planner-heading"><div><a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a><h1>{{ trip.name }}</h1><p>{{ display_day|default:trip.trip_date }} · {{ condition.depart_sod|hhmm }} 出发 · {{ condition.deadline_sod|hhmm }} {% if trip.day_destination %}前抵达 {{ trip.day_destination.name }}{% else %}前返回{% endif %}</p></div><span class="route-state">{% if is_route_preview %}待确认{% elif adopted_current %}路线已保存{% else %}路线预览{% endif %}</span></div>
+{% if omitted_places %}
+<section class="panel mb-3" aria-labelledby="omitted-title">
+  <h2 class="h6" id="omitted-title">已安排 {{ route_stop_count }} 处，{{ omitted_places|length }} 处未安排</h2>
+  {% include "planning/_route_feedback.html" with feedback=omitted_places %}
+</section>
+{% endif %}
+{% if previous_result and latest_result.formally_passed %}
+<section class="panel mb-3">
+  <h2 class="h6">和已采用的路线比较</h2>
+  <p class="mb-1">当前：{{ previous_names|join:" → " }} · {{ previous_result.cumulative_ticket_cents|cents }} · {{ previous_result.finish_sod|hhmm }} 返回</p>
+  <p class="mb-0">新预览：{{ proposed_names|join:" → " }} · {{ latest_result.cumulative_ticket_cents|cents }} · {{ latest_result.finish_sod|hhmm }} 返回</p>
+</section>
+{% endif %}
+{% if latest_result.formally_passed %}
+<div class="route-summary"><dl class="route-summary-facts"><div><dt>景点</dt><dd>{{ route_stop_count }} <small>处</small></dd></div><div><dt>累计门票</dt><dd>{{ latest_result.cumulative_ticket_cents|cents }}</dd></div><div><dt>预计结束</dt><dd>{{ latest_result.finish_sod|hhmm }}</dd></div><div class="route-stat-origin"><dt>出发地</dt><dd>{{ origin_label }}</dd></div></dl><div class="route-main-action">
+{% if staged_key %}<form method="post" action="{% url 'planning:assistant_preview' trip.pk %}" data-busy-form>{% csrf_token %}<input type="hidden" name="preview_key" value="{{ staged_key }}"><button class="btn btn-primary" type="submit">使用这条路线</button></form>{% elif latest_preview.is_valid and latest_result.formally_passed %}<form method="post" action="{% url 'planning:guided_adopt' trip.pk %}" data-busy-form>{% csrf_token %}<input type="hidden" name="preview_id" value="{{ latest_preview.pk }}"><input type="hidden" name="expected_revision" value="{{ trip.revision }}"><input type="hidden" name="request_key" value="{{ request_key }}"><button class="btn btn-primary" type="submit">使用这条路线</button></form>{% elif adopted_current and trip.status == 'not_started' %}<form method="post" action="{% url 'execution:start' trip.pk %}" data-busy-form>{% csrf_token %}<input type="hidden" name="expected_revision" value="{{ trip.revision }}"><input type="hidden" name="request_key" value="{{ request_key }}-start"><button class="btn btn-primary" type="submit">开始行程</button></form>{% endif %}
+{% if trip.status == 'in_progress' or adopted_current %}<a href="{% url 'execution:detail' trip.pk %}" class="{% if trip.status == 'in_progress' %}btn btn-outline-primary{% endif %}">查看当天路线</a>{% endif %}</div></div>
+{% endif %}
+<div class="route-workspace indexed-workspace" data-route-workspace><div class="route-toolbar"><h2>{% if trip.status == 'in_progress' and not is_route_preview %}已保存的路线{% elif trip.status == 'in_progress' and is_route_preview %}调整后的路线预览{% elif latest_result.formally_passed %}为你推荐的路线{% else %}这次暂未找到通过的路线{% endif %}</h2><div class="route-tools">{% if trip.status == 'in_progress' %}<a href="{% url 'execution:detail' trip.pk %}#adjust-route">调整剩余安排</a><a href="{% url 'planning:assistant_trip' trip.pk %}">让助手调整</a>{% elif trip.status == 'not_started' %}<a href="{% if trip.reference_order and not staged_key %}{% url 'planning:guided_edit' trip.pk %}{% else %}{% url 'planning:assistant_trip' trip.pk %}{% endif %}">{% if staged_key %}返回助手{% else %}修改要求{% endif %}</a>{% endif %}{% if adopted_current and not trip.multiday_id %}<a href="{% url 'sharing:publish_preview' trip.pk %}">分享路线</a>{% endif %}</div></div>
+{% if latest_result.formally_passed %}{% include "planning/_view_switch.html" %}{% endif %}
+<div {% if latest_result.formally_passed %}class="route-panes"{% endif %}><section class="route-pane route-itinerary" data-route-pane="route" aria-label="路线安排">
+{% if latest_result.formally_passed %}
+  {% include "planning/_route_timeline.html" %}
+{% elif planning_conflicts %}
+  {% include "planning/_route_feedback.html" with feedback=planning_conflicts %}
+{% else %}
+  <p class="small text-muted mb-2">调整景点、出游时间或门票预算后，可以再试一次。</p>
+{% endif %}
+{% if not staged_key %}<details class="route-more"><summary>更多路线操作</summary><a href="{% url 'planning:trip_detail' trip.pk %}#timeline">手工调整路线</a><details class="source-note"><summary>查看核算、AI与算法详情</summary>{% include "planning/_result.html" with result=latest_result %}{% for batch in ai_batches %}<p><a href="{% url 'planning:ai_batch_detail' trip.pk batch.pk %}">AI候选与反馈 #{{ batch.pk }}</a></p>{% endfor %}{% for run in search_runs %}<p><a href="{% url 'planning:ga_run_detail' trip.pk run.pk %}">算法过程 #{{ run.pk }}</a></p>{% endfor %}</details></details>{% endif %}
+</section>{% if latest_result.formally_passed %}<aside class="route-pane route-map" data-route-pane="map" aria-label="景点地图">{% include "maps/_map_panel.html" with workspace_map=True %}</aside>{% endif %}</div></div>
+<script src="{% static 'travel/public-route.js' %}" defer></script>
+{% endblock %}

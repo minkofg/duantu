@@ -1,0 +1,9 @@
+{% with return_url=save_return_url|default:request.get_full_path %}
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'planning:candidates' %}" class="save-place-form">
+  {% csrf_token %}<input type="hidden" name="action" value="{% if saved %}remove{% else %}add{% endif %}">
+  <input type="hidden" name="place_code" value="{{ place.code }}"><input type="hidden" name="next" value="{{ return_url }}">
+  <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="{% if saved %}取消收藏{% else %}收藏{% endif %}{{ place.name }}" aria-pressed="{% if saved %}true{% else %}false{% endif %}">{% if saved %}已收藏{% else %}收藏{% endif %}</button>
+</form>
+{% else %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:login' %}?next={{ return_url|urlencode }}">收藏</a>{% endif %}
+{% endwith %}

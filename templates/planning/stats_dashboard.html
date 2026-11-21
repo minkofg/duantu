@@ -1,0 +1,161 @@
+{% extends "planning/stats_base.html" %}
+{% load ui l10n management_ui %}
+{% block title %}生成请求统计{% endblock %}
+{% block task_content %}
+<header class="console-page-heading"><h1>生成请求统计</h1></header>
+<nav class="console-stats-sections" aria-label="统计类别">{% for link in section_links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.label }}</a>{% endfor %}</nav>
+{% if section != 'generation' %}
+  {% include "planning/_management_metrics.html" %}
+{% else %}
+
+<div class="row g-3 mb-3 console-kpis">
+  <div class="col-md-3"><div class="panel"><div class="small text-muted">请求总数</div><div class="h5 mb-0">{{ summary.total }}</div></div></div>
+  <div class="col-md-3"><div class="panel"><div class="small text-muted">正式分母（可完整采集）</div><div class="h5 mb-0">{{ summary.formal_terminal }}</div><div class="small text-muted">全部已结束 {{ summary.terminal }} 条</div></div></div>
+  <div class="col-md-3"><div class="panel"><div class="small text-muted">处理中（单列）</div><div class="h5 mb-0">{{ summary.processing }}</div></div></div>
+  <div class="col-md-3">
+    <div class="panel">
+      <div class="small text-muted">通过率</div>
+      <div class="h5 mb-0">
+        {% if summary.pass_rate is None %}不适用{% else %}<span class="task-rate">{{ summary.pass_rate|management_percent }}</span> <small class="task-unit">{{ summary.pass_rate|floatformat:3 }}</small>{% endif %}
+      </div>
+      {% if summary.pass_rate_note %}<div class="small text-muted">{{ summary.pass_rate_note }}</div>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="panel mb-3">
+  <h2>筛选</h2>
+  <form method="get" class="row g-2"><div class="col-sm-3"><label class="form-label small" for="f-strategy">规划策略</label><select class="form-select form-select-sm" id="f-strategy" name="strategy"><option value="">全部策略</option>{% for value,label in strategies %}<option value="{{ value }}" {% if filters.strategy == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-sm-3">
+      <label class="form-label small" for="f-from">提交日期从（上海时区）</label>
+      <input class="form-control form-control-sm" type="date" id="f-from" name="date_from" value="{{ filters.date_from }}">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label small" for="f-to">到</label>
+      <input class="form-control form-control-sm" type="date" id="f-to" name="date_to" value="{{ filters.date_to }}">
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label small" for="f-mode">初始 / 剩余</label>
+      <select class="form-select form-select-sm" id="f-mode" name="mode">
+        <option value="">全部</option>
+        {% for value, label in modes %}
+          <option value="{{ value }}" {% if filters.mode == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label small" for="f-source">来源</label>
+      <select class="form-select form-select-sm" id="f-source" name="source">
+        <option value="">全部</option>
+        {% for value, label in sources %}
+          <option value="{{ value }}" {% if filters.source == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label small" for="f-outcome">结果分类</label>
+      <select class="form-select form-select-sm" id="f-outcome" name="outcome">
+        <option value="">全部</option>
+        {% for value, label in outcomes %}
+          <option value="{{ value }}" {% if filters.outcome == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label small" for="f-degraded">退化</label>
+      <select class="form-select form-select-sm" id="f-degraded" name="degraded">
+        <option value="">全部</option>
+        <option value="yes" {% if filters.degraded == "yes" %}selected{% endif %}>仅退化</option>
+        <option value="no" {% if filters.degraded == "no" %}selected{% endif %}>不含退化</option>
+      </select>
+    </div>
+    <div class="col-sm-2 d-flex align-items-end">
+      <button class="btn btn-sm btn-primary" type="submit">筛选</button>
+    </div>
+  </form>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="panel">
+      <h2>结果分布</h2>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>结果</th><th>数量</th></tr></thead>
+          <tbody>
+            {% for key, value in summary.counts.items %}
+              <tr><td>{{ key|outcome_label }} <small class="task-unit">({{ key }})</small><meter class="console-meter outcome-{{ key }}" value="{{ value|unlocalize }}" max="{{ summary.total|unlocalize }}" aria-label="{{ key|outcome_label }}"></meter></td><td class="console-number">{{ value }}</td></tr>
+            {% empty %}
+              <tr><td colspan="2" class="text-muted">没有数据。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="form-text mb-0">
+        退化 {{ summary.degraded }} 条（退化后由 GA 通过记最终通过，另标退化与首次可行阶段，不假称 AI 原始通过）。
+        {% if summary.legacy_note %}
+          <br>{{ summary.legacy_note }}
+          参考历史：已结束 {{ summary.legacy_terminal }} 条、通过 {{ summary.legacy_passed }} 条，
+          通过率 {% if summary.legacy_pass_rate is None %}不适用{% else %}{{ summary.legacy_pass_rate|floatformat:3 }}{% endif %}（仅参考）。
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="panel">
+      <h2>通过 / 未通过</h2>
+      {% if chart.has_data %}
+        <div class="console-bar-summary">
+          {% for label in chart.labels %}
+            <div class="console-bar-row">
+              {% if forloop.first %}
+              <span>{{ label }}</span><meter class="console-meter outcome-passed" value="{{ chart.values.0|unlocalize }}" max="{{ summary.terminal|unlocalize }}" aria-label="{{ label }}"></meter><strong>{{ chart.values.0 }}</strong>
+              {% else %}
+              <span>{{ label }}</span><meter class="console-meter outcome-constraint_failed" value="{{ chart.values.1|unlocalize }}" max="{{ summary.terminal|unlocalize }}" aria-label="{{ label }}"></meter><strong>{{ chart.values.1 }}</strong>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="placeholder-box">{{ chart.note }}</div>
+      {% endif %}
+      <h3 class="h6 mt-3">金额（分开三种口径）</h3>
+      <dl class="row small mb-0">
+        <dt class="col-7">已知估算合计（微元）</dt><dd class="col-5">{% include "planning/_task_value.html" with value=summary.money.known_estimate_micros unit="micros" %}</dd>
+        <dt class="col-7">未知用量调用数</dt><dd class="col-5">{{ summary.money.unknown_calls }}</dd>
+        <dt class="col-7">保守占用（微元）</dt><dd class="col-5">{% include "planning/_task_value.html" with value=summary.money.reserved_micros unit="micros" %}</dd>
+      </dl>
+      <p class="form-text mb-0">{{ summary.money.note }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel mb-3"><h2>通过路线的质量与耗时</h2>{% include "planning/_route_metrics.html" with metrics=summary.route_metrics %}<details class="tech"><summary>初始与剩余分别统计</summary><h3>初始</h3>{% include "planning/_route_metrics.html" with metrics=summary.route_metrics_by_mode.initial %}<h3>剩余</h3>{% include "planning/_route_metrics.html" with metrics=summary.route_metrics_by_mode.remaining %}</details></div><div class="panel"><h2>请求列表</h2>
+  <div class="table-responsive">
+    <table class="table table-compact mb-0">
+      <thead><tr><th>#</th><th>提交时间</th><th>初始/剩余</th><th>来源</th><th>策略</th><th>结果</th><th>错误码</th><th>退化</th><th>首次可行</th><th>最终来源</th><th>GA 运行</th><th>AI 批次</th><th></th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.created_at }}</td>
+            <td>{{ row.mode }}</td>
+            <td>{{ row.source }}</td><td>{{ row.strategy }}</td>
+            <td><span class="console-pill outcome-{{ row.status_code }}">{{ row.status }}</span></td>
+            <td>{% if row.error_code %}<span class="console-pill outcome-{{ row.status_code }}">{{ row.error_code|management_error_label|default:row.error_code }}</span>{% else %}—{% endif %}</td>
+            <td>{{ row.degraded|yesno_cn }}</td>
+            <td>{{ row.first_pass_stage|dash }}</td>
+            <td>{{ row.final_source|dash }}</td>
+            <td>{{ row.search_run_id|dash }}</td>
+            <td>{{ row.ai_batch_id|dash }}</td>
+            <td><a class="console-button console-button-subtle" href="{% url 'planning:request_summary' row.id %}">{% include "sharing/_route_icon.html" with icon="search" %}摘要</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="13" class="text-muted">该筛选组没有生成请求。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

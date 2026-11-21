@@ -1,0 +1,1 @@
+{% load management_ui %}{% if value == None %}—{% else %}<span data-raw-value="{{ value }}">{{ value|management_unit:unit|default:value }}</span>{% endif %}

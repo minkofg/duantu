@@ -1,0 +1,51 @@
+:root {
+  --bg-app: light-dark(#FAF8F4, #181C1A);
+  --bg-paper: light-dark(#F3EFE6, #2D332D);
+  --bg-card: light-dark(#FFFFFF, #222824);
+  --brand-dark: light-dark(#16483E, #BEE2CE);
+  --brand-primary: light-dark(#1E5B4F, #A9D7C0);
+  --brand-primary-soft: light-dark(#E6EFE9, #32483E);
+  --brand-accent: light-dark(#92462F, #F4B499);
+  --brand-header: light-dark(#16483E, #263E34);
+  --on-brand-header: #FFFFFF;
+  --on-brand: light-dark(#FFFFFF, #162A21);
+  --brand-success: var(--brand-primary);
+  --text-primary: light-dark(#1B242C, #F0EFE7);
+  --text-secondary: light-dark(#505954, #C7D0C7);
+  --text-muted: light-dark(#626A64, #AEBBB0);
+  --border-light: light-dark(#E2DDD3, #657368);
+  --border-strong: light-dark(#C5BEB1, #7C897E);
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --shadow-card: none;
+  --shadow-float: 0 10px 24px -10px rgb(27 36 44 / 24%);
+  --font-body: Inter, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-display: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  --brand: var(--brand-primary);
+  --brand-600: var(--brand-dark);
+  --brand-700: light-dark(#12382F, #CDE9D9);
+  --brand-050: var(--brand-primary-soft);
+  --accent: var(--brand-accent);
+  --accent-050: var(--bg-paper);
+  --warn: var(--brand-accent);
+  --warn-050: light-dark(#F7EBE2, #4B3228);
+  --danger: light-dark(#9B3027, #FFB6AC);
+  --danger-050: light-dark(#FAECE7, #502D29);
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --muted: var(--text-muted);
+  --line: var(--border-light);
+  --surface: var(--bg-card);
+  --canvas: var(--bg-app);
+  --radius: var(--radius-md);
+  --shadow: var(--shadow-card);
+}
+
+/* These surfaces follow system preference or the Admin theme switch. */
+:is(.admin-console, .manage-portal, .page-trip_detail, .page-review_conditions,
+    .page-compare, .page-ga_runs, .page-ga_run_detail, .page-ai_batches,
+    .page-ai_batch_detail, .page-ai_patch_detail, .page-catalog_diff) {
+  color-scheme: light dark;
+}
+html[data-theme="light"] :is(.admin-console, .manage-portal) { color-scheme: light; }
+html[data-theme="dark"] :is(.admin-console, .manage-portal) { color-scheme: dark; }

@@ -1,0 +1,20 @@
+{% load management_ui %}
+<p class="small">通过记录 {{ metrics.count }} 条</p>
+<div class="table-responsive">
+  <table class="table">
+    <thead><tr><th>指标</th><th>有效样本</th><th>缺失</th><th>最小</th><th>中位数</th><th>均值</th><th>最大</th></tr></thead>
+    <tbody>
+    {% for item in metrics.fields %}
+      {% with unit=item.key|metric_unit %}
+      <tr>
+        <td>{{ item.label }}</td><td>{{ item.n }}</td><td>{{ item.missing }}</td>
+        <td>{% include "planning/_task_value.html" with value=item.min unit=unit %}</td>
+        <td>{% include "planning/_task_value.html" with value=item.median unit=unit %}</td>
+        <td>{% include "planning/_task_value.html" with value=item.mean unit=unit %}</td>
+        <td>{% include "planning/_task_value.html" with value=item.max unit=unit %}</td>
+      </tr>
+      {% endwith %}
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

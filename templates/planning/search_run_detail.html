@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}运行 #{{ run.pk }} · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-1">生成方案的结果</h1>
+    <div class="small text-muted">
+      第 {{ run.pk }} 次生成 · {{ run.get_source_display }} · {{ run.get_status_display }}
+      {% if run.preview %} · 已生成可比较的预览{% endif %}
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ga_runs' trip.pk %}">生成列表</a>
+  </div>
+</div>
+
+<div class="sc-stack">
+  {% if run.failure_reason %}
+    <div class="alert {% if run.status == "failed" %}alert-warning{% else %}alert-info{% endif %} py-2 mb-0">
+      {{ run.failure_reason }}
+    </div>
+  {% endif %}
+
+  {% if run.status == "no_feasible" %}
+    <div class="alert alert-warning py-2 mb-0">
+      <strong>预算内未发现可行方案。</strong>
+      这不代表所有方案都无解；可以调整预算、必去景点或起返时刻后重跑。下面是这一轮里预算内最好的诊断结果。
+    </div>
+  {% endif %}
+
+  {% if run.best_result.next_steps %}
+    <div class="alert alert-info py-2 mb-0">
+      <strong>下一步可以这样做：</strong>
+      <ul class="mb-0 small">
+        {% for hint in run.best_result.next_steps %}<li>{{ hint }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">{% if run.preview %}看时间线并确认采用{% else %}这一轮没有可采用的方案{% endif %}</h2>
+        <p class="sc-desc">
+          {% if run.preview %}
+            生成不会自动采用；请在比较页确认顺序、结束时刻与累计门票后再采用。
+          {% else %}
+            可以回工作台放宽条件或用默认参数重新生成；系统不会把「未发现可行解」当成整体无解。
+          {% endif %}
+        </p>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div>
+        {% if run.preview %}
+          <a class="btn btn-primary" href="{% url 'planning:compare' trip.pk run.preview.pk %}">
+            进入比较与采用
+          </a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'planning:trip_detail' trip.pk %}#generate">回工作台重新生成</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">这一轮的结论</h2>
+        <p class="sc-desc">汇总本轮找到的最好路线、交通耗时与条件满足情况</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if run.best_result.summary %}
+        <dl class="sc-summary-grid">
+          <div class="sc-stat-tile">
+            <dt>是否找到可行方案</dt>
+            <dd class="{% if run.status == 'succeeded' %}is-positive{% else %}is-danger{% endif %}">
+              {% if run.status == "succeeded" %}是{% elif run.status == "no_feasible" %}预算内未发现{% else %}没有生成成功{% endif %}
+            </dd>
+          </div>
+          <div class="sc-stat-tile"><dt>正式通过（含资料与执行阻断）</dt><dd>{{ run.best_result.formally_passed|yesno_cn }}</dd></div>
+          <div class="sc-stat-tile"><dt>交通合计</dt><dd>{{ run.best_result.summary.drive_seconds|minutes }}</dd></div>
+          <div class="sc-stat-tile"><dt>预算偏差</dt><dd>{{ run.best_result.summary.overrun_cents|cents }}</dd></div>
+          <div class="sc-stat-tile">
+            <dt>时间偏差</dt>
+            <dd>{% if run.best_result.summary.overrun_seconds %}{{ run.best_result.summary.overrun_seconds|minutes }}（超出）{% else %}未超出{% endif %}</dd>
+          </div>
+          <div class="sc-stat-tile"><dt>兴趣分 / 计划景点数</dt><dd>{{ run.best_result.summary.interest_score|dash }} / {{ run.best_result.summary.planned_count|dash }}</dd></div>
+        </dl>
+        <div class="sc-stat-tile">
+          <dt>景点顺序</dt>
+          <dd class="mt-1">{{ best_route_names|dash }}</dd>
+        </div>
+      {% else %}
+        <p class="small text-muted mb-0">这一轮没有可展示的最好结论（没有生成成功或没有核算结果）。</p>
+      {% endif %}
+
+      {% if run.best_result.conflicts %}
+        <div>
+          <h3 class="h6">冲突与阻断</h3>
+          <ul class="small mb-0">
+            {% for conflict in run.best_result.conflicts %}
+              <li>
+                {{ conflict.message }}
+                {% if conflict.source == "adapter" %}<span class="sc-badge is-warn ms-1">执行状态阻断</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      {% for error in run.best_result.errors %}
+        <div class="small text-danger">{{ error.message }}</div>
+      {% endfor %}
+
+      <details class="tech mt-0">
+        <summary>技术详情：结论码、停止原因与原始口径</summary>
+        <div class="tech-body">
+          <div>核算器原始结论：{{ run.best_result.raw_formally_passed|yesno_cn }}</div>
+          <div>停止原因：{% if run.stop_reason %}{{ run.stop_reason_label }}（<span class="mono">{{ run.stop_reason }}</span>）{% else %}—{% endif %}</div>
+          <div>交通总秒：<span class="mono">{{ run.best_result.summary.drive_seconds|dash }}</span></div>
+          <div>时间超限秒：<span class="mono">{{ run.best_result.summary.overrun_seconds|dash }}</span></div>
+          <div>预算超限分：<span class="mono">{{ run.best_result.summary.overrun_cents|dash }}</span></div>
+          {% if run.best_order %}
+            <div>最好路线编码：<span class="mono">{{ run.best_order|join:"," }}</span></div>
+          {% endif %}
+          {% for conflict in run.best_result.conflicts %}<div class="mono">{{ conflict.code }}</div>{% endfor %}
+          {% for error in run.best_result.errors %}<div class="mono">{{ error.code }}</div>{% endfor %}
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <details class="tech mt-0" id="tech">
+    <summary>技术详情：原始参数、计数、版本、每一代摘要与可重放依据</summary>
+    <div class="tech-body">
+      <div class="small mb-2">
+        行程修订号 / 资料修订号：<span class="mono">{{ run.trip_revision }} / {{ run.catalog_revision }}</span> ·
+        算法版本：<span class="mono">{{ run.algorithm_version|dash }}</span> ·
+        快照指纹：<span class="mono">{{ run.snapshot_key|dash }}</span> ·
+        随机种子：<span class="mono">{{ run.seed }}</span> ·
+        实测耗时：{{ run.duration_ms }} ms（实测值，不是性能承诺）
+      </div>
+
+      <h3 class="h6">参数</h3>
+      <dl class="row small mb-3">
+        {% for key, value in run.params.items %}
+          <dt class="col-8 mono">{{ key }}</dt><dd class="col-4 mono">{{ value|dash }}</dd>
+        {% endfor %}
+      </dl>
+
+      <h3 class="h6">计数</h3>
+      <dl class="row small mb-3">
+        <dt class="col-8">评价提交（含重复与命中）</dt><dd class="col-4 mono">{{ run.counts.submissions|dash }}</dd>
+        <dt class="col-8">实际核算次数</dt><dd class="col-4 mono">{{ run.counts.calculations|dash }}</dd>
+        <dt class="col-8">缓存命中</dt><dd class="col-4 mono">{{ run.counts.cache_hits|dash }}</dd>
+        <dt class="col-8">精英沿用已知评价</dt><dd class="col-4 mono">{{ run.counts.elite_reused|dash }}</dd>
+        <dt class="col-8">精英重新评价</dt><dd class="col-4 mono">{{ run.counts.elite_evaluated|dash }}</dd>
+        <dt class="col-8">独立最终复核</dt><dd class="col-4 mono">{{ run.counts.final_verifications|dash }}</dd>
+        <dt class="col-8">核算入口异常</dt><dd class="col-4 mono">{{ run.counts.errors|dash }}</dd>
+        <dt class="col-8">首次可行评价位置</dt>
+        <dd class="col-4 mono">{% if run.first_feasible_submission is not None %}{{ run.first_feasible_submission }}{% else %}未发现{% endif %}</dd>
+        <dt class="col-8">历史最好目标</dt><dd class="col-4 mono">{{ run.history_best_key|dash }}</dd>
+      </dl>
+      <p class="small text-muted">
+        最终复核绕过缓存、单独计数，不占用内部评价预算；“核算入口异常”只统计程序异常。
+      </p>
+
+      <h3 class="h6">逐代摘要</h3>
+      <div class="table-responsive">
+        <table class="table table-compact mb-3">
+          <thead><tr><th>代</th><th>累计提交</th><th>最好名次</th><th>兴趣分</th><th>景点数</th><th>交通秒</th><th>最好路线</th></tr></thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>{{ row.generation|dash }}</td>
+                <td>{{ row.submissions|dash }}</td>
+                <td>{{ row.best_rank|dash }}</td>
+                <td>{{ row.best_interest|dash }}</td>
+                <td>{{ row.best_planned|dash }}</td>
+                <td>{{ row.best_drive_seconds|dash }}</td>
+                <td class="mono">{{ row.best_order|join:","|dash }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="7" class="text-muted">没有逐代摘要。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h6">可重放的持久依据</h3>
+      {% if run.has_replay_basis %}
+        <p class="small mb-2">
+          本运行保存了**当时实际搜索用的完整不可变输入**与实际引用的资料/路段版本；
+          重放只读这份快照，不会重读当前条件、资料或执行事实。
+        </p>
+        <form method="post" action="{% url 'planning:ga_run_replay' trip.pk run.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-primary" type="submit">按原种子与参数重放</button>
+        </form>
+        {% if replay_error %}
+          <div class="alert alert-warning py-2 mt-2 mb-0">{{ replay_error }}</div>
+        {% endif %}
+        {% if replay %}
+          <div class="mt-2 small">
+            <div>重放状态：{{ replay.replay_status }}（原：{{ run.status }}；一致={{ replay.matches_status|yesno_cn }}）</div>
+            <div>重放路线：<span class="mono">{{ replay.replay_best_order|join:","|dash }}</span>
+              （与原路线一致={{ replay.matches_route|yesno_cn }}）</div>
+            <div>计数一致：{% for key, ok in replay.counts_match.items %}{{ key }}={{ ok|yesno_cn }} {% endfor %}</div>
+            <div>重放停止原因：<span class="mono">{{ replay.replay_stop_reason }}</span>；重放耗时 {{ replay.replay_duration_ms }} ms</div>
+            <div>
+              算法版本：原 <span class="mono">{{ replay.original_algorithm_version|dash }}</span> →
+              当前 <span class="mono">{{ replay.replay_algorithm_version }}</span>
+              （版本一致={{ replay.algorithm_version_matches|yesno_cn }}；
+              是否承诺精确复现={{ replay.exact_reproduction_claimed|yesno_cn }}）
+            </div>
+            <div class="text-muted">{{ replay.determinism_note }}</div>
+            <div class="text-muted">{{ replay.note }}</div>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="alert alert-secondary py-2 mb-0">
+          历史依据缺失，无法重放：这条运行记录没有保存完整搜索输入，不能回填当前资料伪造。
+        </div>
+      {% endif %}
+
+      <h3 class="h6 mt-3">实际引用的版本</h3>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>对象</th><th>版本 id</th></tr></thead>
+          <tbody>
+            {% for code, version_id in run.used_versions.items %}
+              <tr><td>{{ code }}</td><td class="mono">{{ version_id }}</td></tr>
+            {% endfor %}
+            {% for key, leg_id in run.used_legs.items %}
+              <tr><td>{{ key }}</td><td class="mono">{{ leg_id }}</td></tr>
+            {% empty %}
+              {% if not run.used_versions %}<tr><td colspan="2" class="text-muted">未记录版本引用。</td></tr>{% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</div>
+{% endblock %}

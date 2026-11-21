@@ -1,0 +1,7 @@
+{% if not trip %}{% if chat_turns or values %}
+  <form method="post" action="{% url 'planning:assistant' %}" data-assistant-reset>
+    {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+    <input type="hidden" name="draft_version" value="{{ draft_version }}"><input type="hidden" name="action" value="reset">
+    <button type="submit" data-assistant-action="reset" class="btn btn-sm btn-outline-secondary">重新开始</button>
+  </form>
+{% endif %}{% endif %}

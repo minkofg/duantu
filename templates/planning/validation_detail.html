@@ -1,0 +1,76 @@
+{% extends "planning/stats_base.html" %}
+{% load ui management_ui %}
+{% block title %}验证批次 {{ batch_id }}{% endblock %}
+{% block task_content %}
+<header class="console-page-heading">
+  <a class="console-back" href="{% url 'planning:validation_index' %}">{% include "sharing/_route_icon.html" with icon="back" %}批次列表</a>
+  <h1>验证批次</h1>
+  <p class="console-muted"><code>{{ batch_id }}</code> <span class="console-pill">历史批次</span></p>
+</header>
+
+
+{% experiment_group_comparison rows as comparison %}
+<section class="panel task-comparison" aria-labelledby="task-comparison-title">
+  <div class="console-section-head"><h2 id="task-comparison-title">A 组与 B 组对比</h2><span class="console-pill">当前筛选</span></div>
+  <div class="task-comparison-grid">
+  {% for group in comparison %}
+    <div class="task-comparison-group">
+      <span class="console-pill{% if group.key == 'fixture' %} is-indigo{% endif %}">{{ group.label }}</span>
+      <dl>
+        <div><dt>平均搜索耗时</dt><dd>{% include "planning/_task_value.html" with value=group.mean_ms unit="milliseconds" suffix="毫秒" %}</dd><small>{{ group.timed }} 条有耗时记录</small></div>
+        <div><dt>通过率</dt><dd>{{ group.pass_rate|management_percent }}</dd><small>{{ group.passed }} / {{ group.count }} 条</small></div>
+      </dl>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="frozen-title">
+  <h2 id="frozen-title">冻结条件</h2>
+  <dl class="console-metric-grid console-frozen-metrics">
+    <div><dt>计划运行</dt><dd>{{ summary.denominator.planned_logical_runs }}</dd></div>
+    <div><dt>正常对照</dt><dd>{{ summary.denominator.main_control_runs }}</dd></div>
+    <div><dt>故障诊断</dt><dd>{{ summary.denominator.diagnostic_runs }}</dd></div>
+    <div><dt>请求模型</dt><dd>{{ step.model_request.requested_model }}</dd></div>
+  </dl>
+  <details class="console-drawer">
+    <summary>搜索参数、固定种子与分组规则</summary>
+    <div class="console-key-columns">
+      <section><h3>搜索参数</h3><dl>{% for key,value in step.params.items %}<dt><code>{{ key }}</code></dt><dd>{{ value }}</dd>{% endfor %}</dl></section>
+      <section><h3>模型请求参数</h3><dl>{% for key,value in step.model_request.generation_params.items %}<dt><code>{{ key }}</code></dt><dd>{{ value }}</dd>{% endfor %}</dl></section>
+      <section><h3>固定种子</h3><ul class="console-seeds">{% for value in step.seeds %}<li>{{ value }}</li>{% endfor %}</ul></section>
+      <section><h3>分组规则</h3><dl>{% for key,value in step.rules.items %}<dt><code>{{ key }}</code></dt><dd>{{ value }}</dd>{% endfor %}</dl></section>
+    </div>
+  </details>
+  <p class="console-muted console-cost-line">按冻结价格估算 {% include "planning/_task_value.html" with value=summary.model.cost.estimated_by_frozen_price_micros unit="micros" suffix="微元" %} · 供应商可核实实扣 {% if summary.model.cost.actual_verifiable_micros is None %}未知{% else %}{% include "planning/_task_value.html" with value=summary.model.cost.actual_verifiable_micros unit="micros" suffix="微元" %}{% endif %}</p>
+</section>
+
+<section class="panel" aria-labelledby="validation-results">
+  <div class="console-section-head"><h2 id="validation-results">运行结果</h2><span class="console-pill">{{ rows|length }} 条运行</span></div>
+  <form method="get" class="console-validation-form">
+    <label>场景<select class="form-select" name="task"><option value="">全部场景</option>{% for value in tasks %}<option {% if value == task %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+    <label>随机种子<input class="form-control" name="seed" value="{{ seed }}" placeholder="随机种子" aria-label="随机种子"></label>
+    <button class="btn btn-primary">筛选</button>
+  </form>
+  <div class="table-responsive"><table class="table console-pair-table">
+    <thead><tr><th>场景</th><th>组别</th><th class="console-number">种子</th><th>结果</th><th class="console-number">兴趣</th><th class="console-number">景点数</th><th class="console-number">交通耗时</th><th class="console-number">搜索耗时</th><th>停止原因</th></tr></thead>
+    <tbody>{% for pair in pair_page %}{% for row in pair %}
+      <tr data-pair="{{ row.task_id }}:{{ row.seed }}">
+        <td>{{ row.task_id }}{% if row.fault_injected %} <span class="console-pill is-amber">人工故障</span>{% endif %}</td>
+        <td><span class="console-pill {% if row.group == 'fixture' %}is-indigo{% endif %}" title="{{ row.group_label }}">{% if row.group == 'fixture' %}B组·AI初始化{% elif row.group == 'random' %}A组·纯GA{% else %}{{ row.group_label }}{% endif %}</span></td>
+        <td class="console-number">{{ row.seed }}</td>
+        <td><span class="console-pill {% if row.formally_passed %}is-green{% else %}is-amber{% endif %}">{{ row.formally_passed|yesno:'通过,未通过' }}</span></td>
+        <td class="console-number">{{ row.quality.interest_score|default_if_none:'—' }}</td>
+        <td class="console-number">{{ row.quality.planned_count|default_if_none:'—' }}</td>
+        <td class="console-number">{% include "planning/_task_value.html" with value=row.quality.drive_seconds unit="seconds" %}</td>
+        <td class="console-number">{% include "planning/_task_value.html" with value=row.timing.search_ms unit="milliseconds" %}</td>
+        <td title="{{ row.stop_reason }}">{{ row.stop_reason|stop_label|dash }}{% if row.stop_reason == 'budget_exhausted' %} <small class="task-unit">({{ row.stop_reason }})</small>{% endif %}</td>
+      </tr>
+    {% endfor %}{% empty %}<tr><td colspan="9" class="console-muted">没有符合筛选条件的运行记录。</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <nav class="console-pagination" aria-label="实验配对分页">
+    <span>第 {{ pair_page.number }} / {{ pair_page.paginator.num_pages }} 页 · {{ pair_page.paginator.count }} 组场景与种子 · A/B 不拆页</span>
+    <div>{% if pair_page.has_previous %}<a class="console-button console-button-subtle" href="?{{ pair_page_query }}&amp;page={{ pair_page.previous_page_number }}">上一页</a>{% endif %}{% if pair_page.has_next %}<a class="console-button console-button-subtle" href="?{{ pair_page_query }}&amp;page={{ pair_page.next_page_number }}">下一页</a>{% endif %}</div>
+  </nav>
+</section>
+{% endblock %}

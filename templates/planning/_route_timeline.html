@@ -1,0 +1,22 @@
+<div class="route-track">
+{% load ui %}
+<div class="timeline-origin"><span class="track-terminal" aria-hidden="true"></span><div>从 {{ origin_label }} 出发</div></div>
+{% for stop in route_rows %}
+{% if stop.kind == 'visit' or stop.kind == 'fixed_activity' %}
+<article class="route-stop day-stop" data-stop-code="{{ stop.code }}">
+  <details class="stop-detail" {% if form_error and show_progress and form_values.place_code == stop.code and request.resolver_match.url_name == 'report' %}open{% endif %}>
+    <summary>
+      <span class="stop-number">{{ stop.number|default:'游' }}</span>
+      <span class="stop-summary"><span class="stop-time">{% if stop.kind == 'fixed_activity' %}预计{% else %}计划{% endif %} {{ stop.start_sod|hhmm }}—{{ stop.end_sod|hhmm }}</span><strong>{{ stop.name }}</strong><span class="stop-tags">{% if stop.must %}<span>必去</span>{% endif %}{% if stop.duration %}<span>{{ stop.duration|minutes }}</span>{% endif %}{% if stop.code in condition.reserved_codes %}<span class="visit-badge is-ready">已确认预约</span>{% elif stop.version.requires_reservation_status == 'unknown' %}<span class="visit-badge is-pending">预约待核实</span>{% elif stop.version.requires_reservation %}<span class="visit-badge is-pending">需预约</span>{% endif %}</span></span>
+      <span class="stop-thumb">{% include "planning/_place_art.html" with code=stop.code place=stop.place %}</span><span class="stop-chevron" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
+    </summary>
+    <div class="stop-content">{% if stop.place.summary %}<p>{{ stop.place.summary|truncatechars:100 }}</p>{% endif %}<dl><div><dt>计划停留</dt><dd>{{ stop.duration|minutes }}</dd></div><div><dt>成人基础票</dt><dd>{{ stop.version.ticket_cents|cents }}</dd></div></dl><a href="{% url 'catalog:place_detail' stop.code %}">景点资料 →</a>
+    {% if show_progress and trip.status == 'in_progress' and stop.place %}{% include "execution/_stop_records.html" %}{% endif %}</div>
+  </details>
+  {% if show_progress %}<div class="route-progress">{% if stop.visit.result == 'completed' %}<span class="progress-complete">✓ 已确认完成</span>{% elif stop.visit.result == 'left_early' %}<span>已提前离开</span>{% elif stop.visit.leave_sod != None and stop.visit %}<span>已离开 · 结果未确认</span>{% elif stop.visit.is_in_progress %}<span>已记录开始游览</span>{% elif stop.visit.arrive_sod != None and stop.visit %}<span>已记录到达</span>{% else %}<span>进度未记录</span>{% endif %}</div>{% endif %}
+  <div class="stop-actions"><button type="button" data-map-target="{{ stop.code }}" aria-pressed="false">{% include "sharing/_route_icon.html" with icon="pin" %}查看位置</button>{% if stop.navigation_url %}<a class="stop-navigation" data-map-navigation data-place-name="{{ stop.name }}" data-amap-url="{{ stop.navigation_urls.amap }}" data-baidu-url="{{ stop.navigation_urls.baidu }}" href="{{ stop.navigation_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ stop.navigation_label }}到{{ stop.name }}的参考位置">{% include "sharing/_route_icon.html" with icon="arrow" %}<span data-map-nav-label>{{ stop.navigation_label }} ↗</span></a>{% endif %}{% if stop.can_review %}<a href="{% url 'catalog:place_detail' stop.code %}#place-reviews">景点评价</a>{% endif %}{% if show_progress and trip.status == 'in_progress' %}{% if stop.can_record %}<button type="button" data-trip-action="time" data-place-code="{{ stop.code }}">调整后续</button>{% endif %}{% if stop.can_skip %}<button type="button" data-trip-action="skip" data-place-code="{{ stop.code }}">跳过这里</button>{% endif %}{% endif %}</div>
+</article>
+{% else %}<div class="timeline-transfer"><span class="track-connection" aria-hidden="true"></span><span>{% if stop.kind == 'drive' %}驾车 {{ stop.duration|minutes }}{% elif stop.kind == 'rest' %}休息 {{ stop.start_sod|hhmm }}—{{ stop.end_sod|hhmm }}{% else %}等待 {{ stop.duration|minutes }}{% endif %}</span></div>{% endif %}
+{% endfor %}
+<div class="timeline-origin timeline-return"><span class="track-terminal" aria-hidden="true"></span><div>{% if trip.day_destination %}到达 {{ trip.day_destination.name }}{% else %}返回 {{ origin_label }}{% endif %}</div></div>
+</div>

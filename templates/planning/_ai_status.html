@@ -1,0 +1,38 @@
+{% load ui %}
+{% if ai %}
+  <div class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h3 class="sc-title">系统内 DeepSeek</h3>
+        <p class="sc-desc">{{ ai.note }}</p>
+      </div>
+      <span class="sc-badge {% if ai.live_available %}is-ok{% else %}is-warn{% endif %}">
+        {% if ai.live_available %}已就绪{% else %}当前不可用{% endif %}
+      </span>
+    </div>
+    <div class="sc-body">
+      <dl class="sc-summary-grid">
+        <div class="sc-stat-tile"><dt>已使用额度</dt><dd>{{ ai.budget.spent_cents|cents }}</dd></div>
+        <div class="sc-stat-tile"><dt>预留额度</dt><dd>{{ ai.budget.reserved_cents|cents }}</dd></div>
+        <div class="sc-stat-tile"><dt>总额度</dt><dd>{{ ai.budget.budget_cents|cents }}</dd></div>
+      </dl>
+      {% if ai.blockers %}
+        <ul class="small text-muted mb-0">
+          {% for item in ai.blockers %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      <details class="tech mt-0">
+        <summary>技术详情：模型与价格口径</summary>
+        <div class="tech-body">
+          <div>模型：<span class="mono">{{ ai.model_id|default:"—" }}</span></div>
+          <div>提示模板版本：<span class="mono">{{ ai.prompt_version }}</span></div>
+          <div>价格表版本：<span class="mono">{{ ai.budget.effective_price_version|default:"未配置" }}</span>
+            {% if ai.budget.effective_price_source_date %}（来源日期 {{ ai.budget.effective_price_source_date }}）{% endif %}</div>
+          <div>预算原始口径（分）：已结算 <span class="mono">{{ ai.budget.spent_cents }}</span> /
+            已预留 <span class="mono">{{ ai.budget.reserved_cents }}</span> /
+            总额 <span class="mono">{{ ai.budget.budget_cents }}</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+{% endif %}

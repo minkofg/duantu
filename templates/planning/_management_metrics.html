@@ -1,0 +1,57 @@
+{% load management_ui ui %}
+<form method="get" class="console-period-filter">
+  <input type="hidden" name="section" value="{{ section }}">
+  <div><label for="f-from">提交日期从</label><input class="form-control" id="f-from" type="date" name="date_from" value="{{ filters.date_from }}"></div>
+  <div><label for="f-to">到</label><input class="form-control" id="f-to" type="date" name="date_to" value="{{ filters.date_to }}"></div>
+  <div><label for="f-result">记录结果</label><select class="form-select" id="f-result" name="metric_status"><option value="">全部结果</option>{% for value,label in metrics.result_choices %}<option value="{{ value }}"{% if metrics.status_filter == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div><label for="f-error">失败类型</label><select class="form-select" id="f-error" name="metric_error"><option value="">全部类型</option>{% for value,label in metrics.error_choices %}<option value="{{ value }}"{% if metrics.error_filter == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <button type="submit" class="btn btn-primary">筛选</button>
+</form>
+
+{% if section == 'multiday' %}
+<section aria-labelledby="cross-day-metrics" class="panel mb-3">
+  <h2 id="cross-day-metrics">跨日规划</h2>
+  <dl class="console-metric-strip">
+    <div><dt>生成请求</dt><dd>{{ metrics.total }}</dd></div>
+    <div><dt>生成成功</dt><dd>{{ metrics.passed }}</dd></div>
+    <div><dt>未生成</dt><dd>{{ metrics.failed }}</dd></div>
+    <div><dt>处理中</dt><dd>{{ metrics.processing }}</dd></div>
+    <div><dt>成功率</dt><dd>{% if metrics.pass_rate is None %}—{% else %}{{ metrics.pass_rate|management_percent }}{% endif %}</dd></div>
+    <div><dt>平均耗时</dt><dd>{% include "planning/_management_value.html" with value=metrics.duration_ms unit="milliseconds" %}</dd></div>
+  </dl>
+  <div class="console-saved-summary"><span>已采集请求中采用 <strong>{{ metrics.adopted }}</strong> 次</span><span>当前保存计划 <strong>{{ metrics.saved_plans }}</strong> 份，其中已采用 <strong>{{ metrics.saved_adopted }}</strong> 份</span></div>
+  <details class="tech"><summary>统计范围</summary><p>概览按提交日期统计；记录结果与失败类型只筛选下方记录。</p><p>{% if metrics.collection_started %}生成结果从 {{ metrics.collection_started }} 开始采集；更早的失败请求和已删除历史计划无法回填。{% else %}生成结果从本次更新后的首次请求开始采集。{% endif %}保存计划数量包括仍存在的历史计划；表单校验未通过的提交不算生成请求。按请求标识与内容合并重试，成功后的重放和重复采用不重复计数。</p></details>
+</section>
+<section class="panel"><h2>生成记录 <small class="console-record-count">{{ metrics.record_total }} 条</small></h2><div class="table-responsive"><table class="table table-compact mb-0">
+  <thead><tr><th>提交时间</th><th>行程天数</th><th>游览天数</th><th>结果</th><th>耗时</th><th>采用</th><th>运行摘要</th></tr></thead>
+  <tbody>{% for row in metrics.rows %}<tr>
+    <td>{{ row.created_at }}</td><td class="console-number">{{ row.days|dash }}</td><td class="console-number">{{ row.active_days|dash }}</td>
+    <td><span class="console-pill outcome-{{ row.status }}">{{ row.label }}</span>{% if row.message %}<div class="console-row-message">{{ row.message }}</div>{% endif %}</td>
+    <td>{% include "planning/_management_value.html" with value=row.duration_ms unit="milliseconds" %}</td><td>{% if row.status == 'passed' %}{{ row.adopted|yesno_cn }}{% else %}—{% endif %}</td>
+    <td>{% if row.counts %}<details class="tech"><summary>查看运行摘要</summary><dl class="console-mini-metrics"><div><dt>评价提交</dt><dd>{{ row.counts.submissions|dash }}</dd></div><div><dt>缓存命中</dt><dd>{{ row.counts.cache_hits|dash }}</dd></div><div><dt>实际核算</dt><dd>{{ row.counts.calculations|dash }}</dd></div></dl><p>{{ row.stop_reason|stop_label }}</p></details>{% else %}{{ row.error_code|default:'—' }}{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="7">没有符合筛选条件的生成记录。</td></tr>{% endfor %}</tbody>
+</table></div>{% include "planning/_management_pagination.html" %}</section>
+{% else %}
+<section aria-labelledby="assistant-metrics" class="panel mb-3">
+  <h2 id="assistant-metrics">AI 助手</h2>
+  <dl class="console-metric-strip">
+    <div><dt>独立请求</dt><dd>{{ metrics.total }}</dd></div><div><dt>已解析</dt><dd>{{ metrics.passed }}</dd></div>
+    <div><dt>处理失败</dt><dd>{{ metrics.failed }}</dd></div><div><dt>处理中</dt><dd>{{ metrics.processing }}</dd></div>
+    <div><dt>平均耗时</dt><dd>{% include "planning/_management_value.html" with value=metrics.duration_ms unit="milliseconds" %}</dd></div>
+  </dl>
+  <details class="tech"><summary>统计范围</summary><p>概览按提交日期统计；记录结果与失败类型只筛选下方记录。</p><p>同一请求重放只记一次。已解析表示助手回复可处理，不表示已生成或采用路线。耗时从本次更新后开始采集；仅展示运行摘要，不展开私人对话。</p></details>
+</section>
+<section class="panel mb-3"><h2>调用与费用</h2>
+  <dl class="console-metric-strip">
+    <div><dt>调用账项</dt><dd>{{ metrics.calls }}</dd></div><div><dt>已知费用估算</dt><dd>{% include "planning/_management_value.html" with value=metrics.known_micros unit="micros" %}</dd></div>
+    <div><dt>未知用量调用</dt><dd>{{ metrics.unknown_calls }}</dd></div><div><dt>保守占用</dt><dd>{% include "planning/_management_value.html" with value=metrics.reserved_micros unit="micros" %}</dd></div>
+    <div><dt>未发送并释放</dt><dd>{{ metrics.released }}</dd></div><div><dt>系统预算可用</dt><dd>{% include "planning/_management_value.html" with value=metrics.budget_remaining unit="micros" %}</dd></div>
+  </dl>
+  <details class="tech"><summary>费用口径</summary><p>费用按筛选日期内的助手调用账项汇总，为用量与价格快照估算，不是账户实扣。未知用量及正在预留的金额单列；系统预算可用额是当前全系统额度，不随日期筛选。</p></details>
+</section>
+<section class="panel"><h2>助手请求 <small class="console-record-count">{{ metrics.record_total }} 条</small></h2><div class="table-responsive"><table class="table table-compact mb-0">
+  <thead><tr><th>提交时间</th><th>处理结果</th><th>模型</th><th>耗时</th></tr></thead><tbody>
+  {% for row in metrics.rows %}<tr><td>{{ row.created_at }}</td><td><span class="console-pill outcome-{{ row.status }}">{{ row.label }}</span></td><td>{{ row.model|default:'—' }}</td><td>{% include "planning/_management_value.html" with value=row.duration_ms unit="milliseconds" %}</td></tr>
+  {% empty %}<tr><td colspan="4">没有符合筛选条件的助手请求。</td></tr>{% endfor %}
+  </tbody></table></div>{% include "planning/_management_pagination.html" %}</section>
+{% endif %}

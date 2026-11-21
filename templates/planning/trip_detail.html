@@ -1,0 +1,775 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ trip.name }} · 工作台{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-1">{{ trip.name }}</h1>
+    <div class="small text-muted">
+      行程日期 {{ trip.trip_date }} · 状态 {{ trip.get_status_display }}
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'execution:detail' trip.pk %}">执行页</a>
+    {% if trip.status != 'in_progress' and not trip.multiday_id %}
+      {% include "planning/_delete_trip.html" %}
+    {% endif %}
+  </div>
+</div>
+
+{% include "_steps.html" with current_step=workflow_step trip=trip on_workbench=True %}
+
+<div class="next-step workflow-actions mb-3">
+  <span class="visually-hidden">下一步</span>
+  {% if next_step.url_name %}
+    <a class="btn btn-sm btn-primary" href="{% url next_step.url_name trip.pk %}">{{ next_step.label }}</a>
+  {% else %}
+    <a class="btn btn-sm btn-primary" href="{{ next_step.anchor }}">{{ next_step.label }}</a>
+  {% endif %}
+  <a href="#map">地图与执行</a>
+  <a href="#tech">技术详情</a>
+</div>
+
+{% if form_error %}
+  <div class="alert alert-danger py-2">
+    <strong>{{ form_error.code }}</strong>：{{ form_error.message }}
+    <div class="small">已保留你刚才填写的内容，修改后可直接再次提交。</div>
+    {% if form_error.detail %}
+      <ul class="small mb-0">
+        {% for key, value in form_error.detail.items %}<li>{{ key }}：{{ value }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if plan_status.has_plan %}
+  {% if plan_status.condition_stale or plan_status.catalog_stale or plan_status.condition_date_stale or plan_status.execution_updated or not plan_status.current_formally_passed %}
+    <div class="alert alert-warning py-2">
+      <strong>当前计划 v{{ plan_status.plan_version_no }}</strong>（依据条件 v{{ plan_status.plan_condition_version_no }}）：
+      {% if plan_status.condition_stale %}
+        确认条件已更新，需要重新核算并采用后才能开始。
+      {% elif plan_status.condition_date_stale %}
+        行程日期已改，需要重新确认条件与预约。
+      {% elif plan_status.catalog_stale %}
+        本次计划依据的公共资料已变化，需要重新核算并采用。
+      {% elif plan_status.execution_updated or not plan_status.current_formally_passed %}
+        执行已更新，当前状态与采用时的核算结论不同，需要重新核算剩余行程。
+      {% endif %}
+      {% if plan_status.live_result %}
+        <div class="small mt-1">
+          当前剩余核算：时间轴可行={{ plan_status.live_result.timeline_feasible|yesno_cn }}，
+          预算通过={{ plan_status.live_result.budget_passed|yesno_cn }}，
+          正式通过={{ plan_status.live_result.formally_passed|yesno_cn }}
+          {% if plan_status.live_result.cumulative_ticket_cents is not None %}
+            ，累计门票 {{ plan_status.live_result.cumulative_ticket_cents|cents }}
+          {% endif %}
+          {% if plan_status.live_result.budget_overrun_cents %}
+            ，超出预算 {{ plan_status.live_result.budget_overrun_cents|cents }}
+          {% endif %}
+        </div>
+        {% for conflict in plan_status.live_result.conflicts %}
+          <div class="small">{{ conflict.code }}：{{ conflict.message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% if catalog_diff %}
+        <a class="ms-2" href="{% url 'planning:catalog_diff' trip.pk %}">查看资料差异（{{ catalog_diff|length }} 项）</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="alert alert-success py-2">
+      <strong>当前计划 v{{ plan_status.plan_version_no }}</strong>（依据条件 v{{ plan_status.plan_condition_version_no }}）：仍是当前有效计划。
+      {% if catalog_diff %}
+        <a class="ms-2" href="{% url 'planning:catalog_diff' trip.pk %}">查看资料差异（{{ catalog_diff|length }} 项）</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}
+
+{% if reservation_stale %}
+  <div class="alert alert-danger py-2">
+    预约陈述绑定的日期与行程日期不一致，不能沿用其他日期的预约，请重新确认预约。
+  </div>
+{% endif %}
+
+<div class="workbench">
+  {# ---------------- 第一块：条件设置与 AI 辅助 ---------------- #}
+  <section class="panel sc-stack" id="conditions">
+    <h2 class="mb-0">出游条件</h2>
+
+    {% if condition %}
+      <div class="sc-card">
+        <div class="sc-head">
+          <div class="sc-head-copy">
+            <h3 class="sc-title">已确认的条件</h3>
+            <p class="sc-desc">当前路线生成与校验均按这组条件执行</p>
+          </div>
+          <span class="sc-badge is-ok">v{{ condition.version_no }}</span>
+        </div>
+        <div class="sc-body">
+          <dl class="sc-summary-grid">
+            <div class="sc-stat-tile"><dt>预设起点</dt><dd>{{ condition.origin.name }}</dd></div>
+            <div class="sc-stat-tile"><dt>出发 / 最晚返回</dt><dd>{{ condition.depart_sod|hhmm }} – {{ condition.deadline_sod|hhmm }}</dd></div>
+            <div class="sc-stat-tile"><dt>单人门票预算</dt><dd>{{ condition.budget_cents|cents }}</dd></div>
+            <div class="sc-stat-tile"><dt>固定休息</dt><dd>{% for item in condition.rest_intervals %}{{ item.0|hhmm }}–{{ item.1|hhmm }}{% if not forloop.last %}、{% endif %}{% empty %}不安排{% endfor %}</dd></div>
+          </dl>
+          <div class="small">
+            <div><strong>候选景点：</strong>{% for code in condition.candidate_codes %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %}、{% endif %}{% endfor %}</div>
+            <div><strong>必去景点：</strong>{% for code in condition.must_visit_codes %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %}、{% endif %}{% empty %}无{% endfor %}</div>
+            <div><strong>兴趣偏好：</strong>{{ condition.interest_tags|join:"、"|default:"无" }}</div>
+            <div><strong>已确认预约（{{ condition.reservation_date }}）：</strong>{% for code in condition.reserved_codes %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %}、{% endif %}{% empty %}无{% endfor %}</div>
+          </div>
+          <details class="tech mt-0">
+            <summary>技术详情：条件版本与差异</summary>
+            <div class="tech-body">
+              <div>条件版本：v{{ condition.version_no }}（确认后不可修改）</div>
+              {% if condition_diff %}
+                <div class="table-responsive mt-2">
+                  <table class="table table-compact mb-0">
+                    <thead><tr><th>字段</th><th>旧值</th><th>本次</th></tr></thead>
+                    <tbody>
+                      {% for row in condition_diff %}<tr><td>{{ row.label }}</td><td class="text-muted">{{ row.before }}</td><td>{{ row.after }}</td></tr>{% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% endif %}
+            </div>
+          </details>
+        </div>
+      </div>
+    {% else %}
+      <div class="sc-empty">还没有确认条件。填写下面三组卡片并确认后，就可以开始生成路线。</div>
+    {% endif %}
+
+    {% if trip.status == "not_started" %}
+      <div class="sc-card">
+        <div class="sc-head">
+          <div class="sc-head-copy">
+            <h3 class="sc-title">行程名称与日期</h3>
+            <p class="sc-desc">改日期后需要重新核对预约并确认条件</p>
+          </div>
+        </div>
+        <form class="sc-body" method="post" action="{% url 'planning:update_basics' trip.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <div class="sc-grid-2">
+            <div>
+              <label class="form-label" for="trip-name">行程名称</label>
+              <input class="form-control form-control-sm" id="trip-name" type="text" name="name" value="{% if form_values and form_values.name != None %}{{ form_values.name }}{% else %}{{ trip.name }}{% endif %}" maxlength="80">
+            </div>
+            <div>
+              <label class="form-label" for="trip-date">出游日期</label>
+              <input class="form-control form-control-sm" id="trip-date" type="date" name="trip_date" min="2000-01-01" max="2100-12-31" value="{% if form_values and form_values.trip_date != None %}{{ form_values.trip_date }}{% else %}{{ trip.trip_date|date:'Y-m-d' }}{% endif %}">
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-sm btn-outline-primary" type="submit">保存名称与日期</button>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'planning:review_conditions' trip.pk %}" class="sc-stack">
+      {% csrf_token %}
+      <input type="hidden" name="must_visit_form" value="1">
+      <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+
+      {# 条件组 1：时间与预算 #}
+      <div class="sc-card">
+        <div class="sc-head">
+          <div class="sc-head-copy">
+            <h3 class="sc-title">1. 时间与预算</h3>
+            <p class="sc-desc">定好从哪里出发、几点起返，以及单人门票预算上限</p>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-field-group">
+            <label class="form-label mb-0" for="origin">预设起点</label>
+            <select class="form-select form-select-sm" id="origin" name="origin_code" required
+                    data-catalog-select="{% if condition %}locked{% else %}choose{% endif %}">
+              {% for group in origin_groups %}
+                <optgroup label="{% if group.is_synthetic %}合成示例{% else %}真实资料{% endif %}：{{ group.title }}">
+                  {% for origin in group.origins %}
+                    <option value="{{ origin.code }}" {% if origin.code == selected_origin %}selected{% endif %}>{{ origin.name }}</option>
+                  {% endfor %}
+                </optgroup>
+              {% endfor %}
+            </select>
+            {% if condition %}
+              <p class="sc-field-hint">当前行程已绑定这组交通资料；如需切换资料组，请新建行程。</p>
+            {% else %}
+              <p class="sc-field-hint">选择起点后页面会刷新对应的同组候选景点。</p>
+            {% endif %}
+            {% if trip_catalog_note %}<div class="small text-muted">{{ trip_catalog_note }}</div>{% endif %}
+          </div>
+
+          <div class="sc-grid-2">
+            <div>
+              <label class="form-label" for="depart">出发时刻</label>
+              <input class="form-control form-control-sm" id="depart" type="time" step="1" name="depart"
+                     value="{% if form_values %}{{ form_values.depart }}{% else %}{{ condition.depart_sod|hms|default:'09:45:00' }}{% endif %}" required>
+            </div>
+            <div>
+              <label class="form-label" for="deadline">返程截止</label>
+              <input class="form-control form-control-sm" id="deadline" type="time" step="1" name="deadline"
+                     value="{% if form_values %}{{ form_values.deadline }}{% else %}{{ condition.deadline_sod|hms|default:'18:00:00' }}{% endif %}" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="budget">单人门票预算（元）</label>
+            <input class="form-control form-control-sm" id="budget" type="text" name="budget_yuan"
+                   value="{% if form_values %}{{ form_values.budget_yuan }}{% else %}{{ condition.budget_cents|yuan|default:'50.00' }}{% endif %}" required>
+          </div>
+
+          <div class="sc-field-group">
+            <span class="sc-field-label">感兴趣的类型（可多选）</span>
+            <div class="sc-chips">
+              {% for tag in tags %}
+                <label class="sc-chip">
+                  <input type="checkbox" name="interest_tags" value="{{ tag.slug }}" id="tag-{{ forloop.counter }}"
+                    {% if tag.slug in selected_tags %}checked{% endif %}>
+                  <span>{{ tag.name }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# 条件组 2：景点选择 #}
+      <div class="sc-card">
+        <div class="sc-head">
+          <div class="sc-head-copy">
+            <h3 class="sc-title">2. 景点选择</h3>
+            <p class="sc-desc">勾选本次允许安排的候选景点（{{ candidate_places|length }} 处）并标记必去项</p>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="saved-trip-choices">
+            {% for place in candidate_places %}
+              <div>
+                <span>{{ place.name }}</span>
+                <label><input type="checkbox" name="candidate_codes" value="{{ place.code }}" {% if place.code in selected_candidate_codes %}checked{% endif %}> 本次候选</label>
+                <label><input type="checkbox" name="must_visit_codes" value="{{ place.code }}" {% if place.code in selected_must_codes %}checked{% endif %}> 本次必去</label>
+              </div>
+            {% empty %}
+              <p class="text-muted small mb-0">当前资料组还没有候选景点，可先去 <a href="{% url 'planning:candidates' %}">我的收藏</a> 添加。</p>
+            {% endfor %}
+          </div>
+          {% if other_dataset_candidate_count %}
+            <p class="sc-field-hint mb-0">另有 {{ other_dataset_candidate_count }} 个收藏景点不属于当前资料组或已停用，不会混入本次行程。</p>
+          {% endif %}
+        </div>
+      </div>
+
+      {# 条件组 3：休息与预约 #}
+      <div class="sc-card">
+        <div class="sc-head">
+          <div class="sc-head-copy">
+            <h3 class="sc-title">3. 休息与预约</h3>
+            <p class="sc-desc">按需要添加固定休息时段，并确认已预约的景点</p>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-field-group">
+            <span class="sc-field-label">固定休息时段（留空则不安排）</span>
+            {% for slot in rest_slots %}
+              <div class="sc-grid-2">
+                <input class="form-control form-control-sm" type="time" step="1" name="rest_start" value="{{ slot.0|hms }}" aria-label="第 {{ forloop.counter }} 段休息开始">
+                <input class="form-control form-control-sm" type="time" step="1" name="rest_end" value="{{ slot.1|hms }}" aria-label="第 {{ forloop.counter }} 段休息结束">
+              </div>
+            {% endfor %}
+            <p class="sc-field-hint">每行填一对起止时间；清空即可取消该段休息。</p>
+          </div>
+
+          <details class="sc-subdisclosure" {% if selected_rest_node_codes %}open{% endif %}>
+            <summary>指定休息地点（可选，默认自动选择可休息的地点）</summary>
+            <div class="sc-stack mt-2">
+              {% for option in rest_options %}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="rest_node_codes" value="{{ option.place.code }}" id="rest-{{ option.place.code }}"
+                    {% if option.place.code in selected_rest_node_codes %}checked{% endif %}>
+                  <label class="form-check-label small" for="rest-{{ option.place.code }}">
+                    {{ option.place.name }} <span class="text-muted">({{ option.label }})</span>
+                  </label>
+                </div>
+              {% endfor %}
+              <p class="sc-field-hint mb-0">不勾选时，系统只会把休息安排在路线中资料明确允许休息的位置。</p>
+            </div>
+          </details>
+
+          <div class="sc-field-group">
+            <span class="sc-field-label">已预约确认（针对 {{ trip.trip_date }}）</span>
+            {% for entry in candidates %}
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="reservation_codes" value="{{ entry.place.code }}" id="res-{{ entry.place.code }}"
+                  {% if entry.place.code in selected_reservations %}checked{% endif %}>
+                <label class="form-check-label small" for="res-{{ entry.place.code }}">
+                  {{ entry.place.name }}
+                  {% if entry.place.latest_version.requires_reservation_status == "unknown" %}
+                    <span class="sc-badge is-warn">预约要求待核实</span>
+                  {% elif entry.place.latest_version.requires_reservation %}
+                    <span class="sc-badge is-warn">需要预约</span>
+                  {% endif %}
+                </label>
+              </div>
+            {% empty %}
+              <p class="text-muted small mb-0">请先到 <a href="{% url 'planning:candidates' %}">我的收藏</a> 加入景点。</p>
+            {% endfor %}
+            <p class="sc-field-hint mb-0">仅记录你本人已完成预约，系统不会自动代预约。</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit">下一步：查看条件确认卡</button>
+    </form>
+
+    <details class="sc-card sc-disclosure mt-2">
+      <summary class="sc-head">
+        <div class="sc-head-copy">
+          <span class="sc-title">AI 助手辅助（可选）</span>
+          <p class="sc-desc">用大白话描述想改什么，或让 AI 推荐一版路线草稿（生成的方案不自动采用，仍需确认）</p>
+        </div>
+        <span class="sc-chevron">展开使用{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
+      </summary>
+      <div class="sc-body">
+        {% include "planning/_ai_status.html" %}
+        {% if ai_last_reply %}
+          <div class="alert alert-secondary py-2 mb-0">
+            <strong>模型回复：</strong>{{ ai_last_reply }}
+            <div class="small text-muted">回复只作提示说明；需要打开确认卡确认后才会修改出游条件。</div>
+          </div>
+        {% endif %}
+        <form method="post" action="{% url 'planning:ai_clarify' trip.pk %}" class="sc-stack" data-busy-form
+              data-busy-title="正在整理你的需求…" data-busy-text="模型返回后会给出待确认变更，请稍候。">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <input type="hidden" name="request_key" value="{{ ai_request_key }}">
+          <div class="sc-field-group">
+            <label class="form-label mb-0" for="ai-text">用一句话调整条件</label>
+            <textarea class="form-control form-control-sm" id="ai-text" name="text" rows="2"
+                      placeholder="例如：周六带爸妈，节奏慢一点，预算再加 20 元"></textarea>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-primary" type="submit">生成调整建议</button>
+            <span class="sc-field-hint">先预览差异卡，确认后才会生效。</span>
+          </div>
+        </form>
+        <div class="d-flex flex-wrap gap-2">
+          <form method="post" action="{% url 'planning:ai_search' trip.pk %}" data-busy-form
+                data-busy-title="正在用 AI 生成候选…" data-busy-text="最多尝试 3 次并统一核算；请勿重复点击。">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+            <input type="hidden" name="request_key" value="{{ ai_request_key }}">
+            <input type="hidden" name="seed" value="20261025">
+            <input type="hidden" name="population" value="{{ ga_defaults.population }}">
+            <input type="hidden" name="max_generations" value="{{ ga_defaults.max_generations }}">
+            <input type="hidden" name="max_submissions" value="{{ ga_defaults.max_submissions }}">
+            <button class="btn btn-sm btn-outline-primary" type="submit">AI 辅助生成方案</button>
+          </form>
+          <form method="post" action="{% url 'planning:ai_suggest' trip.pk %}" data-busy-form
+                data-busy-title="正在生成独立建议…" data-busy-text="最多调用 1 次，请稍候。">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+            <input type="hidden" name="request_key" value="{{ ai_request_key }}">
+            <input type="hidden" name="text" value="">
+            <button class="btn btn-sm btn-outline-secondary" type="submit">获取顺路建议</button>
+          </form>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ai_batches' trip.pk %}">AI 记录列表</a>
+        </div>
+        {% if ai_patches %}
+          <div class="small">
+            待确认调整：
+            {% for item in ai_patches %}
+              <a class="me-2" href="{% url 'planning:ai_patch_detail' trip.pk item.pk %}">建议 #{{ item.pk }}（{{ item.diff_rows|length }} 项）</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if ai_batches %}
+          <div class="table-responsive">
+            <table class="table table-compact mb-0">
+              <thead><tr><th>#</th><th>用途</th><th>状态</th><th>来源</th><th></th></tr></thead>
+              <tbody>
+                {% for item in ai_batches %}
+                  <tr>
+                    <td>{{ item.pk }}</td>
+                    <td>{{ item.get_kind_display }}</td>
+                    <td>{{ item.get_status_display }}</td>
+                    <td>{{ item.source_label }}</td>
+                    <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ai_batch_detail' trip.pk item.pk %}">详情</a></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      </div>
+    </details>
+  </section>
+
+  {# ---------------- 第二块：路线时间线与生成 ---------------- #}
+  <section class="panel sc-stack" id="timeline">
+    <h2 class="mb-0">路线时间线与核算结果</h2>
+
+    <div class="sc-card" data-sc-order-builder>
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h3 class="sc-title">手工编排顺序（可选）</h3>
+          <p class="sc-desc">按你想逛的先后顺序排好站点，随时可以增删或上下调整</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        <form method="post" action="{% url 'planning:save_draft' trip.pk %}" class="sc-stack">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <div class="sc-order-list" data-sc-order-list>
+            {% for slot in order_slots %}
+              <div class="sc-order-row" data-sc-order-row>
+                <span class="sc-order-num" aria-hidden="true">{{ forloop.counter }}</span>
+                <select class="form-select form-select-sm" name="order" aria-label="第 {{ forloop.counter }} 站景点">
+                  <option value="">请选择景点（留空不排）</option>
+                  {% for place in candidate_places %}
+                    <option value="{{ place.code }}" {% if place.code == slot %}selected{% endif %}>{{ place.name }}</option>
+                  {% endfor %}
+                </select>
+                <div class="sc-order-btns">
+                  <button type="button" data-sc-order-up aria-label="上移">↑</button>
+                  <button type="button" data-sc-order-down aria-label="下移">↓</button>
+                  <button type="button" data-sc-order-remove aria-label="移除">×</button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <template data-sc-order-template>
+            <div class="sc-order-row" data-sc-order-row>
+              <span class="sc-order-num" aria-hidden="true"></span>
+              <select class="form-select form-select-sm" name="order" aria-label="新增景点">
+                <option value="">请选择景点（留空不排）</option>
+                {% for place in candidate_places %}
+                  <option value="{{ place.code }}">{{ place.name }}</option>
+                {% endfor %}
+              </select>
+              <div class="sc-order-btns">
+                <button type="button" data-sc-order-up aria-label="上移">↑</button>
+                <button type="button" data-sc-order-down aria-label="下移">↓</button>
+                <button type="button" data-sc-order-remove aria-label="移除">×</button>
+              </div>
+            </div>
+          </template>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-sc-order-add>＋ 添加一站</button>
+            <button class="btn btn-sm btn-outline-primary" type="submit">保存草稿顺序</button>
+          </div>
+        </form>
+        <form method="post" action="{% url 'planning:create_preview' trip.pk %}" data-sc-preview-sync data-busy-form
+              data-busy-title="正在核算你编排的顺序…" data-busy-text="会检查时间轴、预算与资料完备性，请稍候。">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <div data-sc-preview-orders>
+            {% for slot in order_slots %}{% if slot %}<input type="hidden" name="order" value="{{ slot }}">{% endif %}{% endfor %}
+          </div>
+          <button class="btn btn-sm btn-primary" type="submit">核算并生成预览</button>
+        </form>
+      </div>
+    </div>
+
+    {% if reference_order %}
+      <div class="alert {% if reference_missing %}alert-warning{% else %}alert-secondary{% endif %} py-2 mb-0">
+        <strong>参考顺序（来自你复制的公开路线）：</strong>
+        <span>{% for code in reference_order %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %} → {% endif %}{% endfor %}</span>
+        <div class="small mt-1">
+          这只是起点：请按<strong>你自己的</strong>日期、起返、预算与休息重新确认条件，再核算预览。
+        </div>
+        {% if reference_missing %}
+          <div class="small mt-1">
+            以下景点当前已停用或缺少资料，请先从顺序中移除：{{ reference_missing|join:"、" }}
+          </div>
+        {% endif %}
+        <a class="btn btn-sm btn-outline-secondary mt-2" href="{% url 'sharing:copy_result' trip.pk %}">查看复制详情</a>
+      </div>
+    {% endif %}
+
+    {% if not trip.multiday_id %}<div class="sc-card">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h3 class="sc-title">分享公开路线</h3>
+          <p class="sc-desc">只公开标题、景点顺序与参考票价，私人进度与支出不会公开</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'sharing:publish_preview' trip.pk %}">打开发布预览并确认</a>
+        </div>
+        {% if plan_status.has_plan %}
+          <form method="post" action="{% url 'sharing:save_full_draft' trip.pk %}" class="sc-stack">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+            <input type="hidden" name="request_key" value="{{ request_key }}">
+            <div class="sc-confirm-item">
+              <input class="form-check-input" type="checkbox" name="confirmed_field" value="conditions" id="sfd-1">
+              <label for="sfd-1">我确认「另存完整草稿」之后仍需重新核对条件并核算，再用于发布</label>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-outline-secondary" type="submit">另存完整草稿用于发布</button>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+    </div>{% endif %}
+
+    <div>
+      <h3 class="h6 mb-2">当前展示的核算结果{% if latest_preview %}（预览 #{{ latest_preview.pk }}）{% elif adopted %}（当前采用计划 v{{ adopted.version_no }}）{% endif %}</h3>
+      {% include "planning/_result.html" with result=latest_result %}
+    </div>
+
+    <div class="sc-card" id="generate">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h3 class="sc-title">自动生成路线方案</h3>
+          <p class="sc-desc">
+            根据确认条件在本地搜索可行路线，不会直接覆盖当前已采用计划
+            （当前用于：{% if ga_mode == "remaining" %}重排剩余景点{% else %}生成初始路线{% endif %}）
+          </p>
+        </div>
+      </div>
+      <form method="post" action="{% url 'planning:ga_search' trip.pk %}" class="sc-body" data-busy-form
+            data-busy-title="正在生成方案…" data-busy-text="会反复核算候选路线，请稍候；请勿重复点击。">
+        {% csrf_token %}
+        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+        <input type="hidden" name="request_key" value="{{ request_key }}">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <button class="btn btn-primary" type="submit">使用默认参数生成</button>
+          <a class="btn btn-outline-secondary" href="{% url 'planning:ga_runs' trip.pk %}">历史生成记录</a>
+        </div>
+        <p class="sc-field-hint mb-0">本入口只跑本地遗传算法，不调用模型、不请求地图。</p>
+        <details class="tech">
+          <summary>算法参数（一般无需调整）</summary>
+          <div class="tech-body">
+            <div class="row g-2">
+              <div class="col-4">
+                <label class="form-label" for="ga-seed">随机种子</label>
+                <input class="form-control form-control-sm" id="ga-seed" type="number" name="seed" min="1" value="{{ ga_defaults.seed|default:'20261025' }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-population">种群规模</label>
+                <input class="form-control form-control-sm" id="ga-population" type="number" name="population" min="2" max="400" value="{{ ga_defaults.population }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-elites">精英数</label>
+                <input class="form-control form-control-sm" id="ga-elites" type="number" name="elites" min="0" value="{{ ga_defaults.elites }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-tournament">锦标赛规模</label>
+                <input class="form-control form-control-sm" id="ga-tournament" type="number" name="tournament_size" min="2" max="20" value="{{ ga_defaults.tournament_size }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-crossover">交叉率</label>
+                <input class="form-control form-control-sm" id="ga-crossover" type="number" name="crossover_rate" min="0" max="1" step="0.05" value="{{ ga_defaults.crossover_rate }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-mutation">变异率</label>
+                <input class="form-control form-control-sm" id="ga-mutation" type="number" name="mutation_rate" min="0" max="1" step="0.05" value="{{ ga_defaults.mutation_rate }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-generations">最大代数</label>
+                <input class="form-control form-control-sm" id="ga-generations" type="number" name="max_generations" min="1" max="500" value="{{ ga_defaults.max_generations }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-submissions">内部评价预算</label>
+                <input class="form-control form-control-sm" id="ga-submissions" type="number" name="max_submissions" min="1" max="4000" value="{{ ga_defaults.max_submissions }}">
+              </div>
+              <div class="col-4">
+                <label class="form-label" for="ga-wall">时间上限（秒）</label>
+                <input class="form-control form-control-sm" id="ga-wall" type="number" name="wall_clock_limit_seconds" min="0.5" max="600" step="0.5" value="{{ ga_defaults.wall_clock_limit_seconds }}">
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    {% if search_runs %}
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>#</th><th>状态</th><th>停止原因</th><th>最好路线</th><th></th></tr></thead>
+          <tbody>
+            {% for run in search_runs %}
+              <tr>
+                <td>{{ run.pk }}</td>
+                <td>{{ run.get_status_display }}</td>
+                <td>{{ run.stop_reason_label|dash }}</td>
+                <td>{% for code in run.best_order %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %} → {% endif %}{% empty %}—{% endfor %}</td>
+                <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ga_run_detail' trip.pk run.pk %}">详情</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <div>
+      <h3 class="h6 mb-2">预览记录（选择一份去比较）</h3>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>顺序</th><th>正式通过</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            {% for preview in previews %}
+              <tr>
+                <td>
+                  {% for code in preview.order %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %} → {% endif %}{% empty %}—{% endfor %}
+                </td>
+                <td>{{ preview.result_snapshot.formally_passed|yesno_cn }}</td>
+                <td>{% if preview.is_valid %}有效{% else %}<span class="text-muted">{{ preview.invalid_reason|default:"已失效" }}</span>{% endif %}</td>
+                <td class="d-flex gap-1">
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:compare' trip.pk preview.pk %}">比较</a>
+                  {% if preview.is_valid %}
+                    <form method="post" action="{% url 'planning:adopt' trip.pk %}" data-busy-form
+                          data-busy-title="正在采用这份计划…" data-busy-text="采用会生成新的计划版本，请稍候。">
+                      {% csrf_token %}
+                      <input type="hidden" name="preview_id" value="{{ preview.pk }}">
+                      <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+                      <input type="hidden" name="request_key" value="{{ request_key }}">
+                      <button class="btn btn-sm btn-primary" type="submit">采用</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">
+                还没有预览。点上方「使用默认参数生成」，或手工编排顺序后点击「核算并生成预览」。
+              </td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="tech" id="tech">
+      <summary>技术详情：生成记录、计划版本与修订号</summary>
+      <div class="tech-body">
+        <div class="small mb-2">
+          行程修订号 <span class="mono">{{ trip.revision }}</span> ·
+          资料修订号 <span class="mono">{{ catalog_revision }}</span> ·
+          当前采用 {% if adopted %}v{{ adopted.version_no }}{% else %}—{% endif %}
+        </div>
+        <h3 class="h6">生成运行记录</h3>
+        {% if search_runs %}
+          <div class="table-responsive">
+            <table class="table table-compact mb-2">
+              <thead><tr><th>#</th><th>状态</th><th>停止原因</th><th>提交 / 命中</th><th>最好路线</th><th></th></tr></thead>
+              <tbody>
+                {% for run in search_runs %}
+                  <tr>
+                    <td>{{ run.pk }}</td>
+                    <td>{{ run.get_status_display }}</td>
+                    <td>{{ run.stop_reason_label|dash }}</td>
+                    <td>{{ run.submissions|dash }} / {{ run.cache_hits|dash }}</td>
+                    <td class="mono">{{ run.best_order|join:","|dash }}</td>
+                    <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ga_run_detail' trip.pk run.pk %}">详情</a></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="small text-muted">还没有生成运行记录。</p>
+        {% endif %}
+
+        <h3 class="h6">计划版本</h3>
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead><tr><th>版本</th><th>类型</th><th>模式</th><th>顺序</th><th>资料修订号</th></tr></thead>
+            <tbody>
+              {% for plan in plans %}
+                <tr>
+                  <td>v{{ plan.version_no }}{% if adopted and adopted.pk == plan.pk %} <span class="badge bg-success">当前</span>{% endif %}</td>
+                  <td>{{ plan.get_kind_display }}</td>
+                  <td>{{ plan.get_mode_display }}</td>
+                  <td class="mono">{{ plan.order|join:"," }}</td>
+                  <td class="mono">{{ plan.catalog_revision }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="5" class="text-muted">还没有计划版本。</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  {# ---------------- 第三块：地图与执行 ---------------- #}
+  <section class="panel sc-stack" id="map">
+    <h2 class="mb-0">地图与执行</h2>
+
+    <div>
+      <h3 class="h6">顺序与地图联动</h3>
+      <p class="small text-muted mb-2">
+        <strong>地图进入视口时自动加载</strong>。若加载失败，仍可查看位置参考，或点「重试」。
+        点击下方景点可高亮对应位置。
+      </p>
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        {% for slot in order_slots %}
+          {% if slot %}<button type="button" class="btn btn-sm btn-outline-secondary" data-map-target="{{ slot }}">{{ place_names|get_item:slot|default:slot }}</button>{% endif %}
+        {% empty %}
+          <span class="small text-muted">还没有顺序可联动。</span>
+        {% endfor %}
+      </div>
+      <div class="placeholder-box mb-3">
+        {% if trip_catalog and trip_catalog.is_synthetic %}
+          <p class="mb-0"><strong>这是合成示例行程：</strong>合成点不定位。时间线使用合成示例路段，不代表真实景点或真实驾车时间。</p>
+        {% elif trip_catalog %}
+          <p class="mb-0"><strong>这是来源核对的真实参考位置：</strong>地图只显示节点和顺序高亮，不画驾车路线。路段时间使用静态 OSRM 资料，不含实时交通；参考点不是停车或下客入口。</p>
+        {% else %}
+          <p class="mb-0">当前行程还没有绑定资料组；先在条件卡选择预设起点与同组景点。</p>
+        {% endif %}
+      </div>
+      {% include "maps/_map_panel.html" %}
+    </div>
+
+    <div class="sc-card" id="start">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h3 class="sc-title">开始执行</h3>
+          <p class="sc-desc">出发前会再核对一次最新公共资料与确认条件，开始后引用的资料版本会被锁定</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        {% if trip.status == "not_started" %}
+          <form method="post" action="{% url 'execution:start' trip.pk %}" data-busy-form
+                data-busy-title="正在开始执行…" data-busy-text="会先检查资料更新与当前确认条件，请稍候。">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+            <input type="hidden" name="request_key" value="{{ request_key }}">
+            <button class="btn btn-success" type="submit" {% if not trip.is_startable %}disabled{% endif %}>开始执行</button>
+          </form>
+          {% if not trip.is_startable %}
+            <p class="sc-field-hint mb-0">还不能开始：需要先确认条件、生成并采用一份路线方案。</p>
+          {% endif %}
+          {% if catalog_diff %}
+            <div>
+              <a class="btn btn-sm btn-outline-warning" href="{% url 'planning:catalog_diff' trip.pk %}">先查看资料差异</a>
+            </div>
+          {% endif %}
+        {% else %}
+          <div>
+            <a class="btn btn-outline-primary" href="{% url 'execution:detail' trip.pk %}">前往执行页报告进度</a>
+          </div>
+          <p class="sc-field-hint mb-0">执行中随时可以补录或更正，历史记录会保留修改前后的对照。</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var origin = document.getElementById("origin");
+  if (!origin || origin.getAttribute("data-catalog-select") !== "choose") return;
+  origin.addEventListener("change", function () {
+    var url = new URL(window.location.href);
+    url.searchParams.set("origin_code", origin.value);
+    window.location.assign(url.toString());
+  });
+})();
+</script>
+{% endblock %}

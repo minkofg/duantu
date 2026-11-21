@@ -1,0 +1,8 @@
+<ul class="list-unstyled mb-2">
+  {% for item in feedback %}
+    <li class="small d-flex flex-wrap align-items-center gap-2 py-1">
+      <span>{% if item.name %}<strong>{{ item.name }}</strong> · {% endif %}{{ item.text }}</span>
+      <a href="{% if trip.reference_order and not staged_key %}{% url 'planning:guided_edit' trip.pk %}{% else %}{% url 'planning:assistant_trip' trip.pk %}{% endif %}#{{ item.anchor }}">{{ item.action }}</a>
+    </li>
+  {% endfor %}
+</ul>

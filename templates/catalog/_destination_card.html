@@ -1,0 +1,35 @@
+{% load ui static travel %}
+{% with photo=row.place.code|place_photo %}
+<article class="destination-card">
+  <a class="destination-art" href="{% url 'catalog:place_detail' row.place.code %}" aria-label="查看{{ row.place.name }}">
+    {% if photo %}
+      <img class="venue-photo" src="{% static photo.static_path %}" alt="{{ photo.alt }}" loading="lazy">
+    {% else %}
+      {% with art=row.place|destination_art %}
+      <span class="destination-illustration" aria-hidden="true">{% include "sharing/_route_icon.html" with icon=art %}</span>
+      {% endwith %}
+    {% endif %}
+  </a>
+  <div class="destination-body">
+    <h3><a href="{% url 'catalog:place_detail' row.place.code %}">{{ row.place.name }}</a></h3>
+    <p class="destination-description">{{ row.place|travel_description|truncatechars:65 }}</p>
+    <div class="destination-facts">
+      <span>{% include "sharing/_route_icon.html" with icon="clock" %}{% if row.version %}{{ row.version.visit_duration_seconds|minutes }}{% else %}时长待确认{% endif %}</span>
+      {% if row.version.requires_reservation_status == 'unknown' %}<span>预约待确认</span>
+      {% elif row.version.requires_reservation %}<span>需提前预约</span>
+      {% elif row.version %}<span class="catalog-status-free">无需预约</span>
+      {% else %}<span>预约待确认</span>{% endif %}
+    </div>
+    <div class="destination-bottom">
+      {% if row.version and row.version.ticket_cents == 0 %}
+        <span class="catalog-price-free">免费</span>
+      {% elif row.version and row.version.ticket_cents != None %}
+        <div class="catalog-price"><strong>{{ row.version.ticket_cents|cents }}</strong><small>/ 成人票</small></div>
+      {% else %}
+        <span class="catalog-price-unknown">票价待确认</span>
+      {% endif %}
+      <div class="saved-place-actions">{% include "catalog/_save_button.html" with place=row.place saved=row.saved %}<a class="card-link" href="{% url 'catalog:place_detail' row.place.code %}">查看详情{% include "sharing/_route_icon.html" with icon="arrow" %}</a></div>
+    </div>
+  </div>
+</article>
+{% endwith %}

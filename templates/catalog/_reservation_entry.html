@@ -1,0 +1,6 @@
+{% if entry %}
+<div class="reservation-entry">
+  <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">{{ entry.label }} <span aria-hidden="true">↗</span></a>
+  <p class="small text-muted mt-1 mb-0">{{ entry.instruction }}</p>
+</div>
+{% endif %}

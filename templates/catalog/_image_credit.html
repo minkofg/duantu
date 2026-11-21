@@ -1,0 +1,7 @@
+<p>
+  {{ photo.alt }}：{{ photo.author }}，
+  <a href="{{ photo.source_url }}" rel="noopener noreferrer">{{ photo.title }}</a>，
+  <a href="{{ photo.license_url }}" rel="noopener noreferrer">{{ photo.license_name }}</a>。
+  {% if photo.note %}{{ photo.note }}。{% endif %}
+  图片已转为 WebP，部分展示区域采用裁切。
+</p>

@@ -1,0 +1,158 @@
+{% if show_place_reviews %}
+<section class="comment-feed-section place-reviews-section" id="place-reviews" data-comment-feed aria-labelledby="place-reviews-title">
+  <header class="comment-feed-head place-reviews-head">
+    <div class="comment-feed-heading place-reviews-heading">
+      <h2 id="place-reviews-title">景点评价</h2>
+    </div>
+    <span class="comment-feed-count place-reviews-count{% if visible_review_count > 0 %} is-populated{% endif %}">
+      {% if visible_review_count > 0 %}共 {{ visible_review_count }} 条评价{% else %}暂无评价{% endif %}
+    </span>
+  </header>
+
+  {% if reviews_readonly %}
+    <p class="comment-feed-readonly-note place-review-readonly-note">该景点当前已停用或暂不可规划，已有评价仅作只读展示，暂不支持发表新评价。</p>
+  {% endif %}
+
+  {% if can_post_review %}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'catalog:add_review' place.code %}" class="comment-feed-form place-review-form" data-review-composer>
+        {% csrf_token %}
+        <input type="hidden" name="request_key" value="{{ review_request_key }}">
+        <div class="comment-feed-form-head place-review-form-head">
+          <label class="comment-feed-form-label place-review-form-label" for="place-review-body">发表评价</label>
+          <span class="comment-feed-form-guide place-review-form-guide">1–{{ review_max_length }} 字</span>
+        </div>
+        <textarea
+          class="form-control"
+          id="place-review-body"
+          name="body"
+          rows="3"
+          maxlength="{{ review_max_length }}"
+          placeholder="例如：建议早 9 点前入园避开研学团队，西门检票通行更快…"
+          data-review-textarea
+        ></textarea>
+        <div class="comment-feed-form-foot place-review-form-foot">
+          <span class="comment-feed-char-count place-review-char-count" data-review-counter>0 / {{ review_max_length }}</span>
+          <button class="btn btn-primary btn-sm comment-feed-submit place-review-submit" type="submit">提交评价</button>
+        </div>
+        {% if review_needs_nickname_hint %}
+          <p class="comment-feed-nickname-hint place-review-nickname-hint">
+            当前将以“旅行者”展示，<a href="{% url 'accounts:profile' %}">可前往个人资料设置昵称</a>
+          </p>
+        {% endif %}
+      </form>
+    {% else %}
+      <div class="comment-feed-login-prompt place-review-login-prompt">
+        <span>登录后可发表评价。</span>
+        <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}%23place-reviews">去登录</a>
+      </div>
+    {% endif %}
+  {% endif %}
+
+  <div class="comment-feed-list place-review-list">
+    {% for review in review_rows %}
+      <article class="comment-feed-card place-review-card{% if review.is_hidden %} is-hidden{% endif %}">
+        <header class="comment-feed-card-head place-review-card-head">
+          <div class="comment-feed-author-block place-review-author-block">
+            <span class="comment-feed-avatar place-review-avatar" aria-hidden="true">{{ review.author_initial }}</span>
+            <div class="comment-feed-author-line place-review-author-line">
+              <strong class="comment-feed-author place-review-author">{{ review.author_nickname }}</strong>
+              <span class="comment-feed-sep place-review-sep" aria-hidden="true">·</span>
+              <time class="comment-feed-time place-review-time">{{ review.created_at|date:"Y-m-d H:i" }}</time>
+              {% if review.is_author %}<span class="comment-feed-badge place-review-badge is-mine">我的</span>{% endif %}
+              {% if review.is_edited %}<span class="comment-feed-badge place-review-badge is-edited">已编辑</span>{% endif %}
+              {% if review.is_hidden %}<span class="comment-feed-badge place-review-badge is-hidden">已被管理员隐藏</span>{% endif %}
+            </div>
+          </div>
+          {% if review.can_manage %}
+            <div class="comment-feed-head-actions place-review-head-actions" data-review-head-actions hidden>
+              <button
+                type="button"
+                class="comment-feed-text-action place-review-text-action"
+                data-review-toggle="edit"
+                aria-expanded="false"
+                aria-controls="edit-panel-{{ review.id }}"
+              >编辑</button>
+              <button
+                type="button"
+                class="comment-feed-text-action place-review-text-action is-danger"
+                data-review-toggle="delete"
+                aria-expanded="false"
+                aria-controls="delete-panel-{{ review.id }}"
+              >删除</button>
+            </div>
+          {% endif %}
+        </header>
+
+        <p class="comment-feed-body place-review-body">{{ review.body }}</p>
+
+        {% if review.is_hidden %}
+          <div class="comment-feed-hidden-reason place-review-hidden-reason" role="note">
+            <strong>处理理由：</strong>{{ review.hidden_reason|default:"由管理员隐藏，仅本人可见。" }}
+          </div>
+        {% endif %}
+
+        {% if review.can_manage %}
+          <div class="comment-feed-manage-panels place-review-manage-panels">
+            <details class="comment-feed-disclosure comment-feed-edit place-review-disclosure place-review-edit" id="edit-panel-{{ review.id }}">
+              <summary class="comment-feed-fallback-trigger place-review-fallback-trigger">编辑</summary>
+              <form method="post" action="{% url 'catalog:edit_review' place.code review.id %}" class="comment-feed-edit-form place-review-edit-form" data-review-composer>
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ review.revision }}">
+                <input type="hidden" name="request_key" value="{{ review_request_key }}-edit-{{ review.id }}">
+                <input type="hidden" name="page" value="{{ review_page_obj.number }}">
+                <label class="visually-hidden" for="edit-review-{{ review.id }}">编辑评价内容</label>
+                <textarea class="form-control form-control-sm" id="edit-review-{{ review.id }}" name="body" rows="3" maxlength="{{ review_max_length }}" data-review-textarea>{{ review.body }}</textarea>
+                <div class="comment-feed-edit-foot place-review-edit-foot">
+                  <span class="comment-feed-char-count place-review-char-count" data-review-counter>{{ review.body|length }} / {{ review_max_length }}</span>
+                  <div class="comment-feed-edit-btns place-review-edit-btns">
+                    <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="edit">取消</button>
+                    <button class="btn btn-sm btn-primary" type="submit">保存修改</button>
+                  </div>
+                </div>
+              </form>
+            </details>
+
+            <details class="comment-feed-disclosure comment-feed-delete place-review-disclosure place-review-delete" id="delete-panel-{{ review.id }}">
+              <summary class="comment-feed-fallback-trigger place-review-fallback-trigger is-danger">删除</summary>
+              <form method="post" action="{% url 'catalog:delete_review' place.code review.id %}" class="comment-feed-delete-confirm place-review-delete-confirm">
+                {% csrf_token %}
+                <input type="hidden" name="expected_revision" value="{{ review.revision }}">
+                <input type="hidden" name="request_key" value="{{ review_request_key }}-del-{{ review.id }}">
+                <input type="hidden" name="page" value="{{ review_page_obj.number }}">
+                <span class="comment-feed-delete-prompt place-review-delete-prompt">确认删除这条评价吗？删除后将不再公开展示。</span>
+                <div class="comment-feed-delete-btns place-review-delete-btns">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-review-cancel="delete">取消</button>
+                  <button class="btn btn-sm btn-danger" type="submit">确认删除</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="comment-feed-empty place-review-empty">
+        <span class="comment-feed-empty-icon place-review-empty-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="message" %}</span>
+        <p class="comment-feed-empty-title place-review-empty-title">还没有景点评价。</p>
+        <p class="comment-feed-empty-desc place-review-empty-desc">
+          {% if can_post_review %}可分享排队、交通或游览体验。{% else %}当前暂无可展示的景点评价。{% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if review_page_obj and review_page_obj.paginator.num_pages > 1 %}
+    <nav class="comment-feed-pagination place-review-pagination" aria-label="景点评价分页">
+      <span>第 {{ review_page_obj.number }} / {{ review_page_obj.paginator.num_pages }} 页</span>
+      <div class="comment-feed-pagination-links place-review-pagination-links">
+        {% if review_page_obj.has_previous %}
+          <a class="btn btn-sm btn-outline-secondary" href="?{% if review_base_query %}{{ review_base_query }}&amp;{% endif %}page={{ review_page_obj.previous_page_number }}#place-reviews">上一页</a>
+        {% endif %}
+        {% if review_page_obj.has_next %}
+          <a class="btn btn-sm btn-outline-primary" href="?{% if review_base_query %}{{ review_base_query }}&amp;{% endif %}page={{ review_page_obj.next_page_number }}#place-reviews">下一页</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</section>
+{% endif %}

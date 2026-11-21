@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}发现景点 · 短途旅行规划{% endblock %}
+{% block content %}
+<header class="travel-page-heading">
+  <h1>发现景点</h1>
+</header>
+<div class="catalog-controls">
+  <form class="catalog-search" method="get" role="search" action="{% url 'catalog:place_list' %}">
+    <label class="catalog-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input class="form-control" name="q" type="search" value="{{ keyword }}" placeholder="搜索名称或地址"></label>
+    <label class="catalog-interest"><span class="visually-hidden">兴趣分类</span><select class="form-select" name="tag"><option value="">全部兴趣</option>{% for tag in tags %}<option value="{{ tag.slug }}" {% if tag.slug == tag_slug %}selected{% endif %}>{{ tag.name }}</option>{% endfor %}</select></label>
+    <button class="btn btn-primary" type="submit">查找景点</button>
+    <a class="catalog-reset" href="{% url 'catalog:place_list' %}">重置</a>
+  </form>
+</div>
+<p class="results-count">共 {{ rows|length }} 处景点</p>
+<div class="destination-grid">
+  {% for row in rows %}{% include "catalog/_destination_card.html" %}
+  {% empty %}
+    <section class="travel-empty" aria-labelledby="catalog-empty-title">
+      {% include "sharing/_route_icon.html" with icon="search" %}
+      <h2 id="catalog-empty-title">暂时没有找到景点</h2>
+      <p>试试其他关键词，或清除兴趣筛选。</p>
+      <a href="{% url 'catalog:place_list' %}">查看全部</a>
+    </section>
+  {% endfor %}
+</div>
+<details class="source-note" id="sources">
+  <summary>资料来源、待确认信息与图片署名</summary>
+  <p>门票按普通成人基础票展示，建议时长为规划参考。交通为静态估计，不代表实时路况；具体日期、预约和费用以详情及确认条件为准。未配实拍图的景点显示类别插画。</p>
+  {% for photo in image_credits %}{% include "catalog/_image_credit.html" %}{% endfor %}
+</details>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% load static travel %}
+{% with photo=code|place_photo %}
+  {% if photo %}
+    <img src="{% static photo.static_path %}" alt="{{ photo.alt }}" loading="lazy">
+  {% else %}
+    {% with art=place|destination_art %}
+      <span class="workflow-illustration" aria-hidden="true"><span class="destination-illustration">{% include "sharing/_route_icon.html" with icon=art %}</span></span>
+    {% endwith %}
+  {% endif %}
+{% endwith %}

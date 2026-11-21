@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}AI 记录 #{{ batch.pk }} · {{ trip.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-1">AI 协助记录 #{{ batch.pk }}</h1>
+    <div class="small text-muted">
+      {{ batch.get_kind_display }} · {{ batch.get_status_display }} · 来源：{{ batch.source_label }}
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:ai_batches' trip.pk %}">记录列表</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
+  </div>
+</div>
+
+<div class="sc-stack">
+  {% include "planning/_ai_status.html" %}
+
+  {% if batch.response.reply %}
+    <div class="alert alert-secondary py-2 mb-0">
+      <strong>模型回复：</strong>{{ batch.response.reply }}
+      <div class="small text-muted">回复只是助手措辞，路线是否可行以统一核算结论为准。</div>
+    </div>
+  {% endif %}
+
+  {% if batch.failure_reason %}
+    <div class="alert alert-warning py-2 mb-0">失败原因：{{ batch.failure_reason }}</div>
+  {% endif %}
+  {% if batch.degradation_reason %}
+    <div class="alert alert-info py-2 mb-0">退化说明：{{ batch.degradation_reason }}</div>
+  {% endif %}
+
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">本次结果摘要</h2>
+        <p class="sc-desc">用人民币元与中文结论汇总本次 AI 协助情况</p>
+      </div>
+      <span class="sc-badge {% if batch.status == 'succeeded' %}is-ok{% else %}is-warn{% endif %}">{{ batch.get_status_display }}</span>
+    </div>
+    <div class="sc-body">
+      <dl class="sc-summary-grid">
+        <div class="sc-stat-tile"><dt>尝试次数</dt><dd>{{ batch.attempts|dash }} 次</dd></div>
+        <div class="sc-stat-tile"><dt>候选校验次数</dt><dd>{{ batch.calculations|dash }} 次</dd></div>
+        <div class="sc-stat-tile"><dt>首次通过阶段</dt><dd>{{ batch.first_pass_stage|dash }}</dd></div>
+        <div class="sc-stat-tile"><dt>估算模型开销</dt><dd>{{ batch.usage_estimate_micros|yuan_display_from_micros }}</dd></div>
+      </dl>
+      {% if batch.search_run %}
+        <div>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ga_run_detail' trip.pk batch.search_run.pk %}">
+            查看关联的路线搜索结果 #{{ batch.search_run.pk }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">AI 提出的候选与核对结论</h2>
+        <p class="sc-desc">模型只负责提出候选顺序，每一条都会经过系统严格核算</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if candidate_rows %}
+        <div class="sc-stack">
+          {% for row in candidate_rows %}
+            <div class="sc-card">
+              <div class="sc-head">
+                <div class="sc-head-copy">
+                  <h3 class="sc-title">
+                    第 {{ row.attempt|dash }} 次尝试 ·
+                    {% for code in row.order %}{{ route_names|get_item:code|default:code }}{% if not forloop.last %} → {% endif %}{% empty %}未给出景点顺序{% endfor %}
+                  </h3>
+                  {% if row.reason %}<p class="sc-desc">助手说明：{{ row.reason }}</p>{% endif %}
+                </div>
+                {% if row.verdict %}
+                  <span class="sc-badge {% if row.verdict.formally_passed %}is-ok{% else %}is-warn{% endif %}">
+                    {% if row.verdict.formally_passed %}核对通过{% else %}未通过{% endif %}
+                  </span>
+                {% else %}
+                  <span class="sc-badge">{{ row.status }}</span>
+                {% endif %}
+              </div>
+              <div class="sc-body">
+                {% if row.verdict %}
+                  <dl class="sc-summary-grid">
+                    <div class="sc-stat-tile"><dt>排入景点数</dt><dd>{{ row.verdict.planned_count|dash }} 处</dd></div>
+                    <div class="sc-stat-tile"><dt>兴趣匹配</dt><dd>{{ row.verdict.interest_score|dash }} 分</dd></div>
+                    <div class="sc-stat-tile"><dt>驾车合计</dt><dd>{{ row.verdict.drive_seconds|minutes }}</dd></div>
+                  </dl>
+                  {% if row.verdict.conflict_messages %}
+                    <ul class="small mb-0">
+                      {% for item in row.verdict.conflict_messages %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                  {% elif row.verdict.adapter_conflicts %}
+                    <div class="small">执行状态限制：{{ row.verdict.adapter_conflicts|join:"、" }}</div>
+                  {% else %}
+                    <p class="small text-muted mb-0">没有冲突。</p>
+                  {% endif %}
+                {% endif %}
+                {% if row.message %}<p class="small text-muted mb-0">{{ row.message }}</p>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="sc-empty">本次没有候选顺序记录。</div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if explanation %}
+    <section class="sc-card">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h2 class="sc-title">核算解释</h2>
+          <p class="sc-desc">{{ explanation.note }}</p>
+        </div>
+      </div>
+      <div class="sc-body">
+        <p class="small mb-0">{{ explanation.summary }}</p>
+        {% if explanation.lines %}
+          <ul class="small mb-0">{% for item in explanation.lines %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% else %}
+          <p class="small text-muted mb-0">本次没有需要说明的冲突或偏差。</p>
+        {% endif %}
+        {% if explanation.unknown %}
+          <p class="small mb-0">无法确定的内容（保留未知）：{{ explanation.unknown|join:"、" }}</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  <details class="tech" id="tech">
+    <summary>技术明细：模型版本、微元用量与接口明细</summary>
+    <div class="tech-body sc-stack">
+      <dl class="row small mb-0">
+        <dt class="col-7">模型</dt><dd class="col-5 mono">{{ batch.model_id|dash }}</dd>
+        <dt class="col-7">提示模板</dt><dd class="col-5 mono">{{ batch.prompt_version|dash }}</dd>
+        <dt class="col-7">行程 / 资料修订号</dt><dd class="col-5 mono">{{ batch.trip_revision }} / {{ batch.catalog_revision }}</dd>
+        <dt class="col-7">快照指纹</dt><dd class="col-5 mono">{{ batch.snapshot_key|slice:":12"|dash }}</dd>
+        <dt class="col-7">耗时</dt><dd class="col-5">{{ batch.duration_ms }} ms（非性能承诺）</dd>
+        <dt class="col-7">本批次用量估算（微元）</dt>
+        <dd class="col-5 mono">
+          {% if batch.usage_estimate_micros is None %}—{% else %}{{ batch.usage_estimate_micros }}（≈ {{ batch.usage_estimate_micros|yuan_from_micros }} 元）{% endif %}
+        </dd>
+      </dl>
+
+      <div>
+        <h3 class="h6">调用留痕</h3>
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead>
+              <tr>
+                <th>阶段</th><th>#</th><th>状态</th><th>来源</th>
+                <th>输入 / 缓存 / 输出 token</th>
+                <th>预留（微元）</th>
+                <th>用量估算（微元）</th>
+                <th>费用口径</th>
+                <th>耗时</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for call in calls %}
+                <tr>
+                  <td>{{ call.stage }}</td>
+                  <td>{{ call.attempt_no }}</td>
+                  <td>{% if call.error_code %}{{ call.error_code }}{% else %}ok{% endif %}</td>
+                  <td>{{ call.source }}</td>
+                  <td class="mono">{{ call.usage.prompt_tokens|dash }} / {{ call.usage.cached_tokens|dash }} / {{ call.usage.completion_tokens|dash }}</td>
+                  <td class="mono">{{ call.estimated_micros|dash }}</td>
+                  <td class="mono">{{ call.settled_micros|dash }}</td>
+                  <td>{{ call.cost_basis|cost_basis_cn }}</td>
+                  <td>{{ call.duration_ms }} ms</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="9" class="text-muted">本批次没有模型调用（例如无 Key 降级）。</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="form-text mb-0 mt-2">
+          单位是<strong>微元</strong>：1 元 = 1 000 000 微元（1 分 = 10 000 微元）。
+          「预留」是付费前按输入上界与最大输出占用的保守额度；「用量估算」是按响应 usage 与
+          <strong>本次调用的价格快照</strong>算出的估算，<strong>不代表账户实扣</strong>（官方接口不返回扣款金额）。
+          口径按 `cost_basis` 区分：用量未知时保留保守占用，不记成实际 0。
+          原始响应只保留限长且已脱敏的摘要；密钥不会出现在任何字段里。
+          未知显示「—」，<strong>合法 0 显示 0</strong>。
+        </p>
+      </div>
+
+      {% if derived_rows %}
+        <div>
+          <h3 class="h6">派生个体（补必去后，与原候选失败结论分开保留）</h3>
+          <div class="table-responsive">
+            <table class="table table-compact mb-0">
+              <thead><tr><th>来自尝试</th><th>派生顺序</th><th>补上的必去</th><th>说明</th></tr></thead>
+              <tbody>
+                {% for row in derived_rows %}
+                  <tr>
+                    <td>{{ row.attempt|dash }}</td>
+                    <td class="mono">{{ row.order|join:" → " }}</td>
+                    <td>{{ row.added_must_visit|join:"、"|dash }}</td>
+                    <td>{{ row.note }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </details>
+</div>
+{% endblock %}

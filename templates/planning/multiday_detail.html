@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ plan.name }} · 跨日路线{% endblock %}
+{% block content %}
+<header class="planner-heading flex-wrap">
+  <div><a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a><h1>{{ plan.name }}</h1><p>{{ plan.start_date|date:"Y-m-d" }} 至 {{ plan.end_date|date:"Y-m-d" }} · {{ days|length }} 天</p></div>
+  {% if not plan.adopted_at %}
+    <form method="post" action="{% url 'planning:multiday_adopt' plan.pk %}" data-busy-form>{% csrf_token %}
+      <button class="btn btn-primary" type="submit">使用这条跨日路线</button>
+    </form>
+  {% endif %}
+  {% if can_delete %}<button class="btn btn-sm btn-outline-danger" type="button" data-dialog-open="delete-multiday">删除行程</button>{% endif %}
+</header>
+{% if can_delete %}
+<dialog id="delete-multiday" class="trip-dialog" aria-labelledby="delete-multiday-title">
+  <div class="dialog-heading"><h2 id="delete-multiday-title">删除这份跨日行程？</h2></div>
+  <p>「{{ plan.name }}」及每天的路线和记录将被永久删除。</p>
+  <form method="post" action="{% url 'planning:multiday_delete' plan.pk %}" class="d-flex justify-content-end gap-2" data-busy-form>
+    {% csrf_token %}
+    <button type="button" class="btn btn-outline-secondary" data-dialog-close autofocus>取消</button>
+    <button type="submit" class="btn btn-danger">确认删除</button>
+  </form>
+</dialog>
+{% endif %}
+<div class="route-summary"><dl class="route-summary-facts">
+  <div><dt>原起点</dt><dd>{{ origin_name }}</dd></div>
+  <div><dt>住宿地</dt><dd>{{ lodging_name }}</dd></div>
+  <div><dt>全程计划门票</dt><dd>{{ ticket_total|cents }}</dd></div>
+  <div><dt>全程门票预算</dt><dd>{{ plan.budget_cents|cents }}</dd></div>
+</dl></div>
+{% for day in days %}
+<section class="panel multiday-stage" aria-labelledby="multiday-{{ forloop.counter }}">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div><h2 id="multiday-{{ forloop.counter }}" class="h5">第 {{ forloop.counter }} 天 · {{ day.date }}</h2>
+      <p class="small text-muted">{{ day.depart_sod|hhmm }} 从 {{ day.origin_name }} 出发 · {{ day.result.finish_sod|hhmm }} 到达 {{ day.destination_name }}</p></div>
+    {% if day.trip %}<a class="btn btn-sm btn-outline-primary" href="{% url 'execution:detail' day.trip.pk %}">打开当天路线{% if day.trip.status != 'not_started' %} · {{ day.trip.get_status_display }}{% endif %}</a>{% endif %}
+  </div>
+  {% if day.visits %}
+  <ol class="multiday-stop-list mb-2">
+    {% for visit in day.visits %}<li><strong>{{ visit.name }}</strong> <span class="small text-muted">{{ visit.start_sod|hhmm }}–{{ visit.end_sod|hhmm }}</span></li>{% endfor %}
+  </ol>
+  {% else %}<p>{% if day.origin_code == day.destination_code %}住宿地自由安排{% else %}当天仅安排驾车{% endif %}</p>{% endif %}
+  <p class="small text-muted mb-0">驾车 {{ day.result.total_drive_seconds|minutes }} · 门票 {{ day.result.cumulative_ticket_cents|cents }}</p>
+</section>
+{% endfor %}
+{% endblock %}

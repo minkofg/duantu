@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block bodyclass %}{{ block.super }} console-analytics{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block extrastyle %}
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  {{ block.super }}
+{% endblock %}
+
+{% block content %}
+<div class="task-analytics-layout">
+  <nav class="task-sidebar task-analytics-sidebar" aria-label="后台功能目录">
+    {% include "admin/_task_sidebar.html" %}
+  </nav>
+  <div class="task-analytics-main">
+    {% block task_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

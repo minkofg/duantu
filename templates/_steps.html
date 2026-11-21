@@ -1,0 +1,45 @@
+<nav class="steps mb-3" aria-label="行程进度">
+  <a class="step-card {% if current_step == 1 %}is-current{% elif current_step > 1 %}is-done{% endif %}"{% if current_step == 1 %} aria-current="step"{% endif %}
+     href="{% url 'planning:candidates' %}">
+    <span class="step-index">1</span><span class="step-title">收藏景点</span>
+  </a>
+  <a class="step-card {% if current_step == 2 %}is-current{% elif current_step > 2 %}is-done{% endif %}"{% if current_step == 2 %} aria-current="step"{% endif %}
+     href="{% url 'planning:trip_list' %}">
+    <span class="step-index">2</span><span class="step-title">创建行程</span>
+  </a>
+  {% if trip %}
+    <a class="step-card {% if current_step == 3 %}is-current{% elif current_step > 3 %}is-done{% endif %}"{% if current_step == 3 %} aria-current="step"{% endif %}
+       href="{% if not on_workbench %}{% url 'planning:trip_detail' trip.pk %}{% endif %}#conditions">
+      <span class="step-index">3</span><span class="step-title">确认条件</span>
+    </a>
+    <a class="step-card {% if current_step == 4 %}is-current{% elif current_step > 4 %}is-done{% endif %}"{% if current_step == 4 %} aria-current="step"{% endif %}
+       href="{% if not on_workbench %}{% url 'planning:trip_detail' trip.pk %}{% endif %}#generate">
+      <span class="step-index">4</span><span class="step-title">生成方案</span>
+    </a>
+    <a class="step-card {% if current_step == 5 %}is-current{% elif current_step > 5 %}is-done{% endif %}"{% if current_step == 5 %} aria-current="step"{% endif %}
+       href="{% if not on_workbench %}{% url 'planning:trip_detail' trip.pk %}{% endif %}#timeline">
+      <span class="step-index">5</span><span class="step-title">比较采用</span>
+    </a>
+    <a class="step-card {% if current_step == 6 %}is-current{% endif %}"{% if current_step == 6 %} aria-current="step"{% endif %}
+       href="{% url 'execution:detail' trip.pk %}">
+      <span class="step-index">6</span><span class="step-title">开始执行</span>
+    </a>
+  {% else %}
+    <a class="step-card {% if current_step == 3 %}is-current{% elif current_step > 3 %}is-done{% endif %}"{% if current_step == 3 %} aria-current="step"{% endif %}
+       href="{% url 'planning:trip_list' %}">
+      <span class="step-index">3</span><span class="step-title">确认条件</span>
+    </a>
+    <a class="step-card {% if current_step == 4 %}is-current{% elif current_step > 4 %}is-done{% endif %}"{% if current_step == 4 %} aria-current="step"{% endif %}
+       href="{% url 'planning:trip_list' %}">
+      <span class="step-index">4</span><span class="step-title">生成方案</span>
+    </a>
+    <a class="step-card {% if current_step == 5 %}is-current{% elif current_step > 5 %}is-done{% endif %}"{% if current_step == 5 %} aria-current="step"{% endif %}
+       href="{% url 'planning:trip_list' %}">
+      <span class="step-index">5</span><span class="step-title">比较采用</span>
+    </a>
+    <a class="step-card {% if current_step == 6 %}is-current{% endif %}"{% if current_step == 6 %} aria-current="step"{% endif %}
+       href="{% url 'planning:trip_list' %}">
+      <span class="step-index">6</span><span class="step-title">开始执行</span>
+    </a>
+  {% endif %}
+</nav>
