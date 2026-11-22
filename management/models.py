@@ -1,12 +1,11 @@
 from django.db import models
-from django.templatetags.static import static
-from django.urls import reverse
+
+from .gallery import GALLERY, gallery_choices
 
 
 class HomeSlide(models.Model):
     name = models.CharField("图片名称", max_length=80)
-    builtin = models.CharField(max_length=16, blank=True)
-    image = models.FileField(upload_to="home-carousel/", blank=True)
+    image_key = models.CharField("图库图片", max_length=16, choices=gallery_choices)
     position = models.PositiveIntegerField("顺序", default=10)
     enabled = models.BooleanField("启用", default=False)
 
@@ -14,7 +13,9 @@ class HomeSlide(models.Model):
         ordering = ("position", "pk")
 
     @property
+    def gallery_image(self):
+        return GALLERY[self.image_key]
+
+    @property
     def url(self):
-        if self.builtin:
-            return static(f"travel/home-carousel/{self.builtin}.webp")
-        return reverse("home_slide_image", args=[self.image.name.rsplit("/", 1)[-1]])
+        return self.gallery_image.url

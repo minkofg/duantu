@@ -25,7 +25,6 @@
         <a href="{% url 'management:routes' %}"{% if request.resolver_match.url_name == 'routes' %} aria-current="page"{% endif %}>公开路线</a>
         <a href="{% url 'management:comments' %}"{% if request.resolver_match.url_name == 'comments' %} aria-current="page"{% endif %}>用户评论</a>
         <a href="{% url 'management:stats' %}"{% if request.resolver_match.url_name == 'stats' %} aria-current="page"{% endif %}>运行统计</a>
-        <a href="{% url 'management:experiments' %}"{% if request.resolver_match.url_name == 'experiments' %} aria-current="page"{% endif %}>算法对比</a>
         <a href="{% url 'management:users' %}"{% if request.resolver_match.url_name == 'users' or request.resolver_match.url_name == 'user_create' or request.resolver_match.url_name == 'user_edit' or request.resolver_match.url_name == 'user_delete' or request.resolver_match.url_name == 'user_batch_delete' %} aria-current="page"{% endif %}>用户管理</a>
         <a href="{% url 'management:home_slides' %}"{% if 'home_slide' in request.resolver_match.url_name %} aria-current="page"{% endif %}>首页轮播</a>
         <a class="manage-nav-site-link" href="{% url 'home' %}">返回前台</a>

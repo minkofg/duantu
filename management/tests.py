@@ -68,7 +68,6 @@ PORTAL_SECTIONS = (
     ("management:routes", "/manage/routes/", "公开路线"),
     ("management:comments", "/manage/comments/", "用户评论"),
     ("management:stats", "/manage/stats/", "运行统计"),
-    ("management:experiments", "/manage/experiments/", "算法对比"),
     ("management:users", "/manage/users/", "用户管理"),
 )
 
@@ -118,6 +117,8 @@ class ManagePortalBaseTests(TestCase):
                 self.assertEqual(response.status_code, 200)
                 body = response.content.decode("utf-8")
                 self.assertIn("manage-header", body)
+                self.assertNotIn("算法对比", body)
+                self.assertNotIn("/manage/experiments/", body)
                 self.assertIn("manage-footer", body)
                 self.assertIn("底层审计与数据底表", body)
                 self.assertIn(f'href="{admin_index}"', body)
@@ -143,14 +144,18 @@ class ManagePortalBaseTests(TestCase):
                 elif route_name == "management:stats":
                     self.assertIn("运行统计", body)
                     self.assertIn("规划总次数", body)
-                elif route_name == "management:experiments":
-                    self.assertIn("算法对比", body)
-                    self.assertIn("纯遗传算法", body)
                 elif route_name == "management:users":
                     self.assertIn("用户管理", body)
                     self.assertIn("账号状态", body)
                 else:
                     self.assertIn("manage-empty-card", body)
+
+    def test_old_experiments_url_is_gone_and_admin_audit_stays_accessible(self):
+        self.client.force_login(self.staff)
+        self.assertEqual(self.client.get("/manage/experiments/").status_code, 404)
+        audit_url = reverse("planning:validation_index")
+        self.assertContains(self.client.get(reverse("admin:index")), f'href="{audit_url}"')
+        self.assertEqual(self.client.get(audit_url).status_code, 200)
 
     def test_account_menu_links_staff_to_manage_portal_and_hides_from_normal_user(self):
         self.client.force_login(self.staff)
@@ -282,11 +287,10 @@ class ManageOverviewTests(TestCase):
             "management:routes",
             "management:comments",
             "management:stats",
-            "management:experiments",
             "management:users",
         ):
             self.assertIn(f'href="{reverse(route_name)}"', body)
-        self.assertEqual(body.count('class="manage-entry-card"'), 6)
+        self.assertEqual(body.count('class="manage-entry-card"'), 5)
         self.assertEqual(body.count('class="manage-kpi-card"'), 4)
         self.assertNotIn(f'href="{reverse("management:moderation")}"', body)
 
@@ -2623,75 +2627,3 @@ class ManageStatsTests(TestCase):
         uids_2 = {row.uid for row in p2.context["rows"]}
         self.assertFalse(uids_1 & uids_2)
         self.assertNotIn("绝密分页对话_0", p1.content.decode("utf-8"))
-
-
-class ManageExperimentsTests(TestCase):
-    def setUp(self):
-        User = get_user_model()
-        self.user = User.objects.create_user("exp-normal", password="Passw0rd!2026")
-        self.inactive_staff = User.objects.create_user(
-            "exp-inactive-staff", password="Passw0rd!2026", is_staff=True, is_active=False
-        )
-        self.staff = User.objects.create_user("exp-staff", password="Passw0rd!2026", is_staff=True)
-        self.url = reverse("management:experiments")
-
-    def test_permission_and_missing_batch_directory_graceful_empty_state(self):
-        for actor in (None, self.user, self.inactive_staff):
-            if actor is None:
-                self.client.logout()
-            else:
-                self.client.force_login(actor)
-            resp = self.client.get(self.url)
-            self.assertIn(resp.status_code, (302, 403))
-
-        self.client.force_login(self.staff)
-        with patch("management.experiment_services.FROZEN_BATCH_ROOT") as mock_root:
-            mock_root.exists.return_value = False
-            resp = self.client.get(self.url)
-        self.assertEqual(resp.status_code, 200)
-        self.assertIn("暂无已冻结的算法对照实验批次", resp.content.decode("utf-8"))
-
-    def test_frozen_batch_two_cards_collapsed_200_rows_and_paired_paging(self):
-        self.client.force_login(self.staff)
-        resp = self.client.get(self.url)
-        self.assertEqual(resp.status_code, 200)
-        body = resp.content.decode("utf-8")
-
-        # 首屏突出 2 张结论对比卡
-        self.assertEqual(len(resp.context["comparison_cards"]), 2)
-        card_a, card_b = resp.context["comparison_cards"]
-        self.assertEqual(card_a["count"], 100)
-        self.assertEqual(card_b["count"], 100)
-        self.assertEqual(card_a["pass_rate_display"], "80.0%")
-        self.assertEqual(card_b["pass_rate_display"], "80.0%")
-        self.assertIn("纯遗传算法", body)
-        self.assertIn("AI 初始化", body)
-        self.assertIn("80.0%", body)
-        self.assertIn("¥0.07", body)
-
-        # 200 条逐条明细默认折叠（不带 open 属性）
-        self.assertFalse(resp.context["details_open"])
-        self.assertIn('<details class="manage-panel manage-exp-details">', body)
-        self.assertNotIn('<details class="manage-panel manage-exp-details" open>', body)
-        visible_exp = re.sub(r"<details\b.*?</details>", " ", body, flags=re.S | re.I)
-        for hidden_exp in ("T01-initial-baseline", "20261025", "微元"):
-            self.assertNotIn(hidden_exp, visible_exp)
-        self.assertEqual(resp.context["total_runs_count"], 200)
-        self.assertEqual(resp.context["total_pairs_count"], 100)
-        self.assertEqual(len(resp.context["pair_page"].object_list), 10)
-        for pair in resp.context["pair_page"].object_list:
-            self.assertEqual(len(pair), 2)
-            self.assertEqual({item["group"] for item in pair}, {"random", "fixture"})
-
-        # 翻页与筛选时自动保持明细展开且 A/B 配对不拆页、无重叠
-        page2 = self.client.get(self.url, {"page": 2})
-        self.assertTrue(page2.context["details_open"])
-        self.assertIn('<details class="manage-panel manage-exp-details" open>', page2.content.decode("utf-8"))
-        keys_1 = {(pair[0]["task_id"], pair[0]["seed"]) for pair in resp.context["pair_page"].object_list}
-        keys_2 = {(pair[0]["task_id"], pair[0]["seed"]) for pair in page2.context["pair_page"].object_list}
-        self.assertFalse(keys_1 & keys_2)
-
-        filtered = self.client.get(self.url, {"task": "T01-initial-baseline", "seed": "20261025"})
-        self.assertTrue(filtered.context["details_open"])
-        self.assertEqual(filtered.context["filtered_pairs_count"], 1)
-        self.assertEqual(len(filtered.context["pair_page"].object_list[0]), 2)

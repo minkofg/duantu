@@ -14,7 +14,7 @@ from django.views.decorators.http import require_http_methods
 
 from catalog.models import Place
 
-from . import experiment_services, moderation_services, place_services, services, stats_services, user_services
+from . import moderation_services, place_services, services, stats_services, user_services
 
 
 @dataclass(frozen=True)
@@ -73,15 +73,6 @@ PORTAL_SECTIONS: tuple[PortalSection, ...] = (
         empty_title="合并运行统计页待接入",
         empty_description="即将整合单日、跨日与 AI 助手规划统计及热门景点标签排行。",
         icon="chart",
-    ),
-    PortalSection(
-        key="experiments",
-        nav_label="算法对比",
-        title="算法对比",
-        summary="只读回看冻结实验批次中纯遗传算法与 AI 初始化的对照结论。",
-        empty_title="算法对照结论页待接入",
-        empty_description="即将只读展示冻结实验批次的纯遗传算法与 AI 初始化对照结论。",
-        icon="search",
     ),
     PortalSection(
         key="users",
@@ -453,20 +444,6 @@ def stats(request):
     )
     context["section"] = SECTION_BY_KEY["stats"]
     return render(request, "management/stats.html", context)
-
-
-@staff_member_required(login_url="accounts:admin_login")
-@require_http_methods(["GET"])
-def experiments(request):
-    context = experiment_services.build_experiments_context(
-        batch_id=request.GET.get("batch", ""),
-        task=request.GET.get("task", ""),
-        seed=request.GET.get("seed", ""),
-        page_number=request.GET.get("page"),
-        show_details=request.GET.get("show_details", ""),
-    )
-    context["section"] = SECTION_BY_KEY["experiments"]
-    return render(request, "management/experiments.html", context)
 
 
 @staff_member_required(login_url="accounts:admin_login")

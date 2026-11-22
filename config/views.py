@@ -18,7 +18,7 @@ def home(request):
             featured.append({"place": place, "version": place.latest_version(), "saved": place.code in saved})
     slides = list(HomeSlide.objects.filter(enabled=True))
     if not slides:
-        slides = [HomeSlide(builtin="changsha", name="长沙夜景")]
+        slides = [HomeSlide(image_key="changsha", name="长沙夜景")]
     return render(request, "home.html", {"featured": featured, "slides": slides})
 
 
