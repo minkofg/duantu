@@ -62,7 +62,13 @@ const [base, username, password] = process.argv.slice(2);
     assert.equal(await page.locator('.assistant-manual, [data-assistant-form]').count(), 0);
     assert.match(await card.innerText(), /已确认预约/);
     assert.equal(await card.getByRole('link', { name: '去官网预约' }).count(), 0);
-    assert.equal(await page.locator('.assistant-bubble-user').first().evaluate(node => getComputedStyle(node).alignSelf), 'flex-end');
+    const rightOffset = await page.locator('.assistant-bubble-user').first().evaluate(node => {
+      const transcript = node.parentElement;
+      const contentRight = transcript.getBoundingClientRect().left + transcript.clientLeft +
+        transcript.clientWidth - parseFloat(getComputedStyle(transcript).paddingRight);
+      return node.getBoundingClientRect().right - contentRight;
+    });
+    assert.ok(Math.abs(rightOffset) < 1, 'user bubble aligns to the right edge of the transcript');
     assert.equal(await field('trip_date').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     if (process.env.TRAVEL_ASSISTANT_CAPTURE) {

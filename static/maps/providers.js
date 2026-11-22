@@ -111,7 +111,9 @@
       var timer = window.setTimeout(function () { finish(new Error('SDK_LOAD_TIMEOUT')); }, 12000);
       if (provider === 'baidu') window[callback] = function () { finish(); };
       if (provider === 'amap' && config.service_ready) {
-        window._AMapSecurityConfig = { serviceHost: config.service_host };
+        window._AMapSecurityConfig = {
+          serviceHost: new URL(config.service_host, window.location.origin).href
+        };
       }
       script.src = config.sdk_url + (provider === 'baidu' ? '&callback=' + callback : '');
       script.async = true;

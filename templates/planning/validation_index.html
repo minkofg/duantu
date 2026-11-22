@@ -2,7 +2,6 @@
 {% block title %}固定场景验证{% endblock %}
 {% block task_content %}
 <header class="console-page-heading"><h1>固定场景验证</h1></header>
-{% include "admin/_action_guide.html" with guide="打开一个已保存批次，再按场景和随机种子筛选，查看纯遗传算法和 AI 初始化的对比结果。" %}
 <section class="panel console-batches" aria-labelledby="batch-list-title">
   <h2 id="batch-list-title">历史批次</h2>
   {% for batch in batches %}

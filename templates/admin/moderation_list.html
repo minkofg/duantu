@@ -3,18 +3,8 @@
 {% block content_title %}
   {% if cl.opts.model_name == 'publicroute' %}
     <h1>公开路线审核</h1>
-    {% if action_form %}
-      {% include "admin/_action_guide.html" with guide="勾选要处理的路线后点「下架」，路线将停止公开展示，系统会记录审核日志。" %}
-    {% else %}
-      {% include "admin/_action_guide.html" with guide="查看公开路线及审核状态，点击编号可查看路线详情。" %}
-    {% endif %}
   {% else %}
     <h1>公开评论审核</h1>
-    {% if action_form %}
-      {% include "admin/_action_guide.html" with guide="勾选要处理的评论后选择隐藏或删除，评论将停止公开展示，系统会记录审核日志。" %}
-    {% else %}
-      {% include "admin/_action_guide.html" with guide="查看公开评论及审核状态，点击编号可查看评论详情。" %}
-    {% endif %}
   {% endif %}
   {% if action_form %}
   <div class="task-moderation" data-task-moderation hidden>

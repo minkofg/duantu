@@ -2,7 +2,7 @@
 {% block title %}我的行程 · 短途旅行规划{% endblock %}
 {% block content %}
 <div class="planner-heading">
-  <div><h1>我的行程</h1><p class="journey-total">共 <strong data-journey-total>{{ journey_total }}</strong> 份行程，继续安排下一次出发。</p></div>
+  <div><h1>我的行程</h1><p class="journey-total">共 <strong data-journey-total>{{ journey_total }}</strong> 份行程</p></div>
   <a class="btn btn-primary" href="{% url 'planning:assistant' %}">＋ 开始规划</a>
 </div>
 <nav class="journey-filters" aria-label="行程类型">
@@ -14,12 +14,12 @@
 {% for entry in journey_page %}
 <article class="journey-item journey-index-card" data-journey-kind="{{ entry.kind }}" data-journey-id="{{ entry.uid }}">
   <a class="journey-card" href="{{ entry.url }}">
-    <div class="journey-cover"><img src="{% static entry.cover %}" alt="{% if entry.kind == 'single' and entry.object.cover_is_place %}行程景点{% else %}长沙湘江城市风光{% endif %}" loading="lazy"></div>
+    <div class="journey-cover"><img src="{% static entry.cover.static_path %}" alt="{{ entry.cover.alt }}" loading="lazy"></div>
     <div class="journey-body">
       <div class="journey-card-meta"><span class="journey-status{% if entry.status == 'in_progress' %} is-active{% endif %}">{{ entry.status_label }}</span><span>{% if entry.kind == 'multiday' %}跨日 · {{ entry.days }} 天{% else %}单日自驾{% endif %}</span></div>
       <h2>{{ entry.object.name }}</h2>
       <time>{{ entry.start_date|date:'Y.m.d' }}{% if entry.end_date %} — {{ entry.end_date|date:'m.d' }}{% endif %}</time>
-      <p>{% if entry.adopted %}{{ entry.stop_count }} 处景点 · 路线已采用{% elif entry.kind == 'multiday' %}路线预览 · 待确认采用{% else %}继续安排这一天{% endif %}</p>
+      <p>{% if entry.adopted %}{{ entry.stop_count }} 处景点{% elif entry.kind == 'multiday' %}路线预览 · 待确认采用{% endif %}</p>
     </div>
   </a>
   <div class="journey-actions">

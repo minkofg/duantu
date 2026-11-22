@@ -6,6 +6,8 @@ from django.contrib import admin
 from django.urls import include, path
 
 from management.carousel import uploaded_image
+from maps.config import SERVICE_HOST_PATH
+from maps.proxy import service_host
 
 from . import views
 
@@ -28,6 +30,7 @@ urlpatterns = [
     path("planning/", include("planning.urls")),
     path("execution/", include("execution.urls")),
     path("share/", include("sharing.urls")),
+    path(f"{SERVICE_HOST_PATH.removeprefix('/')}/<path:upstream>", service_host, name="amap_service_host"),
     path("maps/", include("maps.urls")),
     path("manage/", include("management.urls")),
     path("admin/", admin.site.urls),

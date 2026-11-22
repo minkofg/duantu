@@ -1,4 +1,5 @@
 """Read-only route cards shared by the result and day views."""
+from catalog.media import CITY_PHOTO, place_photo
 from catalog.models import Place, PlaceVersion
 from catalog.reviews import can_post_review
 
@@ -88,10 +89,21 @@ def route_cards(trip, plan):
     return rows
 
 
+def _cover_for_order(order):
+    for code in order:
+        photo = place_photo(code)
+        if photo:
+            return photo
+    return CITY_PHOTO
+
+
 def trip_cover(trip):
-    order = trip.adopted_plan.order if trip.adopted_plan else (trip.current_condition.candidate_codes if trip.current_condition else [])
-    if 'CS-REAL-24' in order:
-        return 'travel/academy.jpg'
-    if 'CS-REAL-04' in order:
-        return 'travel/museum.jpg'
-    return 'travel/changsha.jpg'
+    if trip.adopted_plan:
+        return _cover_for_order(trip.adopted_plan.order)
+    if trip.current_condition:
+        return _cover_for_order(trip.current_condition.candidate_codes)
+    return CITY_PHOTO
+
+
+def multiday_cover(plan):
+    return _cover_for_order(code for day in plan.days for code in day.get("order", []))

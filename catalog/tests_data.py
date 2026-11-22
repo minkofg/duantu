@@ -108,8 +108,8 @@ class RealCatalogImportTests(T2TestCase):
     def test_pending_places_are_not_candidates_and_are_shown_separately(self):
         run("import_real_catalog", path=str(REAL_PATH), apply=True, verbosity=0)
         page = self.client.get(reverse("catalog:place_list"))
-        html = page.content.decode("utf8")
-        self.assertNotIn("长沙世界之窗", html)
+        detail_url = reverse("catalog:place_detail", args=["CS-REAL-01"])
+        self.assertNotContains(page, f'href="{detail_url}"')
         self.assertEqual(page.context["rows"], [])
         self.assertTrue(any(row["place"].name == "长沙世界之窗" for row in page.context["pending_rows"]))
         demo = self.client.get(reverse("catalog:place_list") + "?source=demo")

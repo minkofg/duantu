@@ -8,7 +8,7 @@
   <div id="assistant-plan-details" data-assistant-plan-details>
   {% if plan_card.facts %}
   <dl class="assistant-facts">
-    {% for label, value in plan_card.facts %}<div><dt>{% if label == "出游日期" %}{% include "sharing/_route_icon.html" with icon="calendar" %}{% elif label == "出发地点" %}{% include "sharing/_route_icon.html" with icon="pin" %}{% elif label == "单人门票预算" %}{% include "sharing/_route_icon.html" with icon="ticket" %}{% else %}{% include "sharing/_route_icon.html" with icon="clock" %}{% endif %}{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    {% for label, value in plan_card.facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
   </dl>
   {% endif %}
   {% if plan_card.tags %}<div class="assistant-plan-tags">{% for tag in plan_card.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}

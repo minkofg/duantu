@@ -1,14 +1,3 @@
-:root {
-  --brand: var(--brand-primary);
-  --brand-600: #4338CA;
-  --brand-700: var(--brand-dark);
-  --brand-050: var(--brand-primary-soft);
-  --ink: var(--text-primary);
-  --canvas: var(--bg-app);
-  --line: var(--border-light);
-  --radius: var(--radius-md);
-}
-
 body {
   color: var(--text-primary);
   background: var(--bg-app);
@@ -20,8 +9,7 @@ body {
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--border-light);
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
+  background: var(--bg-app);
 }
 
 .site-nav {
@@ -37,38 +25,26 @@ body {
 .site-header .travel-links a:hover,
 .site-header .account-links > a:not(.btn) { color: var(--brand-primary); }
 
-.route-city-node {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: .25rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #F1F5F9;
-  color: var(--text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-}
 
-.route-city-node svg { width: 14px; height: 14px; color: var(--brand-primary); }
+
 .btn-primary {
-  --bs-btn-bg: var(--brand-dark);
-  --bs-btn-border-color: var(--brand-dark);
+  --bs-btn-bg: var(--brand-primary);
+  --bs-btn-border-color: var(--brand-primary);
   --bs-btn-hover-bg: var(--brand-primary);
   --bs-btn-hover-border-color: var(--brand-primary);
-  --bs-btn-active-bg: #4338CA;
-  --bs-btn-active-border-color: #4338CA;
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
   color: white;
-  background: var(--brand-dark);
-  border-color: var(--brand-dark);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
   transition: background .18s ease, border-color .18s ease;
 }
 
-.btn-primary:hover { color: white; background: var(--brand-primary); border-color: var(--brand-primary); }
+.btn-primary:hover { color: white; background: var(--brand-dark); border-color: var(--brand-dark); }
 .btn-outline-primary {
   --bs-btn-color: var(--brand-primary);
-  --bs-btn-border-color: #C7D2FE;
-  --bs-btn-hover-color: #3730A3;
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-color: var(--brand-dark);
   --bs-btn-hover-bg: var(--brand-primary-soft);
   --bs-btn-hover-border-color: var(--brand-primary);
   --bs-btn-active-bg: var(--brand-primary);
@@ -81,7 +57,7 @@ body {
 }
 
 .site-header :is(a, button, summary):focus-visible,
-.travel-main :is(a, button, summary, input, select):focus-visible {
+.travel-main :is(a, button, summary, input, select, textarea):focus-visible {
   outline: 2px solid var(--brand-primary);
   outline-offset: 3px;
 }
@@ -110,7 +86,7 @@ body {
   justify-items: center;
   gap: .65rem;
   padding: 2.2rem 1rem;
-  border: 1px dashed #CBD5E1;
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   color: var(--text-secondary);
@@ -134,8 +110,7 @@ body {
   .site-header .travel-brand { min-width: 0; white-space: nowrap; }
   .site-header .menu-toggle { display: inline-grid; place-items: center; grid-column: 2; grid-row: 1; }
   .site-header .account-links { grid-column: 3; grid-row: 1; margin-left: 0; gap: .55rem; }
-  .site-header .route-city-node { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .site-header .travel-links { display: none; grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; padding-top: .6rem; }
+  .site-header .travel-links { display: none; grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; padding-top: .6rem; }
   .site-header .travel-links.is-open { display: flex; }
 }
 
@@ -166,7 +141,7 @@ body {
 .site-header .account-menu > summary::marker { content: ""; }
 .site-header .account-menu > summary::-webkit-details-marker { display: none; }
 .site-header .account-menu > summary:hover,
-.site-header .account-menu[open] > summary { border-color: #C7D2FE; background: var(--brand-primary-soft); }
+.site-header .account-menu[open] > summary { border-color: var(--border-strong); background: var(--brand-primary-soft); }
 
 .account-avatar {
   display: grid;
@@ -175,7 +150,7 @@ body {
   height: 30px;
   place-items: center;
   border-radius: 50%;
-  color: #3730A3;
+  color: var(--brand-dark);
   background: var(--brand-primary-soft);
   font-size: .82rem;
   font-weight: 760;
@@ -220,10 +195,10 @@ body {
   text-decoration: none;
 }
 .site-header .account-menu-panel :is(a, button) svg { width: 17px; height: 17px; color: var(--brand-primary); }
-.site-header .account-menu-panel a:hover { background: var(--brand-primary-soft); color: #3730A3; }
+.site-header .account-menu-panel a:hover { background: var(--brand-primary-soft); color: var(--brand-dark); }
 .site-header .account-menu-panel form { margin-top: .25rem; padding-top: .25rem; border-top: 1px solid var(--border-light); }
-.site-header .account-menu-panel button, .site-header .account-menu-panel button svg { color: #BE123C; }
-.site-header .account-menu-panel button:hover { background: #FFF1F2; }
+.site-header .account-menu-panel button, .site-header .account-menu-panel button svg { color: var(--danger); }
+.site-header .account-menu-panel button:hover { background: var(--danger-050); }
 
 @media (max-width: 420px) {
   .site-header .account-menu > summary { max-width: 38vw; gap: .32rem; }
@@ -232,3 +207,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .account-chevron { transition: none; }
 }
+
+body { font-family: var(--font-body); accent-color: var(--brand-primary); }
+::selection { background: var(--brand-primary-soft); color: var(--brand-dark); }
+.site-nav { max-width: 1240px; }
+.site-header .travel-brand { color: var(--text-primary); }
+.site-header .brand-mark { border-radius: var(--radius-md); }
+.site-header .travel-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .45em; }
+.site-header .account-menu > summary { border-radius: var(--radius-md); }
+.site-footer { max-width: 1192px; color: var(--text-secondary); }
+.site-footer a { text-underline-offset: .2em; }
+.travel-main { scroll-margin-top: 80px; }
+.travel-main [id] { scroll-margin-top: 88px; }
+
+@media (max-width: 620px) {
+  .site-header .account-links > .btn { padding-inline: .55rem; font-size: .8rem; }
+  .site-header .travel-brand { font-size: .92rem; }
+  .site-header .brand-mark { margin-right: .35rem; }
+  .site-header .travel-brand > span:not(.brand-mark) { margin-left: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.container.travel-main { max-width: 1192px; }
+.travel-brand { text-decoration: none; }
+.btn { --bs-btn-border-radius: var(--radius-md); border-radius: var(--radius-md); }
+.btn-primary:focus-visible { color: white; background: var(--brand-dark); border-color: var(--brand-dark); }
+.travel-main .form-control::placeholder { color: var(--text-secondary); }

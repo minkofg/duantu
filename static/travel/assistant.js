@@ -10,10 +10,21 @@ if (composer) {
   const input = composer.elements.message;
   const send = composer.querySelector('button[type="submit"]');
   const welcome = transcript?.querySelector("[data-assistant-welcome]");
+  function fitMessage() {
+    input.style.height = "auto";
+    const borders = input.offsetHeight - input.clientHeight;
+    input.style.height = (input.scrollHeight + borders) + "px";
+  }
+  input.addEventListener("input", fitMessage);
+  window.addEventListener("resize", fitMessage);
+  fitMessage();
   document.querySelectorAll("[data-prompt]").forEach((starter) => {
     starter.addEventListener("click", () => {
       input.value = starter.dataset.prompt;
-      input.focus();
+      fitMessage();
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(input.value.length, input.value.length);
+      input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
   });
   input.addEventListener("keydown", (event) => {
@@ -44,6 +55,7 @@ if (composer) {
     }
   });
   window.addEventListener("pageshow", () => {
+    fitMessage();
     composer.removeAttribute("aria-busy");
     send.setAttribute("aria-label", "发送给助手");
     transcript?.querySelectorAll("[data-pending-turn]").forEach((node) => node.remove());
@@ -54,17 +66,34 @@ if (composer) {
 const conditionToggle = document.querySelector('[data-assistant-details-toggle]');
 const conditionDetails = document.querySelector('[data-assistant-plan-details]');
 if (conditionToggle && conditionDetails) {
+  const detailsLabel = conditionToggle.querySelector('[data-assistant-details-label]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let transition;
   const mobile = window.matchMedia('(max-width: 760px)');
-  const syncDetails = () => {
+  const syncDetails = (animate = false) => {
+    transition?.cancel();
     conditionToggle.hidden = !mobile.matches;
     const expanded = conditionToggle.getAttribute('aria-expanded') === 'true';
-    conditionDetails.hidden = mobile.matches && !expanded;
-    conditionToggle.querySelector('[data-assistant-details-label]').textContent = expanded ? '收起条件与景点' : '查看条件与景点';
+    const visible = !mobile.matches || expanded;
+    detailsLabel.textContent = expanded ? '收起条件与景点' : '查看条件与景点';
+    conditionDetails.inert = !visible;
+    if (!animate || reducedMotion.matches) {
+      conditionDetails.hidden = !visible;
+      return;
+    }
+    conditionDetails.hidden = false;
+    const height = conditionDetails.scrollHeight + 'px';
+    transition = conditionDetails.animate(
+      visible ? [{ height: 0, opacity: 0 }, { height, opacity: 1 }]
+        : [{ height, opacity: 1 }, { height: 0, opacity: 0 }],
+      { duration: 180, easing: 'ease-out' }
+    );
+    transition.onfinish = () => { conditionDetails.hidden = !visible; };
   };
   conditionToggle.addEventListener('click', () => {
     conditionToggle.setAttribute('aria-expanded', String(conditionToggle.getAttribute('aria-expanded') !== 'true'));
-    syncDetails();
+    syncDetails(true);
   });
-  mobile.addEventListener('change', syncDetails);
+  mobile.addEventListener('change', () => syncDetails());
   syncDetails();
 }

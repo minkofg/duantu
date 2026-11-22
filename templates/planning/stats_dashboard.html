@@ -7,7 +7,6 @@
 {% if section != 'generation' %}
   {% include "planning/_management_metrics.html" %}
 {% else %}
-{% include "admin/_action_guide.html" with guide="先选日期或规划策略，查看通过率与失败原因。想知道某次为什么失败或耗时多久，在请求列表点「摘要」。" %}
 
 <div class="row g-3 mb-3 console-kpis">
   <div class="col-md-3"><div class="panel"><div class="small text-muted">请求总数</div><div class="h5 mb-0">{{ summary.total }}</div></div></div>

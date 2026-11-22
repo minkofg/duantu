@@ -53,6 +53,7 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
   const ready=()=>page.locator('[data-map-refresh]').waitFor({state:'visible'});
   await ready();
   assert.equal(await picker.inputValue(),'amap');
+  assert.equal(await page.evaluate(()=>window._AMapSecurityConfig?.serviceHost),base+'/_AMapService');
   assert.equal(sdkCalls,1,'first screen loads without clicking');
   assert.equal(await page.evaluate(()=>window.__watchRequests),0);
   assert.equal(await retry.isVisible(),false);
@@ -134,6 +135,7 @@ function baidu(callback) { return `window.__mapCreates=(window.__mapCreates||[])
    await card.locator('[data-health-check]').click();
    await card.locator('[data-health-state]').filter({hasText:'在线'}).waitFor();
   }
+  assert.equal(await page.evaluate(()=>window._AMapSecurityConfig?.serviceHost),base+'/_AMapService');
   await page.setViewportSize({width:1440,height:1000});
   if(output)await page.screenshot({path:path.join(output,'manage-1440.png')});
   await page.setViewportSize({width:390,height:844});

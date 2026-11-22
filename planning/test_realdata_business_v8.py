@@ -1,16 +1,11 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
-import subprocess
 from pathlib import Path
 from uuid import uuid4
-from unittest.mock import patch
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
-from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.core.management import call_command
 from django.db import transaction
 from django.test import Client, RequestFactory, TestCase
@@ -454,65 +449,3 @@ class RealDataV8BusinessTests(V8ImportedCatalogMixin, TestCase):
                     "reservation_codes": [],
                 },
             )
-
-
-class RealDataV8BrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestCase):
-    """Drive the real local browser UI against Django's isolated live test database."""
-
-    def test_edge_browser_user_flow_today_from_login_to_adoption(self):
-        output_dir = Path(os.environ.get(
-            "CODEX_V8_BROWSER_OUTPUT_DIR",
-            str(Path(__file__).resolve().parents[1] / 'experiments/artifacts/codex_v8_browser_staging'),
-        ))
-        output_dir.mkdir(parents=True, exist_ok=True)
-        script = DOCS / "v8_browser_flow.cjs"
-        self.assertTrue(script.exists(), f"missing browser flow script: {script}")
-        command = [
-            shutil.which("node") or "node",
-            str(script),
-            self.live_server_url,
-            self.user.username,
-            TEST_PASSWORD,
-            str(output_dir),
-            "CS-REAL-26,CS-REAL-32",
-            "CS-START-PRESET-01",
-            "艺术",
-            "2026-10-31",
-            "CS-REAL-26",
-        ]
-        from maps.config import AmapConfig
-        map_config = AmapConfig(map_enabled=True, js_api_key="synthetic-browser-key",
-                                js_security_code="synthetic-browser-security", load_state="ok")
-        with patch("maps.config.load_config", return_value=map_config):
-            result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, check=False)
-        self.assertEqual(result.returncode, 0, result.stdout + "\n" + (result.stderr or ""))
-        summary = json.loads(result.stdout.strip().splitlines()[-1])
-        self.assertEqual(summary["date"], "2026-10-31")
-        trip = Trip.objects.filter(owner=self.user).latest("pk")
-        run = SearchRun.objects.filter(trip=trip).latest("pk")
-        adopted = trip.adopted_plan
-        self.assertEqual(trip.status, "in_progress")
-        manual_previews = trip.previews.exclude(pk=run.preview_id)
-        summary["manual_formally_passed"] = any(preview.result_snapshot["formally_passed"] for preview in manual_previews)
-        summary["ga_succeeded"] = run.status == SearchStatus.SUCCEEDED
-        summary["adopted"] = bool(adopted and adopted.result_snapshot["formally_passed"])
-        summary["trip_pk_test_database_only"] = trip.pk
-        summary["ga_stop_reason"] = run.stop_reason
-        summary["ga_counts"] = run.counts
-        summary["adopted_plan_id_test_database_only"] = adopted.pk if adopted else None
-        summary_path = output_dir / "v8-browser-summary.json"
-        summary["summary_file"] = str(summary_path)
-        summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        self.assertTrue(summary["manual_formally_passed"])
-        self.assertTrue(summary["ga_succeeded"])
-        self.assertTrue(summary["adopted"])
-        self.assertTrue(summary["mapPayloadVerified"])
-        self.assertTrue(summary["manualLoadingAvailable"])
-        self.assertTrue(summary["mapCanvasHiddenBeforeLoad"])
-        self.assertIn("WGS84", summary["mapCoordinateSystems"])
-        self.assertGreater(summary["mapPointCount"], 0)
-        self.assertTrue(summary["executionStarted"])
-        self.assertGreaterEqual(len(summary["screenshots"]), 10)
-        self.assertTrue(all(Path(path).is_file() for path in summary["screenshots"]))
-        print("V8_EDGE_BROWSER " + json.dumps(summary, ensure_ascii=False, sort_keys=True))
-

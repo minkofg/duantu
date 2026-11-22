@@ -2,26 +2,16 @@
 {% load ui %}
 {% block title %}预览比较 · {{ trip.name }}{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
   <div>
     <h1 class="h4 mb-1">比较：这份预览与当前计划</h1>
-    <div class="small text-muted">看清楚顺序、结束时刻和累计门票的变化，再决定要不要采用。</div>
   </div>
   <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
 </div>
 
 {% include "_steps.html" with current_step=5 trip=trip %}
 
-<div class="next-step mb-3">
-  <div class="next-step-label">下一步 · 第 5 步</div>
-  <div class="next-step-title">{% if preview.is_valid %}确认采用这份预览{% else %}这份预览已失效，需要重新生成{% endif %}</div>
-  <p class="small text-muted mb-2">
-    {% if preview.is_valid %}
-      采用会生成新的计划版本；采用前的条件与历史计划都保留。采用后就能到第三栏「开始执行」。
-    {% else %}
-      {{ preview.invalid_reason|default:"原因未记录" }}。请回到工作台重新核算后再比较。
-    {% endif %}
-  </p>
+<div class="workflow-actions mb-3">
   {% if preview.is_valid %}
     <form method="post" action="{% url 'planning:adopt' trip.pk %}" data-busy-form
           data-busy-title="正在采用这份计划…" data-busy-text="采用会生成新的计划版本，请稍候。">
@@ -32,6 +22,7 @@
       <button class="btn btn-primary" type="submit">确认采用该预览</button>
     </form>
   {% else %}
+    <p class="mb-0 text-muted">预览已失效。{{ preview.invalid_reason|default:"原因未记录" }}</p>
     <a class="btn btn-primary" href="{% url 'planning:trip_detail' trip.pk %}#generate">回工作台重新生成</a>
   {% endif %}
 </div>

@@ -6,7 +6,6 @@
 <div class="manage-page-head">
   <div>
     <h1>{{ section.title }}</h1>
-    <p>{{ section.summary }}</p>
   </div>
   <div class="manage-page-actions">
     <a href="{% url 'management:place_create' %}" class="btn btn-primary btn-sm">新增景点 / 起点</a>
@@ -42,7 +41,7 @@
   </form>
 
   <p class="manage-places-note mb-0">
-    默认仅展示真实景点与预设起点（已隐藏合成测试数据）；如需查看有向路段或底层历史版本明细，可使用页脚备用入口。
+    仅展示真实景点与预设起点。票价、开放时段及启用状态可在资料详情中更新。
   </p>
 </section>
 

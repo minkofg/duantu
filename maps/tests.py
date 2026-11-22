@@ -145,7 +145,7 @@ class ServiceHostProxyTests(ConfigFileMixin, TestCase):
     def test_disabled_config_never_reaches_upstream(self):
         self.use_config(DISABLED_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")) as fake:
-            response = self.client.get("/maps/_AMapService/v3/geocode/regeo?location=1,2")
+            response = self.client.get("/_AMapService/v3/geocode/regeo?location=1,2")
         self.assertEqual(response.status_code, 503)
         self.assertFalse(fake.called)
         self.assertEqual(self.calls, [])
@@ -153,7 +153,7 @@ class ServiceHostProxyTests(ConfigFileMixin, TestCase):
     def test_path_not_in_allow_list_is_rejected(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")) as fake:
-            response = self.client.get("/maps/_AMapService/v3/direction/driving?origin=1,2&destination=3,4")
+            response = self.client.get("/_AMapService/v3/direction/driving?origin=1,2&destination=3,4")
         self.assertEqual(response.status_code, 403)
         self.assertFalse(fake.called)
         self.assertIn("PATH_NOT_ALLOWED", response.content.decode("utf8"))
@@ -161,34 +161,34 @@ class ServiceHostProxyTests(ConfigFileMixin, TestCase):
     def test_path_traversal_is_rejected(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")):
-            response = self.client.get("/maps/_AMapService/v3/geocode/..%2f..%2fadmin")
+            response = self.client.get("/_AMapService/v3/geocode/..%2f..%2fadmin")
         self.assertEqual(response.status_code, 403)
 
     def test_client_supplied_jscode_is_rejected(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")):
-            response = self.client.get("/maps/_AMapService/v3/geocode/regeo?jscode=attacker")
+            response = self.client.get("/_AMapService/v3/geocode/regeo?jscode=attacker")
         self.assertEqual(response.status_code, 400)
         self.assertIn("JSCode_NOT_ALLOWED", response.content.decode("utf8"))
 
     def test_unknown_parameter_is_rejected(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")):
-            response = self.client.get("/maps/_AMapService/v3/geocode/regeo?target=http://evil.example")
+            response = self.client.get("/_AMapService/v3/geocode/regeo?target=http://evil.example")
         self.assertEqual(response.status_code, 400)
         self.assertIn("PARAM_NOT_ALLOWED", response.content.decode("utf8"))
 
     def test_only_get_is_allowed(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")):
-            response = self.client.post("/maps/_AMapService/v3/geocode/regeo", {"location": "1,2"})
+            response = self.client.post("/_AMapService/v3/geocode/regeo", {"location": "1,2"})
         self.assertEqual(response.status_code, 405)
 
     def test_happy_path_uses_server_credentials_and_no_store(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=self.fake_bytes):
             response = self.client.get(
-                "/maps/_AMapService/v3/geocode/regeo?location=112.9,28.2&key=ATTACKER-KEY"
+                "/_AMapService/v3/geocode/regeo?location=112.9,28.2&key=ATTACKER-KEY"
             )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(self.calls), 1)
@@ -209,7 +209,7 @@ class ServiceHostProxyTests(ConfigFileMixin, TestCase):
         with patch.object(
             amap_http, "request_bytes", side_effect=amap_http.UpstreamError("UPSTREAM_TIMEOUT")
         ):
-            response = self.client.get("/maps/_AMapService/v3/geocode/regeo?location=1,2")
+            response = self.client.get("/_AMapService/v3/geocode/regeo?location=1,2")
         self.assertEqual(response.status_code, 504)
         body = response.content.decode("utf8")
         self.assertIn("UPSTREAM_TIMEOUT", body)
@@ -219,15 +219,15 @@ class ServiceHostProxyTests(ConfigFileMixin, TestCase):
     def test_invalid_upstream_body_is_structured(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", return_value=b"<html>not json</html>"):
-            response = self.client.get("/maps/_AMapService/v3/geocode/regeo?location=1,2")
+            response = self.client.get("/_AMapService/v3/geocode/regeo?location=1,2")
         self.assertEqual(response.status_code, 502)
         self.assertIn("UPSTREAM_INVALID_BODY", response.content.decode("utf8"))
 
     def test_daily_limit_blocks_further_calls(self):
         self.use_config(dict(FULL_CONFIG, daily_web_service_limit=1))
         with patch.object(amap_http, "request_bytes", side_effect=self.fake_bytes):
-            first = self.client.get("/maps/_AMapService/v3/geocode/regeo?location=1,2")
-            second = self.client.get("/maps/_AMapService/v3/geocode/regeo?location=3,4")
+            first = self.client.get("/_AMapService/v3/geocode/regeo?location=1,2")
+            second = self.client.get("/_AMapService/v3/geocode/regeo?location=3,4")
         self.assertEqual(first.status_code, 200)
         self.assertEqual(second.status_code, 429)
         self.assertEqual(len(self.calls), 1)
@@ -345,7 +345,8 @@ class MapPanelPageTests(T2TestCase):
         html = page.content.decode("utf8")
         self.assertIn("webapi.amap.com", html)
         self.assertIn(PUBLIC_KEY, html)
-        self.assertIn("/maps/_AMapService", html)
+        self.assertIn('data-map-service-host="/_AMapService"', html)
+        self.assertEqual(page.context["map_panel"]["providers"]["amap"]["service_host"], "/_AMapService")
         self.assertNotIn(PRIVATE_WS_KEY, html)
         self.assertNotIn(PRIVATE_JS_CODE, html)
         # 手动加载：面板初始是 ready 但需要点击
@@ -426,11 +427,11 @@ class SDKProtocolTests(ConfigFileMixin, TestCase):
 
     def get_geo(self, params: dict, *, note: str = ""):
         query = urllib.parse.urlencode(params, doseq=True)
-        return self.client.get(f"/maps/_AMapService/v3/geocode/geo?{query}")
+        return self.client.get(f"/_AMapService/v3/geocode/geo?{query}")
 
     def get_coordinate_conversion(self, params: dict):
         query = urllib.parse.urlencode(params, doseq=True)
-        return self.client.get(f"/maps/_AMapService/v3/assistant/coordinate/convert?{query}")
+        return self.client.get(f"/_AMapService/v3/assistant/coordinate/convert?{query}")
 
     def test_sdk_wgs84_conversion_is_allowed_with_bounded_locations_and_server_credentials(self):
         self.use_config(FULL_CONFIG)
@@ -691,7 +692,7 @@ class SDKProtocolTests(ConfigFileMixin, TestCase):
     def test_telemetry_path_stays_rejected(self):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")) as fake:
-            response = self.client.get("/maps/_AMapService/v3/log/init?platform=JS&s=rsv3")
+            response = self.client.get("/_AMapService/v3/log/init?platform=JS&s=rsv3")
         self.assertEqual(response.status_code, 403)
         self.assertIn("PATH_NOT_ALLOWED", response.content.decode("utf8"))
         self.assertFalse(fake.called)
@@ -700,7 +701,7 @@ class SDKProtocolTests(ConfigFileMixin, TestCase):
         self.use_config(FULL_CONFIG)
         with patch.object(amap_http, "request_bytes", side_effect=AssertionError("不应出网")) as fake:
             response = self.client.get(
-                "/maps/_AMapService/v3/geocode/geo/../../v3/log/init?platform=JS"
+                "/_AMapService/v3/geocode/geo/../../v3/log/init?platform=JS"
             )
         self.assertEqual(response.status_code, 403)
         self.assertFalse(fake.called)

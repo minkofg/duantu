@@ -7,7 +7,6 @@
 {% block bodyclass %}{{ block.super }} admin-overview{% endblock %}
 
 {% block content %}
-  {% include "admin/_action_guide.html" with guide="按今天要做的事选一个入口。修改资料和审核会影响站点内容，统计与实验回查用于查看结果。" %}
   {% management_menu as menu %}
   <div class="task-entry-grid">
     {% if menu.catalog_url %}
@@ -15,28 +14,28 @@
     <a class="task-entry" href="{{ menu.catalog_url }}">
       <span class="management-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
       <h2>资料维护</h2>
-      <p>管理长沙 {{ counts.attractions }} 处真实景点及预设起点的票价、开放时间和启用状态。</p>
-      <strong>{% if perms.catalog.view_place or perms.catalog.change_place %}进入景点列表{% else %}打开资料维护{% endif %}{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+      <p>长沙 {{ counts.attractions }} 处真实景点及预设起点</p>
+      <strong>{% if perms.catalog.view_place or perms.catalog.change_place %}景点列表{% else %}景点和起点{% endif %}{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
     </a>
     {% endif %}
     {% if menu.sharing_url %}
     <a class="task-entry" href="{{ menu.sharing_url }}">
       <span class="management-icon">{% include "sharing/_route_icon.html" with icon="shield" %}</span>
       <h2>内容审核</h2>
-      <p>勾选要处理的公开路线或评论，再执行下架、隐藏或删除。系统会记录审核日志。</p>
-      <strong>打开审核列表{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
+      <p>公开路线、评论与审核记录</p>
+      <strong>审核列表{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
     </a>
     {% endif %}
     <a class="task-entry" href="{% url 'planning:stats_dashboard' %}">
       <span class="management-icon">{% include "sharing/_route_icon.html" with icon="chart" %}</span>
       <h2>运行统计</h2>
-      <p>查看日常规划的通过率、失败原因和耗时。点请求列表里的「摘要」可回查单次运行。</p>
+      <p>规划通过率、失败原因与耗时</p>
       <strong>查看规划结果{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
     </a>
     <a class="task-entry" href="{% url 'planning:validation_index' %}">
       <span class="management-icon">{% include "sharing/_route_icon.html" with icon="search" %}</span>
       <h2>实验回查</h2>
-      <p>用同一场景和随机种子对比纯遗传算法与 AI 初始化的搜索耗时和通过率。</p>
+      <p>同场景、同随机种子的算法对照</p>
       <strong>查看实验批次{% include "sharing/_route_icon.html" with icon="arrow" %}</strong>
     </a>
   </div>

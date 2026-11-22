@@ -9,16 +9,62 @@
     const date = form.querySelector('[name=trip_date]');
     const filter = form.querySelector('#guided-filter');
     const tagFilter = form.querySelector('#guided-tag');
-    const summary = form.querySelector('#guided-summary');
+    const budget = form.querySelector('[name=budget_yuan]');
+    const budgetSummary = form.querySelector('[data-plan-budget]');
+    const orderFields = form.querySelector('[data-candidate-order]');
+    const list = form.querySelector('#selected-place-list');
     let reservationDate = date.value;
     let renderedSelection = null;
     const preserveReference = form.hasAttribute('data-reference-order');
-    let candidateOrder = [];
+    let candidateOrder = orderFields ? JSON.parse(form.querySelector('#guided-selected-order').textContent) : [];
+    let draggedCode;
+    if (orderFields) {
+      list.addEventListener('dragstart', event => {
+        const row = event.target.closest('[data-selected-code]');
+        if (!row || !event.target.closest('[data-drag-handle]')) return;
+        draggedCode = row.dataset.selectedCode;
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', draggedCode);
+        row.classList.add('is-dragging');
+      });
+      list.addEventListener('dragover', event => {
+        const target = event.target.closest('[data-selected-code]');
+        if (!draggedCode || !target) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        list.querySelector('.is-drop-target')?.classList.remove('is-drop-target');
+        if (target.dataset.selectedCode !== draggedCode) target.classList.add('is-drop-target');
+      });
+      list.addEventListener('drop', event => {
+        const target = event.target.closest('[data-selected-code]');
+        if (!draggedCode || !target) return;
+        event.preventDefault();
+        const from = candidateOrder.indexOf(draggedCode);
+        const to = candidateOrder.indexOf(target.dataset.selectedCode);
+        if (from !== -1 && to !== -1 && from !== to) moveCandidate(from, to);
+        finishDrag();
+      });
+      list.addEventListener('dragend', finishDrag);
+    }
+    function finishDrag() {
+      draggedCode = undefined;
+      list.querySelector('.is-dragging')?.classList.remove('is-dragging');
+      list.querySelector('.is-drop-target')?.classList.remove('is-drop-target');
+    }
+    function moveCandidate(from, to) {
+      const [code] = candidateOrder.splice(from, 1);
+      candidateOrder.splice(to, 0, code);
+      update();
+    }
+    form.addEventListener('click', event => {
+      if (event.defaultPrevented || event.target.closest('a, button, input, label, select, textarea')) return;
+      const choice = event.target.closest('[data-place-card]')?.querySelector('[name=candidate_codes]');
+      if (choice && !choice.disabled && !window.getSelection()?.toString()) choice.click();
+    });
     form.addEventListener('formdata', event => {
       if (preserveReference) return;
-      const chosen = event.formData.getAll('candidate_codes');
       event.formData.delete('candidate_codes');
-      candidateOrder.filter(code => chosen.includes(code)).forEach(code => event.formData.append('candidate_codes', code));
+      orderFields.querySelectorAll('input').forEach(field => event.formData.append('candidate_codes', field.value));
     });
     function update() {
       if (date.value !== reservationDate) {
@@ -55,15 +101,28 @@
       form.querySelector('#selected-count').textContent = selected.length + ' 处';
       form.querySelector('[data-selected-number]').textContent = String(selected.length);
       form.querySelector('#selected-empty').hidden = selected.length !== 0;
-      const list = form.querySelector('#selected-place-list');
       const selection = JSON.stringify([date.value, ...selected.map(item => [item.choice.value, item.must, item.booking?.checked])]);
       if (selection !== renderedSelection) {
       const focusedBooking = document.activeElement?.dataset.selectedReservation;
       renderedSelection = selection;
       list.replaceChildren();
+      if (orderFields) {
+        orderFields.replaceChildren(...candidateOrder.map(code => {
+          const field = document.createElement('input');
+          field.type = 'hidden';
+          field.value = code;
+          return field;
+        }));
+      }
       selected.forEach((item, index) => {
         const li = document.createElement('li');
+        li.dataset.selectedCode = item.choice.value;
         const number = document.createElement('b'); number.className = 'selected-index';
+        if (!preserveReference) {
+          number.draggable = true;
+          number.dataset.dragHandle = '';
+          number.title = '拖动调整顺序';
+        }
         number.textContent = String(index + 1); number.setAttribute('aria-hidden', 'true');
         li.append(number);
         const info = document.createElement('div'); info.className = 'selected-place-info';
@@ -103,8 +162,7 @@
             move.disabled = index + step < 0 || index + step >= selected.length;
             move.addEventListener('click', () => {
               const next = index + step;
-              [candidateOrder[index], candidateOrder[next]] = [candidateOrder[next], candidateOrder[index]];
-              update();
+              moveCandidate(index, next);
               list.children[next]?.querySelector('button:not(:disabled)')?.focus();
             });
             li.append(move);
@@ -125,11 +183,8 @@
       }
       form.querySelector('#rest-fields').hidden = !rest.checked;
       form.querySelectorAll('#rest-fields input').forEach(input => { input.disabled = !rest.checked; input.required = rest.checked && input.type !== 'hidden'; });
-      const fd = new FormData(form);
-      if (summary) {
-        summary.textContent = `${fd.get('depart')}—${fd.get('deadline')} · 门票预算 ${fd.get('budget_yuan') || '—'} 元`;
-        form.querySelector('#strategy-summary').textContent = fd.get('strategy') === 'ai' ? 'AI辅助规划' : '本地自动规划';
-      }
+      budgetSummary.hidden = budget.value === '';
+      budgetSummary.textContent = budget.value === '' ? '' : '单人门票预算 ' + budget.value + ' 元';
     }
     form.addEventListener('change', event => {
       const card = event.target.closest('[data-place-card]');
@@ -141,7 +196,9 @@
     });
     form.addEventListener('input', update);
     const selectionLink = form.querySelector('.mobile-selection');
-    new IntersectionObserver(entries => { selectionLink.hidden = entries[0].isIntersecting; }, { threshold: 0.08 })
+    new IntersectionObserver(entries => {
+      selectionLink.hidden = entries[0].isIntersecting;
+    }, { rootMargin: '0px 0px -64px 0px' })
       .observe(form.querySelector('#trip-requirements'));
     update();
     const target = document.getElementById(location.hash.slice(1));
@@ -197,9 +254,9 @@
       document.querySelectorAll('[data-stop-code]').forEach(card => {
         const selected = card.dataset.stopCode === event.detail.code;
         card.classList.toggle('is-highlighted', selected);
-        if (selected) { card.querySelector('details').open = true; card.scrollIntoView({ block: 'nearest' }); }
+        if (selected) card.querySelector('details').open = true;
       });
-      showView('route');
+      if (document.querySelector('.route-stop.is-highlighted')) showView('route');
     });
     initDialogs();
     const copyButton = document.querySelector('[data-copy-public-link]');

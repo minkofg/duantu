@@ -12,7 +12,7 @@ urlpatterns = [
     path('preference/', views.preference, name='preference'),
     path('health/<str:provider>/', views.health, name='health'),
     path("status/", views.map_status_view, name="status"),
-    # 官方建议的同源服务代理：serviceHost = /maps/_AMapService
+    # 兼容仍使用旧代理路径的已打开页面。
     path("_AMapService/<path:upstream>", proxy.service_host, name="service_host"),
     path("trips/<int:pk>/data/", views.trip_map_data, name="trip_map_data"),
     path("places/<str:code>/data/", views.place_map_data, name="place_map_data"),

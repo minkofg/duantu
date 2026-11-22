@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui static %}
+{% load ui static travel %}
 {% block title %}{{ place.name }} · 景点资料{% endblock %}
 {% block extra_head %}<script src="{% static 'travel/place_reviews.js' %}?v=2" defer></script>{% endblock %}
 {% block content %}
@@ -9,8 +9,13 @@
       <div><a class="planner-back" href="{% url 'catalog:place_list' %}">← 返回景点浏览</a><h1>{{ place.name }}</h1>{% if place.summary %}<p>{{ place.summary }}</p>{% endif %}</div>
       {% if place.is_enabled and place.planning_allowed %}<div class="saved-place-actions">{% include "catalog/_save_button.html" with saved=is_saved %}<a class="btn btn-primary" href="{% url 'planning:assistant' %}">开始规划{% include "sharing/_route_icon.html" with icon="arrow" %}</a></div>{% endif %}
     </div>
-    {% if place.code == 'CS-REAL-04' %}<img class="detail-photo" src="{% static 'travel/museum.jpg' %}" alt="湖南博物院建筑">
-    {% elif place.code == 'CS-REAL-24' %}<img class="detail-photo" src="{% static 'travel/academy.jpg' %}" alt="岳麓书院大门">{% endif %}
+    {% if photo %}
+      <img class="detail-photo" src="{% static photo.static_path %}" alt="{{ photo.alt }}">
+    {% else %}
+      {% with art=place|destination_art %}
+      <span class="detail-photo workflow-illustration" aria-hidden="true"><span class="destination-illustration">{% include "sharing/_route_icon.html" with icon=art %}</span></span>
+      {% endwith %}
+    {% endif %}
   </header>
 
   {% if duplicate_identity.status == "duplicate" or not place.is_enabled or not place.planning_allowed %}
@@ -18,56 +23,40 @@
   {% endif %}
 
   {% if latest_version %}
-  {% with detail=version_rows.0 %}
   <section aria-labelledby="visit-guide-title">
-    <h2 id="visit-guide-title">当前参观资料</h2>
-    <div class="visit-bento">
-      <section>
-        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="ticket" %}</span>
-        <h3>普通成人基础票</h3>
-        <strong class="visit-price">{% if latest_version.ticket_status == "known" %}{{ latest_version.ticket_cents|cents }}
-        {% elif latest_version.ticket_status == "not_applicable" %}不适用
-        {% else %}价格待核实{% endif %}</strong>
-        {% if detail.ticket_scope %}<p>范围：{{ detail.ticket_scope }}</p>{% endif %}
-        {% if detail.ticket_source_url %}<a href="{{ detail.ticket_source_url }}" rel="noopener noreferrer nofollow">查看票价来源</a>{% endif %}
-      </section>
-      <section>
-        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="clock" %}</span>
-        <h3>建议游览时长</h3>
-        <strong>{% if latest_version.duration_status == "known" %}{% if latest_version.visit_duration_seconds|divisibleby:60 %}{{ latest_version.visit_duration_seconds|minutes }}{% else %}{{ latest_version.visit_duration_seconds|seconds_text }}{% endif %}{% else %}待核实{% endif %}</strong>
-        {% if latest_version.duration_source_kind == "engineering_parameter" %}<p class="visit-note">研究者估算，不是场馆实测值</p>{% endif %}
-        {% if detail.duration_note %}<p>{{ detail.duration_note }}</p>{% endif %}
-      </section>
-      <section>
-        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="calendar" %}</span>
-        <h3>个人预约与开放时间</h3>
-        {% if latest_version.requires_reservation_status == "unknown" %}<span class="visit-badge is-pending">预约待核实</span><p>资料待确认；行程中可按本次日期注明你的预约确认</p>
-        {% elif latest_version.requires_reservation %}<span class="visit-badge is-pending">需要预约</span><p>需要预约，请自行确认本次日期的预约</p>
-        {% else %}<span class="visit-badge is-ready">资料记录为无需预约</span>{% endif %}
-        {% if latest_version.requires_reservation or latest_version.requires_reservation_status == "unknown" %}{% include "catalog/_reservation_entry.html" with entry=reservation_entry %}{% endif %}
-        <p>{% if latest_version.window_status == "known" %}按你选择的行程日期匹配星期、季节或活动规则{% else %}待核实{% endif %}</p>
-        {% if detail.window_source_url %}<a href="{{ detail.window_source_url }}" rel="noopener noreferrer nofollow">查看开放时间来源</a>{% endif %}
-      </section>
-      <section>
-        <span class="workflow-icon">{% include "sharing/_route_icon.html" with icon="pin" %}</span>
-        <h3>地图位置与休息安排</h3>
-        {% if place.coordinate_status == "verified" and place.latitude != None and place.longitude != None %}
-          <p>来源核对的场馆/区域参考位置；入口或停车点未核实。</p>
-        {% else %}<p>坐标未核实，地图上不定位</p>{% endif %}
-        <p>{% if latest_version.rest_allowed_status == "unknown" %}场馆是否允许安排休息仍待确认
-        {% elif latest_version.rest_allowed %}资料记录为允许
-        {% else %}资料记录为不允许{% endif %}</p>
-      </section>
-    </div>
+    <h2 id="visit-guide-title">参观安排</h2>
+    <dl class="visit-summary">
+      <div>
+        <dt>普通成人基础票</dt>
+        <dd class="visit-price">{% if latest_version.ticket_status == "known" %}{% if latest_version.ticket_cents == 0 %}免费{% else %}{{ latest_version.ticket_cents|cents }}{% endif %}{% elif latest_version.ticket_status == "not_applicable" %}不适用{% else %}价格待核实{% endif %}</dd>
+      </div>
+      <div>
+        <dt>建议游览时长</dt>
+        <dd>{% if latest_version.duration_status == "known" %}{% if latest_version.visit_duration_seconds|divisibleby:60 %}{{ latest_version.visit_duration_seconds|minutes }}{% else %}{{ latest_version.visit_duration_seconds|seconds_text }}{% endif %}{% else %}待核实{% endif %}</dd>
+      </div>
+      <div>
+        <dt>个人预约</dt>
+        <dd>{% if latest_version.requires_reservation_status == "unknown" %}<strong class="visit-caution">预约待核实</strong><p>按出游日期核实后，可在行程中确认预约。</p>
+        {% elif latest_version.requires_reservation %}<strong class="visit-caution">需要预约</strong>
+        {% else %}无需预约{% endif %}
+        {% if latest_version.requires_reservation or latest_version.requires_reservation_status == "unknown" %}{% include "catalog/_reservation_entry.html" with entry=reservation_entry %}{% endif %}</dd>
+      </div>
+      <div>
+        <dt>开放时间与休息</dt>
+        <dd>{% if latest_version.window_status == "known" %}按出游日期核对{% else %}开放时间待核实{% endif %}
+        <p>{% if latest_version.rest_allowed_status == "unknown" %}休息安排待核实{% elif latest_version.rest_allowed %}可安排休息{% else %}不可安排休息{% endif %}</p></dd>
+      </div>
+    </dl>
+    {% if place.coordinate_status != "verified" or place.latitude == None or place.longitude == None %}<p class="venue-location-note">坐标未核实，地图上不定位</p>{% endif %}
   </section>
-  {% endwith %}
   {% endif %}
 
   {% if map_panel %}{% include "maps/_map_panel.html" %}{% endif %}
   {% include "catalog/_place_reviews.html" %}
   <details class="public-route-metadata venue-metadata">
-    <summary>{% include "sharing/_route_icon.html" with icon="data" %}<span>场馆数据来源与建模参数说明</span>{% include "sharing/_route_icon.html" with icon="chevron" %}</summary>
+    <summary>{% include "sharing/_route_icon.html" with icon="data" %}<span>资料来源与说明</span>{% include "sharing/_route_icon.html" with icon="chevron" %}</summary>
     <div class="public-route-metadata-body">
+      {% if photo %}{% include "catalog/_image_credit.html" %}{% endif %}
       {% if latest_version.source_note %}<p>资料说明：{{ latest_version.source_note }}</p>{% endif %}
       <p>路段时间来自本地静态 OSRM/OpenStreetMap 路网估计，不含实时交通；地图只标参考位置，不显示驾车路线。</p>
     <div class="panel">
@@ -115,10 +104,9 @@
         </dd>
         <dt class="col-5">兴趣类别</dt>
         <dd class="col-7">
-          {% for tag in place.tags.all %}<span class="badge bg-secondary">{{ tag.name }}</span> {% empty %}暂未分类{% endfor %}
+          {% for tag in place.tags.all %}{{ tag.name }}{% if not forloop.last %}、{% endif %}{% empty %}暂未分类{% endfor %}
           {% if not place.is_synthetic and place.tags.exists %}<span class="small text-muted">研究者整理，不代表官方标签或满意度</span>{% endif %}
         </dd>
-        <dt class="col-5">简介</dt><dd class="col-7">{{ place.summary|default:"—" }}</dd>
       </dl>
       <details class="tech mt-3">
         <summary>坐标与资料编号</summary>

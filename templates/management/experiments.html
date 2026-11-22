@@ -6,23 +6,17 @@
 <div class="manage-page-head">
   <div>
     <h1>{{ section.title }}</h1>
-    <p>{{ section.summary }}</p>
   </div>
 </div>
 
 {% if not has_batch %}
   <section class="manage-empty-card" aria-label="算法对照空态说明">
-    <span class="manage-empty-icon" aria-hidden="true">
-      {% include "sharing/_route_icon.html" with icon=section.icon %}
-    </span>
     <h2>暂无已冻结的算法对照实验批次</h2>
-    <p>本页面仅以只读方式展示已冻结的正式对比实验批次结果，不直接触发批量实验。</p>
   </section>
 {% else %}
   <section class="manage-panel manage-exp-summary-panel" aria-label="冻结实验批次结论">
     <div class="manage-exp-batch-head">
       <div>
-        <div class="manage-section-eyebrow">只读冻结实验批次</div>
         <h2 class="manage-exp-batch-title">{{ batch_label }}</h2>
       </div>
       <div class="manage-exp-batch-badges">

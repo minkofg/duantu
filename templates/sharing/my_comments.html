@@ -15,7 +15,7 @@
       <article class="comment-feed-card{% if comment.status == 'hidden' %} is-hidden{% endif %}">
         <header class="comment-feed-card-head flex-wrap">
           <div class="comment-feed-author-line">
-            <h2 class="comment-feed-author mb-0">{{ comment.public_route.title }}</h2>
+            <h2 class="comment-feed-author mb-0">{% if comment.public_route.is_visible %}<a href="{% url 'sharing:public_detail' comment.public_route_id %}#public-route-comments">{{ comment.public_route.title }}</a>{% else %}{{ comment.public_route.title }}{% endif %}</h2>
             <span class="comment-feed-badge {% if comment.status == 'hidden' %}is-hidden{% else %}is-mine{% endif %}">{{ comment.get_status_display }}</span>
           </div>
           {% if comment.status != 'deleted' %}

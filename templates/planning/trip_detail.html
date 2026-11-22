@@ -17,26 +17,17 @@
   </div>
 </div>
 
-{% include "_steps.html" with current_step=workflow_step trip=trip %}
+{% include "_steps.html" with current_step=workflow_step trip=trip on_workbench=True %}
 
-<div class="next-step mb-3">
-  <div class="next-step-label">下一步 · 第 {{ workflow_step }} 步</div>
-  <div class="next-step-title">{{ next_step.title }}</div>
-  <p class="small text-muted mb-2">{{ next_step.desc }}</p>
-  <div class="d-flex flex-wrap gap-2 align-items-center">
-    {% if next_step.url_name %}
-      <a class="btn btn-sm btn-primary" href="{% url next_step.url_name trip.pk %}">{{ next_step.label }}</a>
-    {% else %}
-      <a class="btn btn-sm btn-primary" href="{{ next_step.anchor }}">{{ next_step.label }}</a>
-    {% endif %}
-    <nav class="anchor-nav">
-      <a href="#conditions">条件与 AI</a>
-      <a href="#timeline">路线时间线</a>
-      <a href="#generate">生成方案</a>
-      <a href="#map">地图与执行</a>
-      <a href="#tech">技术详情</a>
-    </nav>
-  </div>
+<div class="next-step workflow-actions mb-3">
+  <span class="visually-hidden">下一步</span>
+  {% if next_step.url_name %}
+    <a class="btn btn-sm btn-primary" href="{% url next_step.url_name trip.pk %}">{{ next_step.label }}</a>
+  {% else %}
+    <a class="btn btn-sm btn-primary" href="{{ next_step.anchor }}">{{ next_step.label }}</a>
+  {% endif %}
+  <a href="#map">地图与执行</a>
+  <a href="#tech">技术详情</a>
 </div>
 
 {% if form_error %}
@@ -100,7 +91,7 @@
   </div>
 {% endif %}
 
-<nav class="workbench-jump" aria-label="规划步骤"><a href="#conditions">01 确认条件</a><a href="#timeline">02 安排行程</a><a href="#map">03 查看地图</a></nav><div class="workbench">
+<div class="workbench">
   {# ---------------- 第一块：条件与 AI ---------------- #}
   <section class="panel" id="conditions">
     <h2>条件与确认卡</h2>

@@ -1,4 +1,4 @@
-/* 轻量化管理门户（/manage/）公共壳子与空态卡片样式 */
+/* 运营后台布局与数据表 */
 
 .manage-portal .manage-main {
   max-width: 1200px;
@@ -32,7 +32,7 @@
 }
 
 .manage-site-link:hover {
-  border-color: #C7D2FE;
+  border-color: var(--border-strong);
   color: var(--brand-primary) !important;
   background: var(--brand-primary-soft);
   text-decoration: none;
@@ -55,7 +55,8 @@
   margin: 0;
   color: var(--text-primary);
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 750;
   letter-spacing: -.025em;
   line-height: 1.2;
 }
@@ -71,25 +72,8 @@
   display: grid;
   justify-items: start;
   gap: .75rem;
-  padding: clamp(1.6rem, 3.5vw, 2.5rem);
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-}
-
-.manage-empty-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
-}
-
-.manage-empty-icon svg {
-  width: 22px;
-  height: 22px;
+  padding: 1rem 0;
+  border-block: 1px solid var(--border-light);
 }
 
 .manage-empty-card h2 {
@@ -245,13 +229,13 @@
 }
 
 .manage-pill.is-online {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--brand-primary-soft);
+  color: var(--brand-success);
 }
 
 .manage-pill.is-offline {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warn-050);
+  color: var(--warn);
 }
 
 .manage-budget-box {
@@ -291,7 +275,7 @@
 
 .manage-progress {
   height: 9px;
-  background: #e2e8f0;
+  background: var(--border-light);
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: .55rem;
@@ -367,16 +351,13 @@
 .manage-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0 1rem;
+  border-block: 1px solid var(--border-light);
 }
 
 .manage-kpi-card {
   min-width: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.15rem;
-  box-shadow: var(--shadow-card);
+  padding: .9rem .2rem;
 }
 
 .manage-kpi-label {
@@ -428,38 +409,34 @@
 .manage-entry-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0 1rem;
+  border-top: 1px solid var(--border-light);
 }
 
 .manage-entry-card {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: .9rem;
-  padding: 1.05rem 1.1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
+  gap: .65rem;
+  padding: .85rem .25rem;
+  border-bottom: 1px solid var(--border-light);
   text-decoration: none !important;
   color: inherit;
   box-shadow: var(--shadow-card);
-  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  transition: background .16s ease, border-color .16s ease;
 }
 
 .manage-entry-card:hover {
-  transform: translateY(-2px);
-  border-color: #c7d2fe;
-  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, .14);
+  background: var(--bg-paper);
+  border-color: var(--border-strong);
 }
 
 .manage-entry-icon {
   flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--brand-primary-soft);
+  width: 28px;
+  height: 28px;
   color: var(--brand-primary);
 }
 
@@ -708,18 +685,18 @@
 }
 
 .manage-role-pill.is-admin {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--brand-primary-soft);
+  color: var(--brand-dark);
 }
 
 .manage-role-pill.is-normal {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
 }
 
 .manage-pill.is-inactive {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
 }
 
 .manage-inline-form {
@@ -915,14 +892,14 @@
 }
 
 .manage-kind-tab:hover {
-  border-color: #c7d2fe;
+  border-color: var(--border-strong);
   color: var(--brand-primary);
   text-decoration: none;
 }
 
 .manage-kind-tab.is-active {
   background: var(--brand-primary-soft);
-  border-color: #c7d2fe;
+  border-color: var(--border-strong);
   color: var(--brand-primary);
   font-weight: 700;
 }
@@ -930,7 +907,7 @@
 .manage-kind-count {
   padding: .08rem .42rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, .06);
+  background: var(--bg-paper);
   font-size: .74rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1045,13 +1022,13 @@
 }
 
 .manage-kind-pill.is-attraction {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
 }
 
 .manage-kind-pill.is-origin {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
 }
 
 .manage-place-cell-ref {
@@ -1071,8 +1048,8 @@
   margin-left: .35rem;
   padding: .08rem .4rem;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-paper);
+  color: var(--text-secondary);
   font-size: .72rem;
   font-weight: 700;
 }
@@ -1161,7 +1138,7 @@
 
 .manage-tag-option:has(input:checked) {
   background: var(--brand-primary-soft);
-  border-color: #c7d2fe;
+  border-color: var(--border-strong);
   color: var(--brand-primary);
   font-weight: 600;
 }
@@ -1254,20 +1231,20 @@
 /* 内容审核工作台：页签、精简操作列表与审核日志抽屉 */
 
 .manage-pill.is-danger {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-050);
+  color: var(--danger);
 }
 
 .manage-btn-hide {
-  color: #92400e;
-  border-color: #f59e0b;
-  background: #fffbeb;
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-050);
 }
 
 .manage-btn-hide:hover {
-  color: #78350f;
-  border-color: #d97706;
-  background: #fef3c7;
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-050);
 }
 
 .manage-moderation-toolbar {
@@ -1743,13 +1720,13 @@
 }
 
 .manage-pill.is-indigo {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--brand-primary-soft);
+  color: var(--brand-dark);
 }
 
 .manage-pill.is-amber {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warn-050);
+  color: var(--warn);
 }
 
 .manage-exp-summary-panel {
@@ -1808,8 +1785,8 @@
 }
 
 .manage-exp-card.is-ai {
-  border-color: #c7d2fe;
-  background: #f8faff;
+  border-color: var(--border-strong);
+  background: var(--bg-paper);
 }
 
 .manage-exp-card-head {
@@ -1981,4 +1958,11 @@
     font-weight: 600;
     text-align: left;
   }
+}
+
+.manage-portal table {
+  --bs-table-color: var(--text-primary);
+  --bs-table-bg: var(--bg-card);
+  --bs-table-border-color: var(--border-light);
+  font-variant-numeric: tabular-nums;
 }

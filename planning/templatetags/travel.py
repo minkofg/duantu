@@ -1,6 +1,11 @@
 """Short display copy; never changes source facts or planning conditions."""
 from django import template
+
+from catalog.media import place_photo
+
 register = template.Library()
+register.filter("place_photo", place_photo)
+
 @register.filter
 def travel_description(place):
     descriptions = {
@@ -13,6 +18,8 @@ def travel_description(place):
 @register.filter
 def destination_art(place):
     """Use the catalog categories to choose a decorative illustration."""
+    if not place:
+        return "forest"
     tags = {tag.slug for tag in place.tags.all()}
     if tags & {"主题娱乐", "亲子", "影像艺术"}:
         return "wheel"

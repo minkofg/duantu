@@ -266,18 +266,17 @@ def candidates(request):
 @login_required
 def trip_list(request):
     trips = Trip.objects.filter(owner=request.user, multiday__isnull=True)
-    from .presentation import trip_cover
+    from catalog.media import CITY_PHOTO
+    from .presentation import multiday_cover, trip_cover
     trips = list(trips.select_related('adopted_plan','current_condition'))
     for trip in trips:
-        trip.cover_image = trip_cover(trip)
-        trip.cover_is_place = trip.cover_image != 'travel/changsha.jpg'
         trip.stop_count = len(trip.adopted_plan.order) if trip.adopted_plan else 0
     multiday_plans = list(request.user.multiday_plans.prefetch_related('daily_trips').all())
     journeys = [{
         'uid': f'single-{trip.pk}', 'kind': 'single', 'object': trip,
         'start_date': trip.trip_date, 'end_date': None, 'days': 1,
         'status': trip.status, 'status_label': trip.get_status_display(),
-        'can_delete': trip.status != 'in_progress', 'cover': trip.cover_image,
+        'can_delete': trip.status != 'in_progress', 'cover': trip_cover(trip),
         'stop_count': trip.stop_count, 'adopted': bool(trip.adopted_plan_id),
         'url': reverse('execution:detail' if trip.adopted_plan_id else 'planning:guided_result', args=[trip.pk]),
     } for trip in trips]
@@ -297,10 +296,12 @@ def trip_list(request):
             'start_date': plan.start_date, 'end_date': plan.end_date,
             'days': (plan.end_date - plan.start_date).days + 1,
             'status': status, 'status_label': label, 'can_delete': not active,
-            'cover': 'travel/changsha.jpg', 'adopted': bool(plan.adopted_at),
+            'cover': multiday_cover(plan), 'adopted': bool(plan.adopted_at),
             'stop_count': len({code for day in plan.days for code in day.get('order', [])}),
             'url': reverse('planning:multiday_detail', args=[plan.pk]),
         })
+    for entry in journeys:
+        entry['cover_is_place'] = entry['cover'] is not CITY_PHOTO
     journeys.sort(key=lambda item: (item['object'].created_at, item['uid']), reverse=True)
     kind = request.GET.get('kind', 'all')
     if kind not in ('all', 'single', 'multiday'):

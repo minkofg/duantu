@@ -1,1 +1,10 @@
-{% load static travel %}{% if code == 'CS-REAL-24' %}<img src="{% static 'travel/academy.jpg' %}" alt="岳麓书院大门" loading="lazy">{% elif code == 'CS-REAL-04' %}<img src="{% static 'travel/museum.jpg' %}" alt="湖南博物院建筑" loading="lazy">{% else %}{% if place %}{% with art=place|destination_art %}<span class="workflow-illustration aurora-{{ art }}" aria-hidden="true"><b class="workflow-watermark">{{ place.name|slice:":1" }}</b><span class="destination-illustration">{% include "sharing/_route_icon.html" with icon=art %}</span></span>{% endwith %}{% else %}<span class="workflow-illustration aurora-forest" aria-hidden="true"><span class="destination-illustration">{% include "sharing/_route_icon.html" with icon="forest" %}</span></span>{% endif %}{% endif %}
+{% load static travel %}
+{% with photo=code|place_photo %}
+  {% if photo %}
+    <img src="{% static photo.static_path %}" alt="{{ photo.alt }}" loading="lazy">
+  {% else %}
+    {% with art=place|destination_art %}
+      <span class="workflow-illustration" aria-hidden="true"><span class="destination-illustration">{% include "sharing/_route_icon.html" with icon=art %}</span></span>
+    {% endwith %}
+  {% endif %}
+{% endwith %}

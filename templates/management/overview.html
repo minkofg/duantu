@@ -14,7 +14,6 @@
 <div class="manage-page-head">
   <div>
     <h1>{{ section.title }}</h1>
-    <p>{{ section.summary }}</p>
   </div>
 </div>
 
@@ -121,7 +120,6 @@
 <section class="manage-entry-section" aria-labelledby="quick-entries-heading">
   <div class="manage-section-head">
     <h2 id="quick-entries-heading">常用操作入口</h2>
-    <p>选择要处理的日常管理板块；需要回看底层原始表时可使用页脚备用入口。</p>
   </div>
   <div class="manage-entry-grid">
     <a class="manage-entry-card" href="{% url 'management:places' %}">
@@ -173,7 +171,7 @@
       <span class="manage-entry-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="person" %}</span>
       <div class="manage-entry-body">
         <h3>用户管理</h3>
-        <p>新增、编辑、启停与删除用户账号，统一两档角色与防自锁守卫，不窥探私人数据。</p>
+        <p>账号创建、启停、密码重置与删除。</p>
       </div>
       <span class="manage-entry-arrow" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="arrow" %}</span>
     </a>
@@ -181,4 +179,4 @@
 </section>
 {% endblock %}
 
-{% block extra_scripts %}<script src="{% static 'maps/providers.js' %}?v=1" defer></script><script src="{% static 'maps/health.js' %}?v=1" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'maps/providers.js' %}?v=2" defer></script><script src="{% static 'maps/health.js' %}?v=1" defer></script>{% endblock %}

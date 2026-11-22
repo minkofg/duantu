@@ -6,14 +6,10 @@
 <div class="manage-page-head">
   <div>
     <h1>{{ section.title }}</h1>
-    <p>{{ section.summary }}</p>
   </div>
 </div>
 
 <section class="manage-empty-card" aria-label="{{ section.title }}空态说明">
-  <span class="manage-empty-icon" aria-hidden="true">
-    {% include "sharing/_route_icon.html" with icon=section.icon %}
-  </span>
   <h2>{{ section.empty_title }}</h2>
   <p>{{ section.empty_description }}</p>
 </section>

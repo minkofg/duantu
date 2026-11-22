@@ -11,9 +11,6 @@ from . import config as amap_config
 from . import places as map_places
 from .providers import all_settings
 
-#: 同源代理挂载点（与官方建议一致：`window._AMapSecurityConfig.serviceHost`）
-SERVICE_HOST_PATH = "/maps/_AMapService"
-
 #: 官方 SDK 脚本地址（v2）；`key` 是官方要求的公开 JS Key
 SDK_SCRIPT_TEMPLATE = "https://webapi.amap.com/maps?v=2.0&key={key}"
 
@@ -37,7 +34,7 @@ def panel_context(*, payload: dict, data_url: str) -> dict:
             "state": state,
             "state_note": state_note,
             "sdk_url": sdk_url,
-            "service_host": SERVICE_HOST_PATH,
+            "service_host": amap_config.SERVICE_HOST_PATH,
             "service_host_ready": cfg.service_host_ready,
             "data_url": data_url,
             "payload": payload,

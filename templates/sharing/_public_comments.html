@@ -2,7 +2,6 @@
   <header class="comment-feed-head">
     <div class="comment-feed-heading">
       <h2 id="public-route-comments-title">路线评论</h2>
-      <p class="comment-feed-subtitle">分享你的沿途体验、路况补充或路线参考建议（纯文字，不设评分）。</p>
     </div>
     <span class="comment-feed-count{% if public_comment_count > 0 %} is-populated{% endif %}">
       {% if public_comment_count > 0 %}共 {{ public_comment_count }} 条评论{% else %}暂无评论{% endif %}
@@ -15,7 +14,7 @@
       <input type="hidden" name="request_key" value="{{ comment_request_key }}">
       <div class="comment-feed-form-head">
         <label class="comment-feed-form-label" for="public-comment-body">发表评论</label>
-        <span class="comment-feed-form-guide">写下路线节奏、交通接驳或实用补充（纯文字，1–{{ comment_max_length }} 字）</span>
+        <span class="comment-feed-form-guide">1–{{ comment_max_length }} 字</span>
       </div>
       <textarea
         class="form-control"

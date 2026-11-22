@@ -23,6 +23,8 @@ from typing import Any, Mapping
 PRIVATE_FIELDS = ("web_service_key", "js_security_code")
 #: 官方 SDK 必需的公开字段
 SDK_FIELD = "js_api_key"
+# 高德 JS API 要求安全代理使用固定的一级路径。
+SERVICE_HOST_PATH = "/_AMapService"
 #: 布尔/计数/许可类开关
 FLAG_FIELDS = (
     "map_enabled",

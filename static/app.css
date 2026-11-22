@@ -8,28 +8,6 @@
  * - 窄屏（≤575.98px，覆盖 390px）保证可操作、不横向溢出。
  */
 
-:root {
-  --brand: #0e7c66;
-  --brand-600: #0b6b58;
-  --brand-700: #095a4a;
-  --brand-050: #e9f5f1;
-  --accent: #0891b2;
-  --accent-050: #e6f6fa;
-  --warn: #b45309;
-  --warn-050: #fdf3e7;
-  --danger: #b3261e;
-  --danger-050: #fdecea;
-  --ink: #1d2a27;
-  --ink-soft: #4b5b57;
-  --muted: #6f817c;
-  --line: #e2e9e6;
-  --surface: #ffffff;
-  --canvas: #f3f7f5;
-  --radius-lg: 14px;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(14, 46, 38, 0.05), 0 10px 26px -20px rgba(14, 46, 38, 0.35);
-}
-
 body {
   background-color: var(--canvas);
   color: var(--ink);
@@ -89,8 +67,8 @@ a:hover {
 
 .app-notice {
   background: var(--brand-050);
-  border: 1px solid #cfe7e0;
-  color: #23524a;
+  border: 1px solid var(--border-light);
+  color: var(--brand-dark);
   border-radius: var(--radius);
   padding: 0.6rem 0.85rem;
   font-size: 0.83rem;
@@ -123,10 +101,10 @@ a:hover {
 }
 
 .placeholder-box {
-  border: 1px dashed #b9cfc9;
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   padding: 0.9rem 1rem;
-  background: #f7fbfa;
+  background: var(--bg-paper);
   color: var(--ink-soft);
   font-size: 0.875rem;
 }
@@ -134,8 +112,8 @@ a:hover {
 /* ---------------------------------------------------------------- 首页 hero */
 
 .hero {
-  background: linear-gradient(135deg, #0e7c66 0%, #12a08a 55%, #0891b2 100%);
-  color: #fff;
+  background: var(--brand-primary);
+  color: var(--on-brand);
   border-radius: 18px;
   padding: 2.1rem 1.6rem;
   box-shadow: 0 18px 40px -28px rgba(11, 107, 88, 0.8);
@@ -166,7 +144,7 @@ a:hover {
 
 .hero .btn-outline-light {
   border-color: rgba(255, 255, 255, 0.75);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .hero .hero-facts {
@@ -178,110 +156,87 @@ a:hover {
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* ---------------------------------------------------------------- 步骤卡 */
-
+/* 行程步骤与操作 */
 .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.7rem;
+  display: flex;
+  gap: .35rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .25rem .2rem;
+  border-block: 1px solid var(--line);
+  scrollbar-width: thin;
 }
 
-.step-card {
-  border: 1px solid var(--line);
+.steps .step-card {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 36px;
+  padding: .25rem .55rem;
   border-radius: var(--radius);
-  background: var(--surface);
-  padding: 0.75rem 0.85rem;
-  display: block;
-  color: var(--ink);
-  height: 100%;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  white-space: nowrap;
 }
 
-.step-card:hover {
-  border-color: #9ed0c4;
-  background: #f8fdfb;
+.steps .step-card:hover {
+  background: var(--bg-paper);
   text-decoration: none;
 }
 
-.step-card .step-index {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 999px;
-  background: var(--brand-050);
-  color: var(--brand-700);
-  font-weight: 700;
-  font-size: 0.8rem;
-  margin-right: 0.45rem;
-}
-
-.step-card .step-title {
-  font-weight: 650;
-}
-
-.step-card .step-desc {
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin-top: 0.3rem;
-}
-
-.step-card.is-current {
-  border-color: var(--brand);
-  background: var(--brand-050);
-  box-shadow: 0 0 0 1px var(--brand) inset;
-}
-
-.step-card.is-done {
-  border-color: #cfe7e0;
+.step-index {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .step-card.is-done .step-index {
-  background: var(--brand);
-  color: #fff;
+  border-color: var(--brand);
+  color: var(--brand-600);
 }
 
-/* 顶部“当前步骤 / 下一步”条 */
-.next-step {
-  border: 1px solid #cfe7e0;
-  border-left: 4px solid var(--brand);
-  background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%);
-  border-radius: var(--radius);
-  padding: 0.8rem 0.95rem;
-}
-
-.next-step .next-step-label {
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--brand-700);
-  text-transform: uppercase;
+.steps .step-card.is-current {
+  background: var(--brand-050);
+  color: var(--brand-600);
   font-weight: 700;
 }
 
-.next-step .next-step-title {
-  font-weight: 650;
-  font-size: 1rem;
-  margin: 0.15rem 0 0.35rem;
+.step-card.is-current .step-index {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
-.anchor-nav {
+.workflow-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  gap: .5rem 1rem;
+  font-size: .875rem;
 }
 
-.anchor-nav a {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.82rem;
-  background: var(--surface);
+.workflow-actions > a:not(.btn) {
+  padding-block: .35rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
-.anchor-nav a:hover {
-  border-color: #9ed0c4;
-  background: var(--brand-050);
-  text-decoration: none;
+@media (max-width: 575.98px) {
+  .steps { gap: .15rem; }
+  .steps .step-card { position: relative; padding-inline: .3rem; }
+  .steps .step-card:not(.is-current):not(:focus-visible) .step-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* ---------------------------------------------------------------- 三栏工作台 */
@@ -362,11 +317,11 @@ a:hover {
   --bs-btn-hover-border-color: var(--brand-600);
   --bs-btn-active-bg: var(--brand-700);
   --bs-btn-active-border-color: var(--brand-700);
-  --bs-btn-disabled-bg: #9cc7bd;
-  --bs-btn-disabled-border-color: #9cc7bd;
+  --bs-btn-disabled-bg: var(--border-strong);
+  --bs-btn-disabled-border-color: var(--border-strong);
   background-color: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   font-weight: 600;
 }
 
@@ -378,14 +333,14 @@ a:hover {
 
 .btn-outline-primary {
   --bs-btn-color: var(--brand-700);
-  --bs-btn-border-color: #a9d3c8;
+  --bs-btn-border-color: var(--border-strong);
   --bs-btn-hover-bg: var(--brand-050);
   --bs-btn-hover-border-color: var(--brand);
   --bs-btn-hover-color: var(--brand-700);
   --bs-btn-active-bg: var(--brand);
   --bs-btn-active-border-color: var(--brand);
   color: var(--brand-700);
-  border-color: #a9d3c8;
+  border-color: var(--border-strong);
   font-weight: 600;
 }
 
@@ -397,33 +352,33 @@ a:hover {
 }
 
 .btn-success {
-  --bs-btn-bg: #0f8a5f;
-  --bs-btn-border-color: #0f8a5f;
-  --bs-btn-hover-bg: #0c7550;
-  --bs-btn-hover-border-color: #0c7550;
-  background-color: #0f8a5f;
-  border-color: #0f8a5f;
+  --bs-btn-bg: var(--brand-primary);
+  --bs-btn-border-color: var(--brand-primary);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
   font-weight: 600;
 }
 
 .btn-success:hover,
 .btn-success:focus {
-  background-color: #0c7550;
-  border-color: #0c7550;
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
 }
 
 .btn-outline-secondary {
   --bs-btn-color: var(--ink-soft);
-  --bs-btn-border-color: #cdd8d5;
+  --bs-btn-border-color: var(--border-strong);
   color: var(--ink-soft);
-  border-color: #cdd8d5;
+  border-color: var(--border-strong);
 }
 
 .btn-outline-secondary:hover,
 .btn-outline-secondary:focus {
   background: #eef3f1;
   color: var(--ink);
-  border-color: #b7c6c2;
+  border-color: var(--border-strong);
 }
 
 .btn-lg {
@@ -439,8 +394,8 @@ a:hover {
 }
 
 .badge.bg-secondary {
-  background-color: #e6eeeb !important;
-  color: #3d514c;
+  background-color: var(--bg-paper) !important;
+  color: var(--brand-dark);
 }
 
 .badge.bg-primary {
@@ -448,12 +403,12 @@ a:hover {
 }
 
 .badge.bg-success {
-  background-color: #0f8a5f !important;
+  background-color: var(--brand-primary) !important;
 }
 
 .badge.bg-warning {
-  background-color: #f6d9a8 !important;
-  color: #6b4406 !important;
+  background-color: var(--warn-050) !important;
+  color: var(--brand-accent) !important;
 }
 
 .alert {
@@ -462,28 +417,28 @@ a:hover {
 }
 
 .alert-success {
-  background: #eaf7f1;
-  border-color: #c8e7d9;
-  color: #15563f;
+  background: var(--brand-primary-soft);
+  border-color: var(--border-light);
+  color: var(--brand-dark);
 }
 
 .alert-warning {
   background: var(--warn-050);
-  border-color: #f0dcc0;
-  color: #7a4a08;
+  border-color: var(--border-light);
+  color: var(--brand-accent);
 }
 
 .alert-danger {
   background: var(--danger-050);
-  border-color: #f3cdc9;
-  color: #7f201a;
+  border-color: var(--border-light);
+  color: var(--danger);
 }
 
 .alert-info,
 .alert-secondary {
   background: var(--accent-050);
-  border-color: #c9e6ee;
-  color: #14586a;
+  border-color: var(--border-light);
+  color: var(--text-secondary);
 }
 
 .app-notice .badge {
@@ -502,7 +457,7 @@ a:hover {
 
 .form-control,
 .form-select {
-  border-color: #d5dfdc;
+  border-color: var(--border-light);
   border-radius: var(--radius);
 }
 
@@ -527,7 +482,7 @@ a:hover {
 details.tech {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fafcfb;
+  background: var(--bg-paper);
   padding: 0.55rem 0.8rem;
   margin-top: 0.6rem;
 }
@@ -672,26 +627,6 @@ details.tech .tech-body {
     width: 100%;
   }
 
-  .steps {
-    /* 小屏改成一行横向滚动：不再把「下一步」推到首屏之外 */
-    display: flex;
-    grid-template-columns: none;
-    overflow-x: auto;
-    gap: 0.5rem;
-    padding-bottom: 0.4rem;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .step-card {
-    flex: 0 0 64%;
-    scroll-snap-align: start;
-  }
-
-  .step-card .step-desc {
-    font-size: 0.76rem;
-  }
-
   .btn {
     white-space: normal;
   }
@@ -702,3 +637,45 @@ details.tech .tech-body {
     padding: 0.35rem 0.45rem;
   }
 }
+
+/* Bootstrap controls on the operations and legacy planning surfaces. */
+:is(.manage-portal, .page-trip_detail, .page-review_conditions, .page-compare,
+    .page-ga_runs, .page-ga_run_detail, .page-ai_batches, .page-ai_batch_detail,
+    .page-ai_patch_detail, .page-catalog_diff) {
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--surface);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-tertiary-bg: var(--bg-paper);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--brand);
+
+  & :is(.brand-mark, .btn-primary, .btn-success) {
+    --bs-btn-color: var(--on-brand);
+    --bs-btn-hover-color: var(--on-brand);
+    --bs-btn-active-color: var(--on-brand);
+    color: var(--on-brand);
+  }
+
+  & :is(.form-control, .form-select, .form-check-input) {
+    --bs-border-color: var(--border-strong);
+  }
+
+  & .btn-outline-danger {
+    --bs-btn-color: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-color: var(--danger);
+    --bs-btn-hover-bg: var(--danger-050);
+    --bs-btn-hover-border-color: var(--danger);
+    --bs-btn-active-color: var(--danger);
+    --bs-btn-active-bg: var(--danger-050);
+    --bs-btn-active-border-color: var(--danger);
+  }
+
+  & .form-select {
+    appearance: auto;
+    padding-inline-end: .75rem;
+    background-image: none;
+  }
+}
+
+.table-compact { font-variant-numeric: tabular-nums; }

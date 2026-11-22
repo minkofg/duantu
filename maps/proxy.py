@@ -289,7 +289,7 @@ def _render(payload: dict, callback: str) -> HttpResponse:
 
 @require_GET
 def service_host(request, upstream: str):
-    """同源代理入口；挂载在 `/maps/_AMapService/` 下。"""
+    """同源代理入口；SDK 使用 `/_AMapService/`。"""
 
     cfg = amap_config.load_config()
     if not cfg.service_host_ready:

@@ -1,7 +1,7 @@
 """地图视图：状态查询与面板数据（工作台/公开页）。
 
 不读取真实配置内容，也不把任何私有凭据放进上下文或响应。
-同源服务代理在 `maps.proxy`（挂在 `/maps/_AMapService/`）。
+同源服务代理在 `maps.proxy`（SDK 使用 `/_AMapService/`）。
 """
 
 from __future__ import annotations

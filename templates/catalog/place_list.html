@@ -3,23 +3,22 @@
 {% block title %}发现景点 · 短途旅行规划{% endblock %}
 {% block content %}
 <header class="travel-page-heading">
-  <h1>发现值得出发的地方</h1>
-  <p>按名字或兴趣查找景点，看看门票与预约信息。</p>
+  <h1>发现景点</h1>
 </header>
 <div class="catalog-controls">
   <nav class="catalog-tabs" aria-label="景点资料">
-    <a{% if source == 'real' %} class="selected" aria-current="page"{% endif %} href="?source=real">长沙真实景点</a>
-    <a{% if source == 'demo' %} class="selected" aria-current="page"{% endif %} href="?source=demo">演示示例</a>
+    <a{% if source == 'real' %} class="selected" aria-current="page"{% endif %} href="?source=real">旅行景点</a>
+    <a{% if source == 'demo' %} class="selected" aria-current="page"{% endif %} href="?source=demo">示例景点</a>
   </nav>
   <form class="catalog-search" method="get" role="search">
     <input type="hidden" name="source" value="{{ source }}">
-    <label class="catalog-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input class="form-control" name="q" type="search" value="{{ keyword }}" placeholder="搜索名称、简介"></label>
+    <label class="catalog-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input class="form-control" name="q" type="search" value="{{ keyword }}" placeholder="搜索名称或地址"></label>
     <label class="catalog-interest"><span class="visually-hidden">兴趣分类</span><select class="form-select" name="tag"><option value="">全部兴趣</option>{% for tag in tags %}<option value="{{ tag.slug }}" {% if tag.slug == tag_slug %}selected{% endif %}>{{ tag.name }}</option>{% endfor %}</select></label>
     <button class="btn btn-primary" type="submit">查找景点</button>
     <a class="catalog-reset" href="?source={{ source }}">重置</a>
   </form>
 </div>
-<p class="results-count">共 {{ rows|length }} 处{% if source == 'demo' %}演示{% else %}真实{% endif %}景点 · 具体日期开放情况请在规划时确认</p>
+<p class="results-count">共 {{ rows|length }} 处景点</p>
 <div class="destination-grid">
   {% for row in rows %}{% include "catalog/_destination_card.html" %}
   {% empty %}
@@ -31,4 +30,9 @@
     </section>
   {% endfor %}
 </div>
-<details class="source-note" id="sources"><summary>资料来源、待确认信息与图片署名</summary><p>门票按普通成人基础票展示，建议时长为规划参考。交通为静态估计，不代表实时路况；具体日期、预约和费用以详情及确认条件为准。未配实拍图的景点显示类别插画。</p><p>首页湘江照片：Huangdan2060，<a href="https://commons.wikimedia.org/wiki/File:Night_view_of_Xiang_River_in_Changsha_2025031304.jpg">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；以背景裁切展示。</p><p>岳麓书院大门照片：颐园新居，<a href="https://commons.wikimedia.org/wiki/File:Entrance_of_Yuelu_Academy_20131120.jpg">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>；原图按卡片区域裁切展示。</p><p>湖南博物院建筑照片：Huangdan2060，<a href="https://commons.wikimedia.org/wiki/File:New_building_of_Hunan_Museum_in_July_2018,_picture8.jpg">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>；原图按卡片区域裁切展示。</p></details>{% endblock %}
+<details class="source-note" id="sources">
+  <summary>资料来源、待确认信息与图片署名</summary>
+  <p>门票按普通成人基础票展示，建议时长为规划参考。交通为静态估计，不代表实时路况；具体日期、预约和费用以详情及确认条件为准。未配实拍图的景点显示类别插画。</p>
+  {% for photo in image_credits %}{% include "catalog/_image_credit.html" %}{% endfor %}
+</details>
+{% endblock %}

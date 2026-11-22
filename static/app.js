@@ -67,6 +67,7 @@
       // 浏览器原生校验未通过时不会触发 submit；这里不再重复判断，避免阻断验证
       var title = form.getAttribute('data-busy-title') || '正在处理…';
       var text = form.getAttribute('data-busy-text') || '请稍候，不要重复点击或关闭页面。';
+      form.__submitter = event.submitter || form.__submitter;
       markSubmitter(form);
       showBusy(title, text);
       // 关键：延后到当前任务之后再禁用，保证带 name/value 的提交控件已进入表单数据集
@@ -120,7 +121,7 @@
         return;
       }
       var link = target.closest('a[href^="#"]');
-      if (!link) {
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
       }
       var id = link.getAttribute('href').slice(1);
@@ -132,7 +133,9 @@
         return;
       }
       event.preventDefault();
-      node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      node.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
       node.setAttribute('tabindex', '-1');
       node.focus({ preventScroll: true });
     });

@@ -21,21 +21,21 @@
   </form>
 </dialog>
 {% endif %}
-<div class="route-overview">
-  <div><span>原起点</span><strong>{{ plan.origin.name }}</strong></div>
-  <div><span>住宿地</span><strong>{{ plan.lodging.name }}</strong></div>
-  <div><span>全程计划门票</span><strong>{{ ticket_total|cents }}</strong></div>
-  <div><span>全程门票预算</span><strong>{{ plan.budget_cents|cents }}</strong></div>
-</div>
+<div class="route-summary"><dl class="route-summary-facts">
+  <div><dt>原起点</dt><dd>{{ plan.origin.name }}</dd></div>
+  <div><dt>住宿地</dt><dd>{{ plan.lodging.name }}</dd></div>
+  <div><dt>全程计划门票</dt><dd>{{ ticket_total|cents }}</dd></div>
+  <div><dt>全程门票预算</dt><dd>{{ plan.budget_cents|cents }}</dd></div>
+</dl></div>
 {% for day in days %}
-<section class="panel mb-3" aria-labelledby="multiday-{{ forloop.counter }}">
+<section class="panel multiday-stage" aria-labelledby="multiday-{{ forloop.counter }}">
   <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
     <div><h2 id="multiday-{{ forloop.counter }}" class="h5">第 {{ forloop.counter }} 天 · {{ day.date }}</h2>
       <p class="small text-muted">{{ day.depart_sod|hhmm }} 从 {{ day.origin_name }} 出发 · {{ day.result.finish_sod|hhmm }} 到达 {{ day.destination_name }}</p></div>
     {% if day.trip %}<a class="btn btn-sm btn-outline-primary" href="{% url 'execution:detail' day.trip.pk %}">打开当天路线{% if day.trip.status != 'not_started' %} · {{ day.trip.get_status_display }}{% endif %}</a>{% endif %}
   </div>
   {% if day.visits %}
-  <ol class="mb-2">
+  <ol class="multiday-stop-list mb-2">
     {% for visit in day.visits %}<li><strong>{{ visit.name }}</strong> <span class="small text-muted">{{ visit.start_sod|hhmm }}–{{ visit.end_sod|hhmm }}</span></li>{% endfor %}
   </ol>
   {% else %}<p>{% if day.origin_code == day.destination_code %}住宿地自由安排{% else %}当天仅安排驾车{% endif %}</p>{% endif %}

@@ -10,7 +10,6 @@
     <h1>AI 行程助手</h1>
   </div>
   <div class="assistant-heading-actions">
-    <span class="assistant-scope"><span aria-hidden="true"></span>长沙 · 自驾规划</span>
     {% if not trip %}{% if chat_turns or values %}
       <form method="post" action="{% url 'planning:assistant' %}" data-assistant-reset>
         {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
@@ -24,25 +23,23 @@
 {% for turn in chat_turns %}
   <p class="assistant-bubble assistant-bubble-user"><span class="visually-hidden">你：</span>{{ turn.user }}</p>
     <div class="assistant-reply">
-      <span class="assistant-mark" aria-hidden="true">✦</span>
       <div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ turn.reply }}</p></div>
     </div>
 {% empty %}
-  {% if plan_reply %}<div class="assistant-reply"><span class="assistant-mark" aria-hidden="true">✦</span><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ plan_reply }}</p></div></div>
+  {% if plan_reply %}<div class="assistant-reply"><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{{ plan_reply }}</p></div></div>
   {% elif provider_available and not trip %}
     <div class="assistant-welcome" data-assistant-welcome>
       <div class="assistant-cover">
-        <img src="{% static 'travel/changsha.jpg' %}" alt="">
         <div><h2>这趟想去哪儿？</h2><p>告诉我你的时间、预算，或者想去的地方。</p></div>
       </div>
       <div class="assistant-starters">
-        <button type="button" data-prompt="周六想带孩子在长沙玩，帮我推荐景点。"><span aria-hidden="true">✦</span>安排亲子游</button>
-        <button type="button" data-prompt="长沙世界之窗的成人门票多少钱？"><span aria-hidden="true">¥</span>查景点门票</button>
-        <button type="button" data-prompt="想从五一广场出发，预算100元，帮我推荐一日游。"><span aria-hidden="true">↗</span>按预算规划</button>
+        <button type="button" data-prompt="周六想带孩子在长沙玩，帮我推荐景点。">安排亲子游</button>
+        <button type="button" data-prompt="长沙世界之窗的成人门票多少钱？">查景点门票</button>
+        <button type="button" data-prompt="想从五一广场出发，预算100元，帮我推荐一日游。">按预算规划</button>
       </div>
     </div>
   {% elif provider_available %}
-    <div class="assistant-reply"><span class="assistant-mark" aria-hidden="true">✦</span><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{% if execution_summary %}{{ execution_summary }}{% else %}这趟行程想改哪些安排？{% endif %}</p></div></div>
+    <div class="assistant-reply"><div><span class="assistant-speaker">行程助手</span><p class="assistant-bubble-reply">{% if execution_summary %}{{ execution_summary }}{% else %}这趟行程想改哪些安排？{% endif %}</p></div></div>
   {% endif %}
 {% endfor %}
 {% if place_results %}

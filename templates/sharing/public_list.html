@@ -6,7 +6,6 @@
 <header class="travel-page-heading plaza-heading">
   <div>
     <h1>路线广场</h1>
-    <p>按站点顺序浏览路线，挑一条做行程参考。</p>
   </div>
   {% if user.is_authenticated %}<a class="btn btn-outline-primary" href="{% url 'sharing:my_routes' %}">我的发布</a>{% endif %}
 </header>
@@ -21,7 +20,7 @@
           {% if not group.is_sample and item.author_nickname %}<p class="plaza-author">{{ item.author_nickname }}</p>{% endif %}
           {% if item.stop_names %}
             <ol class="plaza-stops" aria-label="景点顺序">
-              {% for name in item.stop_names %}<li><span><b aria-hidden="true">{{ forloop.counter }}</b>{{ name }}</span></li>{% endfor %}
+              {% for name in item.stop_names %}<li><span>{{ name }}</span></li>{% endfor %}
             </ol>
           {% endif %}
           <ul class="plaza-facts" aria-label="路线概览">

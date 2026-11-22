@@ -137,7 +137,8 @@ class MapProviderBrowserTests(StaticLiveServerTestCase):
         with TemporaryDirectory() as directory:
             file = Path(directory) / 'baidu.json'
             file.write_text(json.dumps({'map_enabled': True, 'js_api_key': 'baidu-test'}), encoding='utf-8')
-            with patch.dict(os.environ, {'BAIDU_MAP_CONFIG_PATH': str(file)}), patch('maps.config.load_config', return_value=AmapConfig(map_enabled=True, js_api_key='amap-test')):
+            amap = AmapConfig(map_enabled=True, js_api_key='amap-test', js_security_code='amap-test-code')
+            with patch.dict(os.environ, {'BAIDU_MAP_CONFIG_PATH': str(file)}), patch('maps.config.load_config', return_value=amap):
                 run = subprocess.run(['node', str(Path(__file__).with_name('providers_browser.cjs')),
                                       self.live_server_url, user.username, password], capture_output=True, text=True, encoding='utf-8', timeout=90)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)

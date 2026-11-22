@@ -17,8 +17,6 @@
       请先按最新有效资料重新确认条件、重新核算，再回到本页确认发布。
     </div>
   </div>
-{% else %}
-  <div class="alert alert-success py-2">重新核算已完整通过，可以发布。</div>
 {% endif %}
 
 <div class="row g-4 snapshot-layout">
@@ -39,11 +37,11 @@
         <div class="snapshot-note">
           <p>起点：{{ projection.origin_name }}</p>
           <p>资料日期：{{ projection.version_date|dash }}</p>
-          <p>数据来源：{{ projection.source_note }}</p>
         </div>
         <details class="tech">
-          <summary>技术详情：内部编号与资料溯源</summary>
+          <summary>技术详情：景点编码、资料版本与来源</summary>
           <div class="tech-body">
+            <p>{{ projection.source_note }}</p>
             <div>起点编码：<span class="mono">{{ projection.origin_code }}</span></div>
             <div>标准门票合计（分）：<span class="mono">{{ projection.standard_ticket_cents|dash }}</span></div>
             <div class="table-responsive mt-2">
@@ -97,10 +95,6 @@
         {% endfor %}
         <button class="btn btn-primary w-100 snapshot-publish" type="submit" {% if blockers %}disabled{% endif %}>确认发布</button>
       </form>
-      <p class="form-text mb-0">
-        发布依据：计划版本 v{{ plan.version_no }}、条件版本 #{{ plan.condition_version_id }}、
-        资料修订号 {% if basis %}{{ basis.catalog_revision }}{% else %}—{% endif %}。
-      </p>
     </div>
   </div>
 </div>

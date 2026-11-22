@@ -3,7 +3,6 @@
   <header class="comment-feed-head place-reviews-head">
     <div class="comment-feed-heading place-reviews-heading">
       <h2 id="place-reviews-title">景点评价</h2>
-      <p class="comment-feed-subtitle place-reviews-subtitle">来自游客的纯文字游览参考，不设评分、不参与路线排序与推荐。</p>
     </div>
     <span class="comment-feed-count place-reviews-count{% if visible_review_count > 0 %} is-populated{% endif %}">
       {% if visible_review_count > 0 %}共 {{ visible_review_count }} 条评价{% else %}暂无评价{% endif %}
@@ -21,7 +20,7 @@
         <input type="hidden" name="request_key" value="{{ review_request_key }}">
         <div class="comment-feed-form-head place-review-form-head">
           <label class="comment-feed-form-label place-review-form-label" for="place-review-body">发表评价</label>
-          <span class="comment-feed-form-guide place-review-form-guide">写下开放排队、交通接驳或游玩感受（纯文字，1–{{ review_max_length }} 字）</span>
+          <span class="comment-feed-form-guide place-review-form-guide">1–{{ review_max_length }} 字</span>
         </div>
         <textarea
           class="form-control"
@@ -136,7 +135,7 @@
         <span class="comment-feed-empty-icon place-review-empty-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="message" %}</span>
         <p class="comment-feed-empty-title place-review-empty-title">还没有景点评价。</p>
         <p class="comment-feed-empty-desc place-review-empty-desc">
-          {% if can_post_review %}欢迎写下你的真实游览体验或实用提醒，帮助更多同行者安排行程。{% else %}当前暂无可展示的景点评价。{% endif %}
+          {% if can_post_review %}可分享排队、交通或游览体验。{% else %}当前暂无可展示的景点评价。{% endif %}
         </p>
       </div>
     {% endfor %}

@@ -14,6 +14,7 @@ from planning.shortcuts import handle_domain_errors, int_field
 
 from . import reviews as catalog_reviews
 from . import rules
+from .media import CITY_PHOTO, PLACE_PHOTOS, place_photo
 from .models import CatalogDataset, Place, PlaceVersion, ReviewStatus, Tag, TransportLeg
 from .presentation import planning_catalogs
 from .reservations import reservation_entry
@@ -92,6 +93,7 @@ def place_list(request):
         "catalog/place_list.html",
         {
             "rows": rows,
+            "image_credits": (CITY_PHOTO, *PLACE_PHOTOS.values()),
             "keyword": keyword, "source": source,
             "tag_slug": tag_slug,
             "tags": Tag.objects.filter(is_active=True),
@@ -139,6 +141,7 @@ def place_detail(request, code: str):
     duplicate_identity = latest_provenance.get("duplicate_identity") or {}
     context = {
         "place": place,
+        "photo": place_photo(place.code),
         "is_saved": place.code in _saved_codes(request),
         "versions": versions,
         "version_rows": version_rows,

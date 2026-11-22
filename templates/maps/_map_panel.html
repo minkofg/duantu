@@ -3,7 +3,7 @@
 地图面板：进入视口时加载；仅保存用户地图偏好，不保存坐标、地图数据或定位轨迹。
 
 - 只有 `state == "ready"` 时才渲染官方 SDK 地址（含官方要求的公开 JS Key）；
-- 安全密钥不出现：需要时由同源代理 `/maps/_AMapService` 在服务端注入 `jscode`；
+- 安全密钥不出现：需要时由同源代理 `/_AMapService` 在服务端注入 `jscode`；
 - 数据以内联 JSON 提供（不是存储），刷新按钮重新向服务端取一次数据；
 - 不隐藏官方 logo / 版权。
 {% endcomment %}
@@ -45,7 +45,7 @@
     {% include "sharing/_public_map_preview.html" with public_map_preview=route_atlas_preview %}
   {% endif %}
   {% if public_route_map and public_map_preview %}{% include "sharing/_public_map_preview.html" %}{% endif %}
-  {% if workspace_map and not route_atlas_preview %}<div class="map-placeholder" data-map-placeholder><span class="map-placeholder-icon" aria-hidden="true">⌖</span><strong>地图尚未加载</strong></div>{% endif %}
+  {% if workspace_map and not route_atlas_preview %}<div class="map-placeholder" data-map-placeholder><span class="map-placeholder-icon" aria-hidden="true">{% include "sharing/_route_icon.html" with icon="pin" %}</span><strong>暂无可显示的参考位置</strong></div>{% endif %}
   {% if workspace_map %}
     <div class="route-map-legend" data-map-route-legend hidden>
       <span data-map-outbound><i></i>游览路段</span>
@@ -56,6 +56,7 @@
   {% endif %}
 
   <details class="source-note"><summary>位置与来源</summary><div class="small mt-2" data-map-attribution>
+    <p class="mb-1">地图进入视口时自动加载。</p>
     {% if map_panel.payload.points %}
       <strong>位置参考与来源</strong>
       <ul class="mb-1" data-map-sources>

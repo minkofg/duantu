@@ -38,7 +38,7 @@ def provider_settings(provider):
         revision = 'missing'
     return {'provider': provider, 'name': NAMES[provider], 'ready': ready,
             'state': 'ready' if ready else 'unconfigured' if enabled else 'disabled',
-            'sdk_url': url, 'service_host': '/maps/_AMapService', 'service_ready': service_ready,
+            'sdk_url': url, 'service_host': config.SERVICE_HOST_PATH, 'service_ready': service_ready,
             'stamp': f'{path}:{revision}:{int(ready)}'}
 
 
