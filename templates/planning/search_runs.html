@@ -1,43 +1,70 @@
 {% extends "base.html" %}
 {% load ui %}
-{% block title %}算法运行记录 · {{ trip.name }}{% endblock %}
+{% block title %}方案生成记录 · {{ trip.name }}{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h4 mb-1">{{ trip.name }} · 算法运行记录</h1>
-    <div class="small text-muted">仅本人可见；一次生成请求对应一条运行记录，代际与内部评价不重复计为请求。</div>
+    <h1 class="h4 mb-1">{{ trip.name }} · 方案生成记录</h1>
+    <p class="small text-muted mb-0">仅你本人可见；点击详情可查看每次生成的路线结论与参数明细</p>
   </div>
   <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
 </div>
 
-<div class="panel">
-  <h2>运行列表</h2>
-  <div class="table-responsive">
-    <table class="table table-compact mb-0">
-      <thead>
-        <tr><th>#</th><th>用途</th><th>来源</th><th>状态</th><th>停止原因</th><th>种子</th><th>评价提交</th><th>命中</th><th>最好路线</th><th>耗时</th><th></th></tr>
-      </thead>
-      <tbody>
-        {% for item in runs %}
-          <tr>
-            <td>{{ item.pk }}</td>
-            <td>{{ item.get_kind_display }}</td>
-            <td>{{ item.get_source_display }}</td>
-            <td>{{ item.get_status_display }}</td>
-            <td>{{ item.stop_reason_label|dash }}</td>
-            <td class="mono">{{ item.seed }}</td>
-            <td>{{ item.submissions|dash }}</td>
-            <td>{{ item.cache_hits|dash }}</td>
-            <td class="mono">{{ item.best_order|join:","|dash }}</td>
-            <td>{{ item.duration_ms }} ms</td>
-            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ga_run_detail' trip.pk item.pk %}">详情</a></td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="11" class="text-muted">还没有算法运行记录。</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<section class="sc-card">
+  <div class="sc-head">
+    <div class="sc-head-copy">
+      <h2 class="sc-title">历史生成列表</h2>
+      <p class="sc-desc">按时间顺序保留每一次本地搜索或 AI 辅助生成的结果</p>
+    </div>
   </div>
-  <p class="form-text mb-0">耗时只用于安全上限，不作为性能承诺；停止原因保留内部码，详情页给出中文含义。</p>
-</div>
+  <div class="sc-body">
+    {% if runs %}
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead>
+            <tr><th>编号</th><th>用途</th><th>来源</th><th>结果</th><th>停止原因</th><th>最好路线</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for item in runs %}
+              <tr>
+                <td>#{{ item.pk }}</td>
+                <td>{{ item.get_kind_display }}</td>
+                <td>{{ item.get_source_display }}</td>
+                <td>{{ item.get_status_display }}</td>
+                <td>{{ item.stop_reason_label|dash }}</td>
+                <td>{% for code in item.best_order %}{{ place_names|get_item:code|default:code }}{% if not forloop.last %} → {% endif %}{% empty %}—{% endfor %}</td>
+                <td><a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ga_run_detail' trip.pk item.pk %}">查看详情</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <details class="tech mt-0">
+        <summary>技术明细：种子、评价次数、缓存命中与耗时</summary>
+        <div class="tech-body">
+          <div class="table-responsive">
+            <table class="table table-compact mb-0">
+              <thead><tr><th>#</th><th>种子</th><th>评价提交</th><th>命中</th><th>最好路线编码</th><th>耗时</th></tr></thead>
+              <tbody>
+                {% for item in runs %}
+                  <tr>
+                    <td>{{ item.pk }}</td>
+                    <td class="mono">{{ item.seed }}</td>
+                    <td class="mono">{{ item.submissions|dash }}</td>
+                    <td class="mono">{{ item.cache_hits|dash }}</td>
+                    <td class="mono">{{ item.best_order|join:","|dash }}</td>
+                    <td class="mono">{{ item.duration_ms }} ms</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="form-text mb-0 mt-2">耗时只用于安全上限，不作为性能承诺。</p>
+        </div>
+      </details>
+    {% else %}
+      <div class="sc-empty">还没有方案生成记录。</div>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

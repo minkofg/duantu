@@ -1,136 +1,165 @@
 {% load ui %}
 {% if result %}
-  <div class="mb-3">
-    <dl class="row mb-1 small flag-list">
-      <dt class="col-7"><strong>正式通过</strong></dt>
-      <dd class="col-5"><strong>{% if result.formally_passed %}<span class="text-success">是</span>{% else %}<span class="text-danger">否</span>{% endif %}</strong></dd>
-      <dt class="col-7">时间轴可行</dt><dd class="col-5">{{ result.timeline_feasible|yesno_cn }}</dd>
-      <dt class="col-7">未来硬约束通过</dt><dd class="col-5">{{ result.future_hard_constraints_passed|yesno_cn }}</dd>
-      <dt class="col-7">累计预算通过</dt><dd class="col-5">{{ result.budget_passed|yesno_cn }}</dd>
-      <dt class="col-7">仅返程 / 仅返程可用</dt>
-      <dd class="col-5">{{ result.return_only|yesno_cn }} / {{ result.return_only_eligible|yesno_cn }}</dd>
+  <div class="sc-stack">
+    <dl class="sc-summary-grid">
+      <div class="sc-stat-tile">
+        <dt>是否正式通过</dt>
+        <dd class="{% if result.formally_passed %}is-positive{% else %}is-danger{% endif %}">
+          {% if result.formally_passed %}通过{% else %}未通过{% endif %}
+        </dd>
+      </div>
+      <div class="sc-stat-tile">
+        <dt>时间轴</dt>
+        <dd class="{% if result.timeline_feasible %}is-positive{% else %}is-warn{% endif %}">
+          {% if result.timeline_feasible %}可行{% else %}有冲突{% endif %}
+        </dd>
+      </div>
+      <div class="sc-stat-tile">
+        <dt>累计预算</dt>
+        <dd class="{% if result.budget_passed %}is-positive{% else %}is-warn{% endif %}">
+          {% if result.budget_passed %}在预算内{% else %}超出预算{% endif %}
+        </dd>
+      </div>
+      <div class="sc-stat-tile">
+        <dt>累计门票（含已付）</dt>
+        <dd>{{ result.cumulative_ticket_cents|cents }}</dd>
+      </div>
+      <div class="sc-stat-tile">
+        <dt>预计结束 / 截止</dt>
+        <dd>
+          {{ result.finish_sod|hhmm }} / {{ result.deadline_sod|hhmm }}
+          {% if result.deadline_overrun_seconds %}<div class="small text-danger">超出 {{ result.deadline_overrun_seconds|minutes }}</div>{% endif %}
+        </dd>
+      </div>
+      <div class="sc-stat-tile">
+        <dt>兴趣匹配分</dt>
+        <dd>{{ result.interest_score }}</dd>
+      </div>
     </dl>
-    <dl class="row mb-0 small">
-      <dt class="col-7">门票 已付 / 待付 / 累计</dt>
-      <dd class="col-5">{{ result.paid_total_cents|cents }} / {{ result.future_due_total_cents|cents }} / {{ result.cumulative_ticket_cents|cents }}</dd>
-      <dt class="col-7">预算 / 超出</dt>
-      <dd class="col-5">{{ result.budget_cents|cents }} / {% if result.budget_overrun_cents is None %}—{% else %}{{ result.budget_overrun_cents|cents }}{% endif %}</dd>
-      <dt class="col-7">结束 / 截止</dt>
-      <dd class="col-5">
-        {{ result.finish_sod|hhmm }} / {{ result.deadline_sod|hhmm }}
-        {% if result.deadline_overrun_seconds %}（超出 {{ result.deadline_overrun_seconds|minutes }}）{% endif %}
-      </dd>
-      <dt class="col-7">兴趣分</dt><dd class="col-5">{{ result.interest_score }}</dd>
-      <dt class="col-7">必去 已满足 / 未满足</dt>
-      <dd class="col-5">
-        {% for code in result.must_visit_satisfied_ids %}{{ place_names|name_of:code }}{% if not forloop.last %}、{% endif %}{% empty %}—{% endfor %}
-        /
-        {% for code in result.must_visit_unmet_ids %}{{ place_names|name_of:code }}{% if not forloop.last %}、{% endif %}{% empty %}—{% endfor %}
-      </dd>
-    </dl>
-  </div>
 
-  <h3 class="h6">逐段时间线</h3>
-  <div class="table-responsive">
-    <table class="table table-compact timeline-table">
-      <thead><tr><th>段</th><th>起</th><th>止</th><th>时长</th><th>位置</th></tr></thead>
-      <tbody>
-        {% for segment in result.segments %}
-          <tr>
-            <td>{{ segment.kind|segment_label }}{% if segment.is_prediction %}（预测）{% endif %}</td>
-            <td>{{ segment.start_sod|hhmm }}</td>
-            <td>{{ segment.end_sod|hhmm }}</td>
-            <td>{{ segment|seg_seconds|minutes }}</td>
-            <td>
-              {% if segment.kind == "drive" %}
-                {{ place_names|name_of:segment.from_node_id }} → {{ place_names|name_of:segment.to_node_id }}
-              {% else %}
-                {{ place_names|name_of:segment.node_id }}
-              {% endif %}
-            </td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="5" class="text-muted">没有可展示的时间线（时间轴不可行或还没有核算）。</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+    <div class="small text-muted">
+      门票拆分：已付 {{ result.paid_total_cents|cents }} · 待付 {{ result.future_due_total_cents|cents }} · 预算上限 {{ result.budget_cents|cents }}
+      {% if result.budget_overrun_cents %}（超出 {{ result.budget_overrun_cents|cents }}）{% endif %}
+      {% if result.must_visit_satisfied_ids or result.must_visit_unmet_ids %}
+        <div>
+          必去景点：已满足 {% for code in result.must_visit_satisfied_ids %}{{ place_names|name_of:code }}{% if not forloop.last %}、{% endif %}{% empty %}—{% endfor %}
+          · 未满足 {% for code in result.must_visit_unmet_ids %}{{ place_names|name_of:code }}{% if not forloop.last %}、{% endif %}{% empty %}无{% endfor %}
+        </div>
+      {% endif %}
+    </div>
 
-  <details class="tech">
-    <summary>技术详情：时间线的内部编号与精确秒数</summary>
-    <div class="tech-body">
+    <div>
+      <h3 class="h6">逐段时间线</h3>
       <div class="table-responsive">
-        <table class="table table-compact mb-0">
-          <thead><tr><th>段</th><th>起（秒）</th><th>止（秒）</th><th>时长（秒）</th><th>节点</th></tr></thead>
+        <table class="table table-compact timeline-table mb-0">
+          <thead><tr><th>段</th><th>起</th><th>止</th><th>时长</th><th>位置</th></tr></thead>
           <tbody>
             {% for segment in result.segments %}
               <tr>
-                <td>{{ segment.kind }}</td>
-                <td class="mono">{{ segment.start_sod }}</td>
-                <td class="mono">{{ segment.end_sod }}</td>
-                <td class="mono">{{ segment|seg_seconds }}</td>
-                <td class="mono">
-                  {% if segment.kind == "drive" %}{{ segment.from_node_id }} → {{ segment.to_node_id }}
-                  {% else %}{{ segment.node_id }}{% endif %}
+                <td>{{ segment.kind|segment_label }}{% if segment.is_prediction %}（预测）{% endif %}</td>
+                <td>{{ segment.start_sod|hhmm }}</td>
+                <td>{{ segment.end_sod|hhmm }}</td>
+                <td>{{ segment|seg_seconds|minutes }}</td>
+                <td>
+                  {% if segment.kind == "drive" %}
+                    {{ place_names|name_of:segment.from_node_id }} → {{ place_names|name_of:segment.to_node_id }}
+                  {% else %}
+                    {{ place_names|name_of:segment.node_id }}
+                  {% endif %}
                 </td>
               </tr>
             {% empty %}
-              <tr><td colspan="5" class="text-muted">没有段记录。</td></tr>
+              <tr><td colspan="5" class="text-muted">没有可展示的时间线（时间轴不可行或还没有核算）。</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </div>
-  </details>
 
-  <h3 class="h6">门票明细</h3>
-  <div class="table-responsive">
-  <table class="table table-compact mb-2">
-    <thead><tr><th>景点</th><th>计费来源</th><th>金额</th></tr></thead>
-    <tbody>
-      {% for line in result.ticket_lines %}
-        <tr>
-          <td>{{ place_names|name_of:line.node_id }}</td>
-          <td>{% if line.source == "paid" %}实际已付{% else %}标准票价{% endif %}</td>
-          <td>{{ line.cents|cents }}</td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="3" class="text-muted">没有门票项。</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  </div>
+    <details class="tech mt-0">
+      <summary>技术详情：时间线的内部编号与精确秒数</summary>
+      <div class="tech-body">
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead><tr><th>段</th><th>起（秒）</th><th>止（秒）</th><th>时长（秒）</th><th>节点</th></tr></thead>
+            <tbody>
+              {% for segment in result.segments %}
+                <tr>
+                  <td>{{ segment.kind }}</td>
+                  <td class="mono">{{ segment.start_sod }}</td>
+                  <td class="mono">{{ segment.end_sod }}</td>
+                  <td class="mono">{{ segment|seg_seconds }}</td>
+                  <td class="mono">
+                    {% if segment.kind == "drive" %}{{ segment.from_node_id }} → {{ segment.to_node_id }}
+                    {% else %}{{ segment.node_id }}{% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="5" class="text-muted">没有段记录。</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
 
-  {% if result.conflicts %}
-    <h3 class="h6">冲突</h3>
-    <ul class="small mb-2">
-      {% for conflict in result.conflicts %}<li>{{ conflict.message }}</li>{% endfor %}
-    </ul>
-  {% endif %}
-  {% if result.deviations %}
-    <h3 class="h6">偏差</h3>
-    <ul class="small mb-2">
-      {% for deviation in result.deviations %}<li>{{ deviation.message }}</li>{% endfor %}
-    </ul>
-  {% endif %}
-  {% if result.errors %}
-    <h3 class="h6">输入错误</h3>
-    <ul class="small mb-0">
-      {% for error in result.errors %}<li>{{ error.message }}</li>{% endfor %}
-    </ul>
-  {% endif %}
+    <div>
+      <h3 class="h6">门票明细</h3>
+      <div class="table-responsive">
+        <table class="table table-compact mb-0">
+          <thead><tr><th>景点</th><th>计费来源</th><th>金额</th></tr></thead>
+          <tbody>
+            {% for line in result.ticket_lines %}
+              <tr>
+                <td>{{ place_names|name_of:line.node_id }}</td>
+                <td>{% if line.source == "paid" %}实际已付{% else %}标准票价{% endif %}</td>
+                <td>{{ line.cents|cents }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3" class="text-muted">没有门票项。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  {% if result.conflicts or result.deviations or result.errors %}
-    <details class="tech">
+    {% if result.conflicts %}
+      <div>
+        <h3 class="h6">冲突说明</h3>
+        <ul class="small mb-0">
+          {% for conflict in result.conflicts %}<li>{{ conflict.message }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if result.deviations %}
+      <div>
+        <h3 class="h6">历史偏差</h3>
+        <ul class="small mb-0">
+          {% for deviation in result.deviations %}<li>{{ deviation.message }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if result.errors %}
+      <div>
+        <h3 class="h6">输入提示</h3>
+        <ul class="small mb-0">
+          {% for error in result.errors %}<li>{{ error.message }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <details class="tech mt-0">
       <summary>技术详情：结论码与内部口径</summary>
       <div class="tech-body">
         <div>可完整核算：{{ result.fully_calculable|yesno_cn }}</div>
+        <div>未来硬约束通过：{{ result.future_hard_constraints_passed|yesno_cn }}</div>
+        <div>仅返程 / 仅返程可用：{{ result.return_only|yesno_cn }} / {{ result.return_only_eligible|yesno_cn }}</div>
         {% for conflict in result.conflicts %}<div class="mono">{{ conflict.code }}</div>{% endfor %}
         {% for deviation in result.deviations %}<div class="mono">{{ deviation.code }}</div>{% endfor %}
         {% for error in result.errors %}<div class="mono">{{ error.code }}</div>{% endfor %}
       </div>
     </details>
-  {% endif %}
+  </div>
 {% else %}
   <p class="text-muted mb-0">还没有核算。请先确认条件，然后生成方案（预览或采用计划都会显示在这里）。</p>
 {% endif %}

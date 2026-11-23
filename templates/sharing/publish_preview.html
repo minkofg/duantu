@@ -2,9 +2,10 @@
 {% load ui %}
 {% block title %}发布公开路线{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
     <h1 class="h4 mb-1">发布公开路线</h1>
+    <p class="small text-muted mb-0">核对即将展示给其他旅友的行程信息，你的私人执行与开销不会公开</p>
   </div>
   <a class="btn btn-sm btn-outline-secondary" href="{% if trip.status == 'in_progress' %}{% url 'execution:detail' trip.pk %}{% else %}{% url 'planning:guided_result' trip.pk %}{% endif %}">返回行程</a>
 </div>
@@ -14,85 +15,100 @@
     <strong>当前不能发布：</strong>
     <ul class="mb-0 small">{% for item in blockers %}<li>{{ item }}</li>{% endfor %}</ul>
     <div class="small mt-1">
-      请先按最新有效资料重新确认条件、重新核算，再回到本页确认发布。
+      请先按最新有效资料重新确认条件并核算，再回到本页确认发布。
     </div>
   </div>
 {% endif %}
 
 <div class="row g-4 snapshot-layout">
   <div class="col-lg-7">
-    <div class="panel">
-      <h2>将要公开的字段</h2>
-      {% if projection %}
-        <dl class="snapshot-grid">
-          <div><dt>标题</dt><dd>{{ projection.title }}</dd></div>
-          <div><dt>作者公开昵称</dt><dd>{{ projection.author_nickname }}</dd></div>
-          <div><dt>出发 / 返程截止</dt><dd>{{ projection.depart }}–{{ projection.deadline }}</dd></div>
-          <div><dt>标准门票合计</dt><dd class="visit-price">{{ projection.standard_ticket_cents|cents }}</dd></div>
-        </dl>
-        <h3 class="snapshot-heading">景点顺序</h3>
-        <ol class="snapshot-stops">
-          {% for stop in projection.stops %}<li><span><b aria-hidden="true">{{ forloop.counter }}</b>{{ stop.name }}</span></li>{% endfor %}
-        </ol>
-        <div class="snapshot-note">
-          <p>起点：{{ projection.origin_name }}</p>
-          <p>资料日期：{{ projection.version_date|dash }}</p>
+    <div class="sc-card">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h2 class="sc-title">将要公开的字段</h2>
+          <p class="sc-desc">只公开路线结构与参考票价，形成一份独立的公开副本</p>
         </div>
-        <details class="tech">
-          <summary>技术详情：景点编码、资料版本与来源</summary>
-          <div class="tech-body">
-            <p>{{ projection.source_note }}</p>
-            <div>起点编码：<span class="mono">{{ projection.origin_code }}</span></div>
-            <div>标准门票合计（分）：<span class="mono">{{ projection.standard_ticket_cents|dash }}</span></div>
-            <div class="table-responsive mt-2">
-              <table class="table table-compact mb-0">
-                <thead><tr><th>景点</th><th>编码</th><th>资料版本</th><th>来源</th></tr></thead>
-                <tbody>
-                  {% for stop in projection.stops %}
-                    <tr>
-                      <td>{{ stop.name }}</td>
-                      <td class="mono">{{ stop.code }}</td>
-                      <td class="mono">{{ stop.version_no|dash }}</td>
-                      <td>{{ stop.source_name|dash }}</td>
-                    </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
+      </div>
+      <div class="sc-body">
+        {% if projection %}
+          <dl class="sc-summary-grid">
+            <div class="sc-stat-tile"><dt>标题</dt><dd>{{ projection.title }}</dd></div>
+            <div class="sc-stat-tile"><dt>作者公开昵称</dt><dd>{{ projection.author_nickname }}</dd></div>
+            <div class="sc-stat-tile"><dt>出发 / 返程截止</dt><dd>{{ projection.depart }}–{{ projection.deadline }}</dd></div>
+            <div class="sc-stat-tile"><dt>标准门票合计</dt><dd class="is-warn">{{ projection.standard_ticket_cents|cents }}</dd></div>
+          </dl>
+          <div class="sc-field-group">
+            <h3 class="sc-field-label">景点顺序</h3>
+            <ol class="snapshot-stops mb-0">
+              {% for stop in projection.stops %}<li><span><b aria-hidden="true">{{ forloop.counter }}</b>{{ stop.name }}</span></li>{% endfor %}
+            </ol>
           </div>
-        </details>
-      {% else %}
-        <p class="small text-muted mb-0">当前有阻断项，尚无可公开的字段清单。</p>
-      {% endif %}
-      <p class="form-text mb-0 snapshot-note">
-        公开内容<strong>不含</strong>实际进度与实际时间、实际付款、预计离开、聊天与 AI 原响应、
-        未选候选、预算偏好与任何私有链接。私人编辑与实际报告也不会自动同步到公开副本。
-      </p>
+          <div class="snapshot-note">
+            <p>起点：{{ projection.origin_name }}</p>
+            <p>资料日期：{{ projection.version_date|dash }}</p>
+          </div>
+          <details class="tech">
+            <summary>技术详情：景点编码、资料版本与来源</summary>
+            <div class="tech-body">
+              <p>{{ projection.source_note }}</p>
+              <div>起点编码：<span class="mono">{{ projection.origin_code }}</span></div>
+              <div>标准门票合计（分）：<span class="mono">{{ projection.standard_ticket_cents|dash }}</span></div>
+              <div class="table-responsive mt-2">
+                <table class="table table-compact mb-0">
+                  <thead><tr><th>景点</th><th>编码</th><th>资料版本</th><th>来源</th></tr></thead>
+                  <tbody>
+                    {% for stop in projection.stops %}
+                      <tr>
+                        <td>{{ stop.name }}</td>
+                        <td class="mono">{{ stop.code }}</td>
+                        <td class="mono">{{ stop.version_no|dash }}</td>
+                        <td>{{ stop.source_name|dash }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        {% else %}
+          <div class="sc-empty">当前有阻断项，尚无可公开的字段清单。</div>
+        {% endif %}
+        <p class="sc-field-hint mb-0">
+          公开内容<strong>不含</strong>实际进度与时间、实际付款、预计离开、聊天与 AI 原响应。后续私人行程修改也不会自动同步到公开副本。
+        </p>
+      </div>
     </div>
   </div>
 
   <div class="col-lg-5">
-    <div class="panel">
-      <h2>填写并确认</h2>
-      <form method="post" action="{% url 'sharing:publish' trip.pk %}">
+    <div class="sc-card">
+      <div class="sc-head">
+        <div class="sc-head-copy">
+          <h2 class="sc-title">填写并确认</h2>
+          <p class="sc-desc">自定义公开后的标题与简介，并勾选下方隐私与内容确认项</p>
+        </div>
+      </div>
+      <form class="sc-body" method="post" action="{% url 'sharing:publish' trip.pk %}" data-busy-form data-busy-title="正在发布公开路线…">
         {% csrf_token %}
         <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
         <input type="hidden" name="request_key" value="{{ request_key }}">
         <input type="hidden" name="plan_id" value="{{ plan.pk }}">
-        <div class="mb-2">
+        <div class="sc-field-group">
           <label class="form-label" for="pub-title">公开标题</label>
-          <input class="form-control form-control-sm" id="pub-title" name="title" maxlength="80" value="{% if projection %}{{ projection.title }}{% else %}{{ trip.name }}{% endif %}">
+          <input class="form-control" id="pub-title" name="title" maxlength="80" value="{% if projection %}{{ projection.title }}{% else %}{{ trip.name }}{% endif %}">
         </div>
-        <div class="mb-2">
-          <label class="form-label" for="pub-summary">介绍（可选）</label>
-          <textarea class="form-control form-control-sm" id="pub-summary" name="summary" rows="3" maxlength="2000"></textarea>
+        <div class="sc-field-group">
+          <label class="form-label" for="pub-summary">路线介绍（可选）</label>
+          <textarea class="form-control" id="pub-summary" name="summary" rows="3" maxlength="2000" placeholder="简单说说适合人群、节奏或季节亮点"></textarea>
         </div>
-        {% for item in confirmations %}
-          <div class="form-check mb-2 snapshot-confirm">
-            <input class="form-check-input" type="checkbox" name="confirmed_field" value="{{ item.code }}" id="cf-{{ item.code }}" required>
-            <label class="form-check-label small" for="cf-{{ item.code }}">{{ item.label }}</label>
-          </div>
-        {% endfor %}
+        <div class="sc-confirm-list">
+          {% for item in confirmations %}
+            <div class="sc-confirm-item">
+              <input class="form-check-input" type="checkbox" name="confirmed_field" value="{{ item.code }}" id="cf-{{ item.code }}" required>
+              <label for="cf-{{ item.code }}">{{ item.label }}</label>
+            </div>
+          {% endfor %}
+        </div>
         <button class="btn btn-primary w-100 snapshot-publish" type="submit" {% if blockers %}disabled{% endif %}>确认发布</button>
       </form>
     </div>

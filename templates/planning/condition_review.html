@@ -6,43 +6,74 @@
 
 {% include "_steps.html" with current_step=3 trip=trip %}
 
-<section class="panel">
-  <h2>本次字段与旧值对照</h2>
-  <div class="table-responsive">
-  <table class="table table-compact">
-    <thead><tr><th>字段</th><th>旧值</th><th>本次</th></tr></thead>
-    <tbody>
-      {% for row in pending_rows %}
-        <tr class="{% if row.changed %}table-warning{% endif %}">
-          <td>{{ row.label }}</td>
-          <td class="text-muted">{{ row.before }}</td>
-          <td>{{ row.after }}{% if row.changed %} <span class="badge bg-warning text-dark">有变化</span>{% endif %}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<section class="sc-card">
+  <div class="sc-head">
+    <div class="sc-head-copy">
+      <h2 class="sc-title">核对将要更新的出游条件</h2>
+      <p class="sc-desc">确认后会保存为新的条件版本，旧版本可随时回查，现有预览需重新核算</p>
+    </div>
   </div>
-  <p class="text-muted small mb-0">确认后会保存新的条件版本。旧版本可回查，旧预览需要重新核算。</p>
+  <div class="sc-body">
+    <div class="sc-diff-list">
+      {% for row in pending_rows %}
+        {% with pair=row.label|pair_with:place_names %}
+          <div class="sc-diff-row {% if row.changed %}is-changed{% endif %}">
+            <div class="sc-diff-label">
+              {{ row.label|friendly_condition_label }}
+              {% if row.changed %}<span class="sc-badge is-warn ms-1">有变化</span>{% endif %}
+            </div>
+            <div class="sc-diff-values">
+              {% if row.changed %}
+                <span class="sc-diff-before">{{ row.before|friendly_condition_value:pair }}</span>
+                <span class="sc-diff-arrow" aria-hidden="true">→</span>
+              {% endif %}
+              <span class="sc-diff-after">{{ row.after|friendly_condition_value:pair }}</span>
+            </div>
+          </div>
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    <details class="tech mt-0">
+      <summary>技术详情：条件字段原始对照</summary>
+      <div class="tech-body">
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead><tr><th>字段</th><th>旧值</th><th>本次</th></tr></thead>
+            <tbody>
+              {% for row in pending_rows %}
+                <tr class="{% if row.changed %}table-warning{% endif %}">
+                  <td>{{ row.label }}</td>
+                  <td class="text-muted">{{ row.before }}</td>
+                  <td>{{ row.after }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
 </section>
 
-  <form class="workflow-actions mt-3" method="post" action="{% url 'planning:confirm_conditions' trip.pk %}">
-    {% csrf_token %}
-    <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-    {% if pending_payload.must_visit_form == '1' %}
-      <input type="hidden" name="must_visit_form" value="1">
-      {% for code in pending_payload.candidate_codes %}<input type="hidden" name="candidate_codes" value="{{ code }}">{% endfor %}
-      {% for code in pending_payload.must_visit_codes %}<input type="hidden" name="must_visit_codes" value="{{ code }}">{% endfor %}
-    {% endif %}
-    <input type="hidden" name="origin_code" value="{{ pending_payload.origin_code }}">
-    <input type="hidden" name="depart" value="{{ pending_payload.depart }}">
-    <input type="hidden" name="deadline" value="{{ pending_payload.deadline }}">
-    <input type="hidden" name="budget_yuan" value="{{ pending_payload.budget_yuan }}">
-    {% for tag in pending_payload.interest_tags %}<input type="hidden" name="interest_tags" value="{{ tag }}">{% endfor %}
-    {% for code in pending_payload.reservation_codes %}<input type="hidden" name="reservation_codes" value="{{ code }}">{% endfor %}
-    {% for code in pending_payload.rest_node_codes %}<input type="hidden" name="rest_node_codes" value="{{ code }}">{% endfor %}
-    {% for value in pending_payload.rest_start %}<input type="hidden" name="rest_start" value="{{ value }}">{% endfor %}
-    {% for value in pending_payload.rest_end %}<input type="hidden" name="rest_end" value="{{ value }}">{% endfor %}
-    <button class="btn btn-primary" type="submit">确认并生成新条件版本</button>
-    <a class="btn btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">取消，保留旧条件</a>
-  </form>
+<form class="workflow-actions mt-3" method="post" action="{% url 'planning:confirm_conditions' trip.pk %}" data-busy-form data-busy-title="正在保存条件…">
+  {% csrf_token %}
+  <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+  {% if pending_payload.must_visit_form == '1' %}
+    <input type="hidden" name="must_visit_form" value="1">
+    {% for code in pending_payload.candidate_codes %}<input type="hidden" name="candidate_codes" value="{{ code }}">{% endfor %}
+    {% for code in pending_payload.must_visit_codes %}<input type="hidden" name="must_visit_codes" value="{{ code }}">{% endfor %}
+  {% endif %}
+  <input type="hidden" name="origin_code" value="{{ pending_payload.origin_code }}">
+  <input type="hidden" name="depart" value="{{ pending_payload.depart }}">
+  <input type="hidden" name="deadline" value="{{ pending_payload.deadline }}">
+  <input type="hidden" name="budget_yuan" value="{{ pending_payload.budget_yuan }}">
+  {% for tag in pending_payload.interest_tags %}<input type="hidden" name="interest_tags" value="{{ tag }}">{% endfor %}
+  {% for code in pending_payload.reservation_codes %}<input type="hidden" name="reservation_codes" value="{{ code }}">{% endfor %}
+  {% for code in pending_payload.rest_node_codes %}<input type="hidden" name="rest_node_codes" value="{{ code }}">{% endfor %}
+  {% for value in pending_payload.rest_start %}<input type="hidden" name="rest_start" value="{{ value }}">{% endfor %}
+  {% for value in pending_payload.rest_end %}<input type="hidden" name="rest_end" value="{{ value }}">{% endfor %}
+  <button class="btn btn-primary" type="submit">确认并生成新条件版本</button>
+  <a class="btn btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">取消，保留旧条件</a>
+</form>
 {% endblock %}

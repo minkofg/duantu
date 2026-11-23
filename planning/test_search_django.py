@@ -625,7 +625,7 @@ class SearchEntryTests(T2TestCase):
         # 第27轮：GA 入口改名为主按钮「使用默认参数生成」，算法参数折进高级参数；
         # 语义不变——入口仍在本页、仍指向同一个 GA 提交端点、不调用模型。
         self.assertIn("使用默认参数生成", html)
-        self.assertIn("高级参数（可选，不展开就用默认值）", html)
+        self.assertIn("算法参数（一般无需调整）", html)
         self.assertIn(reverse("planning:ga_search", args=[trip.pk]), html)
         self.assertIn("只跑本地遗传算法，不调用模型、不请求地图", html)
 

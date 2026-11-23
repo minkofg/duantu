@@ -153,7 +153,51 @@ class QuickExecutionTests(T2TestCase):
         self.assertNotContains(page, 'id="trip-records"')
         self.assertNotContains(page, 'name="supplemental_report"')
         self.assertContains(self.client.get(reverse("planning:trip_list")), detail + "?report=1")
-        self.assertContains(self.client.get(detail + "?report=1"), 'name="supplemental_report" value="1"')
+        report_page = self.client.get(detail + "?report=1")
+        self.assertContains(report_page, 'name="supplemental_report" value="1"')
+        self.assertContains(report_page, '本次行程景点')
+        self.assertNotContains(report_page, 'step="1"')
+        self.assertNotContains(report_page, '（不涉及）')
+        self.assertNotContains(report_page, '（未确认）')
+        self.assertNotContains(report_page, 'data-sc-open="1"')
+
+        # 折叠区出错时自动展开，并保留已填写的值
+        self.trip.refresh_from_db()
+        bad_time = self.client.post(
+            report,
+            {
+                "expected_revision": self.trip.revision,
+                "request_key": "bad-arrive-open",
+                "supplemental_report": "1",
+                "place_code": "SYN-A",
+                "current": "10:00",
+                "arrive": "11:00",
+            },
+        )
+        self.assertEqual(bad_time.status_code, 400)
+        self.assertContains(bad_time, 'data-sc-location-card data-sc-open="1"', status_code=400)
+        self.assertContains(bad_time, 'value="10:00"', status_code=400)
+        self.assertContains(bad_time, 'value="11:00"', status_code=400)
+
+        # 休息折叠区出错时自动展开，并保留已填写的休息时段与选项
+        self.trip.refresh_from_db()
+        bad_rest = self.client.post(
+            report,
+            {
+                "expected_revision": self.trip.revision,
+                "request_key": "bad-rest-open",
+                "supplemental_report": "1",
+                "rest_start": "12:30",
+                "rest_end": "12:00",
+                "rest_kind": "done",
+                "rest_note": "午休测试",
+            },
+        )
+        self.assertEqual(bad_rest.status_code, 400)
+        self.assertContains(bad_rest, 'data-sc-rest-card data-sc-open="1"', status_code=400)
+        self.assertContains(bad_rest, 'value="12:30"', status_code=400)
+        self.assertContains(bad_rest, 'value="12:00"', status_code=400)
+        self.assertContains(bad_rest, 'value="午休测试"', status_code=400)
 
         self.assertEqual(self.click("arrive", "arrived").status_code, 302)
         self.assertEqual(self.click("start", "visiting", clock="10:05:00").status_code, 302)

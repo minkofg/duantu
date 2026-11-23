@@ -20,18 +20,57 @@
 </section>
 <aside class="plan-sidebar" id="trip-requirements">
   <section class="selection-panel"><div class="picker-heading"><h2>{% if reference_order %}参考顺序{% else %}本次已选{% endif %}</h2><span id="selected-count">{{ selected|length }} 处</span></div><ul id="selected-place-list" class="selected-place-list" aria-live="polite"></ul><p id="selected-empty">挑几个想去的地方。</p><p class="plan-budget" data-plan-budget hidden></p><p class="selected-booking-notice" data-selected-booking-notice role="status" hidden></p></section>
-  <section class="requirements-panel">
-    <h2>出游安排</h2>
+  <section class="requirements-panel sc-stack">
+    <div>
+      <h2 class="mb-1">出游安排</h2>
+      <p class="sc-desc">定好日期、出发返程时间和单人门票预算即可生成</p>
+    </div>
     {% if not reference_order %}{{ selected|json_script:"guided-selected-order" }}<div data-candidate-order hidden></div>{% endif %}
-    <label class="workflow-field">日期<input class="form-control" type="date" id="trip-date" name="trip_date" min="2000-01-01" max="2100-12-31" value="{{ day }}" required></label>
+    <label class="workflow-field">出发日期<input class="form-control" type="date" id="trip-date" name="trip_date" min="2000-01-01" max="2100-12-31" value="{{ day }}" required></label>
     <label class="workflow-field">出发地点<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="pin" %}<select class="form-select" name="origin_code" id="guided-origin">{% for origin in origins %}<option value="{{ origin.code }}" data-dataset="{{ origin.dataset_id }}" {% if origin.code == origin_code %}selected{% endif %}>{% if origin.code == 'CS-START-PRESET-01' %}五一广场附近（长沙）{% else %}{{ origin.name }}{% endif %}</option>{% endfor %}</select></span></label>
-    <div class="guided-times"><label class="workflow-field">出发<input class="form-control" type="time" name="depart" value="{{ depart }}" required></label><label class="workflow-field">最晚返回<input class="form-control" type="time" id="trip-deadline" name="deadline" value="{{ deadline }}" required></label></div>
+    <div class="guided-times"><label class="workflow-field">最早出发<input class="form-control" type="time" name="depart" value="{{ depart }}" required></label><label class="workflow-field">最晚返回<input class="form-control" type="time" id="trip-deadline" name="deadline" value="{{ deadline }}" required></label></div>
     <label class="workflow-field">单人门票预算（元）<span class="workflow-field-input">{% include "sharing/_route_icon.html" with icon="ticket" %}<input class="form-control" type="number" id="trip-budget" min="0" step="0.01" name="budget_yuan" value="{{ budget }}" required></span></label>
-    <details class="planner-options"><summary>偏好与生成方式</summary><div class="preference-tags">{% for tag in tags %}<label><input type="checkbox" name="interest_tags" value="{{ tag.name }}" {% if tag.name in interest_values %}checked{% endif %}><span>{{ tag.name }}</span></label>{% endfor %}</div><label class="rest-toggle"><input type="checkbox" name="rest_enabled" id="rest-enabled" {% if values.rest_enabled %}checked{% endif %}> 安排固定休息</label><div id="rest-fields">{% for code in rest_node_codes %}<input type="hidden" name="rest_node_codes" value="{{ code }}">{% endfor %}{% for slot in rest_slots %}<div class="guided-times"><label>开始<input class="form-control" type="time" name="rest_start" value="{{ slot.0 }}"></label><label>结束<input class="form-control" type="time" name="rest_end" value="{{ slot.1 }}"></label></div>{% endfor %}</div>
-    {% if not reference_order %}<fieldset class="strategy-options"><legend>生成方式</legend><label><input type="radio" name="strategy" value="ga" {% if strategy != 'ai' %}checked{% endif %}> 本地自动规划（不使用AI）</label><label><input type="radio" name="strategy" value="ai" {% if strategy == 'ai' %}checked{% endif %}> AI辅助规划</label></fieldset>{% endif %}<label>行程名称（可选）<input class="form-control" name="name" maxlength="80" value="{{ plan_name }}" placeholder="例如：周末长沙一日游"></label></details>
+    <details class="planner-options" {% if values.rest_enabled or interest_values or strategy == 'ai' or plan_name %}open{% endif %}>
+      <summary>偏好、休息与生成方式</summary>
+      <div class="sc-stack mt-3">
+        <div class="sc-field-group">
+          <span class="sc-field-label">感兴趣的类型（可多选）</span>
+          <div class="preference-tags my-0">{% for tag in tags %}<label><input type="checkbox" name="interest_tags" value="{{ tag.name }}" {% if tag.name in interest_values %}checked{% endif %}><span>{{ tag.name }}</span></label>{% endfor %}</div>
+        </div>
+        <div class="sc-field-group">
+          <label class="sc-switch rest-toggle">
+            <input class="sc-switch-input" type="checkbox" name="rest_enabled" id="rest-enabled" {% if values.rest_enabled %}checked{% endif %}>
+            <span class="sc-switch-track" aria-hidden="true"><span class="sc-switch-thumb"></span></span>
+            <span>安排固定休息</span>
+          </label>
+          <p class="sc-field-hint">开启后会留出一段完整休息时间，不与赶路或逛景点冲突。</p>
+          <div id="rest-fields">{% for code in rest_node_codes %}<input type="hidden" name="rest_node_codes" value="{{ code }}">{% endfor %}{% for slot in rest_slots %}<div class="guided-times"><label>开始<input class="form-control" type="time" name="rest_start" value="{{ slot.0 }}"></label><label>结束<input class="form-control" type="time" name="rest_end" value="{{ slot.1 }}"></label></div>{% endfor %}</div>
+        </div>
+        {% if not reference_order %}
+          <fieldset class="strategy-options sc-field-group my-0">
+            <legend class="sc-field-label">生成方式</legend>
+            <div class="sc-seg">
+              <label class="sc-seg-item">
+                <input type="radio" name="strategy" value="ga" {% if strategy != 'ai' %}checked{% endif %}>
+                <span>本地自动规划</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="strategy" value="ai" {% if strategy == 'ai' %}checked{% endif %}>
+                <span>AI 辅助规划</span>
+              </label>
+            </div>
+            <p class="sc-field-hint">本地自动规划不消耗模型额度；AI 辅助规划也会先做完整校验。</p>
+          </fieldset>
+        {% endif %}
+        <label class="sc-field-group">
+          <span class="sc-field-label">行程名称（可选）</span>
+          <input class="form-control" name="name" maxlength="80" value="{{ plan_name }}" placeholder="例如：周末长沙一日游">
+        </label>
+      </div>
+    </details>
     {% if reference_order %}
       <button class="btn btn-primary generate-route" type="submit" name="strategy" value="reference">按原顺序核算</button>
-      <button class="btn btn-sm btn-outline-primary mt-2 w-100" type="submit" name="strategy" value="ga">帮我重新排序</button>
+      <button class="btn btn-sm btn-outline-primary mt-1 w-100" type="submit" name="strategy" value="ga">帮我重新排序</button>
     {% else %}
       <button class="btn btn-primary generate-route" type="submit">确认要求并生成路线 →</button>
     {% endif %}

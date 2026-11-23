@@ -2,48 +2,85 @@
 {% load ui %}
 {% block title %}资料差异 · {{ trip.name }}{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">开始前资料差异</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-1">开始前资料差异</h1>
+    <p class="small text-muted mb-0">出发前发现景点票价、开放时段或预约要求有更新，先核对后再重新生成路线</p>
+  </div>
   <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
 </div>
 
-<div class="panel mb-3">
-  <h2>已采用依据与当前资料的差异</h2>
-  {% if catalog_diff %}
-    <div class="table-responsive">
-    <table class="table table-compact">
-      <thead><tr><th>对象</th><th>字段</th><th>采用时的值</th><th>当前值</th></tr></thead>
-      <tbody>
-        {% for row in catalog_diff %}
-          <tr>
-            <td>{{ row.target }}</td>
-            <td>{{ row.field }}</td>
-            <td class="text-muted">{{ row.old }}{% if row.old_version %}（v{{ row.old_version }}）{% endif %}</td>
-            <td>{{ row.new }}{% if row.new_version %}（v{{ row.new_version }}）{% endif %}</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<div class="sc-stack">
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">已采用计划与最新资料的对照</h2>
+        <p class="sc-desc">为保证时间轴和预算准确，不能跳过更新直接使用旧结论</p>
+      </div>
     </div>
-  {% else %}
-    <p class="text-muted mb-0">当前采用的计划与最新公共资料一致，没有差异。</p>
-  {% endif %}
-  {% if dependency_notes %}
-    <div class="alert alert-warning py-2 mb-0">
-      需要先处理这些依赖，才能继续：
-      <ul class="mb-0 small">{% for note in dependency_notes %}<li>{{ note }}</li>{% endfor %}</ul>
+    <div class="sc-body">
+      {% if catalog_diff %}
+        <div class="sc-diff-list">
+          {% for row in catalog_diff %}
+            <div class="sc-diff-row is-changed">
+              <div class="sc-diff-label">{{ row.target|friendly_target:place_names }} · {{ row.field|friendly_condition_label }}</div>
+              <div class="sc-diff-values">
+                <span class="sc-diff-before">{{ row.old|friendly_condition_value:row.field }}</span>
+                <span class="sc-diff-arrow" aria-hidden="true">→</span>
+                <span class="sc-diff-after">{{ row.new|friendly_condition_value:row.field }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <details class="tech mt-0">
+          <summary>技术明细：原始字段值与版本号</summary>
+          <div class="tech-body">
+            <div class="table-responsive">
+              <table class="table table-compact mb-0">
+                <thead><tr><th>对象</th><th>字段</th><th>采用时的值</th><th>当前值</th></tr></thead>
+                <tbody>
+                  {% for row in catalog_diff %}
+                    <tr>
+                      <td>{{ row.target }}</td>
+                      <td>{{ row.field }}</td>
+                      <td class="text-muted mono">{{ row.old }}{% if row.old_version %}（v{{ row.old_version }}）{% endif %}</td>
+                      <td class="mono">{{ row.new }}{% if row.new_version %}（v{{ row.new_version }}）{% endif %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      {% else %}
+        <div class="sc-empty">当前采用的计划与最新公共资料一致，没有差异。</div>
+      {% endif %}
+      {% if dependency_notes %}
+        <div class="alert alert-warning py-2 mb-0">
+          需要先处理这些依赖，才能继续：
+          <ul class="mb-0 small">{% for note in dependency_notes %}<li>{{ note }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
     </div>
-  {% endif %}
-</div>
+  </section>
 
-<div class="panel">
-  <h2>接下来怎么做</h2>
-  <ol class="mb-2">
-    <li>回到工作台，用最新资料重新核算生成预览；</li>
-    <li>比较差异后确认采用；</li>
-    <li>再点击“开始执行”。</li>
-  </ol>
-  <p class="text-muted small mb-2">资料更新不会被一次通用确认跳过：旧结论不会复用到新资料上。</p>
-  <a class="btn btn-primary btn-sm" href="{% url 'planning:trip_detail' trip.pk %}">回到工作台重新核算</a>
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">接下来怎么做</h2>
+        <p class="sc-desc">按下面三步即可用最新资料完成核验</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      <ol class="mb-0 small">
+        <li>回到工作台，用最新资料重新核算生成预览；</li>
+        <li>比较差异后确认采用；</li>
+        <li>再点击「开始执行」。</li>
+      </ol>
+      <div>
+        <a class="btn btn-primary btn-sm" href="{% url 'planning:trip_detail' trip.pk %}">回到工作台重新核算</a>
+      </div>
+    </div>
+  </section>
 </div>
 {% endblock %}

@@ -4,18 +4,24 @@
 <div class="planner-heading">
   <div>
     <a class="planner-back" href="{% url 'execution:detail' trip.pk %}">← 当天路线</a>
-    <h1>补录进度</h1>
-    <p>{{ trip.name }}</p>
+    <h1>补录实际进度</h1>
+    <p>{{ trip.name }} · 按需要打开对应卡片填写，不需要的保持关闭即可</p>
   </div>
 </div>
 {% if form_error %}<div class="alert alert-danger" role="alert">{{ form_error.message }}</div>{% endif %}
-<section class="panel">
-  {% include "execution/_manual_report.html" %}
-</section>
+{% include "execution/_manual_report.html" %}
 {% if trip.reported_current_sod != None %}
-  <details class="source-note mt-3">
-    <summary>按已记录进度查看剩余安排</summary>
-    {% include "planning/_result.html" with result=remaining_result %}
+  <details class="sc-card sc-disclosure mt-3">
+    <summary class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">按已记录进度查看剩余安排</h2>
+        <p class="sc-desc">查看当前时间与预算下的剩余路线核算结果</p>
+      </div>
+      <span class="sc-chevron">展开查看{% include "sharing/_route_icon.html" with icon="chevron" %}</span>
+    </summary>
+    <div class="sc-body">
+      {% include "planning/_result.html" with result=remaining_result %}
+    </div>
   </details>
 {% endif %}
 {% endblock %}

@@ -98,6 +98,19 @@ def _context(request, trip: Trip) -> dict:
     position_codes = [trip.current_condition.origin.code, *trip.current_condition.candidate_codes] if trip.current_condition else []
     if trip.day_destination_id:
         position_codes.append(trip.day_destination.code)
+    places = list(Place.objects.filter(kind="attraction", is_enabled=True))
+    places_by_code = {p.code: p for p in places}
+    route_place_codes: list[str] = []
+    for code in order:
+        if code in places_by_code and code not in route_place_codes:
+            route_place_codes.append(code)
+    if trip.current_activity_place_id:
+        act_code = trip.current_activity_place.code
+        if act_code in places_by_code and act_code not in route_place_codes:
+            route_place_codes.insert(0, act_code)
+    report_route_places = [places_by_code[c] for c in route_place_codes]
+    report_route_code_set = set(route_place_codes)
+    report_other_places = [p for p in places if p.code not in report_route_code_set]
     context = {
         'origin_label':names.get(trip.current_condition.origin.code,trip.current_condition.origin.name) if trip.current_condition else '',
         'route_stops':stops,'pending_stops':pending,'route_snapshot':adopted.result_snapshot if adopted else {},
@@ -119,7 +132,9 @@ def _context(request, trip: Trip) -> dict:
         "remaining_result": _live_remaining(trip),
         "pending_activity": pending_activity,
         "request_key": _new_request_key(),
-        "places": list(Place.objects.filter(kind="attraction", is_enabled=True)),
+        "places": places,
+        "report_route_places": report_route_places,
+        "report_other_places": report_other_places,
         # 展示用名称映射：共享的 planning/_result.html 依赖它，执行结果不能只显示编码。
         # 覆盖全部景点（含已停用），纯展示、不影响可规划状态与候选筛选。
         "place_names": planning_services.place_name_map(),

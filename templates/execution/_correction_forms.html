@@ -1,169 +1,302 @@
 {% load ui %}
-    
-    
+<div class="sc-corr-editor sc-stack" data-sc-corr-editor>
+  <div class="sc-field-group">
+    <p class="sc-field-label" id="sc-corr-type-label">选择要修改的记录类型</p>
+    <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-type-label">
+      <label class="sc-seg-item">
+        <input type="radio" name="_sc_corr_tab" id="corr-tab-visit" value="visit" {% if form_values.target == "visit" or not form_values.target and visits or not form_values.target and not payments and not rest_facts %}checked{% endif %}>
+        <span>游览记录{% if visits %}（{{ visits|length }}）{% endif %}</span>
+      </label>
+      <label class="sc-seg-item">
+        <input type="radio" name="_sc_corr_tab" id="corr-tab-payment" value="payment" {% if form_values.target == "payment" or not form_values.target and not visits and payments %}checked{% endif %}>
+        <span>已付门票{% if payments %}（{{ payments|length }}）{% endif %}</span>
+      </label>
+      <label class="sc-seg-item">
+        <input type="radio" name="_sc_corr_tab" id="corr-tab-rest" value="rest" {% if form_values.target == "rest" or not form_values.target and not visits and not payments and rest_facts %}checked{% endif %}>
+        <span>休息记录{% if rest_facts %}（{{ rest_facts|length }}）{% endif %}</span>
+      </label>
+    </div>
+  </div>
 
-    <h3 class="h6">实际游览记录</h3>
-    {% if visits %}
-      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <input type="hidden" name="target" value="visit">
-        <select class="form-select form-select-sm mb-1" name="target_id" required>
-          {% for visit in visits %}
-            <option value="{{ visit.pk }}">{{ visit.place.name }}（到达 {{ visit.arrive_sod|hhmm }}，离开 {{ visit.leave_sod|hhmm }}，{{ visit.get_result_display|default:"结果未确认" }}）</option>
-          {% endfor %}
-        </select>
-        <div class="row g-1 mb-1">
-          <div class="col-5">
-            <select class="form-select form-select-sm" name="field">
-              <option value="arrive_sod">实际到达</option>
-              <option value="visit_start_sod">实际游览开始</option>
-              <option value="leave_sod">实际离开</option>
-            </select>
-          </div>
-          <div class="col-7">
-            <input class="form-control form-control-sm" type="time" step="1" name="new_value">
-          </div>
-        </div>
-        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
-        <button class="btn btn-outline-primary btn-sm" type="submit">保存游览时刻纠错</button>
-      </form>
+  {# 1. 游览记录编辑 #}
+  <div class="sc-card" data-sc-corr-panel="visit">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h3 class="sc-title">修改游览记录</h3>
+        <p class="sc-desc">选择哪一处景点的记录，再决定要改时间还是游览结果</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if visits %}
+        <form method="post" action="{% url 'execution:correct' trip.pk %}" class="sc-stack sc-corr-visit-form" data-busy-form>
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}-cv">
+          <input type="hidden" name="target" value="visit">
 
-      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <input type="hidden" name="target" value="visit">
-        <input type="hidden" name="field" value="result">
-        <select class="form-select form-select-sm mb-1" name="target_id" required>
-          {% for visit in visits %}
-            <option value="{{ visit.pk }}">{{ visit.place.name }}（到达 {{ visit.arrive_sod|hhmm }}，离开 {{ visit.leave_sod|hhmm }}，{{ visit.get_result_display|default:"结果未确认" }}）</option>
-          {% endfor %}
-        </select>
-        <div class="row g-1 mb-1">
-          <div class="col-5">
-            <select class="form-select form-select-sm" name="new_value">
-              <option value="">（未确认）</option>
-              <option value="completed">已完成游览</option>
-              <option value="left_early">中途离开</option>
-            </select>
-          </div>
-          <div class="col-7">
-            
-          </div>
-        </div>
-        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
-        <button class="btn btn-outline-primary btn-sm" type="submit">保存游览结果纠错</button>
-      </form>
-    {% else %}
-      <p class="text-muted small">还没有实际游览记录。</p>
-    {% endif %}
-
-    <h3 class="h6">已付门票</h3>
-    {% if payments %}
-      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <input type="hidden" name="target" value="payment">
-        <select class="form-select form-select-sm mb-1" name="target_id" required>
-          {% for payment in payments %}
-            <option value="{{ payment.pk }}">{{ payment.place.name }}（{% if payment.amount_known %}{{ payment.amount_cents|cents }}{% else %}金额未知{% endif %}）</option>
-          {% endfor %}
-        </select>
-        <div class="row g-1 mb-1">
-          <div class="col-5">
-            <select class="form-select form-select-sm" name="field">
-              <option value="amount_cents">已付金额（元，留空表示未知）</option>
-              <option value="amount_known">金额是否已知（是/否）</option>
-            </select>
-          </div>
-          <div class="col-7">
-            <input class="form-control form-control-sm" type="text" name="new_value" placeholder="例如 30.00、0，或 是/否">
-          </div>
-        </div>
-        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
-        <button class="btn btn-outline-primary btn-sm" type="submit">保存门票纠错</button>
-      </form>
-    {% else %}
-      <p class="text-muted small">还没有付款记录。</p>
-    {% endif %}
-
-    <h3 class="h6">休息事实</h3>
-    {% if rest_facts %}
-      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <input type="hidden" name="target" value="rest">
-        <select class="form-select form-select-sm mb-1" name="target_id" required>
-          {% for fact in rest_facts %}
-            <option value="{{ fact.pk }}">{{ fact.start_sod|hhmm }}-{{ fact.end_sod|hhmm }} {{ fact.get_kind_display }}</option>
-          {% endfor %}
-        </select>
-        <div class="row g-1 mb-1">
-          <div class="col-5">
-            <select class="form-select form-select-sm" name="field">
-              <option value="start_sod">休息开始</option>
-              <option value="end_sod">休息结束</option>
-            </select>
-          </div>
-          <div class="col-7">
-            <input class="form-control form-control-sm" type="time" step="1" name="new_value">
-          </div>
-        </div>
-        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
-        <button class="btn btn-outline-primary btn-sm" type="submit">保存休息时刻纠错</button>
-      </form>
-
-      <form method="post" action="{% url 'execution:correct' trip.pk %}" class="mb-3">
-        {% csrf_token %}
-        <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
-        <input type="hidden" name="request_key" value="{{ request_key }}">
-        <input type="hidden" name="target" value="rest">
-        <input type="hidden" name="field" value="kind">
-        <select class="form-select form-select-sm mb-1" name="target_id" required>
-          {% for fact in rest_facts %}
-            <option value="{{ fact.pk }}">{{ fact.start_sod|hhmm }}-{{ fact.end_sod|hhmm }} {{ fact.get_kind_display }}</option>
-          {% endfor %}
-        </select>
-        <div class="row g-1 mb-1">
-          <div class="col-5">
-            <select class="form-select form-select-sm" name="new_value">
-              {% for value, label in rest_kinds %}
-                <option value="{{ value }}">{{ label }}</option>
+          <div>
+            <label class="form-label" for="corr-visit-id">选择景点记录</label>
+            <select class="form-select" id="corr-visit-id" name="target_id" required>
+              {% for visit in visits %}
+                <option value="{{ visit.pk }}" {% if form_values.target == "visit" and form_values.target_id == visit.pk|stringformat:"s" %}selected{% endif %}>
+                  {{ visit.place.name }} · 到达 {{ visit.arrive_sod|hhmm }} · 离开 {{ visit.leave_sod|hhmm }}（{{ visit.get_result_display|default:"结果未确认" }}）
+                </option>
               {% endfor %}
             </select>
           </div>
-          <div class="col-7">
-            
-          </div>
-        </div>
-        <input class="form-control form-control-sm mb-1" type="text" name="reason" placeholder="纠错说明（必填）" required>
-        <button class="btn btn-outline-primary btn-sm" type="submit">保存休息事实纠错</button>
-      </form>
-    {% else %}
-      <p class="text-muted small">还没有休息事实。</p>
-    {% endif %}
 
-    <hr>
-    <h3 class="h6">纠错记录（前后值）</h3>
-    <div class="table-responsive">
-    <table class="table table-compact mb-0">
-      <thead><tr><th>目标</th><th>字段</th><th>原值</th><th>新值</th><th>说明</th></tr></thead>
-      <tbody>
-        {% for correction in corrections %}
-          <tr>
-            <td>{{ correction.target }}#{{ correction.target_id }}</td>
-            <td class="mono">{{ correction.field }}</td>
-            <td>{{ correction.old_value|default:"—" }}</td>
-            <td>{{ correction.new_value|default:"—" }}</td>
-            <td>{{ correction.reason }}</td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="5" class="text-muted">还没有纠错记录。</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+          <div class="sc-field-group">
+            <p class="sc-field-label" id="sc-corr-visit-field-label">要修改哪一项</p>
+            <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-visit-field-label">
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="arrive_sod" data-sc-corr-field="time" {% if form_values.target != "visit" or form_values.field == "arrive_sod" or not form_values.field %}checked{% endif %}>
+                <span>到达时间</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="visit_start_sod" data-sc-corr-field="time" {% if form_values.target == "visit" and form_values.field == "visit_start_sod" %}checked{% endif %}>
+                <span>开始游览</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="leave_sod" data-sc-corr-field="time" {% if form_values.target == "visit" and form_values.field == "leave_sod" %}checked{% endif %}>
+                <span>离开时间</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="result" data-sc-corr-field="result" {% if form_values.target == "visit" and form_values.field == "result" %}checked{% endif %}>
+                <span>游览结果</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sc-field-group" data-sc-corr-input="time">
+            <label class="form-label" for="corr-visit-time">改成几点</label>
+            <input class="form-control" id="corr-visit-time" type="time" step="1" name="new_value" value="{% if form_values.target == 'visit' and form_values.field != 'result' %}{{ form_values.new_value }}{% endif %}">
+          </div>
+
+          <div class="sc-field-group" data-sc-corr-input="result">
+            <p class="sc-field-label" id="sc-corr-visit-result-label">改为哪种结果</p>
+            <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-visit-result-label">
+              <label class="sc-seg-item">
+                <input type="radio" name="new_value" value="completed" {% if form_values.target == "visit" and form_values.field == "result" and form_values.new_value == "completed" %}checked{% endif %}>
+                <span>已完成游览</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="new_value" value="left_early" {% if form_values.target == "visit" and form_values.field == "result" and form_values.new_value == "left_early" %}checked{% endif %}>
+                <span>中途离开</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="new_value" value="" {% if form_values.target == "visit" and form_values.field == "result" and not form_values.new_value %}checked{% endif %}>
+                <span>恢复为未确认</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="corr-visit-reason">修改原因（必填，留存前后对照）</label>
+            <input class="form-control" id="corr-visit-reason" type="text" name="reason" placeholder="例如：刚才手滑把离开时间填早了" value="{% if form_values.target == 'visit' %}{{ form_values.reason }}{% endif %}" required>
+          </div>
+
+          <div>
+            <button class="btn btn-primary btn-sm" type="submit">保存游览修改</button>
+          </div>
+        </form>
+      {% else %}
+        <div class="sc-empty">还没有已登记的游览记录，记录景点进度后可在这里修改。</div>
+      {% endif %}
     </div>
+  </div>
+
+  {# 2. 已付门票编辑 #}
+  <div class="sc-card" data-sc-corr-panel="payment">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h3 class="sc-title">修改已付门票</h3>
+        <p class="sc-desc">更正实际花掉的门票金额，或切换为免费 / 暂不确定</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if payments %}
+        <form method="post" action="{% url 'execution:correct' trip.pk %}" class="sc-stack sc-corr-payment-form" data-busy-form>
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}-cp">
+          <input type="hidden" name="target" value="payment">
+          <input type="hidden" name="field" value="amount_cents">
+
+          <div>
+            <label class="form-label" for="corr-payment-id">选择门票记录</label>
+            <select class="form-select" id="corr-payment-id" name="target_id" required>
+              {% for payment in payments %}
+                <option value="{{ payment.pk }}" {% if form_values.target == "payment" and form_values.target_id == payment.pk|stringformat:"s" %}selected{% endif %}>
+                  {{ payment.place.name }}（当前：{% if payment.amount_known %}{{ payment.amount_cents|cents }}{% else %}金额暂不确定{% endif %}）
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="sc-field-group" data-sc-js-only>
+            <p class="sc-field-label" id="sc-corr-pay-mode-label">更正后的金额</p>
+            <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-pay-mode-label">
+              <label class="sc-seg-item">
+                <input type="radio" name="_sc_corr_pay_mode" data-sc-corr-pay="free" {% if form_values.target == "payment" and form_values.new_value == "0" %}checked{% endif %}>
+                <span>免费 0 元</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="_sc_corr_pay_mode" data-sc-corr-pay="paid" {% if form_values.target != "payment" or form_values.new_value and form_values.new_value != "0" %}checked{% endif %}>
+                <span>实付金额</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="_sc_corr_pay_mode" data-sc-corr-pay="unknown" {% if form_values.target == "payment" and not form_values.new_value %}checked{% endif %}>
+                <span>暂不确定</span>
+              </label>
+            </div>
+          </div>
+
+          <div data-sc-corr-pay-wrap>
+            <label class="form-label" for="corr-payment-amount">实付金额（元）</label>
+            <input class="form-control" id="corr-payment-amount" type="text" inputmode="decimal" name="new_value" placeholder="例如 30.00" value="{% if form_values.target == 'payment' %}{{ form_values.new_value }}{% endif %}">
+          </div>
+
+          <div>
+            <label class="form-label" for="corr-payment-reason">修改原因（必填）</label>
+            <input class="form-control" id="corr-payment-reason" type="text" name="reason" placeholder="例如：确认免票入园 / 核对实付小票" value="{% if form_values.target == 'payment' %}{{ form_values.reason }}{% endif %}" required>
+          </div>
+
+          <div>
+            <button class="btn btn-primary btn-sm" type="submit">保存门票修改</button>
+          </div>
+        </form>
+      {% else %}
+        <div class="sc-empty">还没有已记录的门票支出。</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# 3. 休息记录编辑 #}
+  <div class="sc-card" data-sc-corr-panel="rest">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h3 class="sc-title">修改休息记录</h3>
+        <p class="sc-desc">调整休息的起止时间，或更正为已完成 / 已错过</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if rest_facts %}
+        <form method="post" action="{% url 'execution:correct' trip.pk %}" class="sc-stack sc-corr-rest-form" data-busy-form>
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+          <input type="hidden" name="request_key" value="{{ request_key }}-cr">
+          <input type="hidden" name="target" value="rest">
+
+          <div>
+            <label class="form-label" for="corr-rest-id">选择休息记录</label>
+            <select class="form-select" id="corr-rest-id" name="target_id" required>
+              {% for fact in rest_facts %}
+                <option value="{{ fact.pk }}" {% if form_values.target == "rest" and form_values.target_id == fact.pk|stringformat:"s" %}selected{% endif %}>
+                  {{ fact.start_sod|hhmm }}–{{ fact.end_sod|hhmm }}（{{ fact.get_kind_display }}）
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="sc-field-group">
+            <p class="sc-field-label" id="sc-corr-rest-field-label">要修改哪一项</p>
+            <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-rest-field-label">
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="start_sod" data-sc-corr-field="time" {% if form_values.target != "rest" or form_values.field == "start_sod" or not form_values.field %}checked{% endif %}>
+                <span>开始时间</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="end_sod" data-sc-corr-field="time" {% if form_values.target == "rest" and form_values.field == "end_sod" %}checked{% endif %}>
+                <span>结束时间</span>
+              </label>
+              <label class="sc-seg-item">
+                <input type="radio" name="field" value="kind" data-sc-corr-field="kind" {% if form_values.target == "rest" and form_values.field == "kind" %}checked{% endif %}>
+                <span>休息结果</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sc-field-group" data-sc-corr-input="time">
+            <label class="form-label" for="corr-rest-time">改成几点</label>
+            <input class="form-control" id="corr-rest-time" type="time" step="1" name="new_value" value="{% if form_values.target == 'rest' and form_values.field != 'kind' %}{{ form_values.new_value }}{% endif %}">
+          </div>
+
+          <div class="sc-field-group" data-sc-corr-input="kind">
+            <p class="sc-field-label" id="sc-corr-rest-kind-label">改为哪种结果</p>
+            <div class="sc-seg" role="radiogroup" aria-labelledby="sc-corr-rest-kind-label">
+              {% for value, label in rest_kinds %}
+                <label class="sc-seg-item">
+                  <input type="radio" name="new_value" value="{{ value }}" {% if form_values.target == "rest" and form_values.field == "kind" and form_values.new_value == value %}checked{% endif %}>
+                  <span>{{ label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="corr-rest-reason">修改原因（必填）</label>
+            <input class="form-control" id="corr-rest-reason" type="text" name="reason" placeholder="例如：实际午休结束得更早" value="{% if form_values.target == 'rest' %}{{ form_values.reason }}{% endif %}" required>
+          </div>
+
+          <div>
+            <button class="btn btn-primary btn-sm" type="submit">保存休息修改</button>
+          </div>
+        </form>
+      {% else %}
+        <div class="sc-empty">还没有休息记录。</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# 历史更正留痕 #}
+  <div class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h3 class="sc-title">已保留的更正记录</h3>
+        <p class="sc-desc">每次修改都会保留修改前后的对照值和原因，不会直接覆盖历史事实</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if corrections %}
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead><tr><th>记录类型</th><th>修改项</th><th>改前</th><th>改后</th><th>原因</th></tr></thead>
+            <tbody>
+              {% for correction in corrections %}
+                <tr>
+                  <td>{{ correction.target|correction_target_label }}</td>
+                  <td>{{ correction.field|correction_field_label }}</td>
+                  <td class="text-muted">{{ correction.old_value|correction_value_display:correction.field }}</td>
+                  <td>{{ correction.new_value|correction_value_display:correction.field }}</td>
+                  <td>{{ correction.reason }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <details class="tech">
+          <summary>技术明细：原始记录标识与内部字段</summary>
+          <div class="tech-body">
+            <div class="table-responsive">
+              <table class="table table-compact mb-0">
+                <thead><tr><th>目标</th><th>字段</th><th>原值</th><th>新值</th></tr></thead>
+                <tbody>
+                  {% for correction in corrections %}
+                    <tr>
+                      <td class="mono">{{ correction.target }}#{{ correction.target_id }}</td>
+                      <td class="mono">{{ correction.field }}</td>
+                      <td class="mono">{{ correction.old_value|default:"—" }}</td>
+                      <td class="mono">{{ correction.new_value|default:"—" }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      {% else %}
+        <p class="text-muted small mb-0">还没有更正过记录。</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

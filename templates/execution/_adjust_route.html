@@ -1,9 +1,54 @@
 {% load ui %}
-      <form method="post" action="{% url 'execution:adjust' trip.pk %}" class="compact-report" data-busy-form>
-        {% csrf_token %}<input type="hidden" name="expected_revision" value="{{ trip.revision }}"><input type="hidden" name="request_key" value="{{ request_key }}-adjust">
-        <label for="adjust-location">现在的位置<select class="form-select" id="adjust-location" name="location_code" required>{% for place in position_choices %}<option value="{{ place.code }}" {% if form_values.location_code == place.code or not form_values.location_code and trip.reported_location_id == place.pk %}selected{% endif %}>{% if place.pk == condition.origin_id %}{{ origin_label }}（起点）{% else %}{{ place.name }}{% endif %}</option>{% endfor %}</select></label>
-        <details class="action-time" {% if form_values.adjust_time %}open{% endif %}><summary>修改当前时间（可选，不填则自动沿用行程当前进度/出发时刻）</summary><input id="adjust-time" class="form-control" type="time" name="adjust_time" step="1" value="{{ form_values.adjust_time }}" aria-label="当前时间"></details>
-        <label for="adjust-leave">{% if trip.current_activity_place_id %}预计离开时间{% else %}预计从这里出发（可选）{% endif %}<input id="adjust-leave" class="form-control" type="time" name="adjust_leave" value="{% if form_values.adjust_leave %}{{ form_values.adjust_leave }}{% elif trip.estimated_leave_sod != None %}{{ trip.estimated_leave_sod|hhmm }}{% endif %}" {% if trip.current_activity_place_id %}required{% endif %}></label>
-        {% if remaining_order %}<fieldset class="skip-stops"><legend>这次想跳过</legend>{% for stop in route_stops %}{% if stop.code in remaining_order %}<label><input type="checkbox" name="skip_codes" value="{{ stop.code }}" {% if stop.must %}disabled{% endif %} {% if stop.code in skip_codes %}checked{% endif %}> {{ stop.name }}{% if stop.must %} · 必去{% endif %}</label>{% endif %}{% endfor %}</fieldset>{% endif %}
-        <button class="btn btn-primary" type="submit">预览调整后的路线</button>
-      </form>
+<form method="post" action="{% url 'execution:adjust' trip.pk %}" class="compact-report sc-stack" data-busy-form>
+  {% csrf_token %}
+  <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
+  <input type="hidden" name="request_key" value="{{ request_key }}-adjust">
+
+  <div class="sc-field-group">
+    <label class="sc-field-label" for="adjust-location">现在的位置</label>
+    <select class="form-select" id="adjust-location" name="location_code" required>
+      {% for place in position_choices %}
+        <option value="{{ place.code }}" {% if form_values.location_code == place.code or not form_values.location_code and trip.reported_location_id == place.pk %}selected{% endif %}>
+          {% if place.pk == condition.origin_id %}{{ origin_label }}（起点）{% else %}{{ place.name }}{% endif %}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <details class="action-time sc-subdisclosure" {% if form_values.adjust_time %}open{% endif %}>
+    <summary>调整当前参考时刻（可选，不填则沿用行程进度或出发时间）</summary>
+    <div class="mt-2">
+      <label class="form-label" for="adjust-time">当前时间</label>
+      <input id="adjust-time" class="form-control" type="time" name="adjust_time" step="1" value="{{ form_values.adjust_time }}" aria-label="当前时间">
+    </div>
+  </details>
+
+  <div class="sc-field-group">
+    <label class="sc-field-label" for="adjust-leave">
+      {% if trip.current_activity_place_id %}预计离开时间{% else %}预计从这里出发（可选）{% endif %}
+    </label>
+    <input id="adjust-leave" class="form-control" type="time" name="adjust_leave" value="{% if form_values.adjust_leave %}{{ form_values.adjust_leave }}{% elif trip.estimated_leave_sod != None %}{{ trip.estimated_leave_sod|hhmm }}{% endif %}" {% if trip.current_activity_place_id %}required{% endif %}>
+    <p class="sc-field-hint">
+      {% if trip.current_activity_place_id %}系统会从你预计离开的时刻起重新计算剩余路程。{% else %}若稍后才出发，可填一个预计出发时刻。{% endif %}
+    </p>
+  </div>
+
+  {% if remaining_order %}
+    <fieldset class="skip-stops sc-field-group my-0">
+      <legend class="sc-field-label">这次不想去的站点</legend>
+      <div class="sc-chips">
+        {% for stop in route_stops %}
+          {% if stop.code in remaining_order %}
+            <label class="sc-chip">
+              <input type="checkbox" name="skip_codes" value="{{ stop.code }}" {% if stop.must %}disabled{% endif %} {% if stop.code in skip_codes %}checked{% endif %}>
+              <span>{{ stop.name }}{% if stop.must %} · 必去{% endif %}</span>
+            </label>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="sc-field-hint">必去景点不会在这里直接跳过，如需变更请先调整行程要求。</p>
+    </fieldset>
+  {% endif %}
+
+  <button class="btn btn-primary" type="submit">预览调整后的路线</button>
+</form>

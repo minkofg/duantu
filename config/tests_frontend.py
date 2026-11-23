@@ -109,11 +109,11 @@ class WorkbenchDisplayTests(TestCase):
 
     def test_algorithm_params_are_collapsed(self):
         body = self.client.get(self.url).content.decode("utf8")
-        self.assertIn("高级参数（可选，不展开就用默认值）", body)
+        self.assertIn("算法参数（一般无需调整）", body)
         self.assertIn("使用默认参数生成", body)
         # 默认参数输入仍在页面里（可访问、可审计），只是被折进 details
-        details = re.search(r"<details class=\"tech\">\s*<summary>高级参数.*?</details>", body, re.S)
-        self.assertIsNotNone(details, "高级参数没有折进 details")
+        details = re.search(r"<details class=\"tech\">\s*<summary>算法参数.*?</details>", body, re.S)
+        self.assertIsNotNone(details, "算法参数没有折进 details")
         self.assertIn('name="population"', details.group(0))
 
     def test_revision_and_snapshot_live_in_technical_details(self):
@@ -346,3 +346,139 @@ class RunDetailDisplayTests(TestCase):
         self.assertEqual(minutes(0), "0 分钟")
         self.assertEqual(minutes(44), "不到 1 分钟")
         self.assertEqual(minutes(2700), "45 分钟")
+
+    def test_refactored_settings_and_ai_pages_hide_raw_jargon_in_visible_text(self):
+        from planning.models import AiCall
+
+        batch = self.trip.ai_batches.create(
+            owner=self.alice,
+            condition_version=self.trip.current_condition,
+            kind="initial",
+            status="succeeded",
+            attempts=1,
+            calculations=1,
+            model_id="deepseek-flash",
+            prompt_version="t4-1.0.0",
+            snapshot_key="snap-abc123456789",
+            trip_revision=self.trip.revision,
+            catalog_revision=2,
+            request_key="frontend-audit-batch",
+            candidates=[
+                {
+                    "attempt": 1,
+                    "status": "ok",
+                    "source": "mock",
+                    "order": ["SYN-A", "SYN-B"],
+                    "reason": "顺路安排",
+                    "verdict": {
+                        "formally_passed": True,
+                        "fully_calculable": True,
+                        "interest_score": 2,
+                        "planned_count": 2,
+                        "drive_seconds": 1500,
+                        "conflict_messages": [],
+                    },
+                }
+            ],
+        )
+        AiCall.objects.create(
+            batch=batch,
+            stage="candidate",
+            attempt_no=1,
+            model_id="deepseek-flash",
+            prompt_version="t4-1.0.0",
+            usage={"prompt_tokens": 120, "cached_tokens": 0, "completion_tokens": 40, "known": True},
+            estimated_micros=600000,
+            settled_micros=500000,
+            cost_basis="estimate",
+            status="ok",
+            source="mock",
+        )
+        batch_html = self.client.get(reverse("planning:ai_batch_detail", args=[self.trip.pk, batch.pk])).content.decode("utf8")
+        batch_visible = visible_text(batch_html)
+        for hidden_token in ("微元", "prompt_tokens", "snap-abc123456789", "t4-1.0.0"):
+            self.assertNotIn(hidden_token, batch_visible)
+        self.assertIn("约 0.50 元", batch_visible)
+        self.assertIn("合成甲景点", batch_visible)
+        self.assertIn("技术明细：模型版本、微元用量与接口明细", batch_html)
+
+        # AI 条件建议页：主视图用元、中文名，原始字段在技术明细中
+        patch = self.trip.condition_patches.create(
+            owner=self.alice,
+            batch=batch,
+            base_condition_version=self.trip.current_condition,
+            patch={"budget_cents": 8000},
+            diff_rows=[{"label": "单人门票预算（分）", "before": "5000", "after": "8000", "cleared": False}],
+            questions=[],
+            reply="预算已调整。",
+        )
+        patch_html = self.client.get(reverse("planning:ai_patch_detail", args=[self.trip.pk, patch.pk])).content.decode("utf8")
+        patch_visible = visible_text(patch_html)
+        self.assertIn("50.00 元", patch_visible)
+        self.assertIn("80.00 元", patch_visible)
+        self.assertNotIn("（分）", patch_visible)
+        self.assertIn("技术明细：原始字段与内部取值", patch_html)
+
+        # 执行页更正面板与补录页无生硬占位文案
+        self.trip.refresh_from_db()
+        preview = self.trip.previews.order_by("-pk").first()
+        self.client.post(
+            reverse("planning:adopt", args=[self.trip.pk]),
+            {"preview_id": str(preview.pk), "expected_revision": str(self.trip.revision), "request_key": "fe-adopt"},
+        )
+        self.trip.refresh_from_db()
+        self.client.post(
+            reverse("execution:start", args=[self.trip.pk]),
+            {"expected_revision": str(self.trip.revision), "request_key": "fe-start"},
+        )
+        self.trip.refresh_from_db()
+        self.client.post(
+            reverse("execution:report", args=[self.trip.pk]),
+            {
+                "expected_revision": str(self.trip.revision),
+                "request_key": "fe-rep",
+                "current": "12:30",
+                "place_code": "SYN-A",
+                "arrive": "10:00",
+                "leave": "12:00",
+                "result": "completed",
+                "payment_yuan": "30.00",
+            },
+        )
+        self.trip.refresh_from_db()
+        visit = self.trip.visits.get(place__code="SYN-A")
+        self.client.post(
+            reverse("execution:correct", args=[self.trip.pk]),
+            {
+                "expected_revision": str(self.trip.revision),
+                "request_key": "fe-corr",
+                "target": "visit",
+                "target_id": str(visit.pk),
+                "field": "leave_sod",
+                "new_value": "12:15",
+                "reason": "修正离开时间",
+            },
+        )
+        exec_html = self.client.get(reverse("execution:detail", args=[self.trip.pk])).content.decode("utf8")
+        exec_visible = visible_text(exec_html)
+        for jargon in ("arrive_sod", "amount_known", "visit#", "填 是/否", "（不涉及）", "（未确认）"):
+            self.assertNotIn(jargon, exec_visible)
+        self.assertIn("游览记录", exec_html)
+        self.assertIn("已付门票", exec_html)
+        self.assertIn("离开时间", exec_html)
+
+    def test_catalog_diff_friendly_filters(self):
+        from planning.templatetags.ui import friendly_condition_label, friendly_condition_value, friendly_target
+
+        self.assertEqual(friendly_condition_label("开放窗口（当日秒）"), "开放时间")
+        self.assertEqual(friendly_condition_label("最晚入园（秒）"), "最晚入园")
+        self.assertEqual(friendly_condition_label("完整游览（秒）"), "参考游玩时长")
+        self.assertEqual(friendly_condition_label("路段耗时（秒）"), "驾车耗时")
+        self.assertEqual(friendly_condition_value("32400-64800", "开放窗口（当日秒）"), "09:00–18:00")
+        self.assertEqual(friendly_condition_value("61200", "最晚入园（秒）"), "17:00")
+        self.assertEqual(friendly_condition_value("True", "要求预约"), "是")
+        self.assertEqual(friendly_condition_value("known", "票价状态"), "已核实")
+        self.assertEqual(
+            friendly_target("SYN-O0 → SYN-A", {"SYN-O0": "合成起点·零号", "SYN-A": "合成甲景点"}),
+            "合成起点·零号 → 合成甲景点",
+        )

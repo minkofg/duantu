@@ -1,20 +1,51 @@
 <dialog id="rest-dialog" class="trip-dialog" aria-labelledby="rest-title" {% if form_error and form_values.rest_kind %}data-open-on-load{% endif %}>
   <div class="dialog-heading">
-    <h2 id="rest-title">记录休息</h2>
+    <div>
+      <h2 id="rest-title">记录休息</h2>
+      <p class="sc-desc">确认一段已经结束的休息，或标记错过了原定休息</p>
+    </div>
     <button type="button" class="dialog-close" data-dialog-close aria-label="关闭休息记录">×</button>
   </div>
   {% if form_error and form_values.rest_kind %}<p class="alert alert-danger" role="alert">{{ form_error.message }}</p>{% endif %}
-  <form method="post" action="{% url 'execution:report' trip.pk %}" class="compact-report" data-busy-form>
+  <form method="post" action="{% url 'execution:report' trip.pk %}" class="compact-report sc-stack" data-busy-form>
     {% csrf_token %}
     <input type="hidden" name="expected_revision" value="{{ trip.revision }}">
     <input type="hidden" name="request_key" value="{{ request_key }}-rest">
     <input type="hidden" name="compact_report" value="1">
-    <details class="action-time" {% if form_values.current %}open{% endif %}><summary>修改当前时间（可选，不填则自动使用合理默认时刻）</summary><input class="form-control" type="time" name="current" step="1" value="{{ form_values.current }}" aria-label="当前时间"></details>
-    <div class="guided-times">
-      <label>开始<input class="form-control" type="time" name="rest_start" value="{{ form_values.rest_start }}" required></label>
-      <label>结束<input class="form-control" type="time" name="rest_end" value="{{ form_values.rest_end }}" required></label>
+
+    <details class="action-time sc-subdisclosure" {% if form_values.current %}open{% endif %}>
+      <summary>修改当前时刻（可选，不填则使用合理默认时刻）</summary>
+      <div class="mt-2">
+        <label class="form-label" for="rest-dialog-current">当前时间</label>
+        <input id="rest-dialog-current" class="form-control" type="time" name="current" step="1" value="{{ form_values.current }}" aria-label="当前时间">
+      </div>
+    </details>
+
+    <div class="sc-grid-2">
+      <div>
+        <label class="form-label" for="rest-dialog-start">休息开始</label>
+        <input id="rest-dialog-start" class="form-control" type="time" name="rest_start" value="{{ form_values.rest_start }}" required>
+      </div>
+      <div>
+        <label class="form-label" for="rest-dialog-end">休息结束</label>
+        <input id="rest-dialog-end" class="form-control" type="time" name="rest_end" value="{{ form_values.rest_end }}" required>
+      </div>
     </div>
-    <label>结果<select class="form-select" name="rest_kind"><option value="done">已完成休息</option><option value="missed" {% if form_values.rest_kind == 'missed' %}selected{% endif %}>已错过休息</option></select></label>
+
+    <div class="sc-field-group">
+      <p class="sc-field-label" id="rest-dialog-kind-label">休息结果</p>
+      <div class="sc-seg" role="radiogroup" aria-labelledby="rest-dialog-kind-label">
+        <label class="sc-seg-item">
+          <input type="radio" name="rest_kind" value="done" {% if form_values.rest_kind != 'missed' %}checked{% endif %}>
+          <span>已完成休息</span>
+        </label>
+        <label class="sc-seg-item">
+          <input type="radio" name="rest_kind" value="missed" {% if form_values.rest_kind == 'missed' %}checked{% endif %}>
+          <span>已错过休息</span>
+        </label>
+      </div>
+    </div>
+
     <button class="btn btn-primary" type="submit">保存休息</button>
   </form>
 </dialog>

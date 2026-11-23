@@ -1,42 +1,71 @@
 {% extends "base.html" %}
 {% load ui %}
-{% block title %}AI 批次 · {{ trip.name }}{% endblock %}
+{% block title %}AI 记录 · {{ trip.name }}{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h4 mb-1">{{ trip.name }} · AI 批次</h1>
-    <div class="small text-muted">仅本人可见；一条生成请求对应一个批次与一个 GA 运行。</div>
+    <h1 class="h4 mb-1">{{ trip.name }} · AI 协助记录</h1>
+    <p class="small text-muted mb-0">仅你本人可见，可随时回查每次 AI 建议与候选生成结果</p>
   </div>
   <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning:trip_detail' trip.pk %}">返回工作台</a>
 </div>
 
-{% include "planning/_ai_status.html" %}
+<div class="sc-stack">
+  {% include "planning/_ai_status.html" %}
 
-<div class="panel">
-  <h2>批次列表</h2>
-  <div class="table-responsive">
-    <table class="table table-compact mb-0">
-      <thead>
-        <tr><th>#</th><th>用途</th><th>状态</th><th>模型尝试</th><th>候选核算</th><th>来源</th><th>费用（分）</th><th>耗时</th><th></th></tr>
-      </thead>
-      <tbody>
-        {% for item in batches %}
-          <tr>
-            <td>{{ item.pk }}</td>
-            <td>{{ item.get_kind_display }}</td>
-            <td>{{ item.get_status_display }}</td>
-            <td>{{ item.attempts|dash }}</td>
-            <td>{{ item.calculations|dash }}</td>
-            <td>{{ item.source_label }}</td>
-            <td>{{ item.budget_cents|dash }}</td>
-            <td>{{ item.duration_ms }} ms</td>
-            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ai_batch_detail' trip.pk item.pk %}">详情</a></td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="9" class="text-muted">还没有 AI 批次。</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <section class="sc-card">
+    <div class="sc-head">
+      <div class="sc-head-copy">
+        <h2 class="sc-title">AI 协助记录列表</h2>
+        <p class="sc-desc">点击「查看详情」可看每条建议的路线结果、冲突与技术明细</p>
+      </div>
+    </div>
+    <div class="sc-body">
+      {% if batches %}
+        <div class="table-responsive">
+          <table class="table table-compact mb-0">
+            <thead>
+              <tr><th>编号</th><th>用途</th><th>结果</th><th>尝试次数</th><th>来源</th><th>费用预算</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for item in batches %}
+                <tr>
+                  <td>#{{ item.pk }}</td>
+                  <td>{{ item.get_kind_display }}</td>
+                  <td>{{ item.get_status_display }}</td>
+                  <td>{{ item.attempts|dash }} 次</td>
+                  <td>{{ item.source_label }}</td>
+                  <td>{{ item.budget_cents|cents }}</td>
+                  <td><a class="btn btn-sm btn-outline-primary" href="{% url 'planning:ai_batch_detail' trip.pk item.pk %}">查看详情</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <details class="tech mt-0">
+          <summary>技术明细：候选核算计数与耗时</summary>
+          <div class="tech-body">
+            <div class="table-responsive">
+              <table class="table table-compact mb-0">
+                <thead><tr><th>#</th><th>候选核算</th><th>预算（分）</th><th>耗时</th></tr></thead>
+                <tbody>
+                  {% for item in batches %}
+                    <tr>
+                      <td>{{ item.pk }}</td>
+                      <td class="mono">{{ item.calculations|dash }}</td>
+                      <td class="mono">{{ item.budget_cents|dash }}</td>
+                      <td class="mono">{{ item.duration_ms }} ms</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      {% else %}
+        <div class="sc-empty">还没有 AI 协助记录。</div>
+      {% endif %}
+    </div>
+  </section>
 </div>
 {% endblock %}
