@@ -62,6 +62,9 @@ class PlaceMediaRenderTests(TestCase):
             code="CS-START-PRESET-01", name="预设起点", kind="origin", dataset=dataset, is_synthetic=False,
         )
         cls.demo = Place.objects.create(code="SYN-ART", name="演示景点", kind="attraction", is_synthetic=True)
+        cls.without_photo = Place.objects.create(
+            code="REAL-NO-PHOTO", name="缺图测试景点", kind="attraction", dataset=dataset, is_synthetic=False,
+        )
         cls.user = get_user_model().objects.create_user(username="media-render")
 
     def test_listing_and_detail_use_shared_photo_credit(self):
@@ -78,7 +81,8 @@ class PlaceMediaRenderTests(TestCase):
         self.assertNotContains(detail, CITY_PHOTO.source_url)
 
     def test_missing_photo_uses_svg_in_catalog_and_planning(self):
-        listing = self.client.get(reverse("catalog:place_list"), {"source": "demo"})
+        listing = self.client.get(reverse("catalog:place_list"), {"q": self.without_photo.code})
+        self.assertContains(listing, self.without_photo.name)
         self.assertContains(listing, 'class="destination-illustration"')
         self.assertNotContains(listing, 'class="venue-photo"')
         detail = self.client.get(reverse("catalog:place_detail", args=[self.demo.code]))

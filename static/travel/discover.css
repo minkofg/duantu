@@ -135,30 +135,6 @@
   box-shadow: var(--shadow-card);
 }
 
-.catalog-controls .catalog-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin: 0;
-  border: 0;
-}
-
-.catalog-controls .catalog-tabs a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  padding: .45rem .85rem;
-  border: 0;
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-}
-
-.catalog-controls .catalog-tabs a.selected {
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
-  font-weight: 740;
-}
-
 .catalog-controls .catalog-search {
   grid-template-columns: minmax(0, 1.8fr) minmax(9rem, .8fr) auto auto;
   gap: .55rem;

@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
+from catalog.models import Place
 from planning.models import PlanVersion, Trip
 from planning.testutils import PASSWORD, T2TestCase, import_catalog, make_users, seed_candidates
 
@@ -94,12 +95,21 @@ class AnonymousAccessTests(T2TestCase):
 
     def test_public_catalog_is_browsable(self):
         self.client.logout()
-        listing = self.client.get("/catalog/?source=demo")
-        self.assertEqual(listing.status_code, 200)
-        self.assertContains(listing, "合成甲景点")
+        place = Place.objects.create(code="REAL-PUBLIC", name="公开景点", kind="attraction", is_synthetic=False)
+        listing = self.client.get("/catalog/")
+        self.assertContains(listing, place.name)
+        self.assertNotContains(listing, "合成甲景点")
         detail = self.client.get("/catalog/place/SYN-A/")
         self.assertEqual(detail.status_code, 200)
         self.assertContains(detail, "来源日期")
+
+
+class SyntheticWorkbenchCompatibilityTests(T2TestCase):
+    def test_unconfirmed_workbench_falls_back_to_synthetic_only_catalog(self):
+        trip = self.create_trip()
+        page = self.client.get(reverse("planning:trip_detail", args=[trip.pk]))
+        self.assertContains(page, '<option value="SYN-O0" selected>')
+        self.assertEqual([group["is_synthetic"] for group in page.context["origin_groups"]], [True])
 
 
 class WriteRequiresPostTests(T2TestCase):

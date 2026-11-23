@@ -15,14 +15,17 @@
     <article class="wishlist-item">
       <h3><a href="{% url 'catalog:place_detail' entry.place.code %}">{{ entry.place.name }}</a></h3>
       {% if not entry.is_currently_plannable %}<p class="small text-muted">暂不可用于规划</p>{% elif entry.place.is_synthetic %}<p class="small text-muted">示例景点</p>{% endif %}
-      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="place_code" value="{{ entry.place.code }}"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-secondary" type="submit">取消收藏</button></form>
+      <form method="post" action="{% url 'planning:candidates' %}">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="place_code" value="{{ entry.place.code }}"><button class="btn btn-sm btn-outline-secondary" type="submit">取消收藏</button></form>
     </article>
     {% empty %}
     <div class="wishlist-empty">还没有收藏景点。<br><a href="{% url 'catalog:place_list' %}">去发现喜欢的地方 →</a></div>
     {% endfor %}
   </aside>
-  <section>
-    <nav class="catalog-tabs" aria-label="收藏景点来源"><a href="?source=real" class="{% if source == 'real' %}selected{% endif %}">旅行景点</a><a href="?source=demo" class="{% if source == 'demo' %}selected{% endif %}">示例景点</a><a href="{% url 'catalog:place_list' %}">浏览景点 →</a></nav>
+  <section aria-labelledby="wishlist-available-title">
+    <div class="section-heading flex-wrap gap-2">
+      <h2 id="wishlist-available-title" class="h5 mb-0">可收藏景点</h2>
+      <a href="{% url 'catalog:place_list' %}">浏览景点 →</a>
+    </div>
     <div class="wishlist-grid">
       {% for place in available %}
       <article class="panel">
@@ -32,7 +35,7 @@
         <p class="small text-muted">{% if place.version.requires_reservation_status == 'unknown' %}预约需确认{% elif place.version.requires_reservation %}需预约{% else %}无需预约{% endif %}</p>
         {% include "catalog/_save_button.html" with saved=False %}
       </article>
-      {% empty %}<div class="empty-state">这一组景点已全部收藏，或暂时没有可收藏的景点。</div>{% endfor %}
+      {% empty %}<div class="empty-state">暂时没有可收藏的景点。</div>{% endfor %}
     </div>
   </section>
 </div>

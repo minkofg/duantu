@@ -15,6 +15,7 @@ from catalog.admin import PlaceAdminForm
 from catalog.models import CatalogDataset, CatalogState, Place
 from planning.models import CandidateEntry
 from planning.models import PlanKind, SearchRun, SearchStatus, Trip
+from planning.testutils import confirm, import_catalog
 
 DOCS = (Path(__file__).resolve().parents[1] / 'docs/实施/T6-准备阶段')
 V7_PREVIEW = DOCS / "REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json"
@@ -401,37 +402,59 @@ class RealDataV8BusinessTests(V8ImportedCatalogMixin, TestCase):
         self.assertIn("map_panel", place_page.context)
         self.assertEqual(place_page.context["map_panel"]["payload"]["points"][0]["code"], "CS-REAL-32")
 
-    def test_old_synthetic_candidates_are_preserved_but_real_trip_does_not_mix_them(self):
+    def test_collecting_only_offers_real_places_and_allows_removing_legacy_saves(self):
+        import_catalog()
+        url = reverse("planning:candidates")
+        legacy = Place.objects.get(code="SYN-A")
+        CandidateEntry.objects.create(owner=self.user, place=legacy)
+
+        for query in ({}, {"source": "demo"}):
+            with self.subTest(query=query):
+                page = self.client.get(url, query)
+                self.assertContains(page, "可收藏景点")
+                self.assertContains(page, "浏览景点 →")
+                self.assertContains(page, legacy.name)
+                self.assertContains(page, "示例景点", count=1)
+                self.assertContains(page, "取消收藏")
+                self.assertNotContains(page, "source=demo")
+                self.assertNotContains(page, "合成乙景点")
+                self.assertEqual(len(page.context["available"]), 20)
+                self.assertTrue(all(not place.is_synthetic for place in page.context["available"]))
+
+        rejected = self.client.post(url, {"action": "add", "place_code": "SYN-B"})
+        self.assertContains(rejected, "该景点当前不可收藏", status_code=400)
+        self.assertFalse(CandidateEntry.objects.filter(owner=self.user, place__code="SYN-B").exists())
+        removed = self.client.post(url, {"action": "remove", "place_code": legacy.code})
+        self.assertRedirects(removed, url)
+        self.assertFalse(CandidateEntry.objects.filter(owner=self.user, place=legacy).exists())
+
+    def test_real_workbench_excludes_synthetic_groups_and_keeps_confirmed_legacy_trip(self):
         from planning.errors import InvalidInput
         from planning.services import parse_condition_input
 
-        synthetic_dataset = CatalogDataset.objects.create(
-            key="SYN-V8-MIX-TEST",
-            title="合成隔离测试组",
-            is_synthetic=True,
-            planning_ready=True,
-        )
-        synthetic = Place.objects.create(
-            code="SYN-V8-MIX-01",
-            name="合成隔离测试景点",
-            kind="attraction",
-            is_synthetic=True,
-            dataset=synthetic_dataset,
-            is_enabled=True,
-            verification_status="synthetic_fixture",
-            planning_allowed=True,
-        )
+        import_catalog()
+        synthetic = Place.objects.get(code="SYN-A")
         real = Place.objects.get(code="CS-REAL-26")
         CandidateEntry.objects.create(owner=self.user, place=real)
         CandidateEntry.objects.create(owner=self.user, place=synthetic)
 
         trip = self._trip("v8-dataset-scope", "2026-10-31")
-        workbench = self.client.get(reverse("planning:trip_detail", args=[trip.pk]))
-        self.assertEqual(workbench.status_code, 200)
+        workbench = self.client.get(reverse("planning:trip_detail", args=[trip.pk]), {"origin_code": "SYN-O0"})
+        self.assertContains(workbench, f'<option value="{ORIGIN}" selected>')
+        self.assertNotContains(workbench, '<option value="SYN-O0"')
         self.assertEqual(workbench.context["selected_origin"], ORIGIN)
+        self.assertEqual([group["is_synthetic"] for group in workbench.context["origin_groups"]], [False])
+        self.assertEqual([place.code for place in workbench.context["origins"]], [ORIGIN])
         self.assertEqual([place.code for place in workbench.context["candidate_places"]], ["CS-REAL-26"])
         self.assertEqual(workbench.context["other_dataset_candidate_count"], 1)
         self.assertTrue(CandidateEntry.objects.filter(owner=self.user, place=synthetic).exists())
+
+        legacy = self._trip("历史合成行程", "2026-10-24")
+        self.assertEqual(confirm(self.client, legacy, rests=()).status_code, 302)
+        legacy_page = self.client.get(reverse("planning:trip_detail", args=[legacy.pk]))
+        self.assertContains(legacy_page, '<option value="SYN-O0" selected>')
+        self.assertEqual([group["is_synthetic"] for group in legacy_page.context["origin_groups"]], [True])
+        self.assertEqual([place.code for place in legacy_page.context["candidate_places"]], [synthetic.code])
 
         with self.assertRaisesMessage(InvalidInput, "同一行程只能使用一个资料组"):
             parse_condition_input(

@@ -20,17 +20,23 @@ class PublicCatalogSelectionTests(TestCase):
         )
         Place.objects.create(code="DEMO-UI", name="测试景点", kind="attraction", is_synthetic=True)
 
-    def test_default_browsing_excludes_demo_and_explicit_demo_is_separate(self):
-        response = self.client.get("/catalog/")
-        self.assertEqual([r["place"].code for r in response.context["rows"]], ["REAL-UI"])
-        response = self.client.get("/catalog/?source=demo")
-        self.assertEqual([r["place"].code for r in response.context["rows"]], ["DEMO-UI"])
+    def test_browsing_excludes_synthetic_places_with_or_without_legacy_source(self):
+        for url in ("/catalog/", "/catalog/?source=demo"):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual([r["place"].code for r in response.context["rows"]], ["REAL-UI"])
+                self.assertContains(response, 'action="/catalog/"')
+                self.assertContains(response, 'class="catalog-reset" href="/catalog/"')
+                self.assertContains(response, "travel/discover.css?v=2")
+                self.assertNotContains(response, "示例景点")
+                self.assertNotContains(response, "source=demo")
+                self.assertNotContains(response, "source%3Ddemo")
+                self.assertNotContains(response, 'name="source"')
 
-    def test_search_does_not_bypass_selected_source(self):
-        response = self.client.get("/catalog/", {"q": "测试景点"})
-        self.assertEqual(response.context["rows"], [])
+    def test_legacy_source_does_not_make_synthetic_places_searchable(self):
         response = self.client.get("/catalog/", {"q": "测试景点", "source": "demo"})
-        self.assertEqual(len(response.context["rows"]), 1)
+        self.assertEqual(response.context["rows"], [])
+        self.assertContains(response, '<a href="/catalog/">查看全部</a>')
 
     def test_place_list_search_matches_address(self):
         response = self.client.get("/catalog/", {"q": "麓山路273号"})
@@ -174,7 +180,7 @@ class HomeSuggestTests(TestCase):
 
         demo_resp = self.client.get(self.suggest_url, {"q": "岳麓", "source": "demo"})
         self.assertEqual(demo_resp.status_code, 200)
-        self.assertEqual([item["code"] for item in demo_resp.json()["items"]], ["SYN-TEST-01"])
+        self.assertEqual([item["code"] for item in demo_resp.json()["items"]], ["CS-TEST-01", "CS-TEST-03", "CS-TEST-02"])
 
     def test_home_template_mounts_suggest_widget_without_breaking_form_submit(self):
         response = self.client.get(reverse("home"))

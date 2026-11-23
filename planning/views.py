@@ -197,7 +197,7 @@ def candidates(request):
         entry = CandidateEntry.objects.filter(owner=request.user, place__code=code).select_related("place", "place__dataset").first()
         if action == "add":
             place = Place.objects.filter(
-                code=code, kind="attraction", is_enabled=True, planning_allowed=True
+                code=code, kind="attraction", is_enabled=True, planning_allowed=True, is_synthetic=False
             ).first()
             if place is None:
                 raise InvalidInput("该景点当前不可收藏，请选择其他景点。")
@@ -235,13 +235,11 @@ def candidates(request):
     chosen = {entry.place_id for entry in entries}
     available = [
         place
-        for place in Place.objects.filter(kind="attraction", is_enabled=True, planning_allowed=True)
+        for place in Place.objects.filter(kind="attraction", is_enabled=True, planning_allowed=True, is_synthetic=False)
         .select_related("dataset")
         .prefetch_related("tags")
         if place.pk not in chosen
     ]
-    source = "demo" if request.GET.get("source") == "demo" else "real"
-    available = [place for place in available if place.is_synthetic == (source == "demo")]
     for place in available:
         place.version = place.latest_version()
     from .assistant_views import _state
@@ -251,7 +249,8 @@ def candidates(request):
         "planning/candidates.html",
         {
             "entries": entries,
-            "available": available, "source": source,
+            "available": available,
+            "save_return_url": reverse("planning:candidates"),
             "assistant_form_key": assistant_form_key,
             "planning_catalogs": planning_catalogs(),
         },
@@ -402,25 +401,25 @@ def _workbench_context(request, trip: Trip, post=None) -> dict:
     reference_order = [str(code) for code in (trip.reference_order or [])]
     base_order = draft_order if draft is not None else reference_order
 
-    all_origins = [place for group in planning_catalogs() for place in group["origins"]]
+    groups = planning_catalogs()
     if condition is not None:
         selected_origin = condition.origin.code
         selected_dataset_id = condition.origin.dataset_id
-        origins = [place for place in all_origins if place.dataset_id == selected_dataset_id]
+        origin_groups = [group for group in groups if group["dataset"].pk == selected_dataset_id]
+        origins = [place for group in origin_groups for place in group["origins"]]
     else:
+        real_groups = [group for group in groups if not group["is_synthetic"]]
+        origin_groups = real_groups or groups
+        origins = [place for group in origin_groups for place in group["origins"]]
         requested_origin = (
             str(post.get("origin_code") or "") if post is not None
             else str(request.GET.get("origin_code") or "")
         )
-        valid_origins = {place.code for place in all_origins}
-        if requested_origin in valid_origins:
-            selected_origin = requested_origin
-        else:
-            default_catalog = default_planning_catalog()
-            selected_origin = default_catalog["origins"][0].code if default_catalog else ""
-        selected_place = next((place for place in all_origins if place.code == selected_origin), None)
+        selected_place = next((place for place in origins if place.code == requested_origin), None)
+        if selected_place is None and origins:
+            selected_place = origins[0]
+        selected_origin = selected_place.code if selected_place else ""
         selected_dataset_id = selected_place.dataset_id if selected_place else None
-        origins = all_origins
 
     same_group_entries = [
         entry for entry in all_entries
@@ -440,7 +439,7 @@ def _workbench_context(request, trip: Trip, post=None) -> dict:
     slot_count = max(len(candidate_places), len(base_order), 1)
     order_slots = base_order + [""] * (slot_count - len(base_order))
     selected_group = next(
-        (group for group in planning_catalogs() if group["dataset"].pk == selected_dataset_id),
+        (group for group in origin_groups if group["dataset"].pk == selected_dataset_id),
         None,
     )
     trip_catalog_note = (
@@ -482,10 +481,6 @@ def _workbench_context(request, trip: Trip, post=None) -> dict:
         selected_reservations = list(condition.reserved_codes) if condition else []
         selected_rest_node_codes = list(condition.rest_node_codes or []) if condition else []
 
-    origin_groups = [
-        group for group in planning_catalogs()
-        if condition is None or group["dataset"].pk == selected_dataset_id
-    ]
     selected_origins = [
         place for place in origins
         if selected_dataset_id is None or place.dataset_id == selected_dataset_id

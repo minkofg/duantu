@@ -6,16 +6,11 @@
   <h1>发现景点</h1>
 </header>
 <div class="catalog-controls">
-  <nav class="catalog-tabs" aria-label="景点资料">
-    <a{% if source == 'real' %} class="selected" aria-current="page"{% endif %} href="?source=real">旅行景点</a>
-    <a{% if source == 'demo' %} class="selected" aria-current="page"{% endif %} href="?source=demo">示例景点</a>
-  </nav>
-  <form class="catalog-search" method="get" role="search">
-    <input type="hidden" name="source" value="{{ source }}">
+  <form class="catalog-search" method="get" role="search" action="{% url 'catalog:place_list' %}">
     <label class="catalog-query">{% include "sharing/_route_icon.html" with icon="search" %}<span class="visually-hidden">搜索景点</span><input class="form-control" name="q" type="search" value="{{ keyword }}" placeholder="搜索名称或地址"></label>
     <label class="catalog-interest"><span class="visually-hidden">兴趣分类</span><select class="form-select" name="tag"><option value="">全部兴趣</option>{% for tag in tags %}<option value="{{ tag.slug }}" {% if tag.slug == tag_slug %}selected{% endif %}>{{ tag.name }}</option>{% endfor %}</select></label>
     <button class="btn btn-primary" type="submit">查找景点</button>
-    <a class="catalog-reset" href="?source={{ source }}">重置</a>
+    <a class="catalog-reset" href="{% url 'catalog:place_list' %}">重置</a>
   </form>
 </div>
 <p class="results-count">共 {{ rows|length }} 处景点</p>
@@ -26,7 +21,7 @@
       {% include "sharing/_route_icon.html" with icon="search" %}
       <h2 id="catalog-empty-title">暂时没有找到景点</h2>
       <p>试试其他关键词，或清除兴趣筛选。</p>
-      <a href="?source={{ source }}">查看全部</a>
+      <a href="{% url 'catalog:place_list' %}">查看全部</a>
     </section>
   {% endfor %}
 </div>

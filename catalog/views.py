@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Case, IntegerField, Q, Value, When
@@ -31,12 +33,15 @@ def _saved_codes(request):
 
 def place_list(request):
     saved_codes = _saved_codes(request)
-    source = "demo" if request.GET.get("source") == "demo" else "real"
     keyword = str(request.GET.get("q") or "").strip()
     tag_slug = str(request.GET.get("tag") or "").strip()
+    filters = urlencode({key: value for key, value in (("q", keyword), ("tag", tag_slug)) if value})
+    save_return_url = reverse("catalog:place_list")
+    if filters:
+        save_return_url = f"{save_return_url}?{filters}"
 
     places = (
-        Place.objects.filter(kind="attraction", is_enabled=True, planning_allowed=True, is_synthetic=(source == "demo"))
+        Place.objects.filter(kind="attraction", is_enabled=True, planning_allowed=True, is_synthetic=False)
         .select_related("dataset")
         .prefetch_related("tags")
     )
@@ -69,7 +74,7 @@ def place_list(request):
 
     # 待核实区域：只证明历史存在性，不可规划；不默认进入候选清单
     pending_places = (
-        Place.objects.filter(verification_status="pending_verification")
+        Place.objects.filter(verification_status="pending_verification", is_synthetic=False)
         .select_related("dataset")
         .order_by("code")
     )
@@ -94,7 +99,8 @@ def place_list(request):
         {
             "rows": rows,
             "image_credits": (CITY_PHOTO, *PLACE_PHOTOS.values()),
-            "keyword": keyword, "source": source,
+            "keyword": keyword,
+            "save_return_url": save_return_url,
             "tag_slug": tag_slug,
             "tags": Tag.objects.filter(is_active=True),
             "pending_rows": pending_rows,
@@ -240,9 +246,8 @@ def delete_review(request, code: str, review_id: int):
 
 @require_GET
 def place_suggest(request):
-    """首页景点搜索框轻量联想接口，仅返回启用的真实景点（显式 source=demo 时查演示景点）。"""
+    """首页景点搜索框轻量联想接口，仅返回启用的真实可规划景点。"""
 
-    source = "demo" if request.GET.get("source") == "demo" else "real"
     keyword = str(request.GET.get("q") or "").strip()
     if not keyword:
         return JsonResponse({"items": []}, json_dumps_params={"ensure_ascii": False})
@@ -252,7 +257,7 @@ def place_suggest(request):
             kind="attraction",
             is_enabled=True,
             planning_allowed=True,
-            is_synthetic=(source == "demo"),
+            is_synthetic=False,
         )
         .filter(
             Q(name__icontains=keyword)
