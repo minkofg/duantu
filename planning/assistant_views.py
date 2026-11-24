@@ -17,10 +17,15 @@ from catalog.reservations import reservation_entry
 from maps.panels import panel_context
 from sharing.services import publishable_plan
 
-from . import assistant_drafts as drafts, assistant_plans as plans, assistant_tools as tools
+from . import assistant_deepseek, assistant_drafts as drafts, assistant_plans as plans, assistant_tools as tools
 from . import multiday_views, services, saved_places
 from .assistant_state import merge_constraints
-from .assistant_turn import booking_cancellation, check_single_booking_date, saved_required_all
+from .assistant_turn import (
+    booking_cancellation,
+    check_single_booking_date,
+    read_only_draft_explanation,
+    saved_required_all,
+)
 from .errors import CatalogUpdated, DomainError, InvalidInput
 from .guided_views import _map_payload
 from .models import Trip, TripStatus
@@ -109,20 +114,46 @@ def _adjust_context(request, trip, arguments):
     return context
 
 
+def _prepare_batch(calls):
+    queries, changes, invalid_queries, invalid_changes = [], [], [], []
+    for call in calls:
+        if not isinstance(call, dict):
+            invalid_queries.append(call)
+            continue
+        name = call.get("tool")
+        args = assistant_deepseek.normalize_tool_arguments(name, call.get("arguments"))
+        valid = assistant_deepseek.valid_tool_arguments(args, name, allow_internal=True)
+        normalized = {"tool": name, "arguments": args}
+        if name in assistant_deepseek.READ_ONLY_TOOLS:
+            (queries if valid else invalid_queries).append(normalized)
+        else:
+            (changes if valid else invalid_changes).append(normalized)
+    return queries, changes, invalid_queries, invalid_changes
+
+
 def _dispatch(request, trip, state, catalog, tool, arguments, context):
     for notice in arguments.get("_notices", []):
         if notice not in context.setdefault("turn_notices", []):
             context["turn_notices"].append(notice)
     if tool == "batch":
-        queries, changes = [], []
-        for call in arguments["calls"]:
-            target = queries if call["tool"] in ("find_places", "find_trips") else changes
-            target.append(call)
+        calls = arguments.get("calls")
+        if not isinstance(calls, list):
+            raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
+        queries, changes, invalid_queries, invalid_changes = _prepare_batch(calls)
+        if invalid_queries or (invalid_changes and not queries):
+            raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
         for call in queries:
             try:
                 _dispatch(request, trip, state, catalog, call["tool"], call["arguments"], context)
             except InvalidInput as exc:
                 context.setdefault("turn_notices", []).append(exc.message)
+        if invalid_changes:
+            labels = assistant_deepseek.unsaved_change_labels(changes + invalid_changes)
+            notice = (f"部分工具参数无法核验，本轮以下修改未保存：{'、'.join(labels)}。"
+                      if labels else "部分工具参数无法核验，本轮修改未保存。")
+            if notice not in context.setdefault("turn_notices", []):
+                context["turn_notices"].append(notice)
+            return
         if not changes:
             return
         changed_state = deepcopy(state)
@@ -133,7 +164,9 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         except InvalidInput as exc:
             if not queries:
                 raise
-            context.setdefault("turn_notices", []).append(f"本轮修改未保存。{exc.message}")
+            labels = assistant_deepseek.unsaved_change_labels(changes)
+            prefix = f"本轮以下修改未保存（{'、'.join(labels)}）：" if labels else "本轮修改未保存。"
+            context.setdefault("turn_notices", []).append(f"{prefix}{exc.message}")
         else:
             state.update(changed_state)
             for key in state.keys() - changed_state.keys():
@@ -142,6 +175,9 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             if any(call["tool"] in ("plan_trip", "revise_trip", "explain_multiday_request", "use_saved_places") for call in changes):
                 context["batch_reply"] = tools.planning_reply(state, catalog)
         return
+    arguments = assistant_deepseek.normalize_tool_arguments(tool, arguments)
+    if not assistant_deepseek.valid_tool_arguments(arguments, tool, allow_internal=True):
+        raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
     if tool in ("chat", "plan_trip", "revise_trip", "explain_multiday_request"):
         if arguments.get("trip_mode") == "single":
             tool = "revise_trip" if trip else "plan_trip"
@@ -170,7 +206,7 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             for field in ("trip_date", "departure_date", "return_date"):
                 if arguments.get(field):
                     services.validate_condition_date(trip, arguments[field])
-            raise InvalidInput("请从「开始规划」创建新的跨日行程。")
+            raise InvalidInput("请从「我的行程」的「开始规划」创建新的跨日行程。")
         old = state.get("multiday", {})
         locations = {place.code for key in ("origins", "attractions") for place in catalog.get(key, [])}
         uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
@@ -547,6 +583,16 @@ def _assistant_page(request, trip, *, submit, error=None):
                         chat_turns=state.get("chat_turns", []),
                         pending_fields=tools.blocking_fields(state),
                     )
+                pure_explanation = action == "message" and read_only_draft_explanation(message)
+                if pure_explanation:
+                    reply_text = (arguments.get("reply") if tool == "chat"
+                                  and set(arguments) <= {"reply", "_notices"}
+                                  and isinstance(arguments.get("reply"), str)
+                                  and arguments["reply"].strip() else "已有安排保持原样。")
+                    tool, arguments = "chat", {
+                        "reply": reply_text,
+                        **({"_notices": arguments["_notices"]} if arguments.get("_notices") else {}),
+                    }
                 before_values = dict(state["values"])
                 before_dates = dict(state.get("multiday") or {})
                 trial_state, trial_context = deepcopy(state), dict(context)
@@ -555,7 +601,10 @@ def _assistant_page(request, trip, *, submit, error=None):
                 if receipt:
                     trial_context.setdefault("turn_notices", []).append(receipt)
                 state, context = trial_state, trial_context
-                if not trip and state.get("assisted") and tools.wants_draft_explanation(message):
+                if editable and (state.get("assisted") or any(state["values"].values()) or state.get("multiday") or state.get("query_results")) and (
+                    (pure_explanation and (not trip or not trip.adopted_plan_id or arguments.get("reply") in ("已有安排保持原样。", "我按已经记录的出游条件说明安排。")))
+                    or (not trip and state.get("assisted") and tools.wants_draft_explanation(message))
+                ):
                     context["draft_explanation"] = tools.explain_draft(state, query_reply=_query_reply(context) or None)
                 state["recent_messages"] = [*state.get("recent_messages", []), message][-2:]
                 changes = tools.change_summary(before_values, state["values"], before_dates, state.get("multiday") or {})
@@ -630,8 +679,11 @@ def _assistant_page(request, trip, *, submit, error=None):
             else:
                 raise InvalidInput("请选择当前行程可用的操作。")
         except tools.AssistantUnavailable:
-            context["error"] = ("助手暂不可用。你可以继续填写条件，用本地算法规划。" if editable else
-                                "助手暂不可用。可以返回行程，手动操作。")
+            if editable:
+                context["error"] = ("助手暂不可用，已有条件已保留。可稍后重试；"
+                                    "若「出游安排」已齐备可直接点击「确认并生成路线」，或返回查看行程。")
+            else:
+                context["error"] = "助手暂不可用。可以返回行程页面继续调整或登记进度。"
             state["show_conditions"] = editable
         except drafts.DraftConflict:
             raise

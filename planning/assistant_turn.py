@@ -556,10 +556,18 @@ def saved_required_all(message):
 def read_only_draft_explanation(message):
     """Recognize a complete explanation-only request, never a mixed change."""
     text = re.sub(r"[\s，,。！？?!]", "", message)
-    prefix = r"(?:你|请|先|再|能不能|可以|能|帮我|给我|说说|解释|一下)*"
-    question = r"为什么(?:要)?(?:这么|这样)(?:安排|规划)(?:吗|呢|呀|吧)?"
-    explanation = r"(?:解释|说说)(?:一下)?(?:当前|现在)?的?(?:安排|规划)(?:思路|原因)(?:吗|呢|呀|吧)?"
-    return bool(re.fullmatch(prefix + "(?:" + question + "|" + explanation + ")", text))
+    if re.search(r"(?:改成|改为|换成|调整|调成|设为|删掉|删除|去掉|移除|加上|新增|跳过|不去了|查一下|查查|查询|\d+\s*元)", text):
+        return False
+    prefix = r"(?:你|请|先|再|能不能|可以|能|帮我|给我|说说|解释|问一下|想问一下|一下)*"
+    suffix = r"(?:吗|呢|呀|吧|啊)?"
+    question = r"为什么(?:要)?(?:这么|这样|按这个顺序)?(?:安排|规划|排|排序|选|推荐)(?:这几个|这些|这个)?(?:景点|路线|顺序)?"
+    stop_reason = r"为什么(?:把|将).{1,24}?(?:排|放|挪|调|安排)(?:在|到)?(?:第[一二三四五六七八九\d]+站?|最前面?|前面?|最后面?|后面?|中间)"
+    order_reason = r"为什么(?:先去|最后去|先安排|后安排|没安排|不安排|没选|不选|选了|推荐了).{1,24}"
+    explanation = r"(?:解释|说说)(?:一下)?(?:当前|现在|目前)?的?(?:安排|规划|顺序|路线)?(?:思路|原因)"
+    return bool(re.fullmatch(
+        prefix + "(?:" + "|".join((question, stop_reason, order_reason, explanation)) + ")" + suffix,
+        text,
+    ))
 
 
 def _scope_limits(clauses, writable, context, explicit):

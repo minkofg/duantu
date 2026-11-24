@@ -1,6 +1,7 @@
 """DeepSeek tool calls for the itinerary assistant, using the shared AI budget."""
 
 import json
+import math
 from datetime import timedelta
 from time import perf_counter
 
@@ -14,7 +15,7 @@ from . import ai_budget, ai_services, management_metrics
 from .errors import IdempotencyConflict, InvalidInput
 from .idempotency import payload_hash
 from .models import IdempotencyRecord
-from .assistant_turn import normalize_decision, read_only_draft_explanation
+from .assistant_turn import FIELD_LABELS, normalize_decision, read_only_draft_explanation
 from .assistant_request import build_request, RequestCapacityError
 
 # Longer than the configured maximum transport timeout (600 seconds).
@@ -138,56 +139,58 @@ def _settle(reservation, result):
     )
 
 
-def _decision(result):
-    if not result.ok:
-        if result.error_code == AiInputTooLarge.code:
-            return {"error": "input_too_large"}
-        if result.chat and result.chat.finish_reason == "length":
-            return {"error": "invalid_tool", "diagnostic": {"reason": "finish_reason=length"}}
-        return {"error": "unavailable", "code": result.error_code}
-    calls = result.chat.tool_calls
-    if not calls and result.chat.content.strip():
-        return {"tool": "chat", "arguments": {"reply": result.chat.content.strip()}}
-    decisions = []
-    for call in calls:
-        if not isinstance(call, dict) or call.get("type") != "function":
-            continue
-        function = call.get("function")
-        if isinstance(function, dict):
-            name = function.get("name")
-            raw_arguments = function.get("arguments")
-            if isinstance(name, str) and name in TOOL_PARAMETERS and isinstance(raw_arguments, str):
-                try:
-                    arguments = json.loads(raw_arguments)
-                except (ValueError, RecursionError):
-                    arguments = None
-                if isinstance(arguments, dict) and type(arguments.get("budget_yuan")) in (int, float):
-                    arguments["budget_yuan"] = str(arguments["budget_yuan"])
-                if _valid_arguments(arguments, name):
-                    decisions.append({"tool": name, "arguments": arguments})
-    if decisions and len(decisions) == len(calls):
-        if len(decisions) == 1:
-            return decisions[0]
-        return {"tool": "batch", "arguments": {"calls": decisions}}
-    diagnostic = {"reason": "工具名、字段或参数类型不符合协议",
-                  "tool_calls": redact_mapping(list(calls), limit=3000)}
-    queries = [decision for decision in decisions if decision["tool"] in ("find_places", "find_trips")]
-    if queries:
-        return {"tool": "batch", "arguments": {
-            "calls": queries, "_notices": ["部分工具参数无法核验，本轮修改未保存。"],
-        }, "discarded_tools": diagnostic}
-    return {"error": "invalid_tool", "diagnostic": diagnostic}
+READ_ONLY_TOOLS = frozenset({"find_places", "find_trips"})
+INTERNAL_ARGUMENT_KEYS = frozenset({"_notices", "_cancel_reservation_codes", "_invalid_booking_date", "undated_reservation_codes"})
+TOOL_LABELS = {
+    "use_saved_places": "导入收藏景点",
+    "adjust_remaining": "剩余路线调整",
+    "open_publish_preview": "分享预览",
+    "find_places": "景点查询",
+    "find_trips": "行程查询",
+}
+ADJUST_LABELS = {
+    "location_code": "当前位置",
+    "adjust_time": "当前时间",
+    "adjust_leave": "预计离开时间",
+    "skip_codes": "跳过景点",
+}
 
 
-def _valid_arguments(arguments, name):
+def normalize_tool_arguments(name, arguments):
+    """Coerce unambiguous slight type deviations (e.g. numeric budget) without guessing intent."""
+    if not isinstance(arguments, dict) or name not in TOOL_PARAMETERS:
+        return arguments
+    properties = TOOL_PARAMETERS[name]["properties"]
+    normalized = {}
+    for key, value in arguments.items():
+        spec = properties.get(key)
+        if key == "budget_yuan" and not isinstance(value, bool) and isinstance(value, (int, float)):
+            if not math.isfinite(value):
+                normalized[key] = value
+            elif isinstance(value, float) and value.is_integer():
+                normalized[key] = str(int(value))
+            else:
+                normalized[key] = str(value)
+        elif spec and spec.get("type") == "string" and isinstance(value, str):
+            normalized[key] = value.strip()
+        else:
+            normalized[key] = value
+    return normalized
+
+
+def valid_tool_arguments(arguments, name, *, allow_internal=False):
+    if name not in TOOL_PARAMETERS or not isinstance(arguments, dict):
+        return False
     parameters = TOOL_PARAMETERS[name]
     properties = parameters["properties"]
-    if not isinstance(arguments, dict) or not set(arguments) <= properties.keys():
+    keys = set(arguments) - INTERNAL_ARGUMENT_KEYS if allow_internal else set(arguments)
+    if not keys <= properties.keys():
         return False
     if any(not isinstance(arguments.get(key), str) or not arguments[key].strip()
            for key in parameters["required"]):
         return False
-    for key, value in arguments.items():
+    for key in keys:
+        value = arguments[key]
         if properties[key]["type"] == "string" and isinstance(value, str):
             if "enum" in properties[key] and value not in properties[key]["enum"]:
                 return False
@@ -200,10 +203,88 @@ def _valid_arguments(arguments, name):
     return True
 
 
+def unsaved_change_labels(calls):
+    labels = []
+    for call in calls:
+        name = call.get("tool") or call.get("name")
+        arguments = call.get("arguments") if isinstance(call.get("arguments"), dict) else {}
+        if name in TOOL_LABELS and name != "adjust_remaining":
+            labels.append(TOOL_LABELS[name])
+            continue
+        matched = []
+        mapping = ADJUST_LABELS if name == "adjust_remaining" else FIELD_LABELS
+        for key in arguments:
+            if key in mapping:
+                matched.append(mapping[key])
+        labels.extend(matched or [TOOL_LABELS.get(name, "出游条件")])
+    return list(dict.fromkeys(labels))
+
+
+def _decision(result):
+    if not result.ok:
+        if result.error_code == AiInputTooLarge.code:
+            return {"error": "input_too_large"}
+        if ((result.chat and result.chat.finish_reason == "length")
+                or (result.error_code == "AI_INCOMPLETE" and result.detail.get("finish_reason") == "length")):
+            return {"error": "invalid_tool", "diagnostic": {
+                "reason": "finish_reason=length",
+                "detail": redact_mapping(dict(result.detail), limit=1000),
+            }}
+        return {"error": "unavailable", "code": result.error_code}
+    calls = result.chat.tool_calls
+    if not calls and result.chat.content.strip():
+        return {"tool": "chat", "arguments": {"reply": result.chat.content.strip()}}
+    decisions = []
+    invalid_calls = []
+    for call in calls:
+        if not isinstance(call, dict) or call.get("type") != "function":
+            invalid_calls.append({"name": "", "arguments": {}})
+            continue
+        function = call.get("function")
+        if isinstance(function, dict):
+            name = function.get("name")
+            raw_arguments = function.get("arguments")
+            if isinstance(name, str) and name in TOOL_PARAMETERS and isinstance(raw_arguments, str):
+                try:
+                    arguments = json.loads(raw_arguments)
+                except (ValueError, RecursionError):
+                    arguments = None
+                arguments = normalize_tool_arguments(name, arguments)
+                if valid_tool_arguments(arguments, name):
+                    decisions.append({"tool": name, "arguments": arguments})
+                    continue
+                invalid_calls.append({"name": name, "arguments": arguments if isinstance(arguments, dict) else {}})
+                continue
+            invalid_calls.append({"name": name if isinstance(name, str) else "", "arguments": {}})
+        else:
+            invalid_calls.append({"name": "", "arguments": {}})
+    if decisions and not invalid_calls:
+        if len(decisions) == 1:
+            return decisions[0]
+        return {"tool": "batch", "arguments": {"calls": decisions}}
+    diagnostic = {"reason": "工具名、字段或参数类型不符合协议",
+                  "tool_calls": redact_mapping(list(calls), limit=3000)}
+    queries = [decision for decision in decisions if decision["tool"] in READ_ONLY_TOOLS]
+    invalid_non_changes = [item for item in invalid_calls if item["name"] in (*READ_ONLY_TOOLS, "chat", "")]
+    if queries and not invalid_non_changes:
+        discarded_changes = [d for d in decisions if d["tool"] not in READ_ONLY_TOOLS] + invalid_calls
+        labels = unsaved_change_labels(discarded_changes)
+        notice = (f"部分工具参数无法核验，本轮以下修改未保存：{'、'.join(labels)}。"
+                  if labels else "部分工具参数无法核验，本轮修改未保存。")
+        return {"tool": "batch", "arguments": {
+            "calls": queries, "_notices": [notice],
+        }, "discarded_tools": diagnostic}
+    return {"error": "invalid_tool", "diagnostic": diagnostic}
+
+
+def _valid_arguments(arguments, name):
+    return valid_tool_arguments(arguments, name)
+
+
 def _checked(response):
     error = response.get("error")
     if error == "input_too_large":
-        raise InvalidInput("当前请求超出助手单次处理容量，出游条件已保留。可使用下方手动条件继续规划。")
+        raise InvalidInput("当前请求超出助手单次处理容量，出游条件已保留。可精简本轮描述后再发送，条件齐备后也可直接在「出游安排」生成路线。")
     if error == "invalid_tool":
         raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
     if error in ("system_error", "expired"):
@@ -290,8 +371,10 @@ def _call(client, *, message, context, observation=None):
     result = client.chat_messages(messages=packet.messages, tools=packet.tools, tool_choice="required")
     _settle(reservation, result)
     decision = _decision(result)
-    if (decision.get("error") == "invalid_tool" and not context.get("trip_status")
-            and context.get("conditions") and read_only_draft_explanation(message)):
+    if (decision.get("error") == "invalid_tool"
+            and (not context.get("trip_status") or context.get("trip_status") == "not_started")
+            and (context.get("conditions") or context.get("multiday") or context.get("recent_query_result"))
+            and read_only_draft_explanation(message)):
         # Explain verified draft facts in the view; never execute or repair partial JSON.
         decision = {"tool": "chat", "arguments": {"reply": "我按已经记录的出游条件说明安排。"},
                     "recovered_from": decision}
