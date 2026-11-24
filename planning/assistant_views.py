@@ -439,7 +439,12 @@ def _query_reply(context):
             ticket = row.get("ticket")
             price = f"成人门票 {ticket / 100:.2f} 元" if ticket is not None else "门票待核实"
             applicable = f"（{row['day'].isoformat()}）" if row.get("day") else ""
-            places.append(row["place"].name + applicable + "：" + price)
+            parts = [price]
+            if row.get("hours"):
+                parts.append(f"开放时间 {row['hours']}")
+            if row.get("reservation"):
+                parts.append(row["reservation"])
+            places.append(row["place"].name + applicable + "：" + "，".join(parts))
         return "。".join(places) + "。"
     return context.get("query_empty", "")
 
@@ -601,7 +606,7 @@ def _assistant_page(request, trip, *, submit, error=None):
                 if receipt:
                     trial_context.setdefault("turn_notices", []).append(receipt)
                 state, context = trial_state, trial_context
-                if editable and (state.get("assisted") or any(state["values"].values()) or state.get("multiday") or state.get("query_results")) and (
+                if editable and (state.get("assisted") or any(state["values"].values()) or state.get("multiday") or state.get("query_card") or state.get("query_results")) and (
                     (pure_explanation and (not trip or not trip.adopted_plan_id or arguments.get("reply") in ("已有安排保持原样。", "我按已经记录的出游条件说明安排。")))
                     or (not trip and state.get("assisted") and tools.wants_draft_explanation(message))
                 ):
@@ -609,8 +614,22 @@ def _assistant_page(request, trip, *, submit, error=None):
                 state["recent_messages"] = [*state.get("recent_messages", []), message][-2:]
                 changes = tools.change_summary(before_values, state["values"], before_dates, state.get("multiday") or {})
                 reply = "\n".join(value for value in (changes, *context.get("turn_notices", []), _chat_reply(tool, context, state, catalog)) if value)
-                turn = {"user": message, "reply": reply, "tool": tool, "changes": changes,
+                query_evidence = [
+                    {
+                        "code": row["place"].code,
+                        "name": row["place"].name,
+                        "day": row["day"].isoformat() if row.get("day") else None,
+                        "hours": row.get("hours") or "待核实",
+                        "ticket_cents": row.get("ticket"),
+                        "reservation": row.get("reservation") or "待核实",
+                    }
+                    for row in context.get("place_results", [])
+                ]
+                turn_seq = state.get("turn_seq", 0) + 1
+                state["turn_seq"] = turn_seq
+                turn = {"id": turn_seq, "user": message, "reply": reply, "tool": tool, "changes": changes,
                         "notices": context.get("turn_notices", []), "query_reply": _query_reply(context),
+                        **({"query_evidence": query_evidence} if query_evidence else {}),
                         "explanation": bool(context.get("draft_explanation"))}
                 context["latest_changes"] = changes
                 state["chat_turns"] = [*state.get("chat_turns", []), turn][-12:]
@@ -699,16 +718,30 @@ def _generation_result(key, **result):
 def _render(request, draft, trip, state, catalog, context, *, commit=False):
     if trip and "adjust" in state and "adjustment" not in context and trip.status == TripStatus.IN_PROGRESS:
         context["adjustment"] = _adjust_context(request, trip, state["adjust"])
-    if "place_results" in context:
-        state["query_results"] = [{
-            "place": {"code": row["place"].code, "name": row["place"].name},
-            **{key: row.get(key) for key in ("ticket", "hours", "reservation", "reservation_entry")},
-            **{key: row[key].isoformat() if row.get(key) else None for key in ("day", "source_date")},
-        } for row in context["place_results"]]
-    elif state.get("query_results"):
-        context["place_results"] = [{
-            **row, **{key: date.fromisoformat(row[key]) if row.get(key) else None for key in ("day", "source_date")},
-        } for row in state["query_results"]]
+    turn_id = state["chat_turns"][-1].get("id") if state.get("chat_turns") else None
+    if context.get("error"):
+        state.pop("query_card", None)
+        state.pop("query_results", None)
+        context.pop("place_results", None)
+    elif "place_results" in context:
+        state["query_card"] = {
+            "turn": turn_id,
+            "rows": [{
+                "place": {"code": row["place"].code, "name": row["place"].name},
+                **{key: row.get(key) for key in ("ticket", "hours", "reservation", "reservation_entry")},
+                **{key: row[key].isoformat() if row.get(key) else None for key in ("day", "source_date")},
+            } for row in context["place_results"]],
+        }
+        state.pop("query_results", None)
+    elif commit:
+        state.pop("query_card", None)
+        state.pop("query_results", None)
+    else:
+        card = state.get("query_card")
+        if card and card.get("turn") == turn_id and card.get("rows"):
+            context["place_results"] = [{
+                **row, **{key: date.fromisoformat(row[key]) if row.get(key) else None for key in ("day", "source_date")},
+            } for row in card["rows"]]
     if trip and trip.status == TripStatus.IN_PROGRESS:
         facts = tools.execution_context(trip)
         context["execution_summary"] = f"已完成 {len(facts['completed_codes'])} 处景点，尚未访问 {len(facts['remaining_order'])} 处。"

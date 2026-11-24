@@ -77,6 +77,42 @@ class ClientResult:
         return self.chat is not None and not self.error_code
 
 
+def chat_payload(
+    *,
+    model: str,
+    messages: list[dict],
+    max_tokens: int,
+    temperature: float | None = None,
+    tools: list[dict] | None = None,
+    tool_choice: str = "required",
+) -> dict:
+    """Assemble the exact JSON request payload sent over HTTP."""
+
+    payload = {
+        "model": model,
+        "messages": messages,
+        "max_tokens": int(max_tokens),
+        "stream": False,
+        "response_format": {"type": "json_object"},
+        # 官方核验：关闭思考，避免非预期输出与费用
+        "thinking": {"type": "disabled"},
+        "reasoning_effort": "none",
+    }
+    if tools:
+        del payload["response_format"]
+        del payload["reasoning_effort"]
+        payload.update(tools=tools, tool_choice=tool_choice)
+    if temperature is not None:
+        payload["temperature"] = float(temperature)
+    return payload
+
+
+def serialized_payload_bytes(payload: dict) -> int:
+    """Return the exact UTF-8 byte count of the serialized HTTP JSON request body."""
+
+    return len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+
+
 class DeepSeekClient:
     """一次 `chat` 调用 = 一次 HTTP 请求；失败直接返回分类结果，不重试。"""
 
@@ -120,36 +156,25 @@ class DeepSeekClient:
             return ClientResult(chat=None, error_code=LiveDisabledError.code,
                                 error_message="；".join(blockers), detail={"blockers": blockers})
 
-        size = self.config.message_bytes(messages)
-        if tools:
-            size += len(json.dumps(tools, ensure_ascii=False).encode("utf-8"))
+        payload = chat_payload(
+            model=model or self.config.model_id,
+            messages=messages,
+            max_tokens=int(max_tokens or self.config.max_output_tokens),
+            temperature=temperature,
+            tools=tools,
+            tool_choice=tool_choice,
+        )
+        size = serialized_payload_bytes(payload)
         if size > self.config.max_input_bytes:
             return ClientResult(
                 chat=None,
                 error_code=AiInputTooLarge.code,
                 error_message=(
-                    f"输入约 {size} 字节，超过保守上界 {self.config.max_input_bytes} 字节；"
+                    f"输入 {size} 字节，超过上界 {self.config.max_input_bytes} 字节；"
                     "已拒绝发送（未计费）。请缩短描述或拆分请求。"
                 ),
                 detail={"bytes": size, "limit": self.config.max_input_bytes},
             )
-
-        payload = {
-            "model": model or self.config.model_id,
-            "messages": messages,
-            "max_tokens": int(max_tokens or self.config.max_output_tokens),
-            "stream": False,
-            "response_format": {"type": "json_object"},
-            # 官方核验：关闭思考，避免非预期输出与费用
-            "thinking": {"type": "disabled"},
-            "reasoning_effort": "none",
-        }
-        if tools:
-            del payload["response_format"]
-            del payload["reasoning_effort"]
-            payload.update(tools=tools, tool_choice=tool_choice)
-        if temperature is not None:
-            payload["temperature"] = float(temperature)
         headers = {"Authorization": f"Bearer {self.config.api_key}"} if self.config.api_key else {}
         try:
             raw = self.transport.post_json(
@@ -315,4 +340,6 @@ __all__ = [
     "parse_chat_body",
     "parse_content_json",
     "parse_usage",
+    "serialized_payload_bytes",
+    "chat_payload",
 ]

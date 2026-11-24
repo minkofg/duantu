@@ -4,17 +4,18 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
 from aiadapter import DeepSeekClient, MockResponse, MockTransport
 from catalog.models import Place
-from .models import AiLedger, IdempotencyRecord
+from .models import AiLedger, IdempotencyRecord, Trip
 from .services import pending_order
 from .test_ai_adapter import chat_body, config
 from .test_assistant_request_budget import response_for
-from .test_realdata_business_v8 import ORIGIN, V8ImportedCatalogMixin
+from .test_realdata_business_v8 import ORIGIN, TEST_PASSWORD, V8ImportedCatalogMixin
 from .testutils import T2TestCase, assistant_draft_for
 
 
@@ -135,6 +136,46 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
         self.assertNotContains(page, "查到的景点")
         self.assertNotContains(self.client.get(self.url), "查到的景点")
 
+    def test_non_query_turn_does_not_repeat_previous_place_query_card(self):
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "explain_multiday_request", "arguments": {"budget_yuan": "200"},
+        })):
+            page = self.post(self.page, "预算改成 200 元")
+        self.assertFalse(page.context.get("place_results"))
+        self.assertNotContains(page, "查到的景点")
+        refreshed = self.client.get(self.url)
+        self.assertFalse(refreshed.context.get("place_results"))
+        self.assertNotContains(refreshed, "查到的景点")
+
+    def test_failed_query_turn_does_not_show_previous_place_query_card(self):
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "find_places", "arguments": {"query": ""},
+        })):
+            page = self.post(self.page, "帮我查一下")
+        self.assertIn("查哪个景点", page.context.get("error") or "")
+        self.assertFalse(page.context.get("place_results"))
+        self.assertNotContains(page, "查到的景点")
+        refreshed = self.client.get(self.url)
+        self.assertFalse(refreshed.context.get("place_results"))
+        self.assertNotContains(refreshed, "查到的景点")
+
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "find_places", "arguments": {"query": "CS-REAL-10", "trip_date": "2026-11-21"},
+        })):
+            page = self.post(refreshed, "再查一次动物园")
+        self.assertContains(page, "查到的景点")
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "batch",
+            "arguments": {"calls": [
+                {"tool": "find_places", "arguments": {"query": "CS-REAL-10", "trip_date": "bad-date"}},
+                {"tool": "chat", "arguments": {"reply": "请确认日期。"}},
+            ]},
+        })):
+            page = self.post(page, "查动物园日期格式错了")
+        self.assertContains(page, "请确认想查询的日期")
+        self.assertFalse(page.context.get("place_results"))
+        self.assertNotContains(page, "查到的景点")
+
 
 class ExecutionAssistantContextTests(T2TestCase):
     def setUp(self):
@@ -241,3 +282,47 @@ class ExecutionAssistantContextTests(T2TestCase):
             clock.return_value = moment.replace(second=1)
             self.assertEqual(interpret(**kwargs), first)
         self.assertEqual(model.call_count, 1)
+
+
+class AssistantFullChainBrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestCase):
+    def _run_lifecycle(self, width):
+        import subprocess
+        museum, park = "CS-REAL-04", "CS-REAL-32"
+        script = Path(__file__).with_name("assistant_lifecycle_browser.cjs")
+        cfg = config()
+        responses = [
+            response_for([("plan_trip", {
+                "trip_date": "2026-11-28", "origin_code": ORIGIN,
+                "depart": "08:00", "deadline": "20:00", "budget_yuan": "200",
+                "candidate_codes": [museum, park],
+            })]),
+            response_for([("find_places", {"query": museum, "trip_date": "2026-11-28"})]),
+            response_for([("plan_trip", {"budget_yuan": "300"})]),
+            response_for([("find_places", {"query": museum, "trip_date": "2026-11-28"})]),
+            response_for([("find_places", {"query": ""})]),
+            response_for([("adjust_remaining", {
+                "location_code": ORIGIN, "adjust_time": "08:00",
+                "adjust_leave": "14:30", "skip_codes": [park],
+            })]),
+        ]
+        transport = MockTransport(responses)
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            run = subprocess.run(
+                ["node", str(script), self.live_server_url, self.user.username, TEST_PASSWORD, str(width)],
+                capture_output=True, text=True, encoding="utf-8", timeout=90,
+            )
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(len(transport.calls), len(responses))
+        for call in transport.calls:
+            wire_bytes = len(json.dumps(call["payload"], ensure_ascii=False).encode("utf-8"))
+            self.assertLessEqual(wire_bytes, 24000)
+        trip = Trip.objects.get(owner=self.user)
+        self.assertEqual(trip.adopted_plan.order, [museum])
+        self.assertEqual(trip.estimated_leave_sod, 14 * 3600 + 30 * 60)
+
+    def test_lifecycle_desktop_1440(self):
+        self._run_lifecycle(1440)
+
+    def test_lifecycle_mobile_390(self):
+        self._run_lifecycle(390)
