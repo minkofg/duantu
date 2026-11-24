@@ -24,6 +24,7 @@
         {% if row.recommended and not plan_card.all_recommended %}<span>推荐</span>{% endif %}
         {% if row.must %}<span class="must-visit">必去</span>{% endif %}
         {% if row.reserved %}<span class="reservation-confirmed">已确认预约{% if row.booked_dates %} · {{ row.booked_dates|join:"、" }}{% endif %}</span>
+        {% elif row.booking_date_pending %}<span class="reservation-pending">已预约 · 日期待确认</span>
         {% elif row.reservation == 'required' %}<span class="reservation-pending">需预约 · 尚未确认</span>
         {% elif row.reservation == 'unknown' %}<span class="reservation-pending">预约要求待核实</span>
         {% else %}<span>无需预约</span>{% endif %}

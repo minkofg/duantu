@@ -110,22 +110,52 @@ def reservation_review(values, places):
     return pending, blocked
 
 
-def confirm_required_reservations(message, values, places):
-    """Resolve an explicit confirmation against this dated draft's required stops."""
+BOOKED = r"(?:预约好了|预约了|约好了|预约成功了?|(?:已经|已)预约)"
+ALL_BOOKED = re.compile(
+    rf"(?:这些景点|(?:这|那)(?P<count>[一二两三四五六七八九\d]+)(?:个|处)(?:景点)?|"
+    rf"(?:要|需要)预约的(?:景点)?)?(?:我)?(?:已经|已)?(?:全部都|全都|都|全部|全)(?:已经|已)?{BOOKED}"
+)
+
+
+def confirm_required_reservations(message, state, places):
+    """Resolve standalone booking confirmations against the candidates already shown."""
     text = message.rstrip("。！!.").strip()
-    if not re.fullmatch(r"(?:这些景点|(?:要|需要)预约的(?:景点)?)?(?:我)?"
-                        r"(?:全都|都|全部)(?:已经|已)?(?:预约好了|预约了|约好了)", text):
-        return None
+    values = state["values"]
+    dates = state.get("multiday") or {}
     candidates = set(chat_values(values).get("candidate_codes", []))
+    required = [place for place in places if place.code in candidates and place.code != dates.get("lodging_code")
+                and reservation_requirement(place.version) == "required"]
+    bulk = ALL_BOOKED.fullmatch(text)
+    if bulk:
+        count = bulk["count"]
+        if count:
+            numbers = {digit: number for number, digit in enumerate("〇一二三四五六七八九")}
+            numbers["两"] = 2
+            expected = int(count) if count.isdecimal() else numbers.get(count)
+            confirmed = multiday_bookings(dates, candidates) if dates else values.get("reservation_codes", [])
+            pending = [place for place in required if place.code not in confirmed]
+            if expected == len(pending):
+                required = pending
+            elif expected != len(required):
+                raise InvalidInput("请告诉我已预约的景点名称。")
+        codes = [place.code for place in required]
+    else:
+        codes = []
+        for place in required:
+            name = re.escape(place.name)
+            if re.fullmatch(rf"(?:我)?(?:{name}(?:我)?(?:已经|已)?{BOOKED}|(?:已经|已)?{BOOKED}{name})", text):
+                codes.append(place.code)
+        if not codes:
+            return None
     if not candidates:
         raise InvalidInput("先告诉我这次想去哪些景点，再确认预约。")
-    if not values.get("trip_date"):
-        raise InvalidInput("先告诉我出游日期，再确认预约。")
-    required = [place.code for place in places if place.code in candidates
-                and reservation_requirement(place.version) == "required"]
-    if not required:
+    if not codes:
         raise InvalidInput("当前没有明确需要预约的景点。如果你已预约了某处，请告诉我景点名称。")
-    return list(dict.fromkeys([*values.get("reservation_codes", []), *required]))
+    if not values.get("trip_date") or set(blocking_fields(state)) & {"trip_date", "departure_date", "return_date"}:
+        raise InvalidInput("先告诉我出游日期，再确认预约。")
+    if dates:
+        return "explain_multiday_request", {"undated_reservation_codes": codes}
+    return "plan_trip", {"reservation_codes": list(dict.fromkeys([*values.get("reservation_codes", []), *codes]))}
 
 
 def trip_values(trip):
@@ -275,6 +305,12 @@ def interpret(*, user, trip, message, values, catalog, request_key, recent_messa
         raise AssistantUnavailable from exc
     if not isinstance(result, dict) or result.get("tool") not in TOOLS or not isinstance(result.get("arguments"), dict):
         raise InvalidInput("助手暂时无法识别这个请求，请换个说法。")
+    if re.fullmatch(r"(?:我)?(?:(?:全部都|全都|都|全部|还)?(?:没|没有|未)预约(?:成功)?(?:过|了)?|"
+                    r"(?:不需要|无需|免|不用)预约的(?:景点)?)", message.rstrip("。！!.").strip()):
+        calls = result["arguments"].get("calls", []) if result["tool"] == "batch" else [result]
+        for call in calls:
+            for field in ("reservation_codes", "reservation_lines"):
+                call["arguments"].pop(field, None)
     return result["tool"], result["arguments"]
 
 
@@ -494,21 +530,62 @@ def apply_recommendations(state, catalog, action):
     return ["已根据现有资料补上推荐候选，预约情况会在下方标明。"] if values["recommended_codes"] else ["当前条件下没有找到合适的推荐候选，请调整预算或告诉我想去的景点。"]
 
 
+def normalize_reservation_lines(lines):
+    normalized = []
+    for line in lines or ():
+        if not isinstance(line, str):
+            continue
+        parts = [item for item in re.split(r"[\s|:：,，、/]+", line.strip()) if item]
+        if len(parts) != 2:
+            continue
+        day_value, code = None, None
+        for index, token in enumerate(parts):
+            try:
+                day_value = date.fromisoformat(token).isoformat()
+                code = parts[1 - index]
+                break
+            except ValueError:
+                continue
+        if day_value and code:
+            normalized.append(f"{day_value} {code}")
+    return list(dict.fromkeys(normalized))
+
+
 def multiday_bookings(dates, candidates):
     bookings = {}
     if not dates.get("departure_date") or not dates.get("return_date"):
         return bookings
-    for line in dates.get("reservation_lines", ()):
-        parts = line.split()
-        if len(parts) != 2 or parts[1] not in candidates:
-            continue
-        try:
-            day = date.fromisoformat(parts[0]).isoformat()
-        except ValueError:
+    for line in normalize_reservation_lines(dates.get("reservation_lines", ())):
+        day, code = line.split()
+        if code not in candidates:
             continue
         if dates["departure_date"] <= day <= dates["return_date"]:
-            bookings.setdefault(parts[1], []).append(day)
+            bookings.setdefault(code, []).append(day)
     return {code: list(dict.fromkeys(days)) for code, days in bookings.items()}
+
+
+def undated_reservations(dates, values, places):
+    candidates = set(chat_values(values).get("candidate_codes", [])) - {dates.get("lodging_code")}
+    pending = set(dates.get("undated_reservation_codes", [])) - multiday_bookings(dates, candidates).keys()
+    return [place for place in places if place.code in candidates & pending
+            and reservation_requirement(place.version) == "required"]
+
+
+def reservation_receipt(before, after, places):
+    def bookings(state):
+        values = state["values"]
+        candidates = chat_values(values).get("candidate_codes", [])
+        if dates := state.get("multiday"):
+            return multiday_bookings(dates, set(candidates) - {dates.get("lodging_code")})
+        return {code: [values["trip_date"]] for code in values.get("reservation_codes", []) if code in candidates}
+
+    previous, current = bookings(before), bookings(after)
+    entries = []
+    for place in places:
+        added = [day for day in current.get(place.code, []) if day not in previous.get(place.code, [])]
+        if added:
+            entries.append(f"{place.name}（{'、'.join(added)}）")
+    return "已确认预约：" + "、".join(entries) + "。" if entries else ""
 
 
 def multiday_status(state, places):
@@ -533,12 +610,13 @@ def multiday_status(state, places):
     )
     if lodging in values.get("must_visit_codes", []):
         missing.append("另一个住宿参考点")
-    return list(dict.fromkeys(missing)), pending, blocked
+    return list(dict.fromkeys(missing)), pending, blocked or bool(undated_reservations(dates, values, places))
 
 
 def multiday_reply(state, catalog):
     dates = state["multiday"]
-    missing, pending, blocked = multiday_status(state, catalog.get("attractions", []))
+    places = catalog.get("attractions", [])
+    missing, pending, blocked = multiday_status(state, places)
     labels = []
     for field, label in (("departure_date", "出发"), ("return_date", "返程")):
         if dates[field]:
@@ -547,10 +625,19 @@ def multiday_reply(state, catalog):
     replies = ["已记下" + "，".join(labels) + "。"] if labels else []
     if missing:
         replies.append("还需要" + "、".join(missing) + "。")
-    if blocked:
-        names = "、".join([*pending["required"], *pending["unknown"]])
-        replies.append(f"如果已预约{names}，请告诉我对应的日期。也可以换成无需预约的景点。")
-    elif not missing:
+    undated = [place.name for place in undated_reservations(dates, state["values"], places)]
+    required = [name for name in pending["required"] if name not in undated]
+    if required:
+        replies.append("、".join(required) + "需预约，目前尚未确认。")
+    if pending["unknown"]:
+        replies.append("、".join(pending["unknown"]) + "的预约要求待核实。")
+    if undated:
+        replies.append("已记录" + "、".join(undated) + "已预约，请补充各自的预约日期。")
+    if required or pending["unknown"]:
+        replies.append("如果已预约，请告诉我景点名称和对应的预约日期。也可以换成无需预约的景点。")
+        if not blocked and not missing:
+            replies.append("也可以先用其他景点生成路线。")
+    elif not missing and not blocked:
         replies.append("安排整理好了，可以生成路线。")
     return "\n".join(replies)
 

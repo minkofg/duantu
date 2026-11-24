@@ -178,10 +178,11 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             value = cleaned.get(field, old.get(key))
             if value:
                 dates[key] = value
-        if "reservation_lines" in arguments:
-            dates["reservation_lines"] = arguments["reservation_lines"]
-        elif all(dates[key] == old.get(key) for key in ("departure_date", "return_date")) and old.get("reservation_lines"):
-            dates["reservation_lines"] = old["reservation_lines"]
+        same_range = all(dates[key] == old.get(key) for key in ("departure_date", "return_date"))
+        if "reservation_lines" in arguments and "reservation_lines" not in uncertain:
+            dates["reservation_lines"] = tools.normalize_reservation_lines(arguments["reservation_lines"])
+        elif same_range and old.get("reservation_lines"):
+            dates["reservation_lines"] = tools.normalize_reservation_lines(old["reservation_lines"])
         elif not old and dates["departure_date"] == state["values"].get("trip_date"):
             dates["reservation_lines"] = [
                 f"{dates['departure_date']} {code}" for code in state["values"].get("reservation_codes", ())
@@ -193,6 +194,10 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         state["values"] = tools.plan_suggestion(common_arguments, state["values"], catalog)
         tools.remember_uncertainty(state, arguments)
         state.update(multiday=dates, show_conditions=True, assisted=True)
+        codes = [*(old.get("undated_reservation_codes", []) if same_range else []),
+                 *arguments.get("undated_reservation_codes", [])]
+        if codes:
+            dates["undated_reservation_codes"] = codes
         state.pop("pending", None)
 
     elif tool == "use_saved_places":
@@ -263,6 +268,13 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
     if tool in ("plan_trip", "revise_trip", "explain_multiday_request"):
         context.setdefault("turn_notices", []).extend(tools.apply_recommendations(
             state, catalog, arguments.get("recommendation_action")))
+        dates = state.get("multiday", {})
+        if "undated_reservation_codes" in dates:
+            places = tools.undated_reservations(dates, state["values"], catalog.get("attractions", []))
+            if places:
+                dates["undated_reservation_codes"] = [place.code for place in places]
+            else:
+                del dates["undated_reservation_codes"]
 
 
 def _display_conditions(context, state, catalog):
@@ -336,6 +348,7 @@ def _plan_card(values, catalog, places, dates=None):
     rows = []
     candidates = tools.chat_values(values).get("candidate_codes", [])
     bookings = tools.multiday_bookings(dates, candidates) if dates else {}
+    undated = {place.code for place in tools.undated_reservations(dates, values, places)} if dates else set()
     for code in candidates:
         place = by_code.get(code)
         if place and (not dates or code != dates.get("lodging_code")):
@@ -345,6 +358,7 @@ def _plan_card(values, catalog, places, dates=None):
                 "must": code in values.get("must_visit_codes", []),
                 "reserved": code in bookings if dates else code in values.get("reservation_codes", []),
                 "booked_dates": bookings.get(code),
+                "booking_date_pending": code in undated,
                 "reservation": tools.reservation_requirement(place.version),
                 "reservation_entry": reservation_entry(place),
                 "ticket": tools.catalog_ticket(place.version),
@@ -470,11 +484,11 @@ def assistant(request, pk=None):
             if action in ("message", "use_saved"):
                 if not 1 <= len(message) <= 1000:
                     raise InvalidInput("请输入 1 至 1000 字的需求。")
-                confirmed = tools.confirm_required_reservations(message, values, places) if editable and not state.get("multiday") else None
+                confirmation = tools.confirm_required_reservations(message, state, places) if editable else None
                 if action == "use_saved":
                     tool, arguments = "use_saved_places", {}
-                elif confirmed is not None:
-                    tool, arguments = "plan_trip", {"reservation_codes": confirmed}
+                elif confirmation is not None:
+                    tool, arguments = confirmation
                 else:
                     tool, arguments = tools.interpret(
                         user=request.user, trip=trip, message=message, values=values,
@@ -488,6 +502,9 @@ def assistant(request, pk=None):
                 before_dates = dict(state.get("multiday") or {})
                 trial_state, trial_context = deepcopy(state), dict(context)
                 _dispatch(request, trip, trial_state, catalog, tool, arguments, trial_context)
+                receipt = tools.reservation_receipt(state, trial_state, places)
+                if receipt:
+                    trial_context.setdefault("turn_notices", []).append(receipt)
                 state, context = trial_state, trial_context
                 if not trip and state.get("assisted") and tools.wants_draft_explanation(message):
                     context["draft_explanation"] = tools.explain_draft(state, query_reply=_query_reply(context) or None)

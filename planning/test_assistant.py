@@ -527,8 +527,61 @@ class AssistantTests(V8ImportedCatalogMixin, TestCase):
         self.assertEqual(page.context["values"]["reservation_codes"], [required])
         self.assertContains(page, "预约要求待核实")
 
+    def test_single_day_colloquial_confirmation_and_denials_match_saved_route(self):
+        required = ["CS-REAL-04", "CS-REAL-22"]
+        cases = [(phrase, required) for phrase in (
+            "全部都预约了", "都预约了", "已经全部约好了", "都约好了", "那两个都预约了",
+        )] + [("湖南省地质博物馆已经预约了", [required[1]]),
+              ("都没预约", []), ("还没预约", []), ("不需要预约的", [])]
+        for phrase, expected in cases:
+            with self.subTest(phrase=phrase):
+                page = self.client.get(self.url)
+                self.post(page, "reset")
+                with self.provider("plan_trip", {
+                    "trip_date": "2026-11-28", "origin_code": ORIGIN, "depart": "07:00", "deadline": "22:00",
+                    "budget_yuan": "4000", "recommended_codes": [*required, "CS-REAL-10"],
+                }):
+                    page = self.post(self.client.get(self.url), "message", message="推荐周六的景点")
+                self.assertContains(page, "湖南省博物馆、湖南省地质博物馆需预约，目前尚未确认")
+                with self.provider("plan_trip", {} if expected else {"reservation_codes": required}):
+                    page = self.post(page, "message", message=phrase)
+                self.assertEqual(page.context["values"].get("reservation_codes", []), expected)
+                self.assertEqual("已确认预约" in page.context["chat_turns"][-1]["reply"], bool(expected))
+                if phrase == "那两个都预约了":
+                    refreshed = self.client.get(self.url)
+                    result = self.post(refreshed, "generate")
+                    self.assertEqual(result.status_code, 302)
+                    route = self.client.get(result.url)
+                    self.assertEqual(route.context["trip"].current_condition.reserved_codes, required)
+                    self.assertTrue(set(required) <= set(route.context["display_order"]))
+
 
 class AssistantBrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestCase):
+    def test_multiday_booking_confirmation_on_desktop_and_mobile(self):
+        museum, geology = "CS-REAL-04", "CS-REAL-22"
+        script = Path(__file__).with_name("assistant_browser.cjs")
+        for width in (1440, 390):
+            with self.subTest(width=width):
+                provider = Mock(side_effect=[
+                    {"tool": "plan_trip", "arguments": {"trip_date": "2026-11-28", "recommended_codes": [geology]}},
+                    {"tool": "explain_multiday_request", "arguments": {"return_date": "2026-11-29", "origin_code": ORIGIN,
+                        "depart": "07:00", "deadline": "22:00", "budget_yuan": "4000",
+                        "recommended_codes": ["CS-REAL-10", museum, geology]}},
+                    {"tool": "explain_multiday_request", "arguments": {"lodging_code": ORIGIN}},
+                    {"tool": "explain_multiday_request", "arguments": {"reservation_lines": [
+                        f"2026-11-28 {museum}", f"2026-11-29 {geology}",
+                    ]}},
+                ])
+                with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
+                    run = subprocess.run(
+                        ["node", str(script), self.live_server_url, self.user.username, TEST_PASSWORD, str(width)],
+                        capture_output=True, text=True, encoding="utf-8", timeout=75,
+                    )
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                plan = MultiDayPlan.objects.filter(owner=self.user).latest("pk")
+                self.assertIn(museum, plan.days[0]["reservations"])
+                self.assertIn(geology, plan.days[1]["reservations"])
+
     def test_mobile_assistant_from_home_to_adoption(self):
         provider = Mock(side_effect=[
             {"tool": "plan_trip", "arguments": {"trip_date": "2026-10-31"}},
@@ -571,6 +624,104 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.context.get("error"), response.context.get("error"))
         return response
+
+    def test_multiday_replay_asks_and_records_bookings_before_generating(self):
+        url = reverse("planning:assistant")
+        museum, geology = "CS-REAL-04", "CS-REAL-22"
+        with patch("planning.assistant_tools.timezone.localdate", return_value=date(2026, 11, 27)):
+            page = self.send_model(self.client.get(url), "周六想带孩子在长沙玩，帮我推荐景点。", [
+                ("plan_trip", {"trip_date": "2026-11-28", "recommended_codes": [geology, "CS-REAL-23"]}),
+            ])
+            # Restore the candidate list visible in the reproduction after the second turn.
+            suggestion = {"tool": "explain_multiday_request", "arguments": {
+                "return_date": "2026-11-29", "origin_code": ORIGIN, "depart": "07:00", "deadline": "22:00",
+                "budget_yuan": "4000", "recommended_codes": ["CS-REAL-10", museum, geology],
+            }}
+            with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value=suggestion)):
+                page = self.client.post(url, {"action": "message", "request_key": page.context["form_key"],
+                    "message": "早上7点出发，后天晚上22点前回来，五一广场出发，预算4000"})
+            self.assertContains(page, "还需要住宿附近的地点")
+            page = self.send_model(page, "住宿也在五一广场附近", [
+                ("explain_multiday_request", {"lodging_code": ORIGIN}),
+            ])
+            with self.subTest(turn="住宿补齐后仍应追问预约"):
+                reply = page.context["chat_turns"][-1]["reply"]
+                self.assertIn("湖南省博物馆、湖南省地质博物馆需预约，目前尚未确认", reply)
+                self.assertIn("换成无需预约的景点", reply)
+            page = self.send_model(page, "全部都预约了", [("explain_multiday_request", {})])
+            with self.subTest(turn="记录预约陈述并追问日期"):
+                self.assertContains(page, "湖南省博物馆、湖南省地质博物馆已预约，请补充各自的预约日期")
+                self.assertContains(page, "已预约 · 日期待确认", count=2)
+                self.assertFalse(page.context["can_generate"])
+                self.assertFalse(page.context["multiday"].get("reservation_lines"))
+                page = self.client.get(url)
+                self.assertContains(page, "已预约 · 日期待确认", count=2)
+
+            page = self.send_model(page, "湖南省博物馆是28号，湖南省地质博物馆是29号。", [
+                ("explain_multiday_request", {}),
+            ])
+            with self.subTest(turn="日期补齐后生成在正确日期保留景点"):
+                self.assertIn("已确认预约", page.context["chat_turns"][-1]["reply"])
+                self.assertContains(page, "已确认预约 · 2026-11-28")
+                self.assertContains(page, "已确认预约 · 2026-11-29")
+                result = self.client.post(url, {"action": "generate", "request_key": page.context["form_key"]})
+                self.assertEqual(result.status_code, 302)
+                plan = MultiDayPlan.objects.get(owner=self.user)
+                self.assertIn(museum, plan.days[0]["reservations"])
+                self.assertIn(geology, plan.days[1]["reservations"])
+
+    def test_relative_return_huidao_recovers_multiday_when_model_stays_single_day(self):
+        url = reverse("planning:assistant")
+        with patch("planning.assistant_tools.timezone.localdate", return_value=date(2026, 11, 24)):
+            page = self.send_model(self.client.get(url), "周六想带孩子在长沙玩，帮我推荐景点。", [
+                ("plan_trip", {"trip_date": "2026-11-28", "recommended_codes": ["CS-REAL-10", "CS-REAL-22", "CS-REAL-01", "CS-REAL-23"]}),
+            ])
+            page = self.send_model(page, "早上7点出发，后天晚上八点前回到，从五一广场出发，预算10000", [
+                ("plan_trip", {
+                    "origin_code": ORIGIN, "depart": "07:00:00", "deadline": "20:00:00",
+                    "budget_yuan": "10000", "recommendation_action": "recommend",
+                }),
+            ])
+            self.assertEqual(page.context["multiday"]["departure_date"], "2026-11-28")
+            self.assertEqual(page.context["multiday"]["return_date"], "2026-11-30")
+            self.assertContains(page, "还需要住宿附近的地点")
+
+    def test_delete_add_and_piped_reservation_lines_with_times_all_persist(self):
+        url = reverse("planning:assistant")
+        museum, changsha_museum, window_world = "CS-REAL-04", "CS-REAL-21", "CS-REAL-01"
+        with patch("planning.assistant_tools.timezone.localdate", return_value=date(2026, 11, 24)):
+            page = self.send_model(self.client.get(url), "周六出发，后天八点前回到，从五一广场出发，住五一广场附近，预算10000，去烈士公园、动物园、靖港古镇、湖南省博物馆、长沙世界之窗，湖南省博物馆和长沙世界之窗必去。", [
+                ("explain_multiday_request", {
+                    "departure_date": "2026-11-28", "return_date": "2026-11-30",
+                    "origin_code": ORIGIN, "lodging_code": ORIGIN,
+                    "depart": "07:00", "deadline": "08:00", "budget_yuan": "10000",
+                    "candidate_codes": ["CS-REAL-32", "CS-REAL-10", "CS-REAL-08", museum, window_world],
+                    "must_visit_codes": [museum, window_world],
+                }),
+            ])
+            self.assertEqual(page.context["values"]["deadline"], "20:00:00")
+
+            page = self.send_model(page, "长沙世界之窗删掉，加上长沙博物馆", [
+                ("explain_multiday_request", {
+                    "candidate_codes": ["CS-REAL-32", "CS-REAL-10", "CS-REAL-08", museum, changsha_museum],
+                    "must_visit_codes": [museum],
+                }),
+            ])
+            self.assertNotIn(window_world, page.context["values"]["candidate_codes"])
+            self.assertIn(changsha_museum, page.context["values"]["candidate_codes"])
+            self.assertEqual(page.context["values"]["must_visit_codes"], [museum])
+
+            page = self.send_model(page, "全部预约了", [("explain_multiday_request", {})])
+            self.assertContains(page, "已预约 · 日期待确认", count=2)
+
+            page = self.send_model(page, "湖南博物馆是28号早上10点，长沙博物馆是29号下午五点", [
+                ("explain_multiday_request", {
+                    "reservation_lines": [f"{museum}|2026-11-28", f"{changsha_museum}|2026-11-29"],
+                }),
+            ])
+            self.assertContains(page, "已确认预约 · 2026-11-28")
+            self.assertContains(page, "已确认预约 · 2026-11-29")
+            self.assertTrue(page.context["can_generate"])
 
     def ready_draft(self):
         return self.send_model(self.client.get(reverse("planning:assistant")),

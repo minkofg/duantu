@@ -101,3 +101,126 @@ class AssistantTurnTests(SimpleTestCase):
         )
         self.assertEqual(result["arguments"]["deadline"], "22:00:00")
         self.assertNotIn("daily_deadline", result["arguments"])
+
+    def test_outside_trip_booking_date_is_not_replaced_with_a_model_guessed_date(self):
+        context = self.context()
+        context["places"] = [{"name": "湖南省博物馆", "code": "CS-REAL-04"}]
+        context["multiday"]["undated_reservation_codes"] = ["CS-REAL-04"]
+        context["multiday"]["reservation_lines"] = ["2026-11-15 CS-REAL-26"]
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {"reservation_lines": ["2026-11-16 CS-REAL-04"]}},
+            message="湖南省博物馆是11月12号。", context=context,
+        )
+        self.assertEqual(result["arguments"]["reservation_lines"], ["2026-11-15 CS-REAL-26"])
+        self.assertNotIn("departure_date", result["arguments"])
+
+    def test_relative_return_with_huidao_upgrades_single_day_to_multiday(self):
+        context = {
+            "today": "2026-11-24",
+            "conditions": {"trip_date": "2026-11-28", "recommended_codes": ["CS-REAL-10", "CS-REAL-22"]},
+            "conversation": [
+                {"role": "user", "content": "周六想带孩子在长沙玩，帮我推荐景点。"},
+                {"role": "assistant", "content": "还需要出发地点、出发时间、最晚返回、单人门票预算。"},
+            ],
+        }
+        decision = {"tool": "plan_trip", "arguments": {
+            "origin_code": "CS-START-PRESET-01", "depart": "07:00", "deadline": "20:00",
+            "budget_yuan": "10000", "recommendation_action": "recommend",
+        }}
+        result = normalize_decision(
+            decision,
+            message="早上7点出发，后天晚上八点前回到，从五一广场出发，预算10000",
+            context=context,
+        )
+        self.assertEqual(result["tool"], "explain_multiday_request")
+        self.assertEqual(result["arguments"]["trip_mode"], "multiday")
+        self.assertEqual(result["arguments"]["return_date"], "2026-11-30")
+        self.assertEqual(result["arguments"]["depart"], "07:00:00")
+        self.assertEqual(result["arguments"]["deadline"], "20:00:00")
+        self.assertEqual(result["arguments"]["budget_yuan"], "10000")
+
+    def test_relative_return_tomorrow_to_day_after_uses_calendar_offset_and_single_day_stays_single(self):
+        context = {
+            "today": "2026-11-24",
+            "conditions": {},
+            "conversation": [],
+        }
+        cross_day = normalize_decision(
+            {"tool": "plan_trip", "arguments": {"origin_code": "CS-START-PRESET-01"}},
+            message="明天早上7点出发，后天晚上八点前回到，从五一广场出发，预算500",
+            context=context,
+        )
+        self.assertEqual(cross_day["tool"], "explain_multiday_request")
+        self.assertEqual(cross_day["arguments"]["departure_date"], "2026-11-25")
+        self.assertEqual(cross_day["arguments"]["return_date"], "2026-11-26")
+
+        next_day = normalize_decision(
+            {"tool": "plan_trip", "arguments": {}},
+            message="第二天晚上八点前回到",
+            context={"today": "2026-11-24", "conditions": {"trip_date": "2026-11-28"}, "conversation": []},
+        )
+        self.assertEqual(next_day["tool"], "explain_multiday_request")
+        self.assertEqual(next_day["arguments"]["return_date"], "2026-11-29")
+
+        single_day = normalize_decision(
+            {"tool": "plan_trip", "arguments": {"origin_code": "CS-START-PRESET-01"}},
+            message="早上7点出发，晚上八点前回到，从五一广场出发，预算500",
+            context={"today": "2026-11-24", "conditions": {"trip_date": "2026-11-28"}, "conversation": []},
+        )
+        self.assertEqual(single_day["tool"], "plan_trip")
+        self.assertNotIn("return_date", single_day["arguments"])
+
+    def test_delete_and_add_verbs_keep_candidate_must_and_excluded_updates(self):
+        context = self.context()
+        context["conditions"]["candidate_codes"] = ["CS-REAL-32", "CS-REAL-10", "CS-REAL-01", "CS-REAL-04"]
+        context["conditions"]["must_visit_codes"] = ["CS-REAL-04", "CS-REAL-01"]
+        context["conditions"]["excluded_codes"] = ["CS-REAL-23"]
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {
+                "candidate_codes": ["CS-REAL-32", "CS-REAL-10", "CS-REAL-04", "CS-REAL-21"],
+                "must_visit_codes": ["CS-REAL-04"],
+                "excluded_codes": ["CS-REAL-23", "CS-REAL-01"],
+            }},
+            message="长沙世界之窗删掉，加上长沙博物馆",
+            context=context,
+        )
+        self.assertEqual(result["arguments"]["candidate_codes"], ["CS-REAL-32", "CS-REAL-10", "CS-REAL-04", "CS-REAL-21"])
+        self.assertEqual(result["arguments"]["must_visit_codes"], ["CS-REAL-04"])
+        self.assertEqual(result["arguments"]["excluded_codes"], ["CS-REAL-23", "CS-REAL-01"])
+
+    def test_booking_date_answer_supports_short_names_and_trailing_clock_times(self):
+        context = {
+            "today": "2026-11-24",
+            "conditions": {"trip_date": "2026-11-28"},
+            "multiday": {
+                "departure_date": "2026-11-28", "return_date": "2026-11-30",
+                "undated_reservation_codes": ["CS-REAL-04", "CS-REAL-21"],
+            },
+            "places": [
+                {"name": "湖南省博物馆", "code": "CS-REAL-04"},
+                {"name": "长沙博物馆", "code": "CS-REAL-21"},
+            ],
+            "conversation": [],
+        }
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {}},
+            message="湖南博物馆是28号早上10点，长沙博物馆是29号下午五点",
+            context=context,
+        )
+        self.assertEqual(result["arguments"]["reservation_lines"], ["2026-11-28 CS-REAL-04", "2026-11-29 CS-REAL-21"])
+
+    def test_ambiguous_return_clock_defaults_to_evening_unless_morning_specified(self):
+        context = {"today": "2026-11-24", "conditions": {"trip_date": "2026-11-28"}, "conversation": []}
+        evening = normalize_decision(
+            {"tool": "plan_trip", "arguments": {"origin_code": "CS-START-PRESET-01"}},
+            message="早上7点出发，后天八点前回到，从五一广场出发，预算10000",
+            context=context,
+        )
+        self.assertEqual(evening["arguments"]["deadline"], "20:00:00")
+
+        morning = normalize_decision(
+            {"tool": "plan_trip", "arguments": {"origin_code": "CS-START-PRESET-01"}},
+            message="早上7点出发，后天早上八点前回到，从五一广场出发，预算10000",
+            context=context,
+        )
+        self.assertEqual(morning["arguments"]["deadline"], "08:00:00")

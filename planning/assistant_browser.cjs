@@ -1,11 +1,12 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || require.resolve('playwright', { paths: [process.cwd(), __dirname] }));
-const [base, username, password] = process.argv.slice(2);
+const [base, username, password, bookingViewport] = process.argv.slice(2);
 
 (async () => {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const width = bookingViewport ? Number(bookingViewport) : 1440;
+    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 } });
     page.setDefaultTimeout(10000);
     await page.route('**/*', route => new URL(route.request().url()).origin === base
       ? route.continue() : route.abort());
@@ -20,6 +21,35 @@ const [base, username, password] = process.argv.slice(2);
     await submit(page.getByRole('button', { name: '登录', exact: true }));
     assert.match(page.url(), /\/planning\/assistant\/$/);
     assert.equal(await page.locator('.assistant-manual, [data-assistant-form]').count(), 0);
+    if (bookingViewport) {
+      const send = async message => {
+        await field('message').fill(message);
+        await submit(action('message'));
+      };
+      const reply = page.locator('.assistant-bubble-reply').last();
+      const card = page.getByRole('region', { name: '出游安排' });
+      const generate = page.getByRole('button', { name: '确认并生成路线' });
+      await send('周六想带孩子在长沙玩，帮我推荐景点。');
+      await send('早上7点出发，后天晚上22点前回来，五一广场出发，预算4000');
+      await send('住宿也在五一广场附近');
+      assert.match(await reply.innerText(), /湖南省博物馆、湖南省地质博物馆需预约/);
+      assert.equal(await card.getByText('需预约 · 尚未确认', { exact: true }).count(), 2);
+      await send('全部都预约了');
+      await page.reload();
+      assert.match(await reply.innerText(), /请补充各自的预约日期/);
+      assert.equal(await card.getByText('已预约 · 日期待确认', { exact: true }).count(), 2);
+      assert.equal(await generate.count(), 0);
+      await send('湖南省博物馆是28号，湖南省地质博物馆是29号。');
+      assert.match(await reply.innerText(), /已确认预约/);
+      assert.match(await card.innerText(), /已确认预约 · 2026-11-28/);
+      assert.match(await card.innerText(), /已确认预约 · 2026-11-29/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await submit(generate);
+      assert.match(page.url(), /\/multiday\/\d+\/$/);
+      await page.getByText('湖南省博物馆', { exact: true }).first().waitFor();
+      await page.getByText('湖南省地质博物馆', { exact: true }).first().waitFor();
+      return;
+    }
     await page.getByRole('button', { name: '安排亲子游' }).click();
     assert.match(await field('message').inputValue(), /帮我推荐景点/);
     assert.equal(await page.locator('.assistant-bubble-user').count(), 0);
