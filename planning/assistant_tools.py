@@ -16,10 +16,11 @@ from catalog.models import Tag
 from catalog.presentation import planning_catalogs
 from catalog.reservations import reservation_entry
 
+from .assistant_state import candidate_codes, dated_reservations, reservation_bounds
 from .calc_adapter import _node_from, _window_resolution_for_version
 from .errors import InvalidInput
 from .assistant_turn import FIELD_LABELS, uncertain_fields
-from .dates import planning_date
+from .dates import MAX_DAYS, planning_date, validate_multiday_range
 
 
 REQUIRED = {
@@ -358,25 +359,18 @@ def clean_fields(raw, catalog):
     return cleaned
 
 
-def merge_values(values, patch):
-    updated = {**values, **patch}
-    if updated.get("trip_date") != values.get("trip_date"):
-        updated["reservation_codes"] = []
-    return updated
-
-
 def plan_suggestion(arguments, values, catalog):
     allowed = (*PLAN_FIELDS, "recommended_codes", "seed_order", "reservation_codes", "excluded_codes")
     uncertain = uncertain_fields(arguments.get("uncertain_fields", []))
     patch = clean_fields({key: arguments[key] for key in allowed if key in arguments
                           and key not in uncertain}, catalog)
-    if patch.get("must_visit_codes"):
+    if patch.get("must_visit_codes") and "candidate_codes" not in patch:
         candidates = patch.get("candidate_codes", chat_values(values).get("candidate_codes", []))
         patch["candidate_codes"] = list(dict.fromkeys([*candidates, *patch["must_visit_codes"]]))
     if "candidate_codes" in patch:
         patch.setdefault("recommended_codes", [])
-    updated = merge_values(values, patch)
-    if "candidate_codes" in patch or "must_visit_codes" in patch:
+    updated = {**values, **patch}
+    if "excluded_codes" not in patch and ("candidate_codes" in patch or "must_visit_codes" in patch):
         readded = set(patch.get("candidate_codes", []) + patch.get("must_visit_codes", []))
         updated["excluded_codes"] = [code for code in updated.get("excluded_codes", []) if code not in readded]
     excluded = set(updated.get("excluded_codes", []))
@@ -386,7 +380,7 @@ def plan_suggestion(arguments, values, catalog):
     if updated.get("reservation_preference") == "not_required":
         allowed = {place.code for place in catalog.get("attractions", [])
                    if place.code not in excluded and reservation_requirement(getattr(place, "version", None) or place.latest_version()) == "not_required"}
-        required = set(updated.get("must_visit_codes", []))
+        required = set(updated.get("must_visit_codes", [])) & set(candidate_codes(updated))
         if not required <= allowed:
             raise InvalidInput("必去景点中有需要预约或预约规则待核实的场馆，请先确认要保留哪些必去景点。")
         for key in ("candidate_codes", "recommended_codes", "seed_order"):
@@ -394,24 +388,11 @@ def plan_suggestion(arguments, values, catalog):
                 updated[key] = [code for code in updated[key] if code in allowed]
         if not updated.get("candidate_codes") and not updated.get("recommended_codes"):
             updated["recommended_codes"] = [place.code for place in catalog.get("attractions", []) if place.code in allowed]
-    if "reservation_codes" in patch:
-        candidates = chat_values(updated).get("candidate_codes", [])
-        if patch["reservation_codes"] and not updated.get("trip_date"):
-            raise InvalidInput("先告诉我出游日期，再确认预约。")
-        if not set(patch["reservation_codes"]) <= set(candidates):
-            raise InvalidInput("请确认预约的是本次行程里的哪处景点。")
-        updated["reservation_codes"] = patch["reservation_codes"]
-    elif "candidate_codes" in patch or "recommended_codes" in patch:
-        updated["reservation_codes"] = [code for code in updated.get("reservation_codes", [])
-                                        if code in chat_values(updated).get("candidate_codes", [])]
-    return updated
+    return updated, patch
 
 
 def chat_values(values):
-    if values.get("recommended_codes"):
-        codes = list(dict.fromkeys([*values.get("candidate_codes", []), *values["recommended_codes"]]))
-        return {**values, "candidate_codes": codes}
-    return values
+    return {**values, "candidate_codes": candidate_codes(values)} if values.get("recommended_codes") else values
 
 
 def missing_conditions(values):
@@ -419,8 +400,9 @@ def missing_conditions(values):
 
 
 def blocking_fields(state):
-    """Optional interests can improve ranking, but never prevent a valid plan."""
-    return [key for key in uncertain_fields(state.get("uncertain_fields", [])) if key != "interest_tags"]
+    """Optional preferences and hints do not prevent a valid plan."""
+    optional = {"interest_tags", "recommended_codes", "seed_order", "reservation_preference"}
+    return [key for key in uncertain_fields(state.get("uncertain_fields", [])) if key not in optional]
 
 
 def pending_labels(state):
@@ -430,10 +412,10 @@ def pending_labels(state):
     ))
 
 
-def remember_uncertainty(state, arguments):
+def remember_uncertainty(state, arguments, applied):
     uncertain = set(uncertain_fields(arguments.get("uncertain_fields", [])))
     pending = set(uncertain_fields(state.get("uncertain_fields", [])))
-    provided = set(arguments).intersection(FIELD_LABELS).difference(uncertain)
+    provided = set(applied).intersection(FIELD_LABELS).difference(uncertain)
     if "trip_date" in provided:
         provided.add("departure_date")
     if "departure_date" in provided:
@@ -473,6 +455,8 @@ def multiday_dates(arguments):
     for field in ("departure_date", "return_date"):
         raw = arguments.get(field)
         dates[field] = planning_date(raw).isoformat() if raw else ""
+    if all(dates.values()):
+        validate_multiday_range(dates["departure_date"], dates["return_date"])
     return dates
 
 
@@ -493,13 +477,13 @@ def apply_recommendations(state, catalog, action):
     lodging = dates.get("lodging_code")
     start = planning_date(values["trip_date"]) if values.get("trip_date") else None
     end = planning_date(dates.get("return_date")) if dates.get("return_date") else start
-    count = max(1, min(14, (end - start).days + 1)) if start and end else 1
+    count = max(1, min(MAX_DAYS, (end - start).days + 1)) if start and end else 1
     days = [start + timedelta(days=i) for i in range(count)] if start else []
     budget = Decimal(values["budget_yuan"]) * 100 if values.get("budget_yuan") not in (None, "") else None
     interests = set(values.get("interest_tags", []))
     choices = []
     for place in catalog.get("attractions", []):
-        if place.code in excluded or place.code == lodging:
+        if place.code in excluded or place.code == lodging or place.code in selected:
             continue
         version = place.version
         ticket = catalog_ticket(version)
@@ -520,48 +504,20 @@ def apply_recommendations(state, catalog, action):
         if set(keep) == set(selected):
             return ["这轮尚未减少景点。你可以告诉我想去掉哪一处，必去景点会保留。"]
         values["candidate_codes"], values["recommended_codes"] = keep, []
-        values["seed_order"] = [code for code in values.get("seed_order", []) if code in keep]
-        values["reservation_codes"] = [code for code in values.get("reservation_codes", []) if code in keep]
-        if dates:
-            dates["reservation_lines"] = [line for line in dates.get("reservation_lines", []) if line.split()[-1:] and line.split()[-1] in keep]
         return [f"已将本次候选从 {len(selected)} 处减少到 {len(keep)} 处，必去景点保留；生成后可查看实际安排。"]
-    proposed = list(dict.fromkeys([*required, *selected, *(item[-1] for item in choices)]))
-    values["recommended_codes"] = [code for code in proposed if code not in excluded][:max(limit, len(required))]
-    return ["已根据现有资料补上推荐候选，预约情况会在下方标明。"] if values["recommended_codes"] else ["当前条件下没有找到合适的推荐候选，请调整预算或告诉我想去的景点。"]
-
-
-def normalize_reservation_lines(lines):
-    normalized = []
-    for line in lines or ():
-        if not isinstance(line, str):
-            continue
-        parts = [item for item in re.split(r"[\s|:：,，、/]+", line.strip()) if item]
-        if len(parts) != 2:
-            continue
-        day_value, code = None, None
-        for index, token in enumerate(parts):
-            try:
-                day_value = date.fromisoformat(token).isoformat()
-                code = parts[1 - index]
-                break
-            except ValueError:
-                continue
-        if day_value and code:
-            normalized.append(f"{day_value} {code}")
-    return list(dict.fromkeys(normalized))
+    additions = [item[-1] for item in choices[:1 if action == "replace" else limit]]
+    if not additions:
+        return ["当前条件下没有找到可新增的推荐候选，请调整预算或告诉我想去的景点。"]
+    values["recommended_codes"] = [*values.get("recommended_codes", []), *additions]
+    return ["已根据现有资料补上推荐候选，预约情况会在下方标明。"]
 
 
 def multiday_bookings(dates, candidates):
-    bookings = {}
-    if not dates.get("departure_date") or not dates.get("return_date"):
-        return bookings
-    for line in normalize_reservation_lines(dates.get("reservation_lines", ())):
-        day, code = line.split()
-        if code not in candidates:
-            continue
-        if dates["departure_date"] <= day <= dates["return_date"]:
-            bookings.setdefault(code, []).append(day)
-    return {code: list(dict.fromkeys(days)) for code, days in bookings.items()}
+    start, end = reservation_bounds({}, dates)
+    if not start or not end:
+        return {}
+    return {code: applicable for code, days in dated_reservations({}, dates).items()
+            if code in candidates and (applicable := [day for day in days if start <= day <= end])}
 
 
 def undated_reservations(dates, values, places):

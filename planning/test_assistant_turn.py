@@ -1,6 +1,6 @@
 from django.test import SimpleTestCase
 
-from .assistant_turn import normalize_decision, uncertain_fields
+from .assistant_turn import check_single_booking_date, normalize_decision, uncertain_fields
 
 
 class AssistantTurnTests(SimpleTestCase):
@@ -16,6 +16,43 @@ class AssistantTurnTests(SimpleTestCase):
     def test_unknown_uncertainty_is_metadata_not_an_invalid_trip(self):
         self.assertEqual(uncertain_fields(["return_date", "trip_mode", "departure_date", "unknown"]),
                          ["return_date", "trip_mode", "departure_date"])
+
+    def test_replace_request_gets_a_recommendation_even_if_the_model_only_replies(self):
+        result = normalize_decision({"tool": "chat", "arguments": {"reply": "我来看看。"}},
+                                    message="换个景点", context=self.context())
+        self.assertEqual(result["arguments"]["calls"][0]["arguments"]["recommendation_action"], "replace")
+
+    def test_returning_in_january_follows_a_december_departure_into_the_next_year(self):
+        context = self.context()
+        context["conditions"]["trip_date"] = context["multiday"]["departure_date"] = "2026-12-31"
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {"return_date": "2027-01-02"}},
+            message="改成1月2日回来", context=context,
+        )
+        self.assertEqual(result["arguments"]["return_date"], "2027-01-02")
+
+    def test_single_day_booking_date_check_leaves_availability_queries_alone(self):
+        check_single_booking_date("查一下29号预约规则", {"values": {"trip_date": "2026-11-28"}})
+
+    def test_querying_cancellation_does_not_remove_a_reservation(self):
+        context = self.context()
+        context["conditions"]["candidate_codes"] = ["CS-REAL-04"]
+        context["places"] = [{"name": "湖南省博物馆", "code": "CS-REAL-04"}]
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {}},
+            message="查一下湖南省博物馆预约是否取消", context=context,
+        )
+        self.assertNotIn("_cancel_reservation_codes", result["arguments"])
+
+    def test_negative_date_answer_cannot_confirm_a_pending_reservation(self):
+        context = self.context()
+        context["multiday"]["undated_reservation_codes"] = ["CS-REAL-04"]
+        context["places"] = [{"name": "湖南省博物馆", "code": "CS-REAL-04"}]
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {"reservation_lines": ["2026-11-15 CS-REAL-04"]}},
+            message="15号还没预约", context=context,
+        )
+        self.assertNotIn("reservation_lines", result["arguments"])
 
     def test_lodging_answer_cannot_overwrite_departure_time(self):
         decision = {"tool": "explain_multiday_request", "arguments": {

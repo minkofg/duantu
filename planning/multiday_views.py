@@ -1,6 +1,6 @@
 """Owner-only multi-day planning and adoption views."""
 
-from datetime import date, time
+from datetime import time
 from uuid import uuid4
 
 from django import forms
@@ -12,10 +12,11 @@ from django.views.decorators.http import require_http_methods, require_POST
 from catalog.models import Place
 
 from . import assistant_tools, multiday
-from .errors import DomainError
+from .errors import DomainError, InvalidInput
+from .assistant_state import reservation_row
 from .models import MultiDayPlan, Trip
 from .shortcuts import handle_domain_errors
-from .dates import validate_planning_date
+from .dates import validate_multiday_range, validate_planning_date
 
 
 class MultiDayForm(forms.Form):
@@ -71,8 +72,11 @@ class MultiDayForm(forms.Form):
     def clean(self):
         values = super().clean()
         start, end = values.get("start_date"), values.get("end_date")
-        if start and end and not 2 <= (end - start).days + 1 <= multiday.MAX_DAYS:
-            self.add_error("end_date", f"请选择 2 至 {multiday.MAX_DAYS} 天。")
+        if start and end:
+            try:
+                validate_multiday_range(start, end)
+            except InvalidInput as exc:
+                self.add_error("end_date", exc.message)
         candidates = list(values.get("candidates", ()))
         lookup = {place.name: place.code for place in candidates}
         lookup.update({place.code: place.code for place in candidates})
@@ -81,17 +85,16 @@ class MultiDayForm(forms.Form):
             if not line.strip():
                 continue
             try:
-                day_text, place_name = line.strip().split(maxsplit=1)
-                day = date.fromisoformat(day_text)
-                code = lookup[place_name.strip()]
-                if not start or not end or not start <= day <= end:
+                day, place_name, _ = reservation_row(line)
+                code = lookup[place_name]
+                if not start or not end or not start.isoformat() <= day <= end.isoformat():
                     raise ValueError
-            except (KeyError, ValueError):
+            except (InvalidInput, KeyError, ValueError):
                 self.add_error("reservation_text", "请填写行程内的日期和本次候选景点名称。")
                 break
-            reservations.setdefault(day.isoformat(), [])
-            if code not in reservations[day.isoformat()]:
-                reservations[day.isoformat()].append(code)
+            reservations.setdefault(day, [])
+            if code not in reservations[day]:
+                reservations[day].append(code)
         values["reservations"] = reservations
         return values
 

@@ -19,11 +19,11 @@ from routesearch.model import SearchInput, SearchParams
 from tripcalc import CalcResult, Conflict, MODE_INITIAL, calculate
 
 from . import calc_adapter, management_metrics, services
+from .dates import MAX_DAYS, planning_date, validate_multiday_range
 from .errors import CatalogUpdated, InvalidInput, StateNotAllowed
 from .idempotency import run_idempotent
 from .models import MultiDayPlan, Trip, TripStatus
 
-MAX_DAYS = 14
 SEARCH_PARAMS = SearchParams(population=32, max_generations=20, max_submissions=640)
 
 
@@ -32,11 +32,8 @@ def _sod(value):
 
 
 def _prepare_days(*, spec, origin, lodging, candidates):
-    from .dates import planning_date
     start, end = planning_date(spec["start_date"]), planning_date(spec["end_date"])
-    count = (end - start).days + 1
-    if not 2 <= count <= MAX_DAYS:
-        raise InvalidInput(f"请选择 2 至 {MAX_DAYS} 天的跨日行程。")
+    count = validate_multiday_range(start, end)
     if any(place.dataset_id != origin.dataset_id or place.is_synthetic != origin.is_synthetic
            for place in (lodging, *candidates)):
         raise InvalidInput("出发点、住宿地与景点必须来自同一组可规划资料。")
