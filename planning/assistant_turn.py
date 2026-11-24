@@ -319,10 +319,11 @@ def _budget_updates(clause):
             ]}
     if re.search(r"(?:预算.{0,4}(?:不设|不限|取消|清空)|不设上限|(?:不设|清空)预算)", clause):
         return {"budget_yuan": ""}
-    amount = re.search(rf"(?:预算|门票)\s*(?:(?:改|调|降|加|设)(?:成|为|到)?|是|就|控制在|上限|[：:])?\s*({NUMBER})([万千]?)", clause)
+    amount = re.search(rf"(?:预算|门票)\s*(?:(?:改|调|降|加|设)(?:成|为|到)?|是|就|控制在|上限|[：:])?\s*({NUMBER})([万千wWkK]?)", clause)
     if amount and not re.search(r"[日号人天点]", clause[amount.end():amount.end() + 1]):
-        value = _number(amount[1]) * {"万": 10000, "千": 1000, "": 1}[amount[2]]
-        return {"budget_yuan": str(value)}
+        multipliers = {"万": 10000, "w": 10000, "W": 10000, "千": 1000, "k": 1000, "K": 1000, "": 1}
+        value = _number(amount[1]) * multipliers[amount[2]]
+        return {"budget_yuan": str(int(value)) if value == int(value) else format(value.normalize(), "f")}
     return {}
 
 
@@ -384,23 +385,41 @@ def _named_candidate_updates(clause, context, current=None):
     keep = re.fullmatch(r"(?:就|请)?只(?:保)?留\s*(.+?)(?:就行|就够了|吧)?", clause)
     optional = re.fullmatch(r"(.+?)\s*(?:就|可以)?随缘(?:吧)?", clause)
     add = re.fullmatch(r"(?:再|在|多|还想|我想|帮我|请)?(?:加上?|添加|新增|增加)\s*(?:一个|一处|个|处)?\s*(.+?)(?:吧|呗)?", clause)
-    if not (keep or optional or add):
+    replace = (None if _BOOKING_CANCELLATION.search(clause)
+               else re.fullmatch(r"(?:帮我|请)?(?:把|将)?\s*(.+?)\s*(?:替换为|替换成|换成|换为|改为|改成)\s*(.+?)(?:吧|就行|就好了|了)?", clause))
+    if not (keep or optional or add or replace):
         return {}
     places = {place["name"]: place["code"] for place in context.get("places", [])}
+    conditions = context.get("conditions", {})
+    existing = (current or {}).get("candidate_codes")
+    if existing is None:
+        existing = list(dict.fromkeys([*conditions.get("candidate_codes", []), *conditions.get("recommended_codes", [])]))
     if keep:
         names = re.split(r"\s*[、和跟与及]\s*", keep[1])
         codes = [_match_pending_place(name.strip(), places) for name in names]
         return {"candidate_codes": list(dict.fromkeys(codes))} if all(codes) else {}
+    if replace:
+        old_code = _match_pending_place(replace[1].strip(), places)
+        new_code = _match_pending_place(replace[2].strip(), places)
+        if old_code and new_code and old_code != new_code and old_code in existing:
+            updated = [new_code if c == old_code else c for c in existing]
+            excluded = [c for c in dict.fromkeys([*conditions.get("excluded_codes", []), *(current or {}).get("excluded_codes", []), old_code])
+                        if c != new_code]
+            return {
+                "candidate_codes": list(dict.fromkeys(updated)),
+                "excluded_codes": excluded,
+                "_preserve_candidates": True,
+            }
+        return {}
     if add:
         names = re.split(r"\s*[、和跟与及]\s*", add[1])
         codes = [_match_pending_place(name.strip(), places) for name in names]
         if codes and all(codes):
-            existing = (current or {}).get("candidate_codes", context.get("conditions", {}).get("candidate_codes", []))
-            return {"candidate_codes": list(dict.fromkeys([*existing, *codes]))}
+            return {"candidate_codes": list(dict.fromkeys([*existing, *codes])), "_added_codes": codes}
         return {}
     code = _match_pending_place(optional[1].strip(), places)
     if code:
-        must_visit = (current or {}).get("must_visit_codes", context.get("conditions", {}).get("must_visit_codes", []))
+        must_visit = (current or {}).get("must_visit_codes", conditions.get("must_visit_codes", []))
         return {"must_visit_codes": [item for item in must_visit if item != code]}
     return {}
 
@@ -748,6 +767,8 @@ def normalize_decision(decision, *, message, context):
             patch[field] = value
     forced_uncertain = explicit.pop("_uncertain", [])
     replacement_code = explicit.pop("_replacement_code", None)
+    preserve_candidates = explicit.pop("_preserve_candidates", False)
+    added_codes = explicit.pop("_added_codes", [])
     if "trip_date" in explicit and "departure_date" in patch:
         patch.setdefault("trip_date", patch.pop("departure_date"))
     for field, value in explicit.items():
@@ -761,8 +782,13 @@ def normalize_decision(decision, *, message, context):
             match["period"] or match["minute"] for match in CLOCK.finditer(edit_text)))
         wrong_date_role = (field in DATE_FIELDS and _literal_date_matches(value, writable, field)
                            and not _literal_date_matches(supplied, writable, field))
-        if field not in patch or supplied in (None, "", old.get(field)) or exact or default_evening or wrong_date_role:
+        if field == "candidate_codes" and preserve_candidates:
+            excluded = set(explicit.get("excluded_codes", [])) | set(patch.get("excluded_codes", []))
+            patch[field] = list(dict.fromkeys([code for code in [*value, *(supplied or [])] if code not in excluded]))
+        elif field not in patch or supplied in (None, "", old.get(field)) or exact or default_evening or wrong_date_role:
             patch[field] = value
+        elif field == "candidate_codes" and added_codes:
+            patch[field] = list(dict.fromkeys([*supplied, *added_codes]))
     if replacement_code and "candidate_codes" in patch:
         removed = set(explicit.get("excluded_codes", []))
         candidates = [code for code in patch["candidate_codes"] if code not in removed]

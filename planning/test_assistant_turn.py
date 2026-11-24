@@ -529,3 +529,54 @@ class AssistantTurnTests(SimpleTestCase):
             decision["arguments"].get("reservation_lines"),
             ["CS-REAL-04|2026-11-28|10:00", "CS-REAL-21|2026-11-29|16:00"],
         )
+
+    def test_budget_updates_support_w_and_k_shorthand(self):
+        for text, expected in (("预算1w", "10000"), ("预算1.5W", "15000"), ("预算2k", "2000"), ("预算0.5K", "500")):
+            decision = normalize_decision(
+                {"tool": "plan_trip", "arguments": {"budget_yuan": expected}},
+                message=text,
+                context=self.context(),
+            )
+            self.assertEqual(decision["arguments"].get("budget_yuan"), expected)
+
+    def test_replace_attraction_from_recommended_list_keeps_other_recommendations(self):
+        context = self.context()
+        context["conditions"]["trip_date"] = "2026-11-28"
+        context["conditions"]["candidate_codes"] = []
+        context["conditions"]["recommended_codes"] = [
+            "CS-REAL-10", "CS-REAL-22", "CS-REAL-23", "CS-REAL-04", "CS-REAL-01",
+        ]
+        context["places"] = [
+            {"code": "CS-REAL-10", "name": "长沙生态动物园"},
+            {"code": "CS-REAL-22", "name": "湖南省地质博物馆"},
+            {"code": "CS-REAL-23", "name": "隆平水稻博物馆"},
+            {"code": "CS-REAL-04", "name": "湖南省博物馆"},
+            {"code": "CS-REAL-01", "name": "长沙世界之窗"},
+            {"code": "CS-REAL-21", "name": "长沙博物馆"},
+        ]
+        context["origins"] = [{"code": "CS-START-PRESET-01", "name": "五一广场附近"}]
+        decision = normalize_decision(
+            {
+                "tool": "explain_multiday_request",
+                "arguments": {
+                    "origin_code": "CS-START-PRESET-01",
+                    "depart": "07:00:00",
+                    "deadline": "22:00:00",
+                    "budget_yuan": "10000",
+                    "excluded_codes": ["CS-REAL-01"],
+                    "must_visit_codes": ["CS-REAL-21"],
+                    "candidate_codes": ["CS-REAL-21"],
+                    "return_date": "2026-11-30",
+                    "trip_mode": "multiday",
+                    "uncertain_fields": [],
+                },
+            },
+            message="从五一广场附近出发，早上七点出发，后天十点前回到，预算1w，把世界之窗替换为长沙博物馆",
+            context=context,
+        )
+        self.assertEqual(decision["arguments"].get("budget_yuan"), "10000")
+        self.assertEqual(
+            decision["arguments"].get("candidate_codes"),
+            ["CS-REAL-10", "CS-REAL-22", "CS-REAL-23", "CS-REAL-04", "CS-REAL-21"],
+        )
+        self.assertIn("CS-REAL-01", decision["arguments"].get("excluded_codes", []))
