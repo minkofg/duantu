@@ -195,11 +195,18 @@ def _checked(response):
 
 def interpret(*, message, context, user, trip_id, request_key):
     """Claim a request before reserving budget or making the single network call."""
-    digest = payload_hash({"trip": trip_id, "message": message, "context": context})
+    intent = {"trip": trip_id, "message": message, "context": context}
+    execution = context.get("execution")
+    if execution is not None:
+        stable_context = {key: value for key, value in context.items() if key != "today"}
+        stable_context["execution"] = {key: value for key, value in execution.items() if key != "server_time"}
+        digest = payload_hash({**intent, "context": stable_context})
+    else:
+        digest = payload_hash(intent)
     record, created = IdempotencyRecord.objects.get_or_create(
         owner=user, scope="assistant-deepseek", key=request_key, defaults={"payload_hash": digest},
     )
-    if record.payload_hash != digest:
+    if record.payload_hash != digest and record.payload_hash != payload_hash(intent):
         raise IdempotencyConflict("这次提交已经更新，请刷新后重试。")
     if not created:
         if not record.response_json:

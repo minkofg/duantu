@@ -1,5 +1,6 @@
 """Itinerary assistant pages and the explicit confirmation boundary."""
 
+import re
 from types import SimpleNamespace
 from datetime import date
 from copy import deepcopy
@@ -27,6 +28,11 @@ from .presentation import route_cards, route_feedback
 from .shortcuts import handle_domain_errors, hhmm_field
 
 
+KEEP_ROUTE = re.compile(r"(?:请)?(?:撤销(?:刚才的|这次)?调整|取消(?:刚才的|这次)?调整|"
+                        r"(?:还是)?(?:保留|按|照)(?:原(?:来)?(?:的)?|原先的)(?:路线|安排)(?:走)?|"
+                        r"(?:还是)?(?:不调整|不改了|不跳过了|不要跳过))[。！!\s]*")
+
+
 def _session_key(trip):
     return f"itinerary_assistant_{trip.pk if trip else 'new'}"
 
@@ -35,7 +41,11 @@ def _state(request, trip):
     state = request.session.get(_session_key(trip))
     revision = trip.revision if trip else None
     if state is None or state["revision"] != revision:
+        history = {}
+        if state and trip and trip.status in (TripStatus.IN_PROGRESS, TripStatus.FINISHED):
+            history = {key: state[key] for key in ("chat_turns", "recent_messages") if key in state}
         state = {
+            **history,
             "values": tools.trip_values(trip), "revision": revision, "key": uuid4().hex,
             "show_conditions": bool(trip and trip.status == TripStatus.NOT_STARTED),
         }
@@ -151,6 +161,9 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         context["chat_reply"] = reply.strip()
     elif tool == "explain_multiday_request":
         if trip:
+            for field in ("trip_date", "departure_date", "return_date"):
+                if arguments.get(field):
+                    services.validate_condition_date(trip, arguments[field])
             raise InvalidInput("请从「开始规划」创建新的跨日行程。")
         old = state.get("multiday", {})
         locations = {place.code for key in ("origins", "attractions") for place in catalog.get(key, [])}
@@ -221,9 +234,12 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             )
             context["query_empty"] = "" if context["trip_results"] else "你目前没有正在进行的行程。"
         else:
-            context["adjustment"] = _adjust_context(request, trip, arguments)
-            state["adjust"] = {key: arguments[key] for key in
-                               ("location_code", "adjust_time", "adjust_leave", "skip_codes") if key in arguments}
+            adjustment = {**state.get("adjust", {}), **{
+                key: arguments[key] for key in ("location_code", "adjust_time", "adjust_leave", "skip_codes")
+                if key in arguments
+            }}
+            context["adjustment"] = _adjust_context(request, trip, adjustment)
+            state["adjust"] = adjustment
     elif tool == "open_publish_preview":
         if not trip:
             rows = list(_trip_matches(request.user, {}))
@@ -248,6 +264,8 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             plans.check_editable(trip, state["revision"])
         before = state["values"]
         updated = tools.plan_suggestion(arguments, before, catalog)
+        if trip:
+            services.validate_condition_date(trip, updated.get("trip_date"))
         uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
         if "trip_date" in uncertain and before.get("trip_date"):
             state["date_before_clarification"] = before["trip_date"]
@@ -469,6 +487,8 @@ def assistant(request, pk=None):
             if editable and "condition_form" in request.POST:
                 context["manual_open"] = action != "message"
                 values = _read_form(request.POST, state, catalog, confirm=action == "generate")
+                if trip:
+                    services.validate_condition_date(trip, values.get("trip_date"))
                 state["suggested"] = [key for key in state.get("suggested", [])
                                       if values.get(key) == state["values"].get(key)]
                 state["values"] = values
@@ -487,6 +507,9 @@ def assistant(request, pk=None):
                 confirmation = tools.confirm_required_reservations(message, state, places) if editable else None
                 if action == "use_saved":
                     tool, arguments = "use_saved_places", {}
+                elif trip and trip.status == TripStatus.IN_PROGRESS and KEEP_ROUTE.fullmatch(message):
+                    state.pop("adjust", None)
+                    tool, arguments = "chat", {"reply": "已取消这次调整，保留当前路线。"}
                 elif confirmation is not None:
                     tool, arguments = confirmation
                 else:

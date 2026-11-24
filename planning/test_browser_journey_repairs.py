@@ -1,10 +1,12 @@
 """Replay browser QA failures at the real provider/view and execution seams."""
 import json
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from aiadapter import DeepSeekClient, MockResponse, MockTransport
 from catalog.models import Place
@@ -155,3 +157,45 @@ class ExecutionAssistantContextTests(T2TestCase):
         self.assertContains(page, "已完成")
         self.assertEqual(pending_order(self.trip), ["SYN-B"])
         self.assertEqual(self.trip.visits.count(), 1)
+
+    def send_adjustment(self, message, arguments):
+        key = self.client.get(self.url).context["form_key"]
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "adjust_remaining", "arguments": arguments,
+        })):
+            return self.client.post(self.url, {"action": "message", "request_key": key, "message": message})
+
+    def test_unknown_position_requires_an_explicit_choice(self):
+        type(self.trip).objects.filter(pk=self.trip.pk).update(reported_location=None)
+        page = self.send_adjustment("跳过第二站", {"skip_codes": ["SYN-B"]})
+        self.assertContains(page, '<option value="" selected>请选择当前位置</option>', html=True)
+        self.assertContains(page, 'name="location_code" required')
+
+    def test_adjustment_turns_merge_clear_and_keep_history_after_progress(self):
+        self.send_adjustment("跳过第二站", {"skip_codes": ["SYN-B"]})
+        page = self.send_adjustment("预计15:00离开", {"adjust_leave": "15:00"})
+        self.assertEqual(page.context["adjustment"]["skip_codes"], ["SYN-B"])
+        self.assertEqual(page.context["adjustment"]["form_values"]["adjust_leave"], "15:00")
+        page = self.send_adjustment("撤销调整", {"skip_codes": []})
+        self.assertNotContains(page, "预览调整后的路线")
+        self.send_adjustment("还是跳过第二站", {"skip_codes": ["SYN-B"]})
+        self.report(self.trip, request_key="new-position", current="11:15", current_location_code="SYN-A")
+        page = self.client.get(self.url)
+        self.assertNotContains(page, "预览调整后的路线")
+        self.assertContains(page, "还是跳过第二站")
+
+    def test_model_retry_across_seconds_reuses_the_existing_result(self):
+        from .assistant_tools import interpret
+        from .assistant_deepseek import interpret as deepseek
+
+        moment = timezone.make_aware(datetime.combine(self.trip.trip_date, datetime.min.time()))
+        response = {"tool": "adjust_remaining", "arguments": {"skip_codes": ["SYN-B"]}}
+        kwargs = dict(user=self.alice, trip=self.trip, message="跳过第二站", values={},
+                      catalog={}, request_key="cross-second")
+        with (self.settings(ITINERARY_ASSISTANT_PROVIDER=deepseek),
+              patch("planning.assistant_tools.timezone.localtime", return_value=moment) as clock,
+              patch("planning.assistant_deepseek._call", return_value=response) as model):
+            first = interpret(**kwargs)
+            clock.return_value = moment.replace(second=1)
+            self.assertEqual(interpret(**kwargs), first)
+        self.assertEqual(model.call_count, 1)
