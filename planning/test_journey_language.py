@@ -7,6 +7,7 @@ from .errors import InvalidInput
 from django.test import TestCase
 from django.urls import reverse
 from .test_realdata_business_v8 import V8ImportedCatalogMixin, ORIGIN
+from .testutils import assistant_draft_for
 from . import test_assistant as assistant_support
 
 
@@ -112,10 +113,10 @@ class JourneyLanguageHttpTests(V8ImportedCatalogMixin, TestCase):
         cfg = config()
         with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, MockTransport([MockResponse(body=body)]))),
               patch("planning.ai_services.load_config", return_value=cfg)):
-            page = self.client.post(reverse("planning:assistant"), {"action": "message", "request_key": page.context["form_key"],
+            page = self.client.post(reverse("planning:assistant"), {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],
                 "message": "2200年1月1日到1月3日去玩，预算500"})
         self.assertContains(page, "2000 至 2100")
-        state = self.client.session["itinerary_assistant_new"]
+        state = assistant_draft_for(self.client).state
         self.assertEqual(state["multiday"]["departure_date"], "2026-11-21")
         self.assertEqual(state["values"]["budget_yuan"], "200")
 
@@ -138,16 +139,14 @@ class JourneyLanguageHttpTests(V8ImportedCatalogMixin, TestCase):
         page = self.send_model(self.client.get(reverse("planning:assistant")), "从张家界市区出发，住在武陵源附近", [
             ("explain_multiday_request", {"uncertain_fields": ["origin_code", "lodging_code"], "reply": "仅支持长沙"})])
         self.assertContains(page, "张家界市区不在当前可规划的起点资料范围内")
-        self.assertIn("origin_code", self.client.session["itinerary_assistant_new"]["uncertain_fields"])
+        self.assertIn("origin_code", assistant_draft_for(self.client).state["uncertain_fields"])
 
     def test_relaxed_pace_reduces_candidates_and_keeps_required_stops(self):
         page = self.draft()
-        state = self.client.session["itinerary_assistant_new"]
+        draft = assistant_draft_for(self.client)
         codes = ["CS-REAL-26", "CS-REAL-32", "CS-REAL-10", "CS-REAL-04"]
-        state["values"].update(candidate_codes=codes, recommended_codes=[], must_visit_codes=["CS-REAL-32"])
-        session = self.client.session
-        session["itinerary_assistant_new"] = state
-        session.save()
+        draft.state["values"].update(candidate_codes=codes, recommended_codes=[], must_visit_codes=["CS-REAL-32"])
+        draft.save(update_fields=["state"])
         page = self.client.get(reverse("planning:assistant"))
         page = self.send_model(page, "就按刚才那个，但别太赶。", [("explain_multiday_request", {"reply": "已经放松节奏"})])
         self.assertEqual(len(page.context["values"]["candidate_codes"]), 3)

@@ -242,8 +242,8 @@ def candidates(request):
     ]
     for place in available:
         place.version = place.latest_version()
-    from .assistant_views import _state
-    assistant_form_key = _state(request, None)["key"]
+    from .assistant_drafts import load
+    draft = load(request, None)
     return render(
         request,
         "planning/candidates.html",
@@ -251,7 +251,8 @@ def candidates(request):
             "entries": entries,
             "available": available,
             "save_return_url": reverse("planning:candidates"),
-            "assistant_form_key": assistant_form_key,
+            "assistant_form_key": draft.state["request_keys"]["use_saved"],
+            "assistant_draft_version": draft.draft_version,
             "planning_catalogs": planning_catalogs(),
         },
     )

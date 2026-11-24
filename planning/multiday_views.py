@@ -122,7 +122,7 @@ def assistant_initial(state, catalog):
     }
 
 
-def generate_from_form(*, user, form, values):
+def generate_from_form(*, user, form, values, on_saved=None):
     data = form.cleaned_data
     candidates = list(data["candidates"])
     codes = {place.code for place in candidates}
@@ -136,15 +136,17 @@ def generate_from_form(*, user, form, values):
         "seed_routes": [seed] if seed else [],
     }
     return multiday.generate(user=user, spec=spec, origin=data["origin"], lodging=data["lodging"],
-                             candidates=candidates, request_key=data["request_key"].hex)
+                             candidates=candidates, request_key=data["request_key"].hex, on_saved=on_saved)
 
 
 @login_required
 @handle_domain_errors
 @require_http_methods(["GET", "POST"])
 def create(request):
+    from .assistant_drafts import load
+
     catalog = assistant_tools.catalog_for(None)
-    state = request.session.get("itinerary_assistant_new", {})
+    state = load(request, None).state
     form = MultiDayForm(request.POST if request.method == "POST" else None,
                         catalog=catalog, initial=assistant_initial(state, catalog))
     if request.method == "POST" and form.is_valid():

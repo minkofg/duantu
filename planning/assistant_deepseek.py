@@ -1,7 +1,10 @@
 """DeepSeek tool calls for the itinerary assistant, using the shared AI budget."""
 
 import json
+from datetime import timedelta
 from time import perf_counter
+
+from django.utils import timezone
 
 from aiadapter.client import parse_chat_body
 from aiadapter.redact import redact_mapping
@@ -13,6 +16,9 @@ from .idempotency import payload_hash
 from .models import IdempotencyRecord
 from .assistant_turn import normalize_decision, read_only_draft_explanation
 from .assistant_request import build_request, RequestCapacityError
+
+# Longer than the configured maximum transport timeout (600 seconds).
+IN_FLIGHT_MAX_AGE = timedelta(minutes=15)
 
 
 def _text(description):
@@ -186,6 +192,8 @@ def _checked(response):
         raise InvalidInput("当前请求超出助手单次处理容量，出游条件已保留。可使用下方手动条件继续规划。")
     if error == "invalid_tool":
         raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
+    if error in ("system_error", "expired"):
+        raise InvalidInput("这次助手请求已结束，已有安排已保留，请重新发送。")
     if error == "budget":
         raise BudgetExhausted("系统 AI 预算不足。")
     if error:
@@ -193,25 +201,42 @@ def _checked(response):
     return response
 
 
+def _intent_digest(intent):
+    context = intent["context"]
+    stable_context = {key: value for key, value in context.items() if key != "today"}
+    execution = stable_context.get("execution")
+    if execution is not None:
+        stable_context["execution"] = {
+            key: value for key, value in execution.items() if key != "server_time"
+        }
+    return payload_hash({**intent, "context": stable_context})
+
+
+def _finish(record, response):
+    pending = IdempotencyRecord.objects.filter(pk=record.pk, response_json={})
+    if pending.update(response_json=response):
+        return response
+    record.refresh_from_db(fields=["response_json"])
+    return record.response_json
+
+
 def interpret(*, message, context, user, trip_id, request_key):
     """Claim a request before reserving budget or making the single network call."""
     intent = {"trip": trip_id, "message": message, "context": context}
-    execution = context.get("execution")
-    if execution is not None:
-        stable_context = {key: value for key, value in context.items() if key != "today"}
-        stable_context["execution"] = {key: value for key, value in execution.items() if key != "server_time"}
-        digest = payload_hash({**intent, "context": stable_context})
-    else:
-        digest = payload_hash(intent)
+    digest = _intent_digest(intent)
     record, created = IdempotencyRecord.objects.get_or_create(
         owner=user, scope="assistant-deepseek", key=request_key, defaults={"payload_hash": digest},
     )
     if record.payload_hash != digest and record.payload_hash != payload_hash(intent):
         raise IdempotencyConflict("这次提交已经更新，请刷新后重试。")
     if not created:
-        if not record.response_json:
+        if record.response_json:
+            return _checked(record.response_json)
+        if timezone.now() - record.created_at < IN_FLIGHT_MAX_AGE:
             raise AiInFlight("助手正在处理这次请求。")
-        return _checked(record.response_json)
+        # A worker may have already sent and settled the call. Expiry closes the
+        # claim without issuing another call or modifying its ledger entry.
+        return _checked(_finish(record, {"error": "expired"}))
 
     started, observation = perf_counter(), {}
     try:
@@ -221,10 +246,10 @@ def interpret(*, message, context, user, trip_id, request_key):
             response = {"error": "unavailable"}
         else:
             response = _call(client, message=message, context=context, observation=observation)
-        record.response_json = response
-        record.save(update_fields=["response_json"])
+        response = _finish(record, response)
     except Exception:
-        management_metrics.record_assistant(record, {"error": "system_error"},
+        response = _finish(record, {"error": "system_error"})
+        management_metrics.record_assistant(record, response,
             duration_ms=round((perf_counter() - started) * 1000), observation=observation)
         raise
     management_metrics.record_assistant(record, response,

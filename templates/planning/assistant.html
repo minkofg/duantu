@@ -11,8 +11,9 @@
   </div>
   <div class="assistant-heading-actions">
     {% if not trip %}{% if chat_turns or values %}
-      <form method="post" action="{% url 'planning:assistant' %}" data-assistant-reset>
-        {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+      <form method="post" action="{% url 'planning:assistant' %}" data-assistant-submit data-assistant-reset>
+        {% csrf_token %}<input type="hidden" name="request_key" value="{{ request_keys.reset }}">
+        <input type="hidden" name="draft_version" value="{{ draft_version }}">
         <button type="submit" name="action" value="reset" class="btn btn-sm btn-outline-secondary">重新开始</button>
       </form>
     {% endif %}{% endif %}
@@ -83,8 +84,9 @@
 </div>
 {% if provider_available %}
 <div class="assistant-dock">
-<form method="post" class="assistant-composer" data-assistant-composer>
-  {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
+<form method="post" class="assistant-composer" data-assistant-submit data-assistant-composer>
+  {% csrf_token %}<input type="hidden" name="request_key" value="{{ request_keys.message }}">
+  <input type="hidden" name="draft_version" value="{{ draft_version }}">
   <label for="assistant-message" class="visually-hidden">发消息给行程助手</label>
   <textarea id="assistant-message" name="message" maxlength="1000" rows="2" required placeholder="{% if chat_turns %}继续补充，或说说想改什么{% elif trip.status == 'in_progress' %}例如：我还在动物园，预计 14:30 离开{% elif trip %}例如：预算改成 100 元{% else %}说说你想怎么安排这趟旅行…{% endif %}">{{ message_text }}</textarea>
   <button type="submit" name="action" value="message" aria-label="发送给助手">
@@ -99,5 +101,5 @@
 </section>
 
 </div>
-<script src="{% static 'travel/assistant.js' %}?v=4" defer></script>
+<script src="{% static 'travel/assistant.js' %}?v=5" defer></script>
 {% endblock %}

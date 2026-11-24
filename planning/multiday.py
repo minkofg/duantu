@@ -233,7 +233,7 @@ def _build_plan(*, user, spec, origin, lodging, candidates):
     )
 
 
-def generate(*, user, spec, origin, lodging, candidates, request_key):
+def generate(*, user, spec, origin, lodging, candidates, request_key, on_saved=None):
     payload = {**spec, "origin": origin.code, "lodging": lodging.code,
                "candidates": [place.code for place in candidates]}
     observation = None
@@ -249,6 +249,8 @@ def generate(*, user, spec, origin, lodging, candidates, request_key):
         if CatalogState.current() != plan.catalog_revision:
             raise CatalogUpdated("规划期间资料已更新，请重新生成跨日路线。")
         plan.save()
+        if on_saved is not None:
+            on_saved(plan)
         management_metrics.finish_multiday(*observation, plan=plan, duration_ms=round((perf_counter() - started) * 1000))
         return {"id": plan.pk}
 

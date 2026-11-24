@@ -14,6 +14,52 @@ const [base, username, password, bookingViewport] = process.argv.slice(2);
     const field = name => page.locator(`[name="${name}"]`);
     const action = name => page.locator(`button[name="action"][value="${name}"]`);
 
+    async function checkSubmissionLocks() {
+      const actions = ['message', 'generate', 'reset'];
+      const keys = await Promise.all(actions.map(name => action(name).locator('..')
+        .locator('[name="request_key"]').inputValue()));
+      assert.equal(new Set(keys).size, 3);
+      const assistantUrl = page.url();
+      const acknowledge = route => {
+        if (route.request().method() !== 'POST') return route.continue();
+        return route.fulfill({ status: 204 });
+      };
+      // Observe the lock when the browser serializes the native form, before the response arrives.
+      await page.evaluate(() => {
+        document.querySelectorAll('[data-assistant-submit]').forEach(form => {
+          form.addEventListener('formdata', () => {
+            const disabled = [...document.querySelectorAll('[data-assistant-submit] button:disabled')];
+            window.submittedAssistantState = {
+              readOnly: document.querySelector('textarea[name="message"]').readOnly,
+              disabled: disabled.map(button => button.value).sort(),
+            };
+          });
+        });
+      });
+      await page.route(assistantUrl, acknowledge);
+      try {
+        for (const active of actions) {
+          await field('message').fill('继续规划');
+          if (active === 'reset') page.once('dialog', dialog => dialog.accept());
+          const [response] = await Promise.all([
+            page.waitForResponse(res => res.url() === assistantUrl && res.request().method() === 'POST'),
+            action(active).click(),
+          ]);
+          assert.equal(new URLSearchParams(response.request().postData()).get('action'), active);
+          const locked = await page.evaluate(() => window.submittedAssistantState);
+          assert.equal(locked.readOnly, true);
+          for (const other of actions.filter(name => name !== active)) {
+            assert.ok(locked.disabled.includes(other), `${other} stays locked while submitting ${active}`);
+          }
+          await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow')));
+          assert.equal(await field('message').evaluate(input => input.readOnly), false);
+          for (const name of actions) assert.equal(await action(name).isEnabled(), true);
+        }
+      } finally {
+        await page.unroute(assistantUrl, acknowledge);
+      }
+    }
+
     await page.goto(base);
     await submit(page.getByRole('link', { name: '开始我的行程' }));
     await field('username').fill(username);
@@ -44,6 +90,7 @@ const [base, username, password, bookingViewport] = process.argv.slice(2);
       assert.match(await card.innerText(), /已确认预约 · 2026-11-28/);
       assert.match(await card.innerText(), /已确认预约 · 2026-11-29/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await checkSubmissionLocks();
       await submit(generate);
       assert.match(page.url(), /\/multiday\/\d+\/$/);
       await page.getByText('湖南省博物馆', { exact: true }).first().waitFor();

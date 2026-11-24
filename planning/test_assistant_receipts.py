@@ -13,6 +13,7 @@ from django.urls import reverse
 from . import test_assistant as support
 from .assistant_turn import normalize_decision
 from .test_realdata_business_v8 import ORIGIN, TEST_PASSWORD, V8ImportedCatalogMixin
+from .testutils import assistant_draft_for
 
 
 class BudgetReceiptTests(SimpleTestCase):
@@ -67,7 +68,7 @@ class AssistantReceiptTests(V8ImportedCatalogMixin, TestCase):
             return {"tool": "chat", "arguments": {"reply": "查询结果已经保留。"}}
         with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
             page = self.client.post(reverse("planning:assistant"), {"action": "message",
-                "request_key": page.context["form_key"], "message": "你刚才查到了什么？"})
+                "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"], "message": "你刚才查到了什么？"})
         self.assertFalse(page.context.get("error"))
 
     def test_unchanged_request_has_its_own_visible_reply(self):
@@ -86,8 +87,8 @@ class AssistantReceiptTests(V8ImportedCatalogMixin, TestCase):
             return {"tool": "chat", "arguments": {"reply": "我会按实际条件说明。"}}
         with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
             self.client.post(reverse("planning:assistant"), {"action": "message",
-                "request_key": page.context["form_key"], "message": "你先说说为什么这么安排。"})
-        state = self.client.session["itinerary_assistant_new"]
+                "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"], "message": "你先说说为什么这么安排。"})
+        state = assistant_draft_for(self.client).state
         self.assertNotIn("daily_depart", state["multiday"])
 
     def test_explanation_distinguishes_first_departure_from_daily_defaults(self):

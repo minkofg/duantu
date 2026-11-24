@@ -85,12 +85,13 @@ class MultiDayPlanningTests(V8ImportedCatalogMixin, TestCase):
 
         first = days[0]
         assistant = reverse("planning:assistant_trip", args=[first.pk])
-        key = self.client.get(assistant).context["form_key"]
+        page = self.client.get(assistant)
         with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
             "tool": "revise_trip", "arguments": {"trip_date": "2026-11-15"},
         })):
             amended = self.client.post(assistant, {
-                "action": "message", "request_key": key, "message": "把这一天改到2026-11-15",
+                "action": "message", "request_key": page.context["request_keys"]["message"],
+                "draft_version": page.context["draft_version"], "message": "把这一天改到2026-11-15",
             })
         self.assertContains(amended, "每日日期随跨日行程固定。")
         from . import services

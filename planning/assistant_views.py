@@ -4,10 +4,8 @@ import re
 from types import SimpleNamespace
 from datetime import date
 from copy import deepcopy
-from uuid import uuid4
-
-from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
@@ -19,7 +17,8 @@ from catalog.reservations import reservation_entry
 from maps.panels import panel_context
 from sharing.services import publishable_plan
 
-from . import assistant_plans as plans, assistant_tools as tools, multiday_views, services, saved_places
+from . import assistant_drafts as drafts, assistant_plans as plans, assistant_tools as tools
+from . import multiday_views, services, saved_places
 from .assistant_turn import saved_required_all
 from .errors import CatalogUpdated, DomainError, InvalidInput
 from .guided_views import _map_payload
@@ -31,26 +30,6 @@ from .shortcuts import handle_domain_errors, hhmm_field
 KEEP_ROUTE = re.compile(r"(?:请)?(?:撤销(?:刚才的|这次)?调整|取消(?:刚才的|这次)?调整|"
                         r"(?:还是)?(?:保留|按|照)(?:原(?:来)?(?:的)?|原先的)(?:路线|安排)(?:走)?|"
                         r"(?:还是)?(?:不调整|不改了|不跳过了|不要跳过))[。！!\s]*")
-
-
-def _session_key(trip):
-    return f"itinerary_assistant_{trip.pk if trip else 'new'}"
-
-
-def _state(request, trip):
-    state = request.session.get(_session_key(trip))
-    revision = trip.revision if trip else None
-    if state is None or state["revision"] != revision:
-        history = {}
-        if state and trip and trip.status in (TripStatus.IN_PROGRESS, TripStatus.FINISHED):
-            history = {key: state[key] for key in ("chat_turns", "recent_messages") if key in state}
-        state = {
-            **history,
-            "values": tools.trip_values(trip), "revision": revision, "key": uuid4().hex,
-            "show_conditions": bool(trip and trip.status == TripStatus.NOT_STARTED),
-        }
-        request.session[_session_key(trip)] = state
-    return state
 
 
 def _read_form(post, state, catalog, *, confirm=False):
@@ -301,21 +280,23 @@ def _display_conditions(context, state, catalog):
     places = catalog.get("attractions", [])
     _, reservation_blocked = tools.reservation_review(values, places)
     dates = state.get("multiday")
-    assisted = state.get("assisted", False) or bool(dates)
+    assisted = state.get("assisted", False) or bool(dates or state.get("search_retry"))
     if dates:
         chat_missing, _, reservation_blocked = tools.multiday_status(state, places)
         if not context.get("multiday_form"):
             context["multiday_form"] = multiday_views.MultiDayForm(
-                catalog=catalog, initial={**multiday_views.assistant_initial(state, catalog), "request_key": state["key"]},
+                catalog=catalog, initial={**multiday_views.assistant_initial(state, catalog),
+                                          "request_key": state["request_keys"]["generate"]},
             )
     context.update(
-        values=values, form_key=state["key"], show_conditions=state["show_conditions"],
+        values=values, request_keys=state["request_keys"], show_conditions=state["show_conditions"],
         missing=list(dict.fromkeys([*tools.missing_conditions(values), *tools.pending_labels(state)])),
         missing_keys=[key for key in tools.REQUIRED if not values.get(key) or key in state.get("uncertain_fields", [])],
         suggested=state.get("suggested", []), assisted=assisted,
         chat_turns=state.get("chat_turns", []),
         multiday=dates,
         can_generate=assisted and not chat_missing and not reservation_blocked,
+        retry_search=bool(state.get("search_retry")),
         origins=catalog.get("origins", []), tags=Tag.objects.filter(is_active=True),
         rest_slots=values.get("rest_slots", [
             (tools.clock(start), tools.clock(end)) for start, end, _ in values.get("rest_intervals", [])
@@ -427,37 +408,46 @@ def _chat_reply(tool, context, state, catalog):
 @require_http_methods(["GET", "POST"])
 def assistant(request, pk=None):
     trip = services.get_own_trip(request.user, pk) if pk else None
-    state = _state(request, trip)
+    try:
+        return _assistant_page(request, trip, submit=request.method == "POST")
+    except drafts.DraftConflict as exc:
+        if trip:
+            trip = services.get_own_trip(request.user, pk)
+        return _assistant_page(request, trip, submit=False, error=exc.message)
+
+
+def _assistant_page(request, trip, *, submit, error=None):
+    draft = drafts.load(request, trip)
+    state = deepcopy(draft.state)
     catalog = tools.catalog_for(trip)
     places = catalog.get("attractions", [])
     for place in places:
         place.version = place.latest_version()
     editable = not trip or trip.status == TripStatus.NOT_STARTED
     context = {"trip": trip, "editable": editable, "provider_available": tools.provider_available(),
-               "manual_open": request.method == "GET" and request.GET.get("local") == "1"}
-    if request.method == "GET" and editable:
+               "manual_open": request.method == "GET" and request.GET.get("local") == "1", "error": error}
+    if not submit and editable:
         if request.GET.get("local") == "1":
             state["show_conditions"] = True
         elif not trip and not any(state["values"].values()):
             state["show_conditions"] = False
-    if request.method == "POST":
+    if submit:
         action = request.POST.get("action")
         message = request.POST.get("message", "").strip()
         if action == "use_saved":
             message = "按我收藏的景点安排。"
         context["message_text"] = message
         posted_key = request.POST.get("request_key")
-        if posted_key and posted_key == state.get("last_generation_key"):
+        if action == "generate" and posted_key and posted_key == state.get("last_generation_key"):
             if state.get("result_multiday_id"):
                 return redirect("planning:multiday_detail", pk=state["result_multiday_id"])
             return redirect("planning:guided_result", pk=state["result_trip_id"])
         if trip and action == "generate" and posted_key and posted_key == state.get("pending", {}).get("key"):
-            return redirect("planning:assistant_preview", pk=pk)
+            return redirect("planning:assistant_preview", pk=trip.pk)
+        drafts.validate(draft, request.POST, action)
         try:
-            if posted_key != state["key"]:
-                raise InvalidInput("页面已更新，请核对后再提交。")
             if action == "reset" and not trip:
-                request.session.pop(_session_key(None), None)
+                drafts.commit(draft, drafts.empty_state(None))
                 return redirect("planning:assistant")
             if action == "generate" and tools.blocking_fields(state) and not any(
                 key in request.POST for key in ("condition_form", "multiday_form")
@@ -477,15 +467,15 @@ def assistant(request, pk=None):
                     context.update(multiday_form=form, manual_open=True)
                 if not form.is_valid():
                     raise InvalidInput("请核对" + "、".join(form.fields[key].label for key in form.errors if key in form.fields) + "。")
-                plan = multiday_views.generate_from_form(user=request.user, form=form, values=state["values"])
-                request.session[_session_key(None)] = {
-                    "values": {}, "revision": None, "show_conditions": False, "key": uuid4().hex,
-                    "last_generation_key": posted_key, "result_multiday_id": plan.pk,
-                }
+                plan = multiday_views.generate_from_form(
+                    user=request.user, form=form, values=state["values"],
+                    on_saved=lambda plan: drafts.commit(draft, _generation_result(posted_key, result_multiday_id=plan.pk)),
+                )
                 return redirect("planning:multiday_detail", pk=plan.pk)
             values = state["values"]
             if editable and "condition_form" in request.POST:
                 context["manual_open"] = action != "message"
+                state["show_conditions"] = True
                 values = _read_form(request.POST, state, catalog, confirm=action == "generate")
                 if trip:
                     services.validate_condition_date(trip, values.get("trip_date"))
@@ -500,7 +490,7 @@ def assistant(request, pk=None):
                     _dispatch(request, trip, state, catalog, "explain_multiday_request", {
                         "departure_date": values.get("trip_date"), "return_date": return_date,
                     }, context)
-                    return _render(request, trip, state, catalog, context, rotate_key=True)
+                    return _render(request, draft, trip, state, catalog, context, commit=True)
             if action in ("message", "use_saved"):
                 if not 1 <= len(message) <= 1000:
                     raise InvalidInput("请输入 1 至 1000 字的需求。")
@@ -556,7 +546,7 @@ def assistant(request, pk=None):
                     recommendation = {key: arguments[key] for key in ("recommended_codes", "seed_order")
                                       if key in arguments}
                     _dispatch(request, trip, state, catalog, tool, recommendation, context)
-                    return _render(request, trip, state, catalog, context, rotate_key=True)
+                    return _render(request, draft, trip, state, catalog, context, commit=True)
                 interests = set(values.get("interest_tags", []))
                 preferred = [p.code for p in catalog.get("attractions", []) if interests.intersection(
                     tag.name for tag in p.tags.all()
@@ -570,7 +560,7 @@ def assistant(request, pk=None):
                 state.pop("pending", None)
             elif action == "generate" and editable:
                 if "condition_form" not in request.POST:
-                    if not state.get("assisted"):
+                    if not (state.get("assisted") or state.get("search_retry")):
                         raise InvalidInput("请先告诉我你的出游需求。")
                     values = tools.chat_values(values)
                     if tools.reservation_review(values, places)[1]:
@@ -582,33 +572,43 @@ def assistant(request, pk=None):
                         trip=trip, values=values, key=posted_key, assisted=state.get("assisted", False),
                         revision=state["revision"],
                     )
-                    state["key"] = uuid4().hex
-                    request.session[_session_key(trip)] = state
-                    return redirect("planning:assistant_preview", pk=pk)
-                new_pk, search_error = plans.create_new_preview(
-                    user=request.user, values=values, key=posted_key, assisted=state.get("assisted", False)
-                )
+                    drafts.commit(draft, state)
+                    return redirect("planning:assistant_preview", pk=trip.pk)
+                assisted = state.get("assisted", False)
+                with transaction.atomic():
+                    saved = plans.bind_new_trip(user=request.user, values=values, key=posted_key,
+                                                retry=state.get("search_retry"))
+                    state["search_retry"] = saved
+                    drafts.commit(draft, state)
+                search_error = plans.search_new_trip(user=request.user, values=values, key=posted_key,
+                                                     assisted=assisted, saved=saved)
                 if search_error:
-                    messages.warning(request, search_error)
-                request.session[_session_key(None)] = {
-                    "values": {}, "revision": None, "show_conditions": False, "key": uuid4().hex,
-                    "last_generation_key": posted_key, "result_trip_id": new_pk,
-                }
-                return redirect("planning:guided_result", pk=new_pk)
+                    version = draft.draft_version
+                    draft.refresh_from_db()
+                    if draft.draft_version != version:
+                        raise drafts.DraftConflict()
+                    context["error"] = search_error
+                    return _render(request, draft, trip, draft.state, catalog, context)
+                drafts.commit(draft, _generation_result(posted_key, result_trip_id=saved["trip_id"]))
+                return redirect("planning:guided_result", pk=saved["trip_id"])
             else:
                 raise InvalidInput("请选择当前行程可用的操作。")
         except tools.AssistantUnavailable:
             context["error"] = ("助手暂不可用。你可以继续填写条件，用本地算法规划。" if editable else
                                 "助手暂不可用。可以返回行程，手动操作。")
             state["show_conditions"] = editable
+        except drafts.DraftConflict:
+            raise
         except DomainError as exc:
             context["error"] = exc.message
-    return _render(request, trip, state, catalog, context, rotate_key=request.method == "POST")
+    return _render(request, draft, trip, state, catalog, context, commit=submit)
 
 
-def _render(request, trip, state, catalog, context, *, rotate_key):
-    if rotate_key:
-        state["key"] = uuid4().hex
+def _generation_result(key, **result):
+    return {**drafts.empty_state(None), "last_generation_key": key, **result}
+
+
+def _render(request, draft, trip, state, catalog, context, *, commit=False):
     if trip and "adjust" in state and "adjustment" not in context and trip.status == TripStatus.IN_PROGRESS:
         context["adjustment"] = _adjust_context(request, trip, state["adjust"])
     if "place_results" in context:
@@ -629,13 +629,16 @@ def _render(request, trip, state, catalog, context, *, rotate_key):
                          if place["code"] == facts["reported_location_code"]), facts["reported_location_code"])
             context["execution_summary"] += f"上次确认的位置：{name}。"
         context["execution_summary"] += "可以告诉我要调整哪处景点或返程安排。"
+    if commit:
+        drafts.commit(draft, state)
+        state = draft.state
     _display_conditions(context, state, catalog)
-    request.session[_session_key(trip)] = state
+    context["draft_version"] = draft.draft_version
     return render(request, "planning/assistant.html", context)
 
 
 def _pending(request, trip):
-    return request.session.get(_session_key(trip), {}).get("pending")
+    return drafts.load(request, trip).state.get("pending")
 
 
 @login_required
