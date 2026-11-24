@@ -201,13 +201,15 @@ def _checked(response):
     return response
 
 
-def _intent_digest(message, trip_id, context):
+def _intent_digest(intent):
+    context = intent["context"]
     stable_context = {key: value for key, value in context.items() if key != "today"}
-    if "execution" in stable_context:
+    execution = stable_context.get("execution")
+    if execution is not None:
         stable_context["execution"] = {
-            key: value for key, value in stable_context["execution"].items() if key != "server_time"
+            key: value for key, value in execution.items() if key != "server_time"
         }
-    return payload_hash({"trip": trip_id, "message": message, "context": stable_context})
+    return payload_hash({**intent, "context": stable_context})
 
 
 def _finish(record, response):
@@ -220,11 +222,12 @@ def _finish(record, response):
 
 def interpret(*, message, context, user, trip_id, request_key):
     """Claim a request before reserving budget or making the single network call."""
-    digest = _intent_digest(message, trip_id, context)
+    intent = {"trip": trip_id, "message": message, "context": context}
+    digest = _intent_digest(intent)
     record, created = IdempotencyRecord.objects.get_or_create(
         owner=user, scope="assistant-deepseek", key=request_key, defaults={"payload_hash": digest},
     )
-    if record.payload_hash != digest:
+    if record.payload_hash != digest and record.payload_hash != payload_hash(intent):
         raise IdempotencyConflict("这次提交已经更新，请刷新后重试。")
     if not created:
         if record.response_json:

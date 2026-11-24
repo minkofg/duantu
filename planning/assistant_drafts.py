@@ -18,8 +18,12 @@ class DraftConflict(StaleRevision):
         super().__init__(STALE_DRAFT)
 
 
-def empty_state(trip):
+def empty_state(trip, previous=None):
+    history = {}
+    if previous and trip and trip.status in (TripStatus.IN_PROGRESS, TripStatus.FINISHED):
+        history = {key: previous[key] for key in ("chat_turns", "recent_messages") if key in previous}
     return {
+        **history,
         "values": trip_values(trip), "revision": trip.revision if trip else None,
         "show_conditions": bool(trip and trip.status == TripStatus.NOT_STARTED),
     }
@@ -28,7 +32,7 @@ def empty_state(trip):
 def load(request, trip):
     slot = trip.pk if trip else 0
     legacy = request.session.get(f"itinerary_assistant_{slot or 'new'}")
-    initial = empty_state(trip)
+    initial = empty_state(trip, legacy)
     if legacy and legacy.get("revision") == initial["revision"]:
         initial.update(legacy)
     draft, _ = AssistantDraft.objects.get_or_create(
@@ -37,7 +41,7 @@ def load(request, trip):
     )
     if trip and draft.state["revision"] != trip.revision:
         try:
-            commit(draft, empty_state(trip))
+            commit(draft, empty_state(trip, draft.state))
         except DraftConflict:
             draft.refresh_from_db()
     return draft

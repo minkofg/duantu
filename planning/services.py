@@ -111,15 +111,19 @@ def default_condition_input(*, trip: Trip) -> dict:
     }
 
 
+def validate_condition_date(trip: Trip, trip_date) -> None:
+    if trip.multiday_id and trip_date is not None and str(trip_date) != str(trip.trip_date):
+        raise InvalidInput("每日日期随跨日行程固定。")
+
+
 def parse_condition_input(*, trip: Trip, data: dict, trip_date=None) -> dict:
     """校验并规范化一份待确认条件；不写库。`trip_date` 为本次要确认的日期（默认沿用行程日期）。"""
 
     from .dates import planning_date
     trip_date = planning_date(trip_date if trip_date is not None else trip.trip_date)
+    validate_condition_date(trip, trip_date)
     origin_filter = {"kind": "origin"}
     if trip.multiday_id:
-        if trip_date is not None and str(trip_date) != str(trip.trip_date):
-            raise InvalidInput("每日日期随跨日行程固定。")
         parent = trip.multiday
         origin_filter = {"pk": parent.origin_id if trip.trip_date == parent.start_date else parent.lodging_id}
     origin = (
@@ -284,6 +288,7 @@ def confirm_conditions(
     with transaction.atomic():
         trip.claim_write(expected_revision)
         trip.refresh_from_db()
+        validate_condition_date(trip, trip_date)
         if trip.status == TripStatus.FINISHED:
             raise StateNotAllowed("已结束行程不能修改条件。")
         if trip_date is not None and str(trip_date) != str(trip.trip_date):
@@ -332,8 +337,7 @@ def update_trip_basics(*, trip: Trip, expected_revision: int, name: str, trip_da
         if trip.status != TripStatus.NOT_STARTED:
             raise StateNotAllowed("执行中或已结束的行程不能修改名称与日期。")
         date_changed = trip.trip_date != trip_date
-        if date_changed and trip.multiday_id:
-            raise InvalidInput("每日日期随跨日行程固定。")
+        validate_condition_date(trip, trip_date)
         trip.name = clean_name
         trip.trip_date = trip_date
         trip.save(update_fields=["name", "trip_date", "updated_at"])
@@ -385,31 +389,38 @@ def save_draft_order(*, trip: Trip, expected_revision: int, order: list[str], mo
 # --------------------------------------------------------------------------- #
 
 
-def create_preview(*, trip: Trip, expected_revision: int, order: list[str], request_key: str | None = None) -> Preview:
+def create_preview(*, trip: Trip, expected_revision: int, order: list[str],
+                   request_key: str | None = None, adjustment: dict | None = None) -> Preview:
     """核算并生成预览；预览不覆盖当前采用计划。"""
-
-    condition = trip.current_condition
-    if condition is None:
-        raise InvalidInput("请先确认条件。")
-
-    codes = [str(code) for code in order]
-    if len(set(codes)) != len(codes):
-        raise InvalidInput("顺序中不能出现重复景点。")
-    if not set(codes) <= set(condition.candidate_codes):
-        raise InvalidInput("顺序只能包含本次确认的候选景点。")
-
-    mode = MODE_REMAINING if trip.status == TripStatus.IN_PROGRESS else MODE_INITIAL
-    extra = [trip.reported_location] if trip.reported_location_id else []
-    in_progress = trip.status == TripStatus.IN_PROGRESS
 
     def prepare():
         # 核算仍在事务外；执行页重投可以直接返回已生成的预览。
+        calculation_trip = trip
+        codes = [str(code) for code in order]
+        position = None
+        if adjustment is not None:
+            from execution.adjustment import prepare_adjustment, projected_trip
+
+            trip.refresh_from_db()
+            if trip.revision != expected_revision:
+                raise StaleRevision("行程已更新，请基于最新进度重新调整。")
+            codes, position = prepare_adjustment(trip, adjustment)
+            calculation_trip = projected_trip(trip, position)
+        condition = trip.current_condition
+        if condition is None:
+            raise InvalidInput("请先确认条件。")
+        if len(set(codes)) != len(codes):
+            raise InvalidInput("顺序中不能出现重复景点。")
+        if not set(codes) <= set(condition.candidate_codes):
+            raise InvalidInput("顺序只能包含本次确认的候选景点。")
+        in_progress = trip.status == TripStatus.IN_PROGRESS
+        mode = MODE_REMAINING if in_progress else MODE_INITIAL
         result, snapshot, extra_conflicts = run_calculation(
-            trip=trip,
+            trip=calculation_trip,
             condition=condition,
             order=codes,
             mode=mode,
-            extra_places=extra,
+            extra_places=[calculation_trip.reported_location] if calculation_trip.reported_location_id else [],
             frozen_versions=trip.frozen_versions if in_progress else None,
             frozen_legs=trip.frozen_legs if in_progress else None,
             frozen_tags=trip.frozen_tags if in_progress else None,
@@ -422,18 +433,37 @@ def create_preview(*, trip: Trip, expected_revision: int, order: list[str], requ
             dataset_note=dataset_public_note(condition.origin.dataset),
         )
 
-        return snapshot, payload
+        if position is not None:
+            payload["adjustment_position"] = position
+        return condition, codes, mode, snapshot, payload
 
     def save(prepared):
-        snapshot, payload = prepared
+        condition, codes, mode, snapshot, payload = prepared
+        expected_status = TripStatus.IN_PROGRESS if mode == MODE_REMAINING else TripStatus.NOT_STARTED
         with transaction.atomic():
-            trip.claim_write(expected_revision)
+            revision = expected_revision
+            if adjustment is None:
+                trip.claim_write(expected_revision)
+                revision = trip.revision
+            # 对调整请求先写预览行，取得 SQLite 写锁后再读取行程修订号。
+            preview = Preview.objects.create(
+                trip=trip,
+                condition_version=condition,
+                mode=mode,
+                order=codes,
+                trip_revision=revision,
+                catalog_revision=snapshot.catalog_revision,
+                used_versions=snapshot.used_versions,
+                used_legs=snapshot.used_legs,
+                result_snapshot=payload,
+                is_valid=True,
+            )
             trip.refresh_from_db()
+            if trip.revision != preview.trip_revision:
+                raise StaleRevision("行程已更新，请基于最新进度重新核算。")
             if trip.current_condition_id != condition.pk:
                 raise StateNotAllowed("条件已变更，请基于最新条件重新核算。")
-            if in_progress and trip.status != TripStatus.IN_PROGRESS:
-                raise StateNotAllowed("行程状态已变化，请重新核算。")
-            if not in_progress and trip.status != TripStatus.NOT_STARTED:
+            if trip.status != expected_status:
                 raise StateNotAllowed("行程状态已变化，请重新核算。")
             if CatalogState.current() != snapshot.catalog_revision:
                 raise CatalogUpdated(
@@ -441,28 +471,18 @@ def create_preview(*, trip: Trip, expected_revision: int, order: list[str], requ
                     preview_catalog=snapshot.catalog_revision,
                     current_catalog=CatalogState.current(),
                 )
-            preview = Preview.objects.create(
-                trip=trip,
-                condition_version=condition,
-                mode=mode,
-                order=codes,
-                # 记录预览有效的行程修订号（取得写入资格之后的值）：此后任何写入都会让它失效
-                trip_revision=trip.revision,
-                catalog_revision=snapshot.catalog_revision,
-                used_versions=snapshot.used_versions,
-                used_legs=snapshot.used_legs,
-                result_snapshot=payload,
-                is_valid=True,
+            trip.previews.filter(is_valid=True).exclude(pk=preview.pk).update(
+                is_valid=False, invalid_reason="已有更新的预览",
             )
-            trip.invalidate_previews("已有更新的预览")
-            Preview.objects.filter(pk=preview.pk).update(is_valid=True, invalid_reason="")
-            preview.refresh_from_db()
         return {"preview_id": preview.pk}
 
     if request_key:
+        scope = "execution-adjustment" if adjustment is not None else "execution-preview"
+        intent = ({"adjustment": adjustment} if adjustment is not None else
+                  {"order": [str(code) for code in order], "revision": expected_revision})
         response, _ = run_idempotent(
-            owner=trip.owner, scope=f"execution-preview:{trip.pk}", key=request_key,
-            payload={"order": codes, "revision": expected_revision}, prepare=prepare, action=save,
+            owner=trip.owner, scope=f"{scope}:{trip.pk}", key=request_key,
+            payload=intent, prepare=prepare, action=save,
         )
     else:
         response = save(prepare())
@@ -511,11 +531,18 @@ def _verify_adoption(*, trip, preview, condition, revision_at_start=None) -> dic
         revision_at_start = CatalogState.current()
     in_progress = trip.status == TripStatus.IN_PROGRESS
     order = list(preview.order)
+    position = preview.result_snapshot.get("adjustment_position")
+    calculation_trip = trip
+    if position is not None:
+        from execution.adjustment import projected_trip
+
+        calculation_trip = projected_trip(trip, position)
     result, snapshot, extra_conflicts = run_calculation(
-        trip=trip,
+        trip=calculation_trip,
         condition=condition,
         order=order,
         mode=preview.mode,
+        extra_places=[calculation_trip.reported_location] if position is not None else [],
         frozen_versions=trip.frozen_versions if in_progress else None,
         frozen_legs=trip.frozen_legs if in_progress else None,
         frozen_tags=trip.frozen_tags if in_progress else None,
@@ -560,6 +587,7 @@ def _verify_adoption(*, trip, preview, condition, revision_at_start=None) -> dic
         "snapshot": snapshot,
         "payload": payload,
         "trip_revision": trip.revision,
+        "adjustment_position": position,
     }
 
 
@@ -578,6 +606,11 @@ def _do_adopt(*, prepared: dict) -> dict:
         # CAS 取得写资格后，逐项比较这次核算所绑定的依据是否还是同一份
         if trip.current_condition_id != condition.pk:
             raise StateNotAllowed("条件已变化，请重新核算并采用。")
+        position = prepared.get("adjustment_position")
+        if position is not None:
+            preview.refresh_from_db(fields=["is_valid", "invalid_reason"])
+            if not preview.is_valid:
+                raise PreviewInvalid(preview.invalid_reason)
         problems = dependency_problems(
             trip=trip,
             used_versions=snapshot.used_versions,
@@ -613,7 +646,12 @@ def _do_adopt(*, prepared: dict) -> dict:
             result_snapshot=prepared["payload"],
         )
         trip.adopted_plan = plan
-        trip.save(update_fields=["adopted_plan", "updated_at"])
+        fields = ["adopted_plan", "updated_at"]
+        if position is not None:
+            for field, value in position.items():
+                setattr(trip, field, value)
+            fields.extend(position)
+        trip.save(update_fields=fields)
         trip.invalidate_previews("已被新的采用替代")
     return {
         "ok": True,
@@ -628,7 +666,7 @@ def _ensure_preview_usable(trip: Trip, preview: Preview, expected_revision: int)
 
     if not preview.is_valid:
         raise PreviewInvalid(preview.invalid_reason or "该预览已失效，不能采用。")
-    if preview.trip_revision != expected_revision:
+    if preview.trip_revision != expected_revision or trip.revision != expected_revision:
         raise PreviewInvalid(
             "预览基于更早的行程状态，页面已过期，不能采用。",
             preview_revision=preview.trip_revision,

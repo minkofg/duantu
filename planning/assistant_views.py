@@ -1,5 +1,6 @@
 """Itinerary assistant pages and the explicit confirmation boundary."""
 
+import re
 from types import SimpleNamespace
 from datetime import date
 from copy import deepcopy
@@ -24,6 +25,11 @@ from .guided_views import _map_payload
 from .models import Trip, TripStatus
 from .presentation import route_cards, route_feedback
 from .shortcuts import handle_domain_errors, hhmm_field
+
+
+KEEP_ROUTE = re.compile(r"(?:请)?(?:撤销(?:刚才的|这次)?调整|取消(?:刚才的|这次)?调整|"
+                        r"(?:还是)?(?:保留|按|照)(?:原(?:来)?(?:的)?|原先的)(?:路线|安排)(?:走)?|"
+                        r"(?:还是)?(?:不调整|不改了|不跳过了|不要跳过))[。！!\s]*")
 
 
 def _read_form(post, state, catalog, *, confirm=False):
@@ -134,6 +140,9 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         context["chat_reply"] = reply.strip()
     elif tool == "explain_multiday_request":
         if trip:
+            for field in ("trip_date", "departure_date", "return_date"):
+                if arguments.get(field):
+                    services.validate_condition_date(trip, arguments[field])
             raise InvalidInput("请从「开始规划」创建新的跨日行程。")
         old = state.get("multiday", {})
         locations = {place.code for key in ("origins", "attractions") for place in catalog.get(key, [])}
@@ -204,9 +213,12 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             )
             context["query_empty"] = "" if context["trip_results"] else "你目前没有正在进行的行程。"
         else:
-            context["adjustment"] = _adjust_context(request, trip, arguments)
-            state["adjust"] = {key: arguments[key] for key in
-                               ("location_code", "adjust_time", "adjust_leave", "skip_codes") if key in arguments}
+            adjustment = {**state.get("adjust", {}), **{
+                key: arguments[key] for key in ("location_code", "adjust_time", "adjust_leave", "skip_codes")
+                if key in arguments
+            }}
+            context["adjustment"] = _adjust_context(request, trip, adjustment)
+            state["adjust"] = adjustment
     elif tool == "open_publish_preview":
         if not trip:
             rows = list(_trip_matches(request.user, {}))
@@ -231,6 +243,8 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             plans.check_editable(trip, state["revision"])
         before = state["values"]
         updated = tools.plan_suggestion(arguments, before, catalog)
+        if trip:
+            services.validate_condition_date(trip, updated.get("trip_date"))
         uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
         if "trip_date" in uncertain and before.get("trip_date"):
             state["date_before_clarification"] = before["trip_date"]
@@ -463,6 +477,8 @@ def _assistant_page(request, trip, *, submit, error=None):
                 context["manual_open"] = action != "message"
                 state["show_conditions"] = True
                 values = _read_form(request.POST, state, catalog, confirm=action == "generate")
+                if trip:
+                    services.validate_condition_date(trip, values.get("trip_date"))
                 state["suggested"] = [key for key in state.get("suggested", [])
                                       if values.get(key) == state["values"].get(key)]
                 state["values"] = values
@@ -481,6 +497,9 @@ def _assistant_page(request, trip, *, submit, error=None):
                 confirmation = tools.confirm_required_reservations(message, state, places) if editable else None
                 if action == "use_saved":
                     tool, arguments = "use_saved_places", {}
+                elif trip and trip.status == TripStatus.IN_PROGRESS and KEEP_ROUTE.fullmatch(message):
+                    state.pop("adjust", None)
+                    tool, arguments = "chat", {"reply": "已取消这次调整，保留当前路线。"}
                 elif confirmation is not None:
                     tool, arguments = confirmation
                 else:
@@ -618,12 +637,16 @@ def _render(request, draft, trip, state, catalog, context, *, commit=False):
     return render(request, "planning/assistant.html", context)
 
 
+def _pending(request, trip):
+    return drafts.load(request, trip).state.get("pending")
+
+
 @login_required
 @handle_domain_errors
 @require_http_methods(["GET", "POST"])
 def staged_result(request, pk):
     trip = services.get_own_trip(request.user, pk)
-    pending = drafts.load(request, trip).state.get("pending")
+    pending = _pending(request, trip)
     if request.method == "POST":
         key = request.POST.get("preview_key", "")
         if len(key) != 32:
