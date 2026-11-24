@@ -14,7 +14,7 @@ SCALAR_FIELDS = (
 LIST_FIELDS = (
     "candidate_codes", "must_visit_codes", "interest_tags", "recommended_codes",
     "reservation_codes", "reservation_lines", "seed_order",
-    "excluded_codes",
+    "excluded_codes", "undated_reservation_codes",
 )
 FIELD_LABELS = {
     "trip_mode": "单日还是跨日", "trip_date": "出游日期", "departure_date": "出发日期",
@@ -33,19 +33,35 @@ CLOCK = re.compile(
     r"(?P<hour>\d{1,2}|[零〇一二两三四五六七八九十]+)"
     r"(?:(?:[:：])(?P<minute>\d{2})(?::(?P<second>\d{2}))?|[点时](?P<half>半)?(?P<minutes>\d{1,2})?分?)"
 )
-DATE_TEXT = re.compile(r"(?:\d{4}-\d{1,2}-\d{1,2}|(?:(?:\d{4})年)?(?:(?:\d{1,2})月)?\d{1,2}[日号])")
+DATE_TEXT = re.compile(r"(?:\d{4}-\d{1,2}-\d{1,2}|(?:\d{4}\s*年\s*)?(?:\d{1,2}\s*月\s*)?\d{1,2}\s*[日号])")
 DATE_RANGE = re.compile(
-    r"(?:(?P<year>\d{4})年)?(?P<month>\d{1,2})月(?P<start>\d{1,2})[日号]?"
-    r"\s*(?:到|至|[—–~～])\s*(?:(?P<end_month>\d{1,2})月)?(?P<end>\d{1,2})[日号]"
+    r"(?:(?P<year>\d{4})\s*年\s*)?(?P<month>\d{1,2})\s*月\s*(?P<start>\d{1,2})\s*[日号]?"
+    r"\s*(?:到|至|[—–~～])\s*(?:(?P<end_month>\d{1,2})\s*月\s*)?(?P<end>\d{1,2})\s*[日号]"
 )
-CHANGE = re.compile(r"改|调整|换|设为|变成")
-RETURN_VERB = r"回来|回到|回去|返回|返程|回程"
+RETURN_VERB = r"回来|回到|回去|返回|返程|回程|回(?=$|[。！!\s])"
 RELATIVE_DAY_OFFSETS = {
     "明天": 1, "后天": 2, "大后天": 3,
     "次日": 1, "隔天": 1, "第二天": 1, "第2天": 1, "第三天": 2, "第3天": 2, "第四天": 3, "第4天": 3,
 }
-_BOOKING_QUERY = re.compile(r"[？?]|吗|能否|能不能|是否|查一下|查查|查询|查看")
+_BOOKING_QUERY = re.compile(r"[？?]|吗|能否|能不能|是否|查一下|查查|查询|查看|还能约|能约到")
 _BOOKING_CANCELLATION = re.compile(r"取消(?:了)?[^，,。；;]*预约|预约(?:已|已经)?取消|(?:还)?(?:没有|没|未)(?:预约|约上)(?:成功)?")
+CLAUSE_BREAK = re.compile(r"[，,。；;！!\n]|(?<=[？?])")
+QUERY = re.compile(r"^(?:(?:请|帮我|顺便|先|再)\s*)*查|^请问|开不开|能不能|能否|是否|"
+                   r"(?:多少钱|票价多少|几点开|怎么预约|吗)[？?]?$|[？?]$")
+HESITATION = re.compile(r"可能|也许|要不要|或者|也行")
+NEGATED_EDIT = re.compile(r"(?:不(?:要|用|必|需要)|别|先不)(?:修改|更改|调整|改|换|取消|加上|移除|删)")
+DATE_SIGNAL = re.compile(rf"{DATE_TEXT.pattern}|今天|明天|后天|(?:周|星期|礼拜)[一二三四五六日天]|日期|[一二两三四五六七八九\d]+天")
+BOOKING_FIELDS = {"reservation_codes", "reservation_lines", "undated_reservation_codes"}
+DATE_FIELDS = {"trip_date", "departure_date", "return_date"}
+CLOCK_FIELDS = {"depart", "deadline", "daily_depart", "daily_deadline"}
+
+
+def _clauses(message):
+    return [clause.strip() for clause in CLAUSE_BREAK.split(message) if clause.strip()]
+
+
+def _is_read_only(clause):
+    return bool(QUERY.search(clause) or read_only_draft_explanation(clause))
 
 
 def _booking_date_only(text):
@@ -185,6 +201,8 @@ def _number(text):
         else:
             section += (current or 1) * {"十": 10, "百": 100, "千": 1000}[character]
             current = 0
+    if len(text) >= 2 and text[-2] in "百千万":
+        current *= {"百": 10, "千": 100, "万": 1000}[text[-2]]
     return Decimal(total + section + current)
 
 
@@ -205,56 +223,14 @@ def _question(context):
     conversation = context.get("conversation", [])
     last = next((item["content"] for item in reversed(conversation) if item["role"] == "assistant"), "")
     if "还需要" in last:
-        return last.rsplit("还需要", 1)[1]
+        return last.rsplit("还需要", 1)[1].split("。", 1)[0]
     return last.splitlines()[-1] if last.endswith(("？", "?")) else ""
-
-
-def _field_cue(field, message):
-    clock = bool(CLOCK.search(message))
-    day = bool(DATE_TEXT.search(message) or re.search(r"今天|明天|后天|[周星期礼拜][一二三四五六日天]|日期|原来", message))
-    daily = bool(re.search(r"每天|每日|每晚", message))
-    returning = bool(re.search(rf"{RETURN_VERB}|回住宿|截止|最晚", message))
-    departing = bool(re.search(r"出发|出门|启程|走", message))
-    if field in ("depart", "daily_depart"):
-        return clock and departing and (daily == (field == "daily_depart"))
-    if field in ("deadline", "daily_deadline"):
-        return clock and returning and (daily == (field == "daily_deadline"))
-    if field in ("trip_date", "departure_date"):
-        return any(
-            not _booking_date_only(clause) and
-            (DATE_TEXT.search(clause) or re.search(r"今天|明天|后天|大后天|(?:周|星期|礼拜)[一二三四五六日天]|日期|原来", clause))
-            and (not re.search(RETURN_VERB, clause) or re.search(r"出发|出门|启程", clause))
-            for clause in re.split(r"[，,。；;\n]", message)
-        )
-    if field == "return_date":
-        return bool(DATE_RANGE.search(message)) or any(
-            (DATE_TEXT.search(clause) or re.search(r"(?:下周|本周|这周|周|星期|礼拜)[一二三四五六日天]|今天|明天|后天|大后天|次日|隔天|第[二三四234]天", clause))
-            and re.search(RETURN_VERB, clause)
-            for clause in re.split(r"[，,。；;\n]", message)
-        )
-    patterns = {
-        "trip_mode": r"一天|一日|单日|当天|跨日|多天|几天",
-        "origin_code": r"出发|起点|出发地|从.+(?:走|出门|启程)",
-        "lodging_code": r"住|酒店|落脚",
-        "budget_yuan": r"预算|门票.*(?:元|块)|(?:元|块).*预算|免费|0元|零元",
-        "reservation_preference": r"预约|免约",
-        "candidate_codes": r"想去|要去|不去|不要|别去|加入|添加|加上|加一个|加个|新增|增加|补上|换.*景点|换成|换掉|替换|去掉|删掉|删除|删了|删去|移除|排除|取消|改去",
-        "must_visit_codes": r"必去|一定|必须|去掉|删掉|删除|删了|删去|移除|取消|换|不去|不要|别去|没约上|未约上",
-        "excluded_codes": r"不去|不要|别去|去掉|删掉|删除|删了|删去|移除|排除|取消|换掉|换成|替换|没约上|未约上",
-        "recommended_codes": r"推荐|安排|帮.*选|免预约|不用预约|不需要预约",
-        "seed_order": r"顺序|排序|先去|后去|顺路|推荐|安排",
-        "reservation_codes": r"预约|约好|约了|约到|约在|已约|订票|订好|抢到|入馆|参观|没约上|未约上|取消",
-        "reservation_lines": r"预约|约好|约了|约到|约在|已约|订票|订好|抢到|入馆|参观|没约上|未约上|取消",
-        "interest_tags": r"喜欢|偏好|亲子|带孩子|带小孩|历史|自然|博物馆|艺术|古镇|科普|红色",
-        "recommendation_action": r"推荐|安排|挑|选|随便|都行|轻松|太赶|换",
-    }
-    return bool(re.search(patterns.get(field, r"(?!)"), message))
 
 
 def _context_clock(match, field, old):
     value = _clock(match)
     previous = old.get(field, "")
-    if value and not match["period"]:
+    if value and not match["period"] and not match["minute"]:
         hour = int(value[:2])
         if previous and hour < 12 and int(previous[:2]) >= 12:
             value = f"{hour + 12:02d}" + value[2:]
@@ -264,44 +240,168 @@ def _context_clock(match, field, old):
 
 
 def _cancelled_venue_updates(message, context):
-    if _BOOKING_QUERY.search(message) or not re.search(r"没约上|未约上|取消.*预约|预约.*取消", message):
+    correction = next((clause for clause in _clauses(message)
+                       if not _BOOKING_QUERY.search(clause) and _BOOKING_CANCELLATION.search(clause)), "")
+    if not correction:
         return {}
+    subject = correction.split("换成", 1)[0]
     old = context.get("conditions", {})
     selected = set(old.get("candidate_codes", []) + old.get("recommended_codes", []) + old.get("must_visit_codes", []))
     places = [p for p in context.get("places", []) if p["code"] in selected]
-    matches = [p for p in places if p["name"] in message] or [p for p in places if any(
-        word in p["name"] and word in message for word in ("美术馆", "博物馆", "动物园", "书院", "公园", "古镇"))]
+    matches = [p for p in places if p["name"] in subject] or [p for p in places if any(
+        word in p["name"] and word in subject for word in ("美术馆", "博物馆", "动物园", "书院", "公园", "古镇"))]
     if len(matches) != 1:
+        if "取消" not in correction and not re.search(r"没约上|未约上", correction):
+            return {}
         raise InvalidInput("请告诉我要取消哪处景点的预约，其他预约先保留。")
     code = matches[0]["code"]
-    updates = {"reservation_codes": [c for c in old.get("reservation_codes", []) if c != code],
-               "reservation_lines": [line for line in context.get("multiday", {}).get("reservation_lines", [])
-                                     if line.split()[-1:] != [code]],
-               "_notices": [f"已移除{matches[0]['name']}的预约确认。"]}
+    updates = {"_notices": [f"已移除{matches[0]['name']}的预约确认。"]}
     updates["_cancel_reservation_codes"] = [code]
     if re.search(r"换|不去|去掉|移除", message):
+        replacement = re.search(r"换成(.+)$", message)
+        replacement_code = (_match_pending_place(replacement[1], {p["name"]: p["code"] for p in context.get("places", [])})
+                            if replacement else None)
         for field in ("candidate_codes", "recommended_codes", "must_visit_codes", "seed_order"):
             updates[field] = [c for c in old.get(field, []) if c != code]
         updates["excluded_codes"] = list(dict.fromkeys([*old.get("excluded_codes", []), code]))
-        updates["recommendation_action"] = "replace"
+        if replacement_code and replacement_code != code:
+            updates["candidate_codes"] = list(dict.fromkeys([
+                *updates["candidate_codes"], *updates["recommended_codes"], replacement_code,
+            ]))
+        elif not replacement:
+            updates["recommendation_action"] = "replace"
         updates["_notices"].append(f"已从这次候选和必去要求中移除{matches[0]['name']}。")
     return updates
+
+
+def _budget_updates(clause):
+    explicit_single = re.search(r"(?:单人|每人).{0,5}门票|门票.{0,5}(?:单人|每人)", clause)
+    people = re.search(rf"({NUMBER})\s*(?:个人|人)", clause)
+    total = re.search(rf"人\s*的?\s*门票\s*(?:一共|合计|总共|总计|共)\s*({NUMBER})\s*(?:元|块)", clause)
+    travel_cost = re.search(r"含住宿|含酒店|包括酒店|油费|旅行总预算|吃住|餐饮", clause)
+    if not explicit_single and (travel_cost or people and not total):
+        return {"_uncertain": ["budget_yuan"], "_notices": [
+            "这里核算的是单人标准成人门票预算。请告诉我每人门票预算，或明确说明几个人的门票一共多少元。",
+        ]}
+    if people and total:
+        count, amount = _number(people[1]), _number(total[1])
+        if count > 0 and count == int(count):
+            value = (amount / count).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+            return {"budget_yuan": format(value.normalize(), "f"), "_notices": [
+                f"按 {int(count)} 人门票合计 {amount} 元，折算单人门票预算 {value} 元。",
+            ]}
+    if re.search(r"(?:预算.{0,4}(?:不设|不限|取消|清空)|不设上限|(?:不设|清空)预算)", clause):
+        return {"budget_yuan": ""}
+    amount = re.search(rf"(?:预算|门票)\s*(?:(?:改|调|降|加|设)(?:成|为|到)?|是|就|控制在|上限|[：:])?\s*({NUMBER})([万千]?)", clause)
+    if amount and not re.search(r"[日号人天点]", clause[amount.end():amount.end() + 1]):
+        value = _number(amount[1]) * {"万": 10000, "千": 1000, "": 1}[amount[2]]
+        return {"budget_yuan": str(value)}
+    return {}
+
+
+def _location_updates(clauses, context):
+    question = _question(context)
+    pending = set(context.get("pending_fields", ()))
+    short_slots = pending & {"origin_code", "lodging_code"}
+    if re.search(r"起点|出发地点|出发地", question):
+        short_slots.add("origin_code")
+    if "住宿" in question:
+        short_slots.add("lodging_code")
+    updates = {}
+    for field, pattern, catalog, label in (
+        ("origin_code", r"从\s*(.+?)\s*(?:出发|启程|出门)|(?:起点|出发地(?:点)?)\s*(?:是|在|选|改成|[：:])\s*(.+)", "origins", "起点"),
+        ("lodging_code", r"(?:住宿(?:地点|地)?(?:也|就)?(?:在|选|是|改到|改成|[：:])|(?<!回)(?<!回到)住(?!宿)(?:也|就)?(?:在|改到|改成)?)\s*(.+)", "places", "住宿地点"),
+    ):
+        locations = context.get("origins", [])
+        if catalog == "places":
+            locations = [*locations, *context.get("places", [])]
+        subjects = []
+        for clause in clauses:
+            match = re.search(pattern, clause)
+            if match:
+                subjects.append(next(part for part in match.groups() if part))
+        if not subjects and len(clauses) == 1 and short_slots == {field}:
+            subject = clauses[0]
+            if not (CLOCK.search(subject) or DATE_SIGNAL.search(subject)
+                    or re.search(r"预算|景点|预约|回复|出发|启程|出门|住在|住宿", subject)):
+                subjects.append(subject)
+        if not subjects or not locations:
+            continue
+        subject = re.sub(r"^(?:就在|在|从)|(?:的)?(?:那边|附近|旁边)$", "", subjects[-1].strip()).strip()
+        if re.fullmatch(r"(?:早上|上午|下午|晚上|凌晨)?\s*" + CLOCK.pattern, subject):
+            continue
+        if subject in ("起点", "原起点", "出发地", "原出发地", "同上") and field == "lodging_code":
+            if origin := updates.get("origin_code") or context.get("conditions", {}).get("origin_code"):
+                updates[field] = origin
+            continue
+        codes = {p["code"] for p in locations
+                 if subject in (p["name"], p["code"], *p.get("aliases", []))
+                 or subject == p["name"].removesuffix("附近")}
+        if len(codes) == 1:
+            updates[field] = codes.pop()
+        elif not codes:
+            updates.setdefault("_uncertain", []).append(field)
+            updates.setdefault("_notices", []).append(f"{subject}不在当前可规划的{label}资料范围内，请选择目录中的地点。")
+    return updates
+
+
+def _combine_updates(updates, additions):
+    for field, value in additions.items():
+        if field in ("_uncertain", "_notices"):
+            updates.setdefault(field, []).extend(value)
+        else:
+            updates[field] = value
+
+
+def _named_candidate_updates(clause, context):
+    keep = re.fullmatch(r"(?:就|请)?只(?:保)?留\s*(.+?)(?:就行|就够了|吧)?", clause)
+    optional = re.fullmatch(r"(.+?)\s*(?:就|可以)?随缘(?:吧)?", clause)
+    if not (keep or optional):
+        return {}
+    places = {place["name"]: place["code"] for place in context.get("places", [])}
+    if keep:
+        names = re.split(r"\s*[、和跟与及]\s*", keep[1])
+        codes = [_match_pending_place(name.strip(), places) for name in names]
+        return {"candidate_codes": list(dict.fromkeys(codes))} if all(codes) else {}
+    code = _match_pending_place(optional[1].strip(), places)
+    if code:
+        return {"must_visit_codes": [item for item in context.get("conditions", {}).get("must_visit_codes", [])
+                                    if item != code]}
+    return {}
 
 
 def _explicit_updates(message, context):
     """Recover unambiguous scalar requests even when the model only chose queries."""
     booking_date_answer = _booking_date_answer(message, context)
     updates = _dated_reservation_updates(message, context) if booking_date_answer else {}
-    budget_receipt = ""
     today = date.fromisoformat(context.get("today") or date.today().isoformat())
     old = {**context.get("conditions", {}), **context.get("multiday", {})}
     try:
         anchor = date.fromisoformat(old.get("trip_date", ""))
     except ValueError:
         anchor = today
-    for clause in re.split(r"[，,。；;\n]", message):
-        if re.search(r"可能|也许|要不要|或者|也行", clause):
+    clauses = _clauses(message)
+    costs = [clause for clause in clauses if re.match(r"(?:也|还)?(?:包括|包含|含)", clause)]
+    for clause in clauses:
+        if HESITATION.search(clause):
             continue
+        updates.update(_named_candidate_updates(clause, context))
+        if re.search(r"预算|门票|不设上限", clause):
+            _combine_updates(updates, _budget_updates("，".join([clause, *costs])))
+        duration = re.search(rf"(?:就|只)?玩\s*({NUMBER})\s*天", clause)
+        if duration:
+            count = int(_number(duration[1]))
+            if 1 < count <= 366:
+                departure = date.fromisoformat(updates.get("trip_date") or old.get("departure_date") or anchor.isoformat())
+                updates["return_date"] = (departure + timedelta(days=count - 1)).isoformat()
+        delay = re.search(rf"(?:最晚|{RETURN_VERB}|回住宿).*?延后\s*({NUMBER})\s*(小时|分钟)", clause)
+        if delay:
+            field = "daily_deadline" if re.search(r"回住宿|每天|每日|每晚", clause) else "deadline"
+            if previous := old.get(field):
+                hour, minute, *seconds = map(int, previous.split(":"))
+                shifted = hour * 60 + minute + int(_number(delay[1])) * (60 if delay[2] == "小时" else 1)
+                if shifted < 24 * 60:
+                    updates[field] = f"{shifted // 60:02d}:{shifted % 60:02d}:{(seconds or [0])[0]:02d}"
         span = DATE_RANGE.search(clause)
         if span and not booking_date_answer and not _booking_date_only(clause):
             try:
@@ -317,24 +417,6 @@ def _explicit_updates(message, context):
                 updates.update(trip_date=start.isoformat(), return_date=end.isoformat())
             except ValueError:
                 pass
-        if "预算" in clause or ("门票" in clause and re.search(r"个人|人.*共", clause)):
-            amounts = list(re.finditer(NUMBER, clause))
-            people = re.search(r"(" + NUMBER + r")\s*(?:个人|人)", clause)
-            total = re.search(r"(?:一共|合计|总共|总计|共)\s*(" + NUMBER + r")", clause)
-            if people and total and not re.search(r"酒店|住宿|油费|餐饮|吃住|总花费|旅行总预算", clause):
-                count, amount = _number(people[1]), _number(total[1])
-                if count > 0 and count == int(count):
-                    value = (amount / count).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
-                    updates["budget_yuan"] = format(value.normalize(), "f")
-                    budget_receipt = f"按 {int(count)} 人门票合计 {amount} 元，折算单人门票预算 {value} 元。"
-            elif len(amounts) == 1:
-                value = _number(amounts[0].group())
-                suffix = clause[amounts[0].end():]
-                if suffix.startswith("万"):
-                    value *= 10000
-                elif suffix.startswith("千"):
-                    value *= 1000
-                updates["budget_yuan"] = str(value)
         clocks = list(CLOCK.finditer(clause))
         for index, match in enumerate(clocks):
             following = clause[match.end():clocks[index + 1].start() if index + 1 < len(clocks) else len(clause)]
@@ -349,7 +431,7 @@ def _explicit_updates(message, context):
                 field = "depart"
             else:
                 continue
-            if re.search(r"每天|每日|每晚", clause):
+            if re.search(r"每天|每日|每晚|回(?:到)?住宿", clause) and not re.search(r"最后一天|末日|返程", clause):
                 field = "daily_" + field
             value = _context_clock(match, field, old)
             if value:
@@ -374,8 +456,10 @@ def _explicit_updates(message, context):
                 updates["return_date" if returning else "trip_date"] = value.isoformat()
             except ValueError:
                 pass
-        relative = re.search(r"(下下周|下周|本周|这周|周|星期|礼拜)([一二三四五六日天])", clause)
-        if relative and not booking_date_answer and not _booking_date_only(clause) and (relative[1] in {"下周", "下下周", "本周", "这周"} or re.search(rf"出发|出门|启程|{RETURN_VERB}", clause)):
+        weekday_pattern = r"(下下周|下周|本周|这周|周|星期|礼拜)([一二三四五六日天])"
+        target = re.split(r"改到|改成|换到|换成", clause)[-1]
+        relative = re.search(weekday_pattern, target)
+        if relative and not booking_date_answer and not _booking_date_only(clause):
             weekday = min("一二三四五六日天".index(relative[2]), 6)
             week = 2 if relative[1] == "下下周" else 1 if relative[1] == "下周" else 0
             day = today - timedelta(days=today.weekday()) + timedelta(days=week * 7 + weekday)
@@ -419,25 +503,8 @@ def _explicit_updates(message, context):
         else:
             updates["_uncertain"] = targets or ["depart", "deadline"]
             updates.setdefault("_notices", []).append("你想改出发时间，还是返回时间？其他安排先保留。")
-    updates.update(_cancelled_venue_updates(message, context))
-    explicit_single_ticket = re.search(r"(?:单人|每人).{0,5}门票|门票.{0,5}(?:单人|每人)", message)
-    if not explicit_single_ticket and re.search(r"预算|门票", message) and re.search(r"含住宿|含酒店|包括酒店|油费|旅行总预算|吃住|餐饮", message):
-        updates["_uncertain"] = [*updates.get("_uncertain", []), "budget_yuan"]
-        updates.pop("budget_yuan", None)
-        updates.setdefault("_notices", []).append("这里核算的是单人门票预算，不包含住宿、餐饮和油费。你打算留多少给门票？")
-    if budget_receipt and "budget_yuan" in updates:
-        updates.setdefault("_notices", []).append(budget_receipt)
-    origin = re.search(r"从([^，,。；;]+?)出发", message)
-    if origin and context.get("origins"):
-        phrase = origin[1]
-        supported = [alias for item in context["origins"] for alias in
-                     [item["name"], item["code"], *item.get("aliases", [])] if alias]
-        if not any(alias in phrase for alias in supported):
-            updates.setdefault("_notices", []).append(
-                f"{phrase}不在当前可规划的起点资料范围内。当前起点可选：" + "、".join(
-                    item.get("aliases", [item["name"]])[0] if item.get("aliases") else item["name"]
-                    for item in context["origins"]) + "。请选择起点后再生成。")
-            updates["_uncertain"] = ["origin_code"]
+    _combine_updates(updates, _cancelled_venue_updates(message, context))
+    _combine_updates(updates, _location_updates(_clauses(message), context))
     if re.search(r"别太赶|不要太赶|轻松点|轻松一点|放松些", message):
         updates["recommendation_action"] = "relax"
     elif re.search(r"换(?:一)?(?:个|处)景点", message) and not re.search(r"不要换|别换|不用换", message):
@@ -449,6 +516,34 @@ def _explicit_updates(message, context):
     elif updates.get("return_date") and updates["return_date"] != (updates.get("trip_date") or old.get("trip_date")):
         updates["trip_mode"] = "multiday"
     return updates
+
+
+def _literal_date_matches(value, clauses, field):
+    """Compare the parts the user actually wrote, leaving inferred month/year to the model."""
+    try:
+        day = date.fromisoformat(value)
+    except (ValueError, TypeError):
+        return False
+    parts = (day.year, day.month, day.day)
+    for clause in clauses:
+        if _booking_date_only(clause):
+            continue
+        span = DATE_RANGE.search(clause)
+        if span:
+            end = field == "return_date"
+            month = span["end_month"] if end and span["end_month"] else span["month"]
+            expected = (int(month), int(span["end" if end else "start"]))
+            if parts[-2:] == expected:
+                return True
+            continue
+        returning = bool(re.search(RETURN_VERB, clause)) and not re.search(r"出发|出门|启程", clause)
+        if returning != (field == "return_date"):
+            continue
+        for stamp in DATE_TEXT.findall(clause):
+            expected = tuple(map(int, re.findall(r"\d+", stamp)))
+            if parts[-len(expected):] == expected:
+                return True
+    return False
 
 
 def saved_required_all(message):
@@ -467,12 +562,82 @@ def read_only_draft_explanation(message):
     return bool(re.fullmatch(prefix + "(?:" + question + "|" + explanation + ")", text))
 
 
+def _scope_limits(clauses, writable, context, explicit):
+    """Keep facts from questions, booking clauses and unrelated time slots out of patches."""
+    blocked = set()
+    booking_answers = [clause for clause in writable if _booking_date_answer(clause, context)]
+    dates = [clause for clause in writable if DATE_SIGNAL.search(clause)
+             and clause not in booking_answers and not _booking_date_only(clause)]
+    if not dates and any(DATE_SIGNAL.search(clause) for clause in clauses):
+        blocked.update(DATE_FIELDS)
+    elif dates and all(re.search(RETURN_VERB, clause) and not re.search(r"出发|启程|出门", clause)
+                       and not DATE_RANGE.search(clause) for clause in dates):
+        blocked.update(("trip_date", "departure_date"))
+    clocks = [clause for clause in writable if CLOCK.search(clause)]
+    if not clocks and (any(field in explicit for field in ("origin_code", "lodging_code"))
+                       or any(CLOCK.search(clause) for clause in clauses)
+                       or any(re.search(r"住在|住宿|起点|从.+出发", clause) for clause in writable)):
+        blocked.update(CLOCK_FIELDS)
+    elif clocks:
+        if all(re.search(r"最后一天|末日|返程", clause) for clause in clocks):
+            blocked.update(("daily_depart", "daily_deadline"))
+        if all(re.search(r"每天|每日|每晚|回(?:到)?住宿", clause) for clause in clocks):
+            blocked.update(("depart", "deadline"))
+    booking_clauses = [clause for clause in clauses if re.search(r"约|订票|抢票", clause)]
+    if booking_clauses and all(
+            clause not in writable or _BOOKING_QUERY.search(clause)
+            or (_BOOKING_CANCELLATION.search(clause) and not re.search(r"换成|另.+已约", clause))
+            for clause in booking_clauses):
+        blocked.update(BOOKING_FIELDS)
+    elif len(writable) != len(clauses) and not booking_answers and not any(
+            re.search(r"约|订票|抢票", clause) for clause in writable):
+        blocked.update(BOOKING_FIELDS)
+    return blocked
+
+
+def _capability_notices(clauses, *, executing):
+    notices = []
+    if any(re.search(r"坐|乘|改用|换成|换乘|想用|路线|规划", clause)
+           and re.search(r"地铁|公交|公共交通|打车", clause) for clause in clauses):
+        notices.append("当前仅支持自驾路线规划，暂不支持地铁、公交等公共交通。")
+    if any(re.search(r"儿童票|学生票|老人票|优惠票|家庭票|多人票|成人和儿童|成人票.{0,8}儿童", clause)
+           for clause in clauses):
+        notices.append("当前仅核算单人标准成人门票，暂不支持多人或不同票种混合核算。")
+    if executing and any(re.search(r"重排|(?:挪|移|调|放|换|排)(?:在|到)最后|最后再去", clause) for clause in clauses):
+        notices.append("执行中暂不支持重排剩余景点顺序，已保留当前站点。")
+    return notices
+
+
+def _attach_notices(decision, notices):
+    if not notices:
+        return decision
+    arguments = decision["arguments"]
+    return {**decision, "arguments": {**arguments, "_notices": [*arguments.get("_notices", []), *notices]}}
+
+
 def normalize_decision(decision, *, message, context):
-    if decision.get("error") or context.get("trip_status") == "in_progress":
+    if decision.get("error") or decision.get("discarded_tools"):
         return decision
     calls = decision["arguments"]["calls"] if decision["tool"] == "batch" else [decision]
-    saved_request = (re.search(r"(?:按|用|根据|把|从).*(?:收藏|心愿).*(?:安排|规划|行程|选|加入)|(?:收藏|心愿).*(?:都|全部).*(?:想去|必去|安排)", message)
-                     and not re.search(r"(?:不要|别|不必|不用|不按).{0,3}(?:用|按)?(?:我|我的)?(?:收藏|心愿)", message))
+    clauses = _clauses(message)
+    writable = [clause for clause in clauses if not (_is_read_only(clause) or NEGATED_EDIT.search(clause))]
+    executing = context.get("trip_status") == "in_progress"
+    notices = _capability_notices(clauses, executing=executing)
+    boundary_only = writable and all(_capability_notices([clause], executing=executing) for clause in writable)
+    read_only = not writable or read_only_draft_explanation(message)
+    if read_only or boundary_only or executing and notices:
+        queries = [call for call in calls if call["tool"] in ("find_places", "find_trips")]
+        if queries and not read_only_draft_explanation(message):
+            result = queries[0] if len(queries) == 1 else {"tool": "batch", "arguments": {"calls": queries}}
+            return _attach_notices(result, notices)
+        reply = next((call["arguments"].get("reply") for call in calls
+                      if call["tool"] == "chat" and set(call["arguments"]) == {"reply"}), None)
+        return {**decision, "tool": "chat", "arguments": {"reply": " ".join(notices) or reply or "已有安排保持原样。"}}
+    if executing:
+        return decision
+    edit_text = "，".join(writable)
+    saved_request = (re.search(r"(?:按|用|根据|把|从).*(?:收藏|心愿).*(?:安排|规划|行程|选|加入)|(?:收藏|心愿).*(?:都|全部).*(?:想去|必去|安排)", edit_text)
+                     and not re.search(r"(?:不要|别|不必|不用|不按).{0,3}(?:用|按)?(?:我|我的)?(?:收藏|心愿)", edit_text))
     if saved_request:
         if not any(call["tool"] == "use_saved_places" for call in calls):
             calls = [*calls, {"tool":"use_saved_places", "arguments":{}}]
@@ -480,9 +645,9 @@ def normalize_decision(decision, *, message, context):
         for call in calls:
             if call["tool"] == "use_saved_places":
                 arguments = dict(call["arguments"])
-                if re.search(r"只(?:按|用|从|根据)", message):
+                if re.search(r"只(?:按|用|从|根据)", edit_text):
                     arguments["mode"] = "replace"
-                if saved_required_all(message):
+                if saved_required_all(edit_text):
                     arguments["require_all"] = "yes"
                 call = {**call,"arguments":arguments}
             saved_calls.append(call)
@@ -496,50 +661,51 @@ def normalize_decision(decision, *, message, context):
             planning.append(call)
         else:
             others.append(call)
-    booking_date_answer = _booking_date_answer(message, context)
-    explicit = _explicit_updates(message, context) if planning or booking_date_answer or CHANGE.search(message) or re.search(r"推荐|没约上|不是.+是|预算|别太赶|轻松点|放松些", message) else {}
+    explicit = _explicit_updates(edit_text, context)
+    if notices:
+        explicit.setdefault("_notices", []).extend(notices)
+        if re.search(r"儿童票|学生票|老人票|优惠票|家庭票|多人票", edit_text):
+            explicit.setdefault("_uncertain", []).append("budget_yuan")
     if not planning and not explicit:
         return decision
     old = {**context.get("conditions", {}), **context.get("multiday", {})}
     old.setdefault("departure_date", old.get("trip_date"))
-    old["trip_mode"] = "multiday" if context.get("multiday") else "single"
-    question = _question(context)
-    booking_clauses = [clause for clause in re.split(r"[，,。；;\n]", message) if re.search(r"约|订票|抢票", clause)]
-    no_booking_confirmation = booking_clauses and all(
-        _BOOKING_QUERY.search(clause) or _BOOKING_CANCELLATION.search(clause) for clause in booking_clauses
-    )
-    history = " ".join(item["content"] for item in context.get("conversation", []) if item["role"] == "user")
+    blocked = _scope_limits(clauses, writable, context, explicit)
+    if explicit.get("_invalid_booking_date"):
+        blocked.update(BOOKING_FIELDS)
+    if HESITATION.search(edit_text) and not any(not HESITATION.search(clause) for clause in writable):
+        blocked.update((*SCALAR_FIELDS, *LIST_FIELDS))
     patch, uncertain, reply = {}, [], ""
     for call in planning:
         arguments = call["arguments"]
         reply = arguments.get("reply", reply)
         uncertain.extend(uncertain_fields(arguments.get("uncertain_fields")))
         for field, value in arguments.items():
-            if field not in (*SCALAR_FIELDS, *LIST_FIELDS):
+            if field not in (*SCALAR_FIELDS, *LIST_FIELDS) or field in blocked:
                 continue
-            mentioned = _field_cue(field, message) or field == "reservation_lines" and booking_date_answer
-            if field in ("trip_date", "departure_date", "return_date") and (booking_date_answer or _booking_date_only(message)):
-                continue
-            short_answer = FIELD_LABELS.get(field, "") in question and bool(question)
-            if field == "lodging_code":
-                short_answer = "住宿" in question
-            if field in ("reservation_codes", "reservation_lines") and (
-                no_booking_confirmation or not (mentioned or short_answer)
-            ):
-                continue
-            if field in SCALAR_FIELDS and not mentioned and not short_answer:
-                if old.get(field) or not _field_cue(field, history):
-                    continue
-            if field in LIST_FIELDS and old.get(field) and not mentioned and not short_answer:
-                continue
-            if field == "interest_tags" and not mentioned:
-                continue
+            if field == "budget_yuan" and type(value) in (int, float):
+                value = str(value)
+            if field in CLOCK_FIELDS and isinstance(value, str) and re.fullmatch(r"\d{2}:\d{2}", value):
+                value += ":00"
             patch[field] = value
-    patch.update(explicit)
     forced_uncertain = explicit.pop("_uncertain", [])
-    patch.pop("_uncertain", None)
+    if "trip_date" in explicit and "departure_date" in patch:
+        patch.setdefault("trip_date", patch.pop("departure_date"))
+    for field, value in explicit.items():
+        # Default a previously unset, unqualified return hour to evening.
+        supplied = patch.get(field)
+        default_evening = (field in ("deadline", "daily_deadline")
+                           and (not old.get(field) or re.search(r"改|调|换", edit_text))
+                           and isinstance(supplied, str) and re.fullmatch(r"0[5-9]:\d{2}:\d{2}|1[01]:\d{2}:\d{2}", supplied)
+                           and value == f"{int(supplied[:2]) + 12:02d}" + supplied[2:])
+        exact = (field in ("budget_yuan", "trip_mode") or field in CLOCK_FIELDS and any(
+            match["period"] or match["minute"] for match in CLOCK.finditer(edit_text)))
+        wrong_date_role = (field in DATE_FIELDS and _literal_date_matches(value, writable, field)
+                           and not _literal_date_matches(supplied, writable, field))
+        if field not in patch or supplied in (None, "", old.get(field)) or exact or default_evening or wrong_date_role:
+            patch[field] = value
     uncertain = [field for field in dict.fromkeys(uncertain)
-                 if field not in explicit and (_field_cue(field, message) or not old.get(field))]
+                 if field not in explicit and (field not in blocked or HESITATION.search(edit_text))]
     for field in forced_uncertain:
         patch.pop(field, None)
         if field not in uncertain:
@@ -549,10 +715,12 @@ def normalize_decision(decision, *, message, context):
     if reply:
         patch["reply"] = reply
     mode = patch.get("trip_mode")
-    cross_day = mode != "single" and bool(context.get("multiday") or patch.get("return_date") or patch.get("lodging_code"))
+    lodging_pending = "lodging_code" in forced_uncertain and not context.get("trip_status")
+    cross_day = mode != "single" and bool(mode == "multiday" or context.get("multiday")
+                                         or patch.get("return_date") or patch.get("lodging_code") or lodging_pending)
     tool = "explain_multiday_request" if cross_day else ("revise_trip" if context.get("trip_status") else "plan_trip")
     if cross_day and patch.get("trip_date"):
-        patch["departure_date"] = patch.pop("trip_date")
+        patch.setdefault("departure_date", patch.pop("trip_date"))
     normalized = {"tool": tool, "arguments": patch}
     if not others:
         return normalized

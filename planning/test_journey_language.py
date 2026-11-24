@@ -27,7 +27,10 @@ class JourneyLanguageReplayTests(SimpleTestCase):
 
     def test_group_budget_is_not_saved_as_per_person_300(self):
         patch = self.normalize("预算两个人一共300。", {"budget_yuan": "300", "reply": "两人合计300元"})
-        self.assertEqual(patch["budget_yuan"], "150")
+        self.assertNotIn("budget_yuan", patch)
+        self.assertIn("budget_yuan", patch["uncertain_fields"])
+        explicit = self.normalize("两个人门票一共300元。", {"budget_yuan": "300"})
+        self.assertEqual(explicit["budget_yuan"], "150")
 
     def test_departure_correction_is_applied_when_the_model_omits_the_field(self):
         patch = self.normalize("不是七点，是八点，其他照旧。", {"reply": "第一天出发时间改成8点"})
@@ -45,7 +48,7 @@ class JourneyLanguageReplayTests(SimpleTestCase):
     def test_cancelling_and_replacing_a_venue_clears_its_required_and_booking_state(self):
         patch = self.normalize("没约上美术馆，换一家吧。", {"reservation_codes": [], "reply": "美术馆取消预约了"})
         self.assertEqual(patch.get("must_visit_codes"), [])
-        self.assertEqual(patch.get("reservation_lines"), [])
+        self.assertEqual(patch["_cancel_reservation_codes"], ["CS-REAL-26"])
         self.assertNotIn("CS-REAL-26", patch.get("candidate_codes", ["CS-REAL-26"]))
 
     def test_relative_return_day_is_recovered_without_overwriting_departure(self):
@@ -73,7 +76,7 @@ class JourneyLanguageReplayTests(SimpleTestCase):
         context["conditions"]["must_visit_codes"].append("CS-REAL-32")
         patch = normalize_decision({"tool": "explain_multiday_request", "arguments": {}},
             message="没约上美术馆，换一家吧。", context=context)["arguments"]
-        self.assertEqual(patch["reservation_lines"], ["2026-11-21 CS-REAL-32"])
+        self.assertEqual(patch["_cancel_reservation_codes"], ["CS-REAL-26"])
         self.assertEqual(patch["must_visit_codes"], ["CS-REAL-32"])
 
 
@@ -95,6 +98,9 @@ class JourneyLanguageHttpTests(V8ImportedCatalogMixin, TestCase):
     def test_real_adapter_turns_save_actual_budget_and_time_changes(self):
         page = self.draft()
         page = self.send_model(page, "预算两个人一共300。", [("explain_multiday_request", {"budget_yuan": "300"})])
+        self.assertEqual(page.context["values"]["budget_yuan"], "200")
+        self.assertContains(page, "单人标准成人门票")
+        page = self.send_model(page, "两个人门票一共300元。", [("explain_multiday_request", {"budget_yuan": "300"})])
         self.assertEqual(page.context["values"]["budget_yuan"], "150")
         self.assertContains(page, "150")
         page = self.send_model(page, "不是七点，是八点，其他照旧。", [("explain_multiday_request", {"reply": "改成8点"})])

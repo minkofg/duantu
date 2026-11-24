@@ -261,3 +261,134 @@ class AssistantTurnTests(SimpleTestCase):
             context=context,
         )
         self.assertEqual(morning["arguments"]["deadline"], "08:00:00")
+
+    def test_read_only_clauses_cannot_write_dates_or_pending_bookings(self):
+        context = self.context()
+        context["multiday"]["undated_reservation_codes"] = ["M"]
+        context["places"] = [{"name": "某馆", "code": "M"}]
+        for message in ("某馆15号还能约吗？", "某馆15号还没预约", "某馆15号没预约成功"):
+            with self.subTest(message=message):
+                result = normalize_decision(
+                    {"tool": "explain_multiday_request", "arguments": {
+                        "reservation_lines": ["2026-11-15 M"], "departure_date": "2026-11-15",
+                    }}, message=message, context=context,
+                )
+                self.assertNotIn("reservation_lines", result["arguments"])
+                self.assertNotIn("departure_date", result["arguments"])
+        context.pop("multiday")
+        query = {"tool": "find_places", "arguments": {"query": "某馆", "trip_date": "2026-11-29"}}
+        result = normalize_decision(
+            {"tool": "batch", "arguments": {"calls": [query, {"tool": "plan_trip", "arguments": {
+                "trip_date": "2026-11-29", "budget_yuan": 300, "reservation_codes": [],
+            }}]}}, message="查某馆 29 号开不开，预算改成300", context=context,
+        )
+        self.assertEqual(result["arguments"]["calls"][1], query)
+        patch = result["arguments"]["calls"][0]["arguments"]
+        self.assertEqual(patch["budget_yuan"], "300")
+        self.assertNotIn("trip_date", patch)
+        self.assertNotIn("reservation_codes", patch)
+
+    def test_keeps_morning_clock_and_separates_daily_times(self):
+        for message, expected in (
+            ("最晚 08:30 返回", {"deadline": "08:30:00"}),
+            ("每天早上8点出发，晚上9点回住宿", {"daily_depart": "08:00:00", "daily_deadline": "21:00:00"}),
+        ):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "plan_trip", "arguments": {}},
+                                            message=message, context=self.context())
+                self.assertEqual({k: v for k, v in result["arguments"].items() if k != "uncertain_fields"}, expected)
+
+    def test_uses_structured_candidates_and_keeps_a_correct_model_value(self):
+        context = self.context()
+        context["conditions"].update(candidate_codes=["A", "B", "C"], must_visit_codes=["A", "B"])
+        for message, patch in (
+            ("只留甲馆和乙馆", {"candidate_codes": ["A", "B"]}),
+            ("甲馆随缘", {"must_visit_codes": ["B"]}),
+            ("后天回", {"return_date": "2026-11-14"}),
+            ("最晚八点返回", {"deadline": "08:00:00"}),
+        ):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "explain_multiday_request", "arguments": patch},
+                                            message=message, context=context)
+                for field, value in patch.items():
+                    self.assertEqual(result["arguments"].get(field), value)
+
+    def test_fills_omitted_colloquial_values(self):
+        for message, expected in (
+            ("预算一千二", {"budget_yuan": "1200"}),
+            ("预算一千五", {"budget_yuan": "1500"}),
+            ("3 号出发预算先不设", {"departure_date": "2026-11-03", "budget_yuan": ""}),
+            ("最晚返回延后一小时", {"deadline": "23:00:00"}),
+            ("就玩两天", {"return_date": "2026-11-14"}),
+            ("从周六改到周日", {"departure_date": "2026-11-15"}),
+        ):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "explain_multiday_request", "arguments": {}},
+                                            message=message, context=self.context())
+                for field, value in expected.items():
+                    self.assertEqual(result["arguments"].get(field), value)
+
+    def test_fills_unambiguous_named_candidate_and_must_visit_edits(self):
+        context = self.context()
+        context["places"] = [{"name": name, "code": code} for name, code in
+                             (("甲馆", "A"), ("乙馆", "B"), ("丙馆", "C"))]
+        context["conditions"].update(candidate_codes=["A", "B", "C"], must_visit_codes=["A", "B"])
+        for message, field, expected in (
+            ("只留甲馆和乙馆", "candidate_codes", ["A", "B"]),
+            ("甲馆随缘", "must_visit_codes", ["B"]),
+        ):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "plan_trip", "arguments": {}},
+                                            message=message, context=context)
+                self.assertEqual(result["arguments"].get(field), expected)
+
+    def test_cancelling_one_booking_keeps_the_named_replacement(self):
+        context = self.context()
+        context["conditions"]["candidate_codes"] = ["A", "B", "C"]
+        context["places"] = [{"name": name, "code": code} for name, code in
+                             (("甲馆", "A"), ("乙馆", "B"), ("丙馆", "C"))]
+        result = normalize_decision({"tool": "explain_multiday_request", "arguments": {
+            "candidate_codes": ["C", "B"], "reservation_lines": ["2026-11-15 B"],
+        }}, message="取消甲馆预约换成乙馆", context=context)
+        self.assertEqual(result["arguments"]["candidate_codes"], ["C", "B"])
+        self.assertEqual(result["arguments"]["_cancel_reservation_codes"], ["A"])
+        self.assertEqual(result["arguments"]["reservation_lines"], ["2026-11-15 B"])
+
+    def test_short_location_answers_and_capability_boundaries(self):
+        context = self.context()
+        context["origins"] = [{"name": "五一广场附近", "code": "P", "aliases": ["五一"]}]
+        for message, fields in (
+            ("五一", {"lodging_code": "P"}),
+            ("住在外地酒店", {"uncertain_fields": ["lodging_code"]}),
+            ("从外地酒店出发", {"uncertain_fields": ["origin_code"]}),
+            ("我们两个人门票一共300元", {"budget_yuan": "150"}),
+        ):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "plan_trip", "arguments": {}},
+                                            message=message, context=context)
+                for field, value in fields.items():
+                    self.assertEqual(result["arguments"].get(field), value)
+        for message, text in (("两个人预算一共300元", "单人标准成人门票"), ("带小孩算儿童票，改坐地铁", "自驾")):
+            with self.subTest(message=message):
+                result = normalize_decision({"tool": "plan_trip", "arguments": {"budget_yuan": "150"}},
+                                            message=message, context=context)
+                self.assertNotIn("budget_yuan", result["arguments"])
+                self.assertIn(text, result["arguments"].get("reply") or "".join(result["arguments"]["_notices"]))
+        result = normalize_decision(
+            {"tool": "plan_trip", "arguments": {}}, message="五一",
+            context={**context, "conversation": [{"role": "assistant", "content": "还需要出发地点。"}]},
+        )
+        self.assertEqual(result["arguments"]["origin_code"], "P")
+        self.assertNotIn("lodging_code", result["arguments"])
+        result = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {}}, message="住在外地酒店",
+            context={"origins": context["origins"]},
+        )
+        self.assertEqual(result["tool"], "explain_multiday_request")
+        self.assertEqual(result["arguments"]["uncertain_fields"], ["lodging_code"])
+        result = normalize_decision(
+            {"tool": "adjust_remaining", "arguments": {"skip_codes": ["A"]}},
+            message="把甲馆挪到最后重排", context={**context, "trip_status": "in_progress"},
+        )
+        self.assertEqual(result["tool"], "chat")
+        self.assertIn("重排", result["arguments"]["reply"])

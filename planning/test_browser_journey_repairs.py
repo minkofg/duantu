@@ -13,6 +13,7 @@ from catalog.models import Place
 from .models import AiLedger, IdempotencyRecord
 from .services import pending_order
 from .test_ai_adapter import chat_body, config
+from .test_assistant_request_budget import response_for
 from .test_realdata_business_v8 import ORIGIN, V8ImportedCatalogMixin
 from .testutils import T2TestCase, assistant_draft_for
 
@@ -78,6 +79,43 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
         self.assertIn("这次回复没能处理好", page.context["error"])
         self.assertEqual(assistant_draft_for(self.client).state["values"], before)
         self.assertEqual(len(transport.calls), 1)
+
+    def test_bad_change_preserves_an_independent_date_query(self):
+        before = assistant_draft_for(self.client).state["values"]
+        cfg = config()
+        for broken in ({"budget_yuan": ["300"]}, {"origin_code": "OUTSIDE-CATALOG", "budget_yuan": 300}):
+            transport = MockTransport([response_for([
+                ("find_places", {"query": "CS-REAL-10", "trip_date": "2026-11-22"}),
+                ("explain_multiday_request", broken),
+            ])])
+            with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+                  patch("planning.ai_services.load_config", return_value=cfg)):
+                self.page = self.post(self.page, "查动物园22号开放吗，预算改成300。")
+            self.assertEqual(self.page.context["place_results"][0]["day"].isoformat(), "2026-11-22")
+            self.assertContains(self.page, "修改未保存")
+            self.assertEqual(assistant_draft_for(self.client).state["values"], before)
+
+    def test_length_limited_explanation_preserves_draft_and_finishes_accounting(self):
+        before = assistant_draft_for(self.client).state["values"]
+        transport = MockTransport([MockResponse(body=chat_body("未完成", finish_reason="length"))])
+        cfg = config()
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post(self.page, "为什么这样安排？")
+        self.assertContains(page, "40.00")
+        self.assertEqual(assistant_draft_for(self.client).state["values"], before)
+        self.assertEqual(len(transport.calls), 1)
+
+    def test_boundary_notice_survives_the_planning_summary_and_refresh(self):
+        cfg = config()
+        transport = MockTransport([response_for([("explain_multiday_request", {"budget_yuan": 150})])])
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post(self.page, "两个人预算一共300元，改坐地铁。")
+        self.assertContains(page, "暂不支持地铁")
+        self.assertContains(page, "单人标准成人门票")
+        self.assertEqual(assistant_draft_for(self.client).state["values"]["budget_yuan"], "150")
+        self.assertContains(self.client.get(self.url), "暂不支持地铁")
 
     def test_query_cards_survive_refresh_as_query_time_facts(self):
         Place.objects.get(code="CS-REAL-10").versions.update(ticket_cents=6000)

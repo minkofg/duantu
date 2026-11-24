@@ -49,7 +49,14 @@ const [base, username, password, output] = process.argv.slice(2);
     await capture('budget-question');
     reply = await send('酒店和油费不用管，单人门票预算150元。',6);
     assert.match(reply,/150/);
+    reply = await send('两个人预算一共300元，改坐地铁。',7);
+    assert.match(reply,/单人标准成人门票/);
+    assert.match(reply,/暂不支持地铁/);
+    assert.match(await page.locator('.assistant-plan-card').innerText(),/150 元/);
+    await page.goto(base + '/planning/assistant/');
+    assert.match(await page.locator('.assistant-bubble-reply').last().innerText(),/暂不支持地铁/);
+    await capture('capability-boundary');
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({passed:true,turns:6,widths:[1440,390],screenshots:output,model:'recorded tool responses, no paid API'}));
+    console.log(JSON.stringify({passed:true,turns:7,widths:[1440,390],screenshots:output,model:'recorded tool responses, no paid API'}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
