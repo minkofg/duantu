@@ -478,3 +478,54 @@ class AssistantTurnTests(SimpleTestCase):
             self.assertNotIn("budget_yuan", res["arguments"])
         self.assertTrue(hasattr(assistant_turn, "question_text"))
         self.assertNotIn("_question", vars(assistant_request))
+
+    def test_add_attraction_typo_not_misread_as_out_of_catalog_lodging(self):
+        context = self.context()
+        context["pending_fields"] = ["lodging_code"]
+        context["multiday"] = {"departure_date": "2026-11-28", "return_date": "2026-11-30"}
+        context["places"] = [
+            {"code": "CS-REAL-04", "name": "湖南省博物馆"},
+            {"code": "CS-REAL-21", "name": "长沙博物馆"},
+        ]
+        context["origins"] = [{"code": "CS-O1", "name": "五一广场"}]
+        context["conditions"]["candidate_codes"] = ["CS-REAL-04"]
+        context["recent_messages"] = [{"role": "assistant", "content": "还需要住宿附近的地点。"}]
+        decision = normalize_decision(
+            {"tool": "find_places", "arguments": {"query": "长沙博物馆", "trip_date": "2026-11-28"}},
+            message="在加一个长沙博物馆",
+            context=context,
+        )
+        calls = decision["arguments"]["calls"] if decision["tool"] == "batch" else [decision]
+        plan_call = next((c for c in calls if c["tool"] == "explain_multiday_request"), None)
+        self.assertIsNotNone(plan_call)
+        self.assertEqual(plan_call["arguments"].get("candidate_codes"), ["CS-REAL-04", "CS-REAL-21"])
+        self.assertNotIn("不在当前可规划的住宿地点资料范围内", " ".join(plan_call["arguments"].get("_notices", [])))
+
+    def test_booking_dates_in_followup_clauses_do_not_overwrite_departure_date(self):
+        context = self.context()
+        context["multiday"] = {"departure_date": "2026-11-28", "return_date": "2026-11-30"}
+        context["places"] = [
+            {"code": "CS-REAL-04", "name": "湖南省博物馆"},
+            {"code": "CS-REAL-21", "name": "长沙博物馆"},
+        ]
+        context["conditions"]["trip_date"] = "2026-11-28"
+        context["conditions"]["candidate_codes"] = ["CS-REAL-04", "CS-REAL-21"]
+        decision = normalize_decision(
+            {
+                "tool": "explain_multiday_request",
+                "arguments": {
+                    "trip_mode": "multiday",
+                    "reservation_lines": ["CS-REAL-04|2026-11-28|10:00", "CS-REAL-21|2026-11-29|16:00"],
+                    "uncertain_fields": [],
+                    "reply": "好的，已记录。",
+                },
+            },
+            message="全部都已经预约，湖南博物馆是28号10点，长沙博物馆是29号下午4点",
+            context=context,
+        )
+        self.assertNotIn("departure_date", decision["arguments"])
+        self.assertNotIn("trip_date", decision["arguments"])
+        self.assertEqual(
+            decision["arguments"].get("reservation_lines"),
+            ["CS-REAL-04|2026-11-28|10:00", "CS-REAL-21|2026-11-29|16:00"],
+        )

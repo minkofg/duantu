@@ -350,7 +350,7 @@ def _location_updates(clauses, context):
         if not subjects and len(clauses) == 1 and short_slots == {field}:
             subject = clauses[0]
             if not (CLOCK.search(subject) or DATE_SIGNAL.search(subject)
-                    or re.search(r"预算|景点|预约|回复|出发|启程|出门|住在|住宿", subject)):
+                    or re.search(r"预算|景点|预约|回复|出发|启程|出门|住在|住宿|加上?|添加|新增|增加|删|去掉|移除|换|不去|不要|改|查|问|推荐|安排|生成|跳过|随缘|只留|保留", subject)):
                 subjects.append(subject)
         if not subjects or not locations:
             continue
@@ -383,13 +383,21 @@ def _combine_updates(updates, additions):
 def _named_candidate_updates(clause, context, current=None):
     keep = re.fullmatch(r"(?:就|请)?只(?:保)?留\s*(.+?)(?:就行|就够了|吧)?", clause)
     optional = re.fullmatch(r"(.+?)\s*(?:就|可以)?随缘(?:吧)?", clause)
-    if not (keep or optional):
+    add = re.fullmatch(r"(?:再|在|多|还想|我想|帮我|请)?(?:加上?|添加|新增|增加)\s*(?:一个|一处|个|处)?\s*(.+?)(?:吧|呗)?", clause)
+    if not (keep or optional or add):
         return {}
     places = {place["name"]: place["code"] for place in context.get("places", [])}
     if keep:
         names = re.split(r"\s*[、和跟与及]\s*", keep[1])
         codes = [_match_pending_place(name.strip(), places) for name in names]
         return {"candidate_codes": list(dict.fromkeys(codes))} if all(codes) else {}
+    if add:
+        names = re.split(r"\s*[、和跟与及]\s*", add[1])
+        codes = [_match_pending_place(name.strip(), places) for name in names]
+        if codes and all(codes):
+            existing = (current or {}).get("candidate_codes", context.get("conditions", {}).get("candidate_codes", []))
+            return {"candidate_codes": list(dict.fromkeys([*existing, *codes]))}
+        return {}
     code = _match_pending_place(optional[1].strip(), places)
     if code:
         must_visit = (current or {}).get("must_visit_codes", context.get("conditions", {}).get("must_visit_codes", []))
@@ -400,6 +408,9 @@ def _named_candidate_updates(clause, context, current=None):
 def _explicit_updates(message, context):
     """Recover unambiguous scalar requests even when the model only chose queries."""
     booking_date_answer = _booking_date_answer(message, context)
+    booking_message = (bool(re.search(r"预约|约好|约在|约的|约到|订到|抢到", message))
+                       and not re.search(rf"出发|出门|启程|{RETURN_VERB}|出游日期|行程日期", message))
+    places = {place["name"]: place["code"] for place in context.get("places", [])}
     updates = _dated_reservation_updates(message, context) if booking_date_answer else {}
     today = date.fromisoformat(context.get("today") or date.today().isoformat())
     old = {**context.get("conditions", {}), **context.get("multiday", {})}
@@ -430,7 +441,7 @@ def _explicit_updates(message, context):
                 if shifted < 24 * 60:
                     updates[field] = f"{shifted // 60:02d}:{shifted % 60:02d}:{(seconds or [0])[0]:02d}"
         span = DATE_RANGE.search(clause)
-        if span and not booking_date_answer and not _booking_date_only(clause):
+        if span and not booking_date_answer and not booking_message and not _booking_date_only(clause):
             try:
                 year = int(span["year"] or anchor.year)
                 month = int(span["month"])
@@ -463,9 +474,11 @@ def _explicit_updates(message, context):
             value = _context_clock(match, field, old)
             if value:
                 updates[field] = value
-        dates = DATE_TEXT.findall(clause)
-        if len(dates) == 1 and not span and not booking_date_answer and not _booking_date_only(clause):
-            raw = dates[0]
+        dates = list(DATE_TEXT.finditer(clause))
+        date_prefix = re.sub(r"(?:预约的是|预约在|约在|约的是|是|的)?$", "", clause[:dates[0].start()].strip()).rstrip() if len(dates) == 1 else ""
+        if (len(dates) == 1 and not span and not booking_date_answer and not booking_message
+                and not _booking_date_only(clause) and not _match_pending_place(date_prefix, places)):
+            raw = dates[0][0]
             returning = bool(re.search(RETURN_VERB, clause)) and not re.search(r"出发|出门|启程", clause)
             try:
                 if "-" in raw:
