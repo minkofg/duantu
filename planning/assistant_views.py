@@ -177,6 +177,10 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         return
     arguments = assistant_deepseek.normalize_tool_arguments(tool, arguments)
     if not assistant_deepseek.valid_tool_arguments(arguments, tool, allow_internal=True):
+        if (tool == "find_places" and isinstance(arguments, dict)
+                and "query" in arguments and arguments.get("query") == ""
+                and set(arguments) - assistant_deepseek.INTERNAL_ARGUMENT_KEYS <= {"query", "trip_date"}):
+            raise InvalidInput("请告诉助手你想查哪个景点。")
         raise InvalidInput("这次回复没能处理好，已有安排已保留，请再发一次。")
     if tool in ("chat", "plan_trip", "revise_trip", "explain_multiday_request"):
         if arguments.get("trip_mode") == "single":
