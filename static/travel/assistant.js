@@ -6,8 +6,14 @@ document.querySelector("[data-assistant-reset]")?.addEventListener("submit", (ev
 });
 
 const composer = document.querySelector("[data-assistant-composer]");
+const input = composer?.elements.message;
+const assistantForms = Array.from(document.querySelectorAll("[data-assistant-submit]"));
+const submitButtons = assistantForms.flatMap(form => Array.from(form.querySelectorAll('button[type="submit"]')));
+const promptButtons = Array.from(document.querySelectorAll("[data-prompt]"));
+const disabledForSubmission = new Set();
+let submitting = false;
+
 if (composer) {
-  const input = composer.elements.message;
   const send = composer.querySelector('button[type="submit"]');
   const welcome = transcript?.querySelector("[data-assistant-welcome]");
   function fitMessage() {
@@ -18,7 +24,7 @@ if (composer) {
   input.addEventListener("input", fitMessage);
   window.addEventListener("resize", fitMessage);
   fitMessage();
-  document.querySelectorAll("[data-prompt]").forEach((starter) => {
+  promptButtons.forEach((starter) => {
     starter.addEventListener("click", () => {
       input.value = starter.dataset.prompt;
       fitMessage();
@@ -62,6 +68,33 @@ if (composer) {
     if (welcome) welcome.hidden = false;
   });
 }
+
+assistantForms.forEach(form => {
+  form.addEventListener("submit", event => {
+    if (submitting) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, { capture: true });
+  form.addEventListener("submit", event => {
+    if (event.defaultPrevented) return;
+    submitting = true;
+    if (input) input.readOnly = true;
+    for (const button of [...submitButtons, ...promptButtons]) {
+      // Keep the active submitter enabled until its name and value have been serialized.
+      if (button === event.submitter || button.disabled) continue;
+      button.disabled = true;
+      disabledForSubmission.add(button);
+    }
+  });
+});
+
+window.addEventListener("pageshow", () => {
+  submitting = false;
+  if (input) input.readOnly = false;
+  for (const button of disabledForSubmission) button.disabled = false;
+  disabledForSubmission.clear();
+});
 
 const conditionToggle = document.querySelector('[data-assistant-details-toggle]');
 const conditionDetails = document.querySelector('[data-assistant-plan-details]');

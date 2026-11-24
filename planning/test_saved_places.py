@@ -15,6 +15,7 @@ from . import test_assistant as support
 from .assistant_turn import normalize_decision
 from .models import CandidateEntry, Trip
 from .test_realdata_business_v8 import ORIGIN, TEST_PASSWORD, V8ImportedCatalogMixin
+from .testutils import assistant_draft_for
 
 
 class SavedPlacesTests(V8ImportedCatalogMixin, TestCase):
@@ -65,11 +66,9 @@ class SavedPlacesTests(V8ImportedCatalogMixin, TestCase):
         disabled.save()
         self.save(disabled.code)
         page = self.client.get(reverse("planning:assistant"))
-        session = self.client.session
-        state = session["itinerary_assistant_new"]
-        state["values"]["excluded_codes"] = ["CS-REAL-26"]
-        session["itinerary_assistant_new"] = state
-        session.save()
+        draft = assistant_draft_for(self.client)
+        draft.state["values"]["excluded_codes"] = ["CS-REAL-26"]
+        draft.save(update_fields=["state"])
         page = self.send_model(page, "按我的收藏规划。", [("use_saved_places", {})])
         self.assertEqual(page.context["values"]["candidate_codes"], ["CS-REAL-32"])
         self.assertEqual(CandidateEntry.objects.filter(owner=self.user).count(), 3)
@@ -87,7 +86,8 @@ class SavedPlacesTests(V8ImportedCatalogMixin, TestCase):
         self.assertNotContains(page, "取消必去")
         self.assertContains(page, 'value="use_saved"')
         response = self.client.post(reverse("planning:assistant"), {
-            "action":"use_saved", "request_key":page.context["assistant_form_key"]})
+            "action":"use_saved", "request_key": page.context["assistant_form_key"],
+            "draft_version": page.context["assistant_draft_version"]})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["values"]["candidate_codes"], ["CS-REAL-32"])
 
@@ -148,7 +148,7 @@ class SavedPlacesTests(V8ImportedCatalogMixin, TestCase):
             "11月21日从五一广场出发，上午9点走，晚上6点返回，单人门票预算100元，按收藏安排。", [
                 ("plan_trip", {"trip_date":"2026-11-21","origin_code":ORIGIN,"depart":"09:00","deadline":"18:00","budget_yuan":"100"}),
                 ("use_saved_places", {})])
-        generated = self.client.post(reverse("planning:assistant"), {"action":"generate","request_key":page.context["form_key"]})
+        generated = self.client.post(reverse("planning:assistant"), {"action":"generate","request_key": page.context["request_keys"]["generate"], "draft_version": page.context["draft_version"]})
         self.assertEqual(generated.status_code, 302)
         result = self.client.get(generated.url)
         trip = result.context["trip"]

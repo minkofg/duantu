@@ -38,9 +38,10 @@
   {% endif %}
   </div>
   {% if can_generate %}
-  <form method="post" class="assistant-generate" data-busy-form>
-    {% csrf_token %}<input type="hidden" name="request_key" value="{{ form_key }}">
-    <button class="btn btn-primary" type="submit" name="action" value="generate">确认并生成路线 <span aria-hidden="true">→</span></button>
+  <form method="post" class="assistant-generate" data-assistant-submit data-busy-form>
+    {% csrf_token %}<input type="hidden" name="request_key" value="{{ request_keys.generate }}">
+    <input type="hidden" name="draft_version" value="{{ draft_version }}">
+    <button class="btn btn-primary" type="submit" name="action" value="generate">{% if retry_search %}重试生成路线{% else %}确认并生成路线{% endif %} <span aria-hidden="true">→</span></button>
   </form>
   {% endif %}
 </section>

@@ -10,7 +10,7 @@ from routesearch import MODE_INITIAL, STATUS_SUCCEEDED
 from . import search_services, services
 from .assistant_tools import REQUIRED
 from .errors import CatalogUpdated, DomainError, InvalidInput, StaleRevision, StateNotAllowed
-from .idempotency import run_idempotent
+from .idempotency import payload_hash, run_idempotent
 from .models import ConditionVersion, Preview, Trip, TripStatus
 from .shortcuts import hhmm_field
 
@@ -53,8 +53,15 @@ def _search_options(values, key, assisted):
     }
 
 
-def create_new_preview(*, user, values, key, assisted):
+def bind_new_trip(*, user, values, key, retry):
     day, payload = condition_input(values)
+    intent = {"date": str(day), "conditions": payload}
+    digest = payload_hash(intent)
+    if retry and retry["digest"] == digest:
+        trip = Trip.objects.filter(pk=retry["trip_id"], owner=user).first()
+        if trip is not None:
+            check_editable(trip, retry["revision"])
+            return retry
     candidate = Trip(owner=user, trip_date=day, name=f"{day} 长沙一日游")
     services.parse_condition_input(trip=candidate, data=payload, trip_date=day)
 
@@ -65,7 +72,11 @@ def create_new_preview(*, user, values, key, assisted):
         return {"trip_id": candidate.pk, "revision": candidate.revision}
 
     saved, _ = run_idempotent(owner=user, scope="assistant-new", key=key,
-                              payload={"date": str(day), "conditions": payload}, action=create)
+                              payload=intent, action=create)
+    return {**saved, "digest": digest}
+
+
+def search_new_trip(*, user, values, key, assisted, saved):
     trip = services.get_own_trip(user, saved["trip_id"])
     try:
         result, _ = search_services.run_genetic_search(
@@ -73,8 +84,8 @@ def create_new_preview(*, user, values, key, assisted):
             request_key=f"assistant-{key}", **_search_options(values, key, assisted),
         )
     except DomainError as exc:
-        return trip.pk, exc.message
-    return trip.pk, "" if result.get("ok") else result.get("message", "请重新核算这份行程。")
+        return exc.message
+    return "" if result.get("ok") else result.get("message", "请重新核算这份行程。")
 
 
 def stage_preview(*, trip, values, key, assisted, revision):

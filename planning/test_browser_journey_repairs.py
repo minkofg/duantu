@@ -12,7 +12,7 @@ from .models import AiLedger, IdempotencyRecord
 from .services import pending_order
 from .test_ai_adapter import chat_body, config
 from .test_realdata_business_v8 import ORIGIN, V8ImportedCatalogMixin
-from .testutils import T2TestCase
+from .testutils import T2TestCase, assistant_draft_for
 
 
 class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
@@ -32,7 +32,7 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
             self.page = self.post(page, "查动物园11月21日门票")
 
     def post(self, page, message):
-        return self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+        return self.client.post(self.url, {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],
                                            "message": message})
 
     def failed_transport(self):
@@ -44,9 +44,10 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
 
     def test_recorded_incomplete_explanation_after_refresh_preserves_conditions_and_one_charge(self):
         page = self.client.get(self.url)
-        before = self.client.session["itinerary_assistant_new"]
+        before = assistant_draft_for(self.client).state
         transport, cfg = self.failed_transport(), config()
-        key = page.context["form_key"]
+        key = page.context["request_keys"]["message"]
+        version = page.context["draft_version"]
         with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
               patch("planning.ai_services.load_config", return_value=cfg)):
             page = self.post(page, "你先说说为什么这么安排。")
@@ -55,7 +56,7 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
             for expected in ("08:00", "20:30", "09:00（默认）", "40.00", "生成后"):
                 self.assertIn(expected, reply)
             self.assertEqual(reply.count("40.00"), 1)
-            state = self.client.session["itinerary_assistant_new"]
+            state = assistant_draft_for(self.client).state
             self.assertEqual(state["values"], before["values"])
             self.assertEqual(state["multiday"], before["multiday"])
             self.assertTrue(page.context["can_generate"])
@@ -67,13 +68,13 @@ class ExplanationRecoveryTests(V8ImportedCatalogMixin, TestCase):
         self.assertIn("diagnostic", record.response_json["recovered_from"])
 
     def test_incomplete_mixed_change_is_not_treated_as_read_only_explanation(self):
-        before = self.client.session["itinerary_assistant_new"]["values"]
+        before = assistant_draft_for(self.client).state["values"]
         transport, cfg = self.failed_transport(), config()
         with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
               patch("planning.ai_services.load_config", return_value=cfg)):
             page = self.post(self.page, "你先说说为什么这么安排，预算改成75元。")
         self.assertIn("这次回复没能处理好", page.context["error"])
-        self.assertEqual(self.client.session["itinerary_assistant_new"]["values"], before)
+        self.assertEqual(assistant_draft_for(self.client).state["values"], before)
         self.assertEqual(len(transport.calls), 1)
 
     def test_query_cards_survive_refresh_as_query_time_facts(self):
@@ -114,7 +115,7 @@ class ExecutionAssistantContextTests(T2TestCase):
         page = self.client.get(self.url)
         original_plan = self.trip.adopted_plan_id
         with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
-            page = self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+            page = self.client.post(self.url, {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],
                 "message": "SYN-B不去了，我已离开SYN-A，请调整剩余路线"})
         self.assertFalse(page.context.get("error"), page.context.get("error"))
         self.assertIn("execution", captured)
@@ -150,7 +151,7 @@ class ExecutionAssistantContextTests(T2TestCase):
         page = self.client.get(self.url)
         with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={"tool": "adjust_remaining", "arguments": {
                 "location_code": "SYN-A", "adjust_time": "11:00", "skip_codes": ["SYN-A"]}})):
-            page = self.client.post(self.url, {"action": "message", "request_key": page.context["form_key"],
+            page = self.client.post(self.url, {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],
                 "message": "这里不去了"})
         self.assertContains(page, "已完成")
         self.assertEqual(pending_order(self.trip), ["SYN-B"])

@@ -270,6 +270,19 @@ class Preview(models.Model):
         return f"预览 #{self.pk}"
 
 
+class AssistantDraft(models.Model):
+    """One draft per signed-in session and assistant entry point."""
+
+    session = models.ForeignKey("sessions.Session", on_delete=models.CASCADE)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    slot = models.PositiveBigIntegerField()  # Trip ID; zero denotes the new-trip assistant.
+    draft_version = models.PositiveBigIntegerField(default=0)
+    state = models.JSONField(default=dict)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("session", "owner", "slot"), name="assistant_draft_slot")]
+
+
 class IdempotencyRecord(models.Model):
     """易重复写入的请求标识：同 key 同载荷返回原结果，同 key 换载荷拒绝。"""
 

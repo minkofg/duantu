@@ -11,7 +11,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from catalog.models import Place
-from planning.models import CandidateEntry, Trip
+from planning.models import AssistantDraft, CandidateEntry, Trip
 
 #: 测试环境**明确屏蔽**真实服务端配置：绝不读取 secrets/ 里的真实 Key，也不读环境里的真实配置。
 #: 真实连通验证一律在编排侧单独进行，测试与探针只用人工配置与人工响应。
@@ -21,6 +21,10 @@ os.environ.pop("DEEPSEEK_PRICE_JSON", None)
 
 CANDIDATE_CODES = ("SYN-A", "SYN-B", "SYN-C", "SYN-D", "SYN-E")
 PASSWORD = "Passw0rd!2026"
+
+
+def assistant_draft_for(client):
+    return AssistantDraft.objects.get(session_id=client.session.session_key, slot=0)
 
 
 def import_catalog() -> None:

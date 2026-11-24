@@ -26,7 +26,7 @@ class AssistantTests(V8ImportedCatalogMixin, TestCase):
 
     def post(self, page, action, **values):
         return self.client.post(page.request["PATH_INFO"], {
-            "action": action, "request_key": page.context["form_key"], **values,
+            "action": action, "request_key": page.context["request_keys"][action], "draft_version": page.context["draft_version"], **values,
         })
 
     def form(self, **changes):
@@ -619,7 +619,7 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
         with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
               patch("planning.ai_services.load_config", return_value=cfg)):
             response = self.client.post(reverse("planning:assistant"), {
-                "action": "message", "request_key": page.context["form_key"], "message": message,
+                "action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"], "message": message,
             })
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.context.get("error"), response.context.get("error"))
@@ -638,7 +638,7 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
                 "budget_yuan": "4000", "recommended_codes": ["CS-REAL-10", museum, geology],
             }}
             with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value=suggestion)):
-                page = self.client.post(url, {"action": "message", "request_key": page.context["form_key"],
+                page = self.client.post(url, {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],
                     "message": "早上7点出发，后天晚上22点前回来，五一广场出发，预算4000"})
             self.assertContains(page, "还需要住宿附近的地点")
             page = self.send_model(page, "住宿也在五一广场附近", [
@@ -664,7 +664,7 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
                 self.assertIn("已确认预约", page.context["chat_turns"][-1]["reply"])
                 self.assertContains(page, "已确认预约 · 2026-11-28")
                 self.assertContains(page, "已确认预约 · 2026-11-29")
-                result = self.client.post(url, {"action": "generate", "request_key": page.context["form_key"]})
+                result = self.client.post(url, {"action": "generate", "request_key": page.context["request_keys"]["generate"], "draft_version": page.context["draft_version"]})
                 self.assertEqual(result.status_code, 302)
                 plan = MultiDayPlan.objects.get(owner=self.user)
                 self.assertIn(museum, plan.days[0]["reservations"])
@@ -776,7 +776,7 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
         self.assertEqual(page.context["values"]["trip_date"], "2026-11-14")
         self.assertFalse(page.context["can_generate"])
         blocked = self.client.post(reverse("planning:assistant"), {
-            "action": "generate", "request_key": page.context["form_key"],
+            "action": "generate", "request_key": page.context["request_keys"]["generate"], "draft_version": page.context["draft_version"],
         })
         self.assertFalse(Trip.objects.exists())
         page = self.send_model(blocked, "还是原来的11月14日出发", [
@@ -850,7 +850,7 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
               patch("planning.ai_services.load_config", return_value=self.config)):
             page = self.client.get(reverse("planning:assistant"))
             self.assertTrue(page.context["provider_available"])
-            data = {"action": "message", "request_key": page.context["form_key"], "message": "今天带孩子玩"}
+            data = {"action": "message", "request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"], "message": "今天带孩子玩"}
             response = self.client.post(reverse("planning:assistant"), data)
             self.assertEqual(response.context["values"]["trip_date"], "2026-11-07")
             self.assertEqual(len(response.context["missing_keys"]), 5)

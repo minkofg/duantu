@@ -8,6 +8,7 @@
     {% if entries %}
     <form method="post" action="{% url 'planning:assistant' %}" class="saved-plan-action">
       {% csrf_token %}<input type="hidden" name="action" value="use_saved"><input type="hidden" name="request_key" value="{{ assistant_form_key }}">
+      <input type="hidden" name="draft_version" value="{{ assistant_draft_version }}">
       <button type="submit" class="btn btn-primary">用收藏规划 →</button>
     </form>
     {% endif %}

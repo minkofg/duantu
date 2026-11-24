@@ -11,6 +11,7 @@ from . import assistant_deepseek, assistant_tools
 from .models import CandidateEntry, AiBudget, AiLedger, IdempotencyRecord
 from .test_ai_adapter import chat_body, config
 from .test_realdata_business_v8 import ORIGIN, V8ImportedCatalogMixin
+from .testutils import assistant_draft_for
 from . import test_assistant as support
 from .assistant_request import build_request, compact_tool_definitions
 
@@ -82,16 +83,16 @@ class AssistantRequestBudgetTests(V8ImportedCatalogMixin, TestCase):
               patch("planning.ai_services.load_config",return_value=cfg)):
             page=self.client.get(reverse("planning:assistant"))
             for index,(message,_) in enumerate(turns):
-                page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key":page.context["form_key"],"message":message})
+                page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],"message":message})
                 self.assertEqual(page.status_code,200)
                 self.assertFalse(page.context.get("error"),f"turn {index}: {page.context.get('error')}")
                 if index==5:
                     self.assertEqual(page.context["values"]["budget_yuan"],"100")
-                    self.assertIn("budget_yuan",self.client.session["itinerary_assistant_new"]["uncertain_fields"])
+                    self.assertIn("budget_yuan",assistant_draft_for(self.client).state["uncertain_fields"])
             self.assertEqual(len(transport.calls),len(turns))
             self.assertTrue(page.context["can_generate"],"Optional interests must not block the complete conversation")
-            state=self.client.session["itinerary_assistant_new"]
-            generated=self.client.post(reverse("planning:assistant"),{"action":"generate","request_key":page.context["form_key"]})
+            state=assistant_draft_for(self.client).state
+            generated=self.client.post(reverse("planning:assistant"),{"action":"generate","request_key": page.context["request_keys"]["generate"], "draft_version": page.context["draft_version"]})
             self.assertEqual(generated.status_code,302)
             plan=self.client.get(generated.url).context["plan"]
             self.assertTrue(all(day["result"]["formally_passed"] for day in plan.days))
@@ -167,11 +168,11 @@ class AssistantRequestBudgetTests(V8ImportedCatalogMixin, TestCase):
         with (patch("planning.ai_services.build_client",return_value=DeepSeekClient(cfg,transport)),
               patch("planning.ai_services.load_config",return_value=cfg)):
             for _ in range(16):
-                page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key":page.context["form_key"],"message":"继续聊"})
+                page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],"message":"继续聊"})
                 self.assertFalse(page.context.get("error"),page.context.get("error"))
                 self.assertEqual(page.context["values"],expected)
         self.assertEqual(len(transport.calls),16)
-        state=self.client.session["itinerary_assistant_new"]
+        state=assistant_draft_for(self.client).state
         self.assertEqual(len(state["chat_turns"]),12)
         self.assertEqual(state["chat_turns"][-1]["reply"],long_reply)
 
@@ -183,7 +184,7 @@ class AssistantRequestBudgetTests(V8ImportedCatalogMixin, TestCase):
         before=AiBudget.current().spent_micros
         with (patch("planning.ai_services.build_client",return_value=DeepSeekClient(cfg,transport)),
               patch("planning.ai_services.load_config",return_value=cfg)):
-            page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key":page.context["form_key"],"message":"你好"})
+            page=self.client.post(reverse("planning:assistant"),{"action":"message","request_key": page.context["request_keys"]["message"], "draft_version": page.context["draft_version"],"message":"你好"})
         self.assertEqual(page.context["values"],expected)
         self.assertContains(page,"出游条件已保留")
         self.assertNotIn("请缩短",page.context["error"])
