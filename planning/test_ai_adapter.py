@@ -326,6 +326,15 @@ class ClientTests(SimpleTestCase):
         self.assertEqual(result.error_code, "AI_INPUT_TOO_LARGE")
         self.assertEqual(transport.calls, [], "超界输入不得发送")
 
+    def test_serialized_json_escaping_over_24000_bytes_is_rejected_before_sending(self):
+        transport = MockTransport([MockResponse(body=chat_body('{"patch": {}}'))])
+        client = DeepSeekClient(config(), transport)
+        # Raw UTF-8 is ~22,000 bytes, but JSON escaping doubles each quote/backslash/newline past 24,000 bytes.
+        escaped_heavy = ('"\\\n' * 7400)
+        result = client.chat_messages(messages=[{"role": "user", "content": escaped_heavy}])
+        self.assertEqual(result.error_code, "AI_INPUT_TOO_LARGE")
+        self.assertEqual(transport.calls, [])
+
     def test_http_error_and_timeout_are_classified(self):
         result = DeepSeekClient(config(), MockTransport([MockResponse(status_code=500, raw_text="boom")])).chat(
             stage="clarify", user_text="hi"

@@ -266,8 +266,10 @@ def interpret(*, user, trip, message, values, catalog, request_key, recent_messa
     context = {
         "today": timezone.localdate().isoformat(),
         "trip_status": trip.status if trip else None,
-        "conditions": {field: values[field] for field in (*PLAN_FIELDS, "recommended_codes", "reservation_codes", "seed_order", "excluded_codes")
-                       if field in values},
+        "conditions": {field: values[field] for field in (
+            *PLAN_FIELDS, "recommended_codes", "reservation_codes", "seed_order",
+            "excluded_codes", "rest_intervals", "rest_node_codes",
+        ) if field in values},
         "recent_messages": list(recent_messages),
         "pending_fields": list(pending_fields),
         "conversation": [
@@ -292,9 +294,16 @@ def interpret(*, user, trip, message, values, catalog, request_key, recent_messa
         context["date_before_clarification"] = date_before_clarification
     if multiday:
         context["multiday"], context["default_fields"] = effective_multiday(multiday)
-    recent_query = next((turn.get("query_reply") for turn in reversed(chat_turns[-12:]) if turn.get("query_reply")), "")
-    if recent_query:
-        context["recent_query_result"] = recent_query
+    latest_query_turn = next(
+        (turn for turn in reversed(chat_turns[-12:]) if turn.get("query_evidence") or turn.get("query_reply")),
+        None,
+    )
+    if latest_query_turn:
+        context["recent_query_result"] = (
+            latest_query_turn["query_evidence"]
+            if latest_query_turn.get("query_evidence")
+            else latest_query_turn["query_reply"]
+        )
     if trip and trip.status == "in_progress":
         context["execution"] = execution_context(trip)
     try:
