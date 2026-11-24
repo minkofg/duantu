@@ -11,6 +11,7 @@ def saved_codes(user):
 
 def use_saved_places(*, owner, state, catalog, mode="append", require_all=False):
     from . import assistant_tools as tools
+    from .assistant_state import merge_constraints
 
     if mode not in {"append", "replace"}:
         raise InvalidInput("请选择加入或替换本次候选。")
@@ -40,11 +41,12 @@ def use_saved_places(*, owner, state, catalog, mode="append", require_all=False)
     candidates = list(dict.fromkeys([*current, *required, *selected]))
     patch = {"candidate_codes": candidates, "recommended_codes": [], "must_visit_codes": required,
              "seed_order": [code for code in before.get("seed_order", []) if code in candidates]}
-    updated = tools.plan_suggestion(patch, before, catalog)
-    state.update(values=updated, assisted=True, show_conditions=True)
+    updated, applied = tools.plan_suggestion(patch, before, catalog)
+    updated_state = {**state, "values": updated, "assisted": True, "show_conditions": True}
     if dates:
-        dates["reservation_lines"] = [line for line in dates.get("reservation_lines", [])
-                                      if line.split()[-1:] and line.split()[-1] in candidates]
+        updated_state["multiday"] = dict(dates)
+    released = merge_constraints(state, updated_state, catalog, applied)
+    state.update(updated_state)
     state.pop("pending", None)
     imported = [code for code in selected if code in tools.chat_values(updated).get("candidate_codes", [])]
     notes = [f"已把 {len(imported)} 处收藏加入本次候选：" + "、".join(names[code] for code in imported) + "。"]
@@ -56,4 +58,4 @@ def use_saved_places(*, owner, state, catalog, mode="append", require_all=False)
     skipped = [entry.place.name for entry in entries if entry.place.code not in imported]
     if skipped:
         notes.append("本次未加入：" + "、".join(skipped) + "（当前不可规划、资料组不符，或这次已排除）。")
-    return notes
+    return [*notes, *released]

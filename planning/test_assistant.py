@@ -571,6 +571,8 @@ class AssistantBrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestCase):
                     {"tool": "explain_multiday_request", "arguments": {"reservation_lines": [
                         f"2026-11-28 {museum}", f"2026-11-29 {geology}",
                     ]}},
+                    {"tool": "explain_multiday_request", "arguments": {"reservation_lines": [f"{museum}|2026-11-28 10:00"]}},
+                    {"tool": "explain_multiday_request", "arguments": {"return_date": "2026-12-12"}},
                 ])
                 with self.settings(ITINERARY_ASSISTANT_PROVIDER=provider):
                     run = subprocess.run(

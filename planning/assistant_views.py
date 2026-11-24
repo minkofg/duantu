@@ -19,7 +19,8 @@ from sharing.services import publishable_plan
 
 from . import assistant_drafts as drafts, assistant_plans as plans, assistant_tools as tools
 from . import multiday_views, services, saved_places
-from .assistant_turn import saved_required_all
+from .assistant_state import merge_constraints
+from .assistant_turn import booking_cancellation, check_single_booking_date, saved_required_all
 from .errors import CatalogUpdated, DomainError, InvalidInput
 from .guided_views import _map_payload
 from .models import Trip, TripStatus
@@ -40,14 +41,14 @@ def _read_form(post, state, catalog, *, confirm=False):
     submitted.update({key: post.getlist(key) for key in
                       ("candidate_codes", "must_visit_codes", "interest_tags", "reservation_codes")})
     patch = tools.clean_fields(submitted, catalog)
-    updated = tools.merge_values(values, patch)
+    updated = {**values, **patch, "recommended_codes": []}
+    updated["excluded_codes"] = [code for code in values.get("excluded_codes", []) if code not in updated["candidate_codes"]]
+    booking_patch = {}
     if post.get("reservation_date") == updated["trip_date"]:
-        updated["reservation_codes"] = patch["reservation_codes"]
-    selected = set(updated["candidate_codes"])
-    updated["reservation_codes"] = [code for code in updated["reservation_codes"] if code in selected]
-    updated["rest_node_codes"] = [
-        code for code in values.get("rest_node_codes", []) if code in selected or code == updated["origin_code"]
-    ]
+        booking_patch["reservation_codes"] = [code for code in patch["reservation_codes"] if code in updated["candidate_codes"]]
+        booking_patch["_cancel_reservation_codes"] = [code for code in values.get("reservation_codes", [])
+                                                     if code not in booking_patch["reservation_codes"]]
+    merge_constraints(state, {**state, "values": updated}, catalog, booking_patch)
     slots = [(start, end) for start, end in zip(post.getlist("rest_start"), post.getlist("rest_end"))
              if start or end]
     old_slots = [(tools.clock(start), tools.clock(end)) for start, end, _ in values.get("rest_intervals", [])]
@@ -124,9 +125,12 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             arguments = {**arguments, "trip_date": arguments.get("trip_date") or
                          arguments.get("departure_date") or state["values"].get("trip_date", "")}
         elif tool in ("plan_trip", "revise_trip") and (
-            arguments.get("trip_mode") == "multiday" or arguments.get("lodging_code") or arguments.get("return_date")
+            (state.get("multiday") and not arguments.get("trip_date")) or arguments.get("trip_mode") == "multiday" or
+            arguments.get("lodging_code") or arguments.get("return_date")
         ):
             tool = "explain_multiday_request"
+    before = {"values": state["values"], "multiday": state.get("multiday")}
+    applied = {}
     if tool == "chat":
         reply = arguments.get("reply", "")
         if not isinstance(reply, str) or not reply.strip():
@@ -147,7 +151,7 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         old = state.get("multiday", {})
         locations = {place.code for key in ("origins", "attractions") for place in catalog.get(key, [])}
         uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
-        departure = arguments.get("departure_date", old.get("departure_date") or state["values"].get("trip_date"))
+        departure = arguments.get("departure_date", arguments.get("trip_date", old.get("departure_date") or state["values"].get("trip_date")))
         if "trip_date" in uncertain or "departure_date" in uncertain:
             departure = old.get("departure_date") or state["values"].get("trip_date")
         dates = tools.multiday_dates({
@@ -157,12 +161,16 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         })
         if (departure and dates["return_date"] and departure < dates["return_date"]
                 and arguments.get("departure_date") == dates["return_date"]):
-            # The model confused an explicit return date with the accepted departure.
+            # An accepted departure was retained after the model copied the return date into both fields.
             uncertain = [key for key in uncertain if key not in ("trip_date", "departure_date")]
             arguments = {**arguments, "uncertain_fields": uncertain}
         lodging = old.get("lodging_code") if "lodging_code" in uncertain else arguments.get("lodging_code", old.get("lodging_code"))
         if lodging in locations:
             dates["lodging_code"] = lodging
+            if "lodging_code" in arguments and "lodging_code" not in uncertain:
+                applied["lodging_code"] = lodging
+        elif "lodging_code" in arguments and "lodging_code" not in uncertain:
+            raise InvalidInput("请选择住宿附近的规划起落点。")
         daily = {"daily_depart": "depart", "daily_deadline": "deadline"}
         cleaned = tools.clean_fields({field: arguments[key] for key, field in daily.items()
                                       if key in arguments and key not in uncertain}, catalog)
@@ -170,26 +178,18 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
             value = cleaned.get(field, old.get(key))
             if value:
                 dates[key] = value
-        same_range = all(dates[key] == old.get(key) for key in ("departure_date", "return_date"))
-        if "reservation_lines" in arguments and "reservation_lines" not in uncertain:
-            dates["reservation_lines"] = tools.normalize_reservation_lines(arguments["reservation_lines"])
-        elif same_range and old.get("reservation_lines"):
-            dates["reservation_lines"] = tools.normalize_reservation_lines(old["reservation_lines"])
-        elif not old and dates["departure_date"] == state["values"].get("trip_date"):
-            dates["reservation_lines"] = [
-                f"{dates['departure_date']} {code}" for code in state["values"].get("reservation_codes", ())
-            ]
+            if field in cleaned and value:
+                applied[key] = value
+        for key in ("departure_date", "return_date"):
+            if dates[key] and key not in uncertain and (key in arguments or key == "departure_date" and "trip_date" in arguments):
+                applied[key] = dates[key]
         common_arguments = {
             **arguments, "trip_date": dates["departure_date"],
             "uncertain_fields": [key for key in uncertain if key not in ("lodging_code", "trip_date")],
         }
-        state["values"] = tools.plan_suggestion(common_arguments, state["values"], catalog)
-        tools.remember_uncertainty(state, arguments)
+        state["values"], patch = tools.plan_suggestion(common_arguments, state["values"], catalog)
+        applied.update({key: value for key, value in patch.items() if key != "trip_date"})
         state.update(multiday=dates, show_conditions=True, assisted=True)
-        codes = [*(old.get("undated_reservation_codes", []) if same_range else []),
-                 *arguments.get("undated_reservation_codes", [])]
-        if codes:
-            dates["undated_reservation_codes"] = codes
         state.pop("pending", None)
 
     elif tool == "use_saved_places":
@@ -241,13 +241,13 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
     elif tool in ("plan_trip", "revise_trip"):
         if trip:
             plans.check_editable(trip, state["revision"])
-        before = state["values"]
-        updated = tools.plan_suggestion(arguments, before, catalog)
+        old_values = state["values"]
+        updated, applied = tools.plan_suggestion(arguments, old_values, catalog)
         if trip:
             services.validate_condition_date(trip, updated.get("trip_date"))
         uncertain = tools.uncertain_fields(arguments.get("uncertain_fields", []))
-        if "trip_date" in uncertain and before.get("trip_date"):
-            state["date_before_clarification"] = before["trip_date"]
+        if "trip_date" in uncertain and old_values.get("trip_date"):
+            state["date_before_clarification"] = old_values["trip_date"]
         elif updated.get("trip_date"):
             state.pop("date_before_clarification", None)
             if arguments.get("trip_date"):
@@ -255,23 +255,27 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         if arguments.get("trip_mode") == "single":
             state.pop("multiday", None)
         state["suggested"] = [key for key in tools.PLAN_FIELDS if updated.get(key) and (
-            before.get(key) != updated.get(key) or key in state.get("suggested", [])
+            old_values.get(key) != updated.get(key) or key in state.get("suggested", [])
         )]
         state["values"] = updated
-        tools.remember_uncertainty(state, {**arguments, **({"trip_mode": "single"} if not state.get("multiday") else {})})
         state.update(show_conditions=True, assisted=True)
         state.pop("pending", None)
 
     if tool in ("plan_trip", "revise_trip", "explain_multiday_request"):
-        context.setdefault("turn_notices", []).extend(tools.apply_recommendations(
-            state, catalog, arguments.get("recommendation_action")))
-        dates = state.get("multiday", {})
-        if "undated_reservation_codes" in dates:
-            places = tools.undated_reservations(dates, state["values"], catalog.get("attractions", []))
-            if places:
-                dates["undated_reservation_codes"] = [place.code for place in places]
-            else:
-                del dates["undated_reservation_codes"]
+        notices = context.setdefault("turn_notices", [])
+        notices.extend(tools.apply_recommendations(state, catalog, arguments.get("recommendation_action")))
+        for field in ("reservation_lines", "undated_reservation_codes", "_cancel_reservation_codes"):
+            if field in arguments and field not in uncertain and not (field == "undated_reservation_codes" and "reservation_lines" in uncertain):
+                applied[field] = arguments[field]
+        if arguments.get("_invalid_booking_date"):
+            applied.pop("reservation_lines", None)
+        for notice in merge_constraints(before, state, catalog, applied):
+            if notice not in notices:
+                notices.append(notice)
+        settled = {key for key, value in applied.items() if value or isinstance(value, list)}
+        if applied.get("_cancel_reservation_codes") and not state.get("multiday", {}).get("undated_reservation_codes"):
+            settled.update(("reservation_codes", "reservation_lines"))
+        tools.remember_uncertainty(state, {**arguments, **({"trip_mode": "single"} if not state.get("multiday") else {})}, settled)
 
 
 def _display_conditions(context, state, catalog):
@@ -466,7 +470,7 @@ def _assistant_page(request, trip, *, submit, error=None):
                 if manual:
                     context.update(multiday_form=form, manual_open=True)
                 if not form.is_valid():
-                    raise InvalidInput("请核对" + "、".join(form.fields[key].label for key in form.errors if key in form.fields) + "。")
+                    raise InvalidInput(" ".join(message for errors in form.errors.values() for message in errors))
                 plan = multiday_views.generate_from_form(
                     user=request.user, form=form, values=state["values"],
                     on_saved=lambda plan: drafts.commit(draft, _generation_result(posted_key, result_multiday_id=plan.pk)),
@@ -494,7 +498,14 @@ def _assistant_page(request, trip, *, submit, error=None):
             if action in ("message", "use_saved"):
                 if not 1 <= len(message) <= 1000:
                     raise InvalidInput("请输入 1 至 1000 字的需求。")
-                confirmation = tools.confirm_required_reservations(message, state, places) if editable else None
+                confirmation = None
+                if editable:
+                    check_single_booking_date(message, state)
+                    cancelled = booking_cancellation(message, state, places)
+                    if cancelled is not None:
+                        confirmation = ("plan_trip", {"_cancel_reservation_codes": cancelled})
+                    else:
+                        confirmation = tools.confirm_required_reservations(message, state, places)
                 if action == "use_saved":
                     tool, arguments = "use_saved_places", {}
                 elif trip and trip.status == TripStatus.IN_PROGRESS and KEEP_ROUTE.fullmatch(message):
