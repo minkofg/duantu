@@ -23,7 +23,7 @@ from .calc_adapter import (
     result_to_dict,
     run_calculation,
 )
-from .errors import CatalogUpdated, InvalidInput, NotFoundOrForbidden, PreviewInvalid, StateNotAllowed
+from .errors import CatalogUpdated, InvalidInput, NotFoundOrForbidden, PreviewInvalid, StaleRevision, StateNotAllowed
 from .idempotency import run_idempotent
 from .models import ConditionVersion, PlanKind, PlanMode, PlanVersion, Preview, Trip, TripStatus
 
@@ -445,7 +445,7 @@ def create_preview(*, trip: Trip, expected_revision: int, order: list[str],
             if adjustment is None:
                 trip.claim_write(expected_revision)
                 revision = trip.revision
-            # 对调整请求先写预览行，取得 SQLite 写锁后再读取行程修订号。
+            # 对调整请求先写预览行，取得 SQLite 写锁后再锁/读行程修订号。
             preview = Preview.objects.create(
                 trip=trip,
                 condition_version=condition,
@@ -458,7 +458,13 @@ def create_preview(*, trip: Trip, expected_revision: int, order: list[str],
                 result_snapshot=payload,
                 is_valid=True,
             )
-            trip.refresh_from_db()
+            if adjustment is not None:
+                locked = Trip.objects.select_for_update().get(pk=trip.pk)
+                trip.revision = locked.revision
+                trip.current_condition_id = locked.current_condition_id
+                trip.status = locked.status
+            else:
+                trip.refresh_from_db()
             if trip.revision != preview.trip_revision:
                 raise StaleRevision("行程已更新，请基于最新进度重新核算。")
             if trip.current_condition_id != condition.pk:
@@ -607,10 +613,12 @@ def _do_adopt(*, prepared: dict) -> dict:
         if trip.current_condition_id != condition.pk:
             raise StateNotAllowed("条件已变化，请重新核算并采用。")
         position = prepared.get("adjustment_position")
-        if position is not None:
-            preview.refresh_from_db(fields=["is_valid", "invalid_reason"])
+        if preview.pk is not None:
+            locked_preview = Preview.objects.select_for_update().only("is_valid", "invalid_reason").get(pk=preview.pk)
+            preview.is_valid = locked_preview.is_valid
+            preview.invalid_reason = locked_preview.invalid_reason
             if not preview.is_valid:
-                raise PreviewInvalid(preview.invalid_reason)
+                raise PreviewInvalid(preview.invalid_reason or "该预览已失效，不能采用。")
         problems = dependency_problems(
             trip=trip,
             used_versions=snapshot.used_versions,

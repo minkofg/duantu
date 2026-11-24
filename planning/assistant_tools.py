@@ -216,8 +216,25 @@ def explain_draft(state, *, query_reply=None):
     if values.get("budget_yuan"):
         replies.append(f"单人门票预算为 {values['budget_yuan']} 元。")
     replies.append("生成时会按预约日期、开放时间、交通耗时和门票预算核算，保留你的必去要求。")
-    previous_query = query_reply if query_reply is not None else next((turn.get("query_reply") for turn in reversed(state.get("chat_turns", [])[-12:])
-                           if turn.get("query_reply")), "")
+    previous_query = query_reply
+    if previous_query is None:
+        for turn in reversed(state.get("chat_turns", [])[-12:]):
+            if turn.get("query_reply"):
+                previous_query = turn["query_reply"]
+                break
+            if turn.get("query_evidence"):
+                parts = []
+                for item in turn["query_evidence"]:
+                    price = f"成人门票 {item['ticket_cents'] / 100:.2f} 元" if item.get("ticket_cents") is not None else "门票待核实"
+                    day = f"（{item['day']}）" if item.get("day") else ""
+                    details = [price]
+                    if item.get("hours"):
+                        details.append(f"开放时间 {item['hours']}")
+                    if item.get("reservation"):
+                        details.append(item["reservation"])
+                    parts.append(item["name"] + day + "：" + "，".join(details))
+                previous_query = "。".join(parts) + "。" if parts else ""
+                break
     if previous_query:
         replies.append("刚才的查询结果：" + previous_query)
     return "\n".join(replies)

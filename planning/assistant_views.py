@@ -376,9 +376,11 @@ def _display_conditions(context, state, catalog):
         context["plan_reply"] = tools.planning_reply(state, catalog)
         if context["chat_turns"]:
             last = context["chat_turns"][-1]
-            if not last.get("explanation") and (last.get("tool") in ("plan_trip", "revise_trip", "explain_multiday_request", "batch", "use_saved_places") or (
-                not last.get("tool") and any(marker in last["reply"] for marker in ("还需要", "条件齐了"))
-            )):
+            if not last.get("explanation") and (
+                last.get("tool") in ("plan_trip", "revise_trip", "explain_multiday_request", "use_saved_places")
+                or (last.get("tool") == "batch" and last.get("plan_reply"))
+                or (not last.get("tool") and any(marker in last["reply"] for marker in ("还需要", "条件齐了")))
+            ):
                 reply = "\n".join(value for value in (last.get("changes"), *last.get("notices", []), context["plan_reply"], last.get("query_reply")) if value)
                 context["chat_turns"] = [*context["chat_turns"][:-1], {**last, "reply": reply}]
 
@@ -456,10 +458,10 @@ def _query_reply(context):
 def _chat_reply(tool, context, state, catalog):
     if context.get("draft_explanation"):
         return context["draft_explanation"]
-    if tool == "batch" and context.get("batch_reply"):
-        return "\n".join(value for value in (context["batch_reply"], _query_reply(context)) if value)
-    if tool == "batch" and context.get("chat_reply"):
-        return "\n".join(value for value in (context["chat_reply"], _query_reply(context)) if value)
+    if tool == "batch" and (context.get("batch_reply") or context.get("chat_reply")):
+        return "\n".join(
+            value for value in (context.get("chat_reply"), context.get("batch_reply"), _query_reply(context)) if value
+        )
     if tool == "chat":
         return context.get("chat_reply") or tools.planning_reply(state, catalog)
     if tool == "use_saved_places":
@@ -610,7 +612,11 @@ def _assistant_page(request, trip, *, submit, error=None):
                 if receipt:
                     trial_context.setdefault("turn_notices", []).append(receipt)
                 state, context = trial_state, trial_context
-                if editable and (state.get("assisted") or any(state["values"].values()) or state.get("multiday") or state.get("query_card") or state.get("query_results")) and (
+                has_query_history = any(
+                    turn.get("query_evidence") or turn.get("query_reply")
+                    for turn in state.get("chat_turns", [])[-12:]
+                )
+                if editable and (state.get("assisted") or any(state["values"].values()) or state.get("multiday") or state.get("query_card") or state.get("query_results") or has_query_history) and (
                     (pure_explanation and (not trip or not trip.adopted_plan_id or arguments.get("reply") in ("已有安排保持原样。", "我按已经记录的出游条件说明安排。")))
                     or (not trip and state.get("assisted") and tools.wants_draft_explanation(message))
                 ):
@@ -634,6 +640,7 @@ def _assistant_page(request, trip, *, submit, error=None):
                 turn = {"id": turn_seq, "user": message, "reply": reply, "tool": tool, "changes": changes,
                         "notices": context.get("turn_notices", []), "query_reply": _query_reply(context),
                         **({"query_evidence": query_evidence} if query_evidence else {}),
+                        **({"plan_reply": True} if tool == "batch" and context.get("batch_reply") and not context.get("chat_reply") else {}),
                         "explanation": bool(context.get("draft_explanation"))}
                 context["latest_changes"] = changes
                 state["chat_turns"] = [*state.get("chat_turns", []), turn][-12:]

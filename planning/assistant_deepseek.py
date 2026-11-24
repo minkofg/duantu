@@ -1,7 +1,6 @@
 """DeepSeek tool calls for the itinerary assistant, using the shared AI budget."""
 
 import json
-import math
 from datetime import timedelta
 from time import perf_counter
 
@@ -15,7 +14,7 @@ from . import ai_budget, ai_services, management_metrics
 from .errors import IdempotencyConflict, InvalidInput
 from .idempotency import payload_hash
 from .models import IdempotencyRecord
-from .assistant_turn import FIELD_LABELS, normalize_decision, read_only_draft_explanation
+from .assistant_turn import FIELD_LABELS, normalize_budget_yuan, normalize_decision, read_only_draft_explanation
 from .assistant_request import build_request, RequestCapacityError
 
 # Longer than the configured maximum transport timeout (600 seconds).
@@ -164,14 +163,9 @@ def normalize_tool_arguments(name, arguments):
     normalized = {}
     for key, value in arguments.items():
         spec = properties.get(key)
-        if key == "budget_yuan" and not isinstance(value, bool) and isinstance(value, (int, float)):
-            if not math.isfinite(value):
-                normalized[key] = value
-            elif isinstance(value, float) and value.is_integer():
-                normalized[key] = str(int(value))
-            else:
-                normalized[key] = str(value)
-        elif spec and spec.get("type") == "string" and isinstance(value, str):
+        if key == "budget_yuan":
+            value = normalize_budget_yuan(value)
+        if spec and spec.get("type") == "string" and isinstance(value, str):
             normalized[key] = value.strip()
         else:
             normalized[key] = value
@@ -216,6 +210,8 @@ def unsaved_change_labels(calls):
         for key in arguments:
             if key in mapping:
                 matched.append(mapping[key])
+        if name == "chat" and not matched:
+            continue
         labels.extend(matched or [TOOL_LABELS.get(name, "出游条件")])
     return list(dict.fromkeys(labels))
 
@@ -267,7 +263,11 @@ def _decision(result):
     queries = [decision for decision in decisions if decision["tool"] in READ_ONLY_TOOLS]
     invalid_non_changes = [item for item in invalid_calls if item["name"] in (*READ_ONLY_TOOLS, "chat", "")]
     if queries and not invalid_non_changes:
-        discarded_changes = [d for d in decisions if d["tool"] not in READ_ONLY_TOOLS] + invalid_calls
+        discarded_changes = [
+            d for d in decisions
+            if d["tool"] not in READ_ONLY_TOOLS
+            and (d["tool"] != "chat" or any(key in FIELD_LABELS for key in d["arguments"]))
+        ] + invalid_calls
         labels = unsaved_change_labels(discarded_changes)
         notice = (f"部分工具参数无法核验，本轮以下修改未保存：{'、'.join(labels)}。"
                   if labels else "部分工具参数无法核验，本轮修改未保存。")

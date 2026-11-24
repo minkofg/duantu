@@ -135,6 +135,50 @@ class MixedToolFaultToleranceTests(V8ImportedCatalogMixin, TestCase):
         self.assertTrue(page.context.get("error"))
         self.assertEqual(assistant_draft_for(self.client).state["values"], before)
 
+    def test_batch_readonly_and_chat_preserve_reply_without_plan_reply_override(self):
+        cfg = config()
+        # Case 1: batch with discarded change only executes read-only query; must keep notice + query, not plan_reply.
+        transport = MockTransport([response_for([
+            ("find_places", {"query": "CS-REAL-10", "trip_date": "2026-11-21"}),
+            ("plan_trip", {"budget_yuan": ["300"]}),
+        ])])
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post_message(self.page, "查动物园门票，预算改300")
+        reply = page.context["chat_turns"][-1]["reply"]
+        self.assertIn("未保存", reply)
+        self.assertIn("40.00", reply)
+        self.assertNotIn("安排整理好了", reply)
+
+        # Case 2: batch with chat + find_places must keep chat_reply and query result, not plan_reply.
+        transport = MockTransport([response_for([
+            ("chat", {"reply": "好的，帮你查到动物园信息了。"}),
+            ("find_places", {"query": "CS-REAL-10", "trip_date": "2026-11-21"}),
+        ])])
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post_message(page, "查动物园，顺便聊聊")
+        reply = page.context["chat_turns"][-1]["reply"]
+        self.assertIn("好的，帮你查到动物园信息了。", reply)
+        self.assertIn("40.00", reply)
+        self.assertNotIn("安排整理好了", reply)
+        refreshed = self.client.get(self.url)
+        self.assertEqual(refreshed.context["chat_turns"][-1]["reply"], reply)
+
+    def test_batch_discarded_change_excludes_valid_chat_from_unsaved_labels(self):
+        cfg = config()
+        transport = MockTransport([response_for([
+            ("find_places", {"query": "CS-REAL-10", "trip_date": "2026-11-21"}),
+            ("chat", {"reply": "我先帮你查一下。"}),
+            ("plan_trip", {"budget_yuan": ["300"]}),
+        ])])
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            page = self.post_message(self.page, "查动物园门票，预算改300")
+        reply = page.context["chat_turns"][-1]["reply"]
+        self.assertIn("单人门票预算", reply)
+        self.assertNotIn("出游条件", reply)
+        self.assertIn("40.00", reply)
 
 
 class StrictReadOnlyExplanationAndTruncationTests(V8ImportedCatalogMixin, TestCase):
@@ -327,3 +371,35 @@ class StrictReadOnlyExplanationAndTruncationTests(V8ImportedCatalogMixin, TestCa
         self.assertIn("助手暂不可用", trip_page.context["error"])
         self.assertNotIn("手动操作", trip_page.context["error"])
         self.assertIn("返回行程", trip_page.context["error"])
+
+
+class UnconditionalDraftQueryHistoryFallbackTests(V8ImportedCatalogMixin, TestCase):
+    def test_query_then_chat_then_truncated_explanation_uses_query_evidence(self):
+        url = reverse("planning:assistant")
+        cfg = config()
+        page = self.client.get(url)
+        trunc_body = chat_body("我先说明", finish_reason="length")
+        trunc_body["choices"][0]["message"]["tool_calls"] = [{
+            "id": "trunc_uncond",
+            "type": "function",
+            "function": {"name": "plan_trip", "arguments": '{"reply": "原因'},
+        }]
+        transport = MockTransport([
+            response_for([("find_places", {"query": "CS-REAL-10", "trip_date": "2026-11-21"})]),
+            response_for([("chat", {"reply": "好的，先记下。"})]),
+            MockResponse(body=trunc_body),
+        ])
+        with (patch("planning.ai_services.build_client", return_value=DeepSeekClient(cfg, transport)),
+              patch("planning.ai_services.load_config", return_value=cfg)):
+            for msg in ("查动物园11月21日门票", "好的知道了", "为什么这样安排？"):
+                page = self.client.post(url, {
+                    "action": "message",
+                    "request_key": page.context["request_keys"]["message"],
+                    "draft_version": page.context["draft_version"],
+                    "message": msg,
+                })
+                self.assertFalse(page.context.get("error"), page.context.get("error"))
+        reply = page.context["chat_turns"][-1]["reply"]
+        self.assertIn("40.00", reply)
+        self.assertIn("长沙生态动物园", reply)
+        self.assertTrue(page.context["chat_turns"][-1]["explanation"])
