@@ -115,7 +115,8 @@ class AssistantReceiptBrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestC
                  ("find_places", {"query":"CS-REAL-10","trip_date":"2026-11-21"})]
         turns = [[planning], mixed, mixed, [("chat", {"reply":"每天8点出发"})],
                  [("explain_multiday_request", {"budget_yuan":"300"})],
-                 [("explain_multiday_request", {"budget_yuan":"150"})]]
+                 [("explain_multiday_request", {"budget_yuan":"150"})],
+                 [("explain_multiday_request", {"budget_yuan":100})]]
         responses = []
         for calls in turns:
             body = chat_body(None, finish_reason="tool_calls")
@@ -131,4 +132,4 @@ class AssistantReceiptBrowserTests(V8ImportedCatalogMixin, StaticLiveServerTestC
                 self.live_server_url,self.user.username,TEST_PASSWORD,str(output)],
                 capture_output=True,encoding="utf-8",timeout=120)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        self.assertEqual(len(transport.calls),6)
+        self.assertEqual(len(transport.calls),7)

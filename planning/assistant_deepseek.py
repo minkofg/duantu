@@ -104,7 +104,7 @@ TOOLS = [
     }),
     _tool("open_publish_preview", "打开当前行程的分享或发布预览", {}),
 ]
-ALLOWED_TOOLS = {item["function"]["name"]: item["function"]["parameters"]["properties"] for item in TOOLS}
+TOOL_PARAMETERS = {item["function"]["name"]: item["function"]["parameters"] for item in TOOLS}
 INSTRUCTIONS = (
     "你是长沙自驾行程助手，支持单日与跨日。像聊天一样理解口语、简称、半句话和连续补充，结合conversation、conditions和today。"
     "用工具处理查询和条件修改，普通交流可用chat。每轮只提交变化字段；未提到的条件由后台保留。reply不会修改条件，不能只在文字里声称已修改。"
@@ -142,6 +142,8 @@ def _decision(result):
     if not result.ok:
         if result.error_code == AiInputTooLarge.code:
             return {"error": "input_too_large"}
+        if result.chat and result.chat.finish_reason == "length":
+            return {"error": "invalid_tool", "diagnostic": {"reason": "finish_reason=length"}}
         return {"error": "unavailable", "code": result.error_code}
     calls = result.chat.tool_calls
     if not calls and result.chat.content.strip():
@@ -149,17 +151,19 @@ def _decision(result):
     decisions = []
     for call in calls:
         if not isinstance(call, dict) or call.get("type") != "function":
-            break
+            continue
         function = call.get("function")
         if isinstance(function, dict):
             name = function.get("name")
             raw_arguments = function.get("arguments")
-            if isinstance(name, str) and name in ALLOWED_TOOLS and isinstance(raw_arguments, str):
+            if isinstance(name, str) and name in TOOL_PARAMETERS and isinstance(raw_arguments, str):
                 try:
                     arguments = json.loads(raw_arguments)
                 except (ValueError, RecursionError):
                     arguments = None
-                if _valid_arguments(arguments, ALLOWED_TOOLS[name]):
+                if isinstance(arguments, dict) and type(arguments.get("budget_yuan")) in (int, float):
+                    arguments["budget_yuan"] = str(arguments["budget_yuan"])
+                if _valid_arguments(arguments, name):
                     decisions.append({"tool": name, "arguments": arguments})
     if decisions and len(decisions) == len(calls):
         if len(decisions) == 1:
@@ -167,11 +171,21 @@ def _decision(result):
         return {"tool": "batch", "arguments": {"calls": decisions}}
     diagnostic = {"reason": "工具名、字段或参数类型不符合协议",
                   "tool_calls": redact_mapping(list(calls), limit=3000)}
+    queries = [decision for decision in decisions if decision["tool"] in ("find_places", "find_trips")]
+    if queries:
+        return {"tool": "batch", "arguments": {
+            "calls": queries, "_notices": ["部分工具参数无法核验，本轮修改未保存。"],
+        }, "discarded_tools": diagnostic}
     return {"error": "invalid_tool", "diagnostic": diagnostic}
 
 
-def _valid_arguments(arguments, properties):
+def _valid_arguments(arguments, name):
+    parameters = TOOL_PARAMETERS[name]
+    properties = parameters["properties"]
     if not isinstance(arguments, dict) or not set(arguments) <= properties.keys():
+        return False
+    if any(not isinstance(arguments.get(key), str) or not arguments[key].strip()
+           for key in parameters["required"]):
         return False
     for key, value in arguments.items():
         if properties[key]["type"] == "string" and isinstance(value, str):
@@ -290,6 +304,6 @@ def _call(client, *, message, context, observation=None):
             aliases = [selected.get("name", ""), origin, *selected.get("aliases", [])]
             user_messages = [message, *context.get("recent_messages", [])]
             user_messages.extend(item["content"] for item in context.get("conversation", []) if item["role"] == "user")
-            if not any(alias and alias in text for alias in aliases for text in user_messages):
+            if selected and not any(alias and alias in text for alias in aliases for text in user_messages):
                 arguments.pop("origin_code", None)
     return normalize_decision(decision, message=message, context=context)

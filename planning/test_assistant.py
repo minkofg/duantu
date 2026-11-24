@@ -627,6 +627,55 @@ class DeepSeekAssistantTests(V8ImportedCatalogMixin, TestCase):
         self.assertFalse(response.context.get("error"), response.context.get("error"))
         return response
 
+    def test_mixed_date_query_and_budget_edit_preserve_single_day_booking(self):
+        museum = "CS-REAL-04"
+        page = self.send_model(self.client.get(reverse("planning:assistant")),
+            "11月28日从五一广场出发，早上7点出发，20:00返回，预算200，想去湖南省博物馆", [
+                ("plan_trip", {"trip_date": "2026-11-28", "origin_code": ORIGIN,
+                               "depart": "07:00", "deadline": "20:00", "budget_yuan": "200",
+                               "candidate_codes": [museum]}),
+            ])
+        page = self.send_model(page, "湖南省博物馆已经预约了", [])
+        page = self.send_model(page, "查湖南省博物馆29号开不开，预算改成300", [
+            ("find_places", {"query": museum, "trip_date": "2026-11-29"}),
+            ("plan_trip", {"trip_date": "2026-11-29", "reservation_codes": [], "budget_yuan": 300}),
+        ])
+        self.assertEqual(page.context["place_results"][0]["day"].isoformat(), "2026-11-29")
+        self.assertEqual(page.context["values"]["trip_date"], "2026-11-28")
+        self.assertEqual(page.context["values"]["reservation_codes"], [museum])
+        self.assertEqual(page.context["values"]["budget_yuan"], "300")
+        before = page.context["values"]
+        page = self.send_model(page, "为什么这样安排？", [
+            ("plan_trip", {"trip_date": "2026-11-30", "reservation_codes": [], "budget_yuan": 1}),
+        ])
+        self.assertEqual(page.context["values"], before)
+
+    def test_multiday_booking_questions_do_not_confirm_and_location_short_answer_resolves(self):
+        museum = "CS-REAL-04"
+        page = self.send_model(self.client.get(reverse("planning:assistant")),
+            "11月28日到30日自驾，从五一广场出发，早上7点出发，22:00返回，预算200，湖南省博物馆必去", [
+                ("explain_multiday_request", {"departure_date": "2026-11-28", "return_date": "2026-11-30",
+                    "origin_code": ORIGIN, "depart": "07:00", "deadline": "22:00", "budget_yuan": "200",
+                    "candidate_codes": [museum], "must_visit_codes": [museum]}),
+            ])
+        page = self.send_model(page, "住在目录外酒店", [("explain_multiday_request", {"lodging_code": ORIGIN})])
+        self.assertContains(page, "不在当前可规划的住宿地点资料范围内")
+        self.assertFalse(page.context["can_generate"])
+        page = self.send_model(page, "五一", [("chat", {"reply": "收到。"})])
+        self.assertEqual(page.context["multiday"]["lodging_code"], ORIGIN)
+        page = self.send_model(page, "湖南省博物馆已经预约了", [])
+        for message, day in (("湖南省博物馆28号还能约吗？", "28"), ("湖南省博物馆29号还没预约", "29")):
+            page = self.send_model(page, message, [
+                ("explain_multiday_request", {"reservation_lines": [f"2026-11-{day} {museum}"]}),
+            ])
+            self.assertEqual(page.context["multiday"]["reservation_lines"], [])
+        page = self.send_model(page, "每天早上8点出发，晚上9点回住宿", [
+            ("explain_multiday_request", {"depart": "08:00", "deadline": "21:00"}),
+        ])
+        self.assertEqual(page.context["multiday"]["daily_depart"], "08:00:00")
+        self.assertEqual(page.context["multiday"]["daily_deadline"], "21:00:00")
+        self.assertEqual(page.context["values"]["deadline"], "22:00:00")
+
     def test_multiday_replay_asks_and_records_bookings_before_generating(self):
         url = reverse("planning:assistant")
         museum, geology = "CS-REAL-04", "CS-REAL-22"

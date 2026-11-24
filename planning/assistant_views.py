@@ -110,15 +110,38 @@ def _adjust_context(request, trip, arguments):
 
 
 def _dispatch(request, trip, state, catalog, tool, arguments, context):
-    if tool == "batch":
-        for call in arguments["calls"]:
-            _dispatch(request, trip, state, catalog, call["tool"], call["arguments"], context)
-        if any(call["tool"] in ("plan_trip", "revise_trip", "explain_multiday_request", "use_saved_places") for call in arguments["calls"]):
-            context["batch_reply"] = tools.planning_reply(state, catalog)
-        return
     for notice in arguments.get("_notices", []):
         if notice not in context.setdefault("turn_notices", []):
             context["turn_notices"].append(notice)
+    if tool == "batch":
+        queries, changes = [], []
+        for call in arguments["calls"]:
+            target = queries if call["tool"] in ("find_places", "find_trips") else changes
+            target.append(call)
+        for call in queries:
+            try:
+                _dispatch(request, trip, state, catalog, call["tool"], call["arguments"], context)
+            except InvalidInput as exc:
+                context.setdefault("turn_notices", []).append(exc.message)
+        if not changes:
+            return
+        changed_state = deepcopy(state)
+        changed_context = {**context, "turn_notices": list(context.get("turn_notices", []))}
+        try:
+            for call in changes:
+                _dispatch(request, trip, changed_state, catalog, call["tool"], call["arguments"], changed_context)
+        except InvalidInput as exc:
+            if not queries:
+                raise
+            context.setdefault("turn_notices", []).append(f"本轮修改未保存。{exc.message}")
+        else:
+            state.update(changed_state)
+            for key in state.keys() - changed_state.keys():
+                del state[key]
+            context.update(changed_context)
+            if any(call["tool"] in ("plan_trip", "revise_trip", "explain_multiday_request", "use_saved_places") for call in changes):
+                context["batch_reply"] = tools.planning_reply(state, catalog)
+        return
     if tool in ("chat", "plan_trip", "revise_trip", "explain_multiday_request"):
         if arguments.get("trip_mode") == "single":
             tool = "revise_trip" if trip else "plan_trip"
@@ -135,7 +158,7 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         reply = arguments.get("reply", "")
         if not isinstance(reply, str) or not reply.strip():
             raise InvalidInput("这次回复为空，请再发一次。")
-        updates = {key: value for key, value in arguments.items() if key != "reply"}
+        updates = {key: value for key, value in arguments.items() if key not in ("reply", "_notices")}
         if updates:
             if state.get("multiday") or any(updates.get(key) for key in ("departure_date", "return_date", "lodging_code")):
                 _dispatch(request, trip, state, catalog, "explain_multiday_request", updates, context)
@@ -272,7 +295,7 @@ def _dispatch(request, trip, state, catalog, tool, arguments, context):
         for notice in merge_constraints(before, state, catalog, applied):
             if notice not in notices:
                 notices.append(notice)
-        settled = {key for key, value in applied.items() if value or isinstance(value, list)}
+        settled = {key for key, value in applied.items() if value or isinstance(value, list) or key == "budget_yuan"}
         if applied.get("_cancel_reservation_codes") and not state.get("multiday", {}).get("undated_reservation_codes"):
             settled.update(("reservation_codes", "reservation_lines"))
         tools.remember_uncertainty(state, {**arguments, **({"trip_mode": "single"} if not state.get("multiday") else {})}, settled)
@@ -390,6 +413,8 @@ def _chat_reply(tool, context, state, catalog):
         return context["draft_explanation"]
     if tool == "batch" and context.get("batch_reply"):
         return "\n".join(value for value in (context["batch_reply"], _query_reply(context)) if value)
+    if tool == "batch" and context.get("chat_reply"):
+        return "\n".join(value for value in (context["chat_reply"], _query_reply(context)) if value)
     if tool == "chat":
         return context.get("chat_reply") or tools.planning_reply(state, catalog)
     if tool == "use_saved_places":
