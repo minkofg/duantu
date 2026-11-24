@@ -5,7 +5,7 @@ import json
 
 from aiadapter.client import chat_payload, serialized_payload_bytes
 from .assistant_state import reservation_row
-from .assistant_turn import _question
+from .assistant_turn import question_text
 from .errors import InvalidInput
 
 
@@ -129,7 +129,7 @@ def build_request(*, instructions, context, message, config, tools):
     """Prune by fixed priority while keeping conditions, clarification target, and latest query evidence."""
     compact_tools = compact_tool_definitions(tools)
     history = list(context.get("conversation", []))
-    clarification = context.get("clarification_target") or _question(context)
+    clarification = context.get("clarification_target") or question_text(context)
     frame = deepcopy({
         key: value for key, value in context.items()
         if key not in {"conversation", "tools"} and not (history and key == "recent_messages")

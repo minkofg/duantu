@@ -392,3 +392,89 @@ class AssistantTurnTests(SimpleTestCase):
         )
         self.assertEqual(result["tool"], "chat")
         self.assertIn("重排", result["arguments"]["reply"])
+
+    def test_mixed_explanation_with_date_or_clock_is_not_readonly(self):
+        from .assistant_turn import read_only_draft_explanation
+
+        for msg in ("为什么没选甲馆，29号去", "为什么没选甲馆，早上9点出发", "为什么先去甲馆，29号回来"):
+            with self.subTest(msg=msg):
+                self.assertFalse(read_only_draft_explanation(msg))
+        result = normalize_decision(
+            {"tool": "plan_trip", "arguments": {"trip_date": "2026-11-29"}},
+            message="为什么没选甲馆，29号去",
+            context={"today": "2026-11-24", "conditions": {"trip_date": "2026-11-28"}, "conversation": []},
+        )
+        self.assertEqual(result["tool"], "plan_trip")
+        self.assertEqual(result["arguments"]["trip_date"], "2026-11-29")
+
+    def test_discarded_tools_batch_still_attaches_capability_notices(self):
+        decision = {
+            "tool": "batch",
+            "arguments": {
+                "calls": [{"tool": "find_places", "arguments": {"query": "某馆"}}],
+                "_notices": ["部分工具参数无法核验，本轮以下修改未保存：单人门票预算。"],
+            },
+            "discarded_tools": {"reason": "invalid"},
+        }
+        result = normalize_decision(decision, message="查某馆，顺便改坐地铁", context=self.context())
+        notices = result["arguments"]["_notices"]
+        self.assertTrue(any("单人门票预算" in item for item in notices))
+        self.assertTrue(any("暂不支持地铁" in item for item in notices))
+
+    def test_multiple_suiyuan_clauses_accumulate_must_visit_removals(self):
+        context = self.context()
+        context["places"] = [{"name": name, "code": code} for name, code in
+                             (("甲馆", "A"), ("乙馆", "B"), ("丙馆", "C"))]
+        context["conditions"].update(candidate_codes=["A", "B", "C"], must_visit_codes=["A", "B", "C"])
+        result = normalize_decision(
+            {"tool": "plan_trip", "arguments": {}},
+            message="甲馆随缘，乙馆随缘",
+            context=context,
+        )
+        self.assertEqual(result["arguments"]["must_visit_codes"], ["C"])
+
+    def test_cancelled_venue_replacement_respects_clause_boundary_and_recovers_omitted_replacement(self):
+        context = self.context()
+        context["places"] = [{"name": name, "code": code} for name, code in
+                             (("甲馆", "A"), ("乙馆", "B"), ("丙馆", "C"))]
+        context["conditions"]["candidate_codes"] = ["A", "C"]
+        # Case 1: trailing unrelated clause must not be eaten into replacement place name
+        bounded = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {}},
+            message="取消甲馆预约换成乙馆，预算改成300",
+            context=context,
+        )
+        self.assertEqual(bounded["arguments"]["candidate_codes"], ["C", "B"])
+        self.assertEqual(bounded["arguments"]["budget_yuan"], "300")
+        self.assertEqual(bounded["arguments"]["_cancel_reservation_codes"], ["A"])
+
+        # Case 2: model removed A but forgot to add B in candidate_codes
+        incomplete = normalize_decision(
+            {"tool": "explain_multiday_request", "arguments": {"candidate_codes": ["C"]}},
+            message="取消甲馆预约换成乙馆",
+            context=context,
+        )
+        self.assertEqual(incomplete["arguments"]["candidate_codes"], ["C", "B"])
+        self.assertEqual(incomplete["arguments"]["_cancel_reservation_codes"], ["A"])
+
+    def test_budget_yuan_normalization_and_public_question_text_helper(self):
+        from . import assistant_request, assistant_turn
+        from .assistant_deepseek import normalize_tool_arguments, valid_tool_arguments
+
+        for raw, expected in ((250.0, "250"), (250.5, "250.5"), (300, "300")):
+            res = normalize_decision(
+                {"tool": "plan_trip", "arguments": {"budget_yuan": raw}},
+                message="预算调整", context=self.context(),
+            )
+            self.assertEqual(res["arguments"]["budget_yuan"], expected)
+            self.assertEqual(normalize_tool_arguments("plan_trip", {"budget_yuan": raw})["budget_yuan"], expected)
+        for bad in (True, False, float("nan"), float("inf")):
+            norm = normalize_tool_arguments("plan_trip", {"budget_yuan": bad})
+            self.assertFalse(valid_tool_arguments(norm, "plan_trip"))
+            res = normalize_decision(
+                {"tool": "plan_trip", "arguments": {"budget_yuan": bad}},
+                message="预算调整", context=self.context(),
+            )
+            self.assertNotIn("budget_yuan", res["arguments"])
+        self.assertTrue(hasattr(assistant_turn, "question_text"))
+        self.assertNotIn("_question", vars(assistant_request))

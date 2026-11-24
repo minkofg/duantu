@@ -35,6 +35,8 @@ def load(request, trip):
     initial = empty_state(trip, legacy)
     if legacy and legacy.get("revision") == initial["revision"]:
         initial.update(legacy)
+    if request.session.session_key is None:
+        request.session.save()
     draft, _ = AssistantDraft.objects.get_or_create(
         session_id=request.session.session_key, owner=request.user, slot=slot,
         defaults={"state": {**initial, "request_keys": _new_keys()}},

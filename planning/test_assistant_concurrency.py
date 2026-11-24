@@ -132,3 +132,16 @@ class AssistantAiRecoveryTests(V8ImportedCatalogMixin, TestCase):
             context['execution']['server_time'] = '14:30:01'
             self.assertEqual(submit(), first)
         self.assertEqual(len(self.transport.calls), 1)
+
+    def test_draft_load_saves_unsaved_session_before_creating_draft(self):
+        from django.contrib.sessions.backends.db import SessionStore
+        from django.test import RequestFactory
+        from . import assistant_drafts
+
+        request = RequestFactory().get('/planning/assistant/')
+        request.user = self.user
+        request.session = SessionStore()
+        self.assertIsNone(request.session.session_key)
+        draft = assistant_drafts.load(request, None)
+        self.assertIsNotNone(request.session.session_key)
+        self.assertEqual(draft.session_id, request.session.session_key)

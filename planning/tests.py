@@ -442,3 +442,45 @@ class CatalogAdminScopeTests(T2TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.context["form_error"]["code"], "INVALID_INPUT")
         self.assertIsNone(self.latest_preview(trip), "不通过的运行不创建可比较/可采用预览")
+
+
+class PreviewAndAdoptIntegrityTests(T2TestCase):
+    def test_do_adopt_rechecks_preview_validity_without_adjustment_position(self):
+        from planning.errors import PreviewInvalid
+        from planning.models import Preview
+        from planning.services import _do_adopt, _prepare_adoption
+
+        trip = self.ready_trip(order="SYN-A", rests=())
+        preview = self.latest_preview(trip)
+        prepared = _prepare_adoption(trip=trip, preview_id=preview.pk, expected_revision=trip.revision)
+        self.assertIsNone(prepared.get("adjustment_position"))
+        Preview.objects.filter(pk=preview.pk).update(is_valid=False, invalid_reason="已有更新的预览")
+        with self.assertRaisesMessage(PreviewInvalid, "已有更新的预览"):
+            _do_adopt(prepared=prepared)
+        self.assertFalse(trip.plans.filter(kind=PlanKind.ADOPTED).exists())
+
+    def test_create_preview_adjustment_uses_select_for_update_and_rejects_stale_revision(self):
+        from unittest.mock import patch
+        from planning.errors import StaleRevision
+        from planning.models import Preview
+        from planning.services import create_preview
+
+        trip = self.adopted_started_trip(order="SYN-A,SYN-B", rests=())
+        trip.refresh_from_db()
+        expected = trip.revision
+        original_create = Preview.objects.create
+
+        def bump_revision_during_create(*args, **kwargs):
+            preview = original_create(*args, **kwargs)
+            Trip.objects.filter(pk=trip.pk).update(revision=expected + 1)
+            return preview
+
+        with (patch.object(Trip.objects, "select_for_update", wraps=Trip.objects.select_for_update) as lock_spy,
+              patch.object(Preview.objects, "create", side_effect=bump_revision_during_create)):
+            with self.assertRaises(StaleRevision):
+                create_preview(
+                    trip=trip, expected_revision=expected, order=[],
+                    adjustment={"location": "SYN-A", "time": 10 * 3600, "leave": 11 * 3600, "skip": []},
+                )
+        lock_spy.assert_called()
+        self.assertEqual(trip.previews.filter(mode="remaining").count(), 0)

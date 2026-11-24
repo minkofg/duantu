@@ -1,5 +1,6 @@
 """Normalize one conversational turn into a sparse patch and independent queries."""
 
+import math
 import re
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_DOWN
@@ -219,12 +220,26 @@ def _clock(match):
     return None
 
 
-def _question(context):
+def normalize_budget_yuan(value):
+    """Convert finite numeric budget values to canonical text without coercing bool or non-finite floats."""
+    if not isinstance(value, bool) and isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            return value
+        if isinstance(value, float) and value.is_integer():
+            return str(int(value))
+        return str(value)
+    return value
+
+
+def question_text(context):
     conversation = context.get("conversation", [])
     last = next((item["content"] for item in reversed(conversation) if item["role"] == "assistant"), "")
     if "还需要" in last:
         return last.rsplit("还需要", 1)[1].split("。", 1)[0]
     return last.splitlines()[-1] if last.endswith(("？", "?")) else ""
+
+
+_question = question_text
 
 
 def _context_clock(match, field, old):
@@ -240,10 +255,18 @@ def _context_clock(match, field, old):
 
 
 def _cancelled_venue_updates(message, context):
-    correction = next((clause for clause in _clauses(message)
-                       if not _BOOKING_QUERY.search(clause) and _BOOKING_CANCELLATION.search(clause)), "")
+    clauses = _clauses(message)
+    idx, correction = next(
+        ((i, clause) for i, clause in enumerate(clauses)
+         if not _BOOKING_QUERY.search(clause) and _BOOKING_CANCELLATION.search(clause)),
+        (-1, ""),
+    )
     if not correction:
         return {}
+    scope_clauses = [correction]
+    if idx + 1 < len(clauses) and re.match(r"^(?:再|并|然后|并且|就)?(?:换成|换|不去|去掉|移除)", clauses[idx + 1]):
+        scope_clauses.append(clauses[idx + 1])
+    scope = "，".join(scope_clauses)
     subject = correction.split("换成", 1)[0]
     old = context.get("conditions", {})
     selected = set(old.get("candidate_codes", []) + old.get("recommended_codes", []) + old.get("must_visit_codes", []))
@@ -257,19 +280,23 @@ def _cancelled_venue_updates(message, context):
     code = matches[0]["code"]
     updates = {"_notices": [f"已移除{matches[0]['name']}的预约确认。"]}
     updates["_cancel_reservation_codes"] = [code]
-    if re.search(r"换|不去|去掉|移除", message):
-        replacement = re.search(r"换成(.+)$", message)
-        replacement_code = (_match_pending_place(replacement[1], {p["name"]: p["code"] for p in context.get("places", [])})
-                            if replacement else None)
+    if re.search(r"换|不去|去掉|移除", scope):
+        replacement = re.search(r"换成\s*([^，,。；;！!\n？?]+)", scope)
+        replacement_name = re.sub(r"(?:吧|就行|就好了|了)$", "", replacement[1].strip()).strip() if replacement else ""
+        replacement_code = (_match_pending_place(replacement_name, {p["name"]: p["code"] for p in context.get("places", [])})
+                            if replacement_name else None)
         for field in ("candidate_codes", "recommended_codes", "must_visit_codes", "seed_order"):
             updates[field] = [c for c in old.get(field, []) if c != code]
-        updates["excluded_codes"] = list(dict.fromkeys([*old.get("excluded_codes", []), code]))
+        excluded = list(dict.fromkeys([*old.get("excluded_codes", []), code]))
         if replacement_code and replacement_code != code:
             updates["candidate_codes"] = list(dict.fromkeys([
                 *updates["candidate_codes"], *updates["recommended_codes"], replacement_code,
             ]))
+            excluded = [c for c in excluded if c != replacement_code]
+            updates["_replacement_code"] = replacement_code
         elif not replacement:
             updates["recommendation_action"] = "replace"
+        updates["excluded_codes"] = excluded
         updates["_notices"].append(f"已从这次候选和必去要求中移除{matches[0]['name']}。")
     return updates
 
@@ -300,7 +327,7 @@ def _budget_updates(clause):
 
 
 def _location_updates(clauses, context):
-    question = _question(context)
+    question = question_text(context)
     pending = set(context.get("pending_fields", ()))
     short_slots = pending & {"origin_code", "lodging_code"}
     if re.search(r"起点|出发地点|出发地", question):
@@ -353,7 +380,7 @@ def _combine_updates(updates, additions):
             updates[field] = value
 
 
-def _named_candidate_updates(clause, context):
+def _named_candidate_updates(clause, context, current=None):
     keep = re.fullmatch(r"(?:就|请)?只(?:保)?留\s*(.+?)(?:就行|就够了|吧)?", clause)
     optional = re.fullmatch(r"(.+?)\s*(?:就|可以)?随缘(?:吧)?", clause)
     if not (keep or optional):
@@ -365,8 +392,8 @@ def _named_candidate_updates(clause, context):
         return {"candidate_codes": list(dict.fromkeys(codes))} if all(codes) else {}
     code = _match_pending_place(optional[1].strip(), places)
     if code:
-        return {"must_visit_codes": [item for item in context.get("conditions", {}).get("must_visit_codes", [])
-                                    if item != code]}
+        must_visit = (current or {}).get("must_visit_codes", context.get("conditions", {}).get("must_visit_codes", []))
+        return {"must_visit_codes": [item for item in must_visit if item != code]}
     return {}
 
 
@@ -385,7 +412,7 @@ def _explicit_updates(message, context):
     for clause in clauses:
         if HESITATION.search(clause):
             continue
-        updates.update(_named_candidate_updates(clause, context))
+        updates.update(_named_candidate_updates(clause, context, current=updates))
         if re.search(r"预算|门票|不设上限", clause):
             _combine_updates(updates, _budget_updates("，".join([clause, *costs])))
         duration = re.search(rf"(?:就|只)?玩\s*({NUMBER})\s*天", clause)
@@ -555,10 +582,15 @@ def saved_required_all(message):
 
 def read_only_draft_explanation(message):
     """Recognize a complete explanation-only request, never a mixed change."""
+    if DATE_SIGNAL.search(message) or CLOCK.search(message):
+        return False
     text = re.sub(r"[\s，,。！？?!]", "", message)
-    if re.search(r"(?:改成|改为|换成|调整|调成|设为|删掉|删除|去掉|移除|加上|新增|跳过|不去了|查一下|查查|查询|\d+\s*元)", text):
+    if re.search(r"(?:改成|改为|换成|换到|换个|调整|调成|设为|删掉|删除|去掉|移除|加上|新增|跳过|不去了|查一下|查查|查询|预算|出发|回来|回到|返回|返程|回程|住在|住宿|必去|随缘|预约|\d+\s*[元块])", text):
         return False
     prefix = r"(?:你|请|先|再|能不能|可以|能|帮我|给我|说说|解释|问一下|想问一下|一下)*"
+    clauses = _clauses(message)
+    if len(clauses) > 1 and not all(re.fullmatch(prefix, re.sub(r"[\s，,。！？?!]", "", clause)) for clause in clauses[:-1]):
+        return False
     suffix = r"(?:吗|呢|呀|吧|啊)?"
     question = r"为什么(?:要)?(?:这么|这样|按这个顺序)?(?:安排|规划|排|排序|选|推荐)(?:这几个|这些|这个)?(?:景点|路线|顺序)?"
     stop_reason = r"为什么(?:把|将).{1,24}?(?:排|放|挪|调|安排)(?:在|到)?(?:第[一二三四五六七八九\d]+站?|最前面?|前面?|最后面?|后面?|中间)"
@@ -620,17 +652,20 @@ def _attach_notices(decision, notices):
     if not notices:
         return decision
     arguments = decision["arguments"]
-    return {**decision, "arguments": {**arguments, "_notices": [*arguments.get("_notices", []), *notices]}}
+    merged = list(dict.fromkeys([*arguments.get("_notices", []), *notices]))
+    return {**decision, "arguments": {**arguments, "_notices": merged}}
 
 
 def normalize_decision(decision, *, message, context):
-    if decision.get("error") or decision.get("discarded_tools"):
+    if decision.get("error"):
         return decision
-    calls = decision["arguments"]["calls"] if decision["tool"] == "batch" else [decision]
     clauses = _clauses(message)
-    writable = [clause for clause in clauses if not (_is_read_only(clause) or NEGATED_EDIT.search(clause))]
     executing = context.get("trip_status") == "in_progress"
     notices = _capability_notices(clauses, executing=executing)
+    if decision.get("discarded_tools"):
+        return _attach_notices(decision, notices)
+    calls = decision["arguments"]["calls"] if decision["tool"] == "batch" else [decision]
+    writable = [clause for clause in clauses if not (_is_read_only(clause) or NEGATED_EDIT.search(clause))]
     boundary_only = writable and all(_capability_notices([clause], executing=executing) for clause in writable)
     read_only = not writable or read_only_draft_explanation(message)
     if read_only or boundary_only or executing and notices:
@@ -691,12 +726,15 @@ def normalize_decision(decision, *, message, context):
         for field, value in arguments.items():
             if field not in (*SCALAR_FIELDS, *LIST_FIELDS) or field in blocked:
                 continue
-            if field == "budget_yuan" and type(value) in (int, float):
-                value = str(value)
+            if field == "budget_yuan":
+                value = normalize_budget_yuan(value)
+                if isinstance(value, bool) or (isinstance(value, float) and not math.isfinite(value)):
+                    continue
             if field in CLOCK_FIELDS and isinstance(value, str) and re.fullmatch(r"\d{2}:\d{2}", value):
                 value += ":00"
             patch[field] = value
     forced_uncertain = explicit.pop("_uncertain", [])
+    replacement_code = explicit.pop("_replacement_code", None)
     if "trip_date" in explicit and "departure_date" in patch:
         patch.setdefault("trip_date", patch.pop("departure_date"))
     for field, value in explicit.items():
@@ -712,6 +750,14 @@ def normalize_decision(decision, *, message, context):
                            and not _literal_date_matches(supplied, writable, field))
         if field not in patch or supplied in (None, "", old.get(field)) or exact or default_evening or wrong_date_role:
             patch[field] = value
+    if replacement_code and "candidate_codes" in patch:
+        removed = set(explicit.get("excluded_codes", []))
+        candidates = [code for code in patch["candidate_codes"] if code not in removed]
+        if replacement_code not in candidates:
+            candidates.append(replacement_code)
+        patch["candidate_codes"] = list(dict.fromkeys(candidates))
+        if "excluded_codes" in patch:
+            patch["excluded_codes"] = [code for code in patch["excluded_codes"] if code != replacement_code]
     uncertain = [field for field in dict.fromkeys(uncertain)
                  if field not in explicit and (field not in blocked or HESITATION.search(edit_text))]
     for field in forced_uncertain:
