@@ -19,7 +19,7 @@ from catalog.reservations import reservation_entry
 from .assistant_state import candidate_codes, dated_reservations, reservation_bounds
 from .calc_adapter import _node_from, _window_resolution_for_version
 from .errors import InvalidInput
-from .assistant_turn import FIELD_LABELS, uncertain_fields
+from .assistant_turn import FIELD_LABELS, read_only_draft_explanation, uncertain_fields
 from .dates import MAX_DAYS, planning_date, validate_multiday_range
 
 
@@ -193,7 +193,9 @@ def effective_multiday(draft):
 
 
 def wants_draft_explanation(message):
-    return bool(re.search(r"为什么(?:这么|这样).*?(?:安排|规划)|解释.*?(?:安排|思路)|说说.*?(?:安排思路|规划思路)", message))
+    return read_only_draft_explanation(message) or bool(
+        re.search(r"为什么(?:这么|这样).*?(?:安排|规划)|解释.*?(?:安排|思路)|说说.*?(?:安排思路|规划思路)", message)
+    )
 
 
 def explain_draft(state, *, query_reply=None):
@@ -518,7 +520,7 @@ def apply_recommendations(state, catalog, action):
     if not additions:
         return ["当前条件下没有找到可新增的推荐候选，请调整预算或告诉我想去的景点。"]
     values["recommended_codes"] = [*values.get("recommended_codes", []), *additions]
-    return ["已根据现有资料补上推荐候选，预约情况会在下方标明。"]
+    return ["已根据现有资料补上推荐候选，预约情况可在「出游安排」中核对。"]
 
 
 def multiday_bookings(dates, candidates):
