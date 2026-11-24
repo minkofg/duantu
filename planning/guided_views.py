@@ -12,7 +12,7 @@ from catalog.models import Place, Tag
 from . import services, views
 from .models import Trip
 from .errors import DomainError, InvalidInput
-from .shortcuts import handle_domain_errors, hhmm_field
+from .shortcuts import handle_domain_errors, hhmm_field, int_field
 from .idempotency import run_idempotent
 
 @login_required
@@ -117,7 +117,10 @@ def result(request,pk):
     context=views._workbench_context(request,trip)
     context.pop('trip_catalog_note',None)
     context['place_names']['CS-START-PRESET-01']='五一广场附近'
-    display = _display_plan(trip)
+    preview = _requested_preview(request, trip)
+    if preview:
+        context['latest_preview'] = preview
+    display = _display_plan(trip, preview)
     context.update(display)
     from .presentation import route_cards, route_feedback
     context['route_rows']=route_cards(trip,display['display_plan'])
@@ -125,10 +128,15 @@ def result(request,pk):
     context['origin_label']=context['place_names'].get(trip.current_condition.origin.code,trip.current_condition.origin.name)
     from maps.panels import panel_context
     from django.urls import reverse
+    map_url = reverse('planning:guided_map', args=[pk])
+    if preview:
+        map_url += f'?preview_id={preview.pk}'
     context.update(panel_context(
         payload=_map_payload(trip, display['display_order'], plan=display['display_plan']),
-        data_url=reverse('planning:guided_map', args=[pk]),
+        data_url=map_url,
     ))
+    if preview and not preview.is_valid:
+        context['preview_error'] = preview.invalid_reason or '这份预览已失效，请重新调整。'
     if trip.status == 'not_started':
         latest_run = trip.search_runs.filter(condition_version=trip.current_condition).first()
         if latest_run and display['latest_result'] and latest_run.best_order != display['display_order']:
@@ -148,13 +156,20 @@ def adopt(request, pk):
     return redirect('planning:guided_result',pk=pk) if response.status_code==302 else response
 
 
-def _display_plan(trip):
+def _requested_preview(request, trip):
+    if 'preview_id' in request.GET:
+        preview_id = int_field(request.GET, 'preview_id', '预览编号')
+        return services.get_own_preview(request.user, trip, preview_id)
+    return None
+
+
+def _display_plan(trip, requested_preview=None):
     status=services.current_plan_status(trip)
     adopted_current=bool(trip.adopted_plan and not any(status.get(k) for k in ('condition_stale','catalog_stale','condition_date_stale','execution_updated')) and status.get('current_formally_passed'))
     preview=trip.previews.order_by('-created_at').first()
     is_preview=bool(preview and preview.is_valid)
-    chosen=preview if is_preview else (trip.adopted_plan if adopted_current or trip.status in ('in_progress','finished') else None)
-    return {'latest_result':chosen.result_snapshot if chosen else {},'display_order':list(chosen.order) if chosen else [],'adopted_current':adopted_current,'is_route_preview':is_preview,'display_plan':chosen}
+    chosen=requested_preview or (preview if is_preview else (trip.adopted_plan if adopted_current or trip.status in ('in_progress','finished') else None))
+    return {'latest_result':chosen.result_snapshot if chosen else {},'display_order':list(chosen.order) if chosen else [],'adopted_current':adopted_current,'is_route_preview':bool(requested_preview or is_preview),'display_plan':chosen}
 
 def _map_payload(trip, order, *, plan=None):
     from maps.geometry import add_plan_paths
@@ -162,7 +177,10 @@ def _map_payload(trip, order, *, plan=None):
     condition = plan.condition_version if plan else trip.current_condition
     origin_code = condition.origin.code if condition else None
     points = places.points_for_codes(order, origin_code=origin_code)
-    current = trip.reported_location if trip.status == 'in_progress' else None
+    position = (plan.result_snapshot or {}).get('adjustment_position') if plan else None
+    current = Place.objects.filter(pk=position['reported_location_id']).first() if position else (
+        trip.reported_location if trip.status == 'in_progress' else None
+    )
     destination = getattr(trip, 'day_destination', None)
     if destination:
         points = [replace(point, kind='origin') if point.code == origin_code else point for point in points]
@@ -185,5 +203,5 @@ def _map_payload(trip, order, *, plan=None):
 def map_data(request,pk):
     from django.http import JsonResponse
     trip=services.get_own_trip(request.user,pk)
-    display = _display_plan(trip)
+    display = _display_plan(trip, _requested_preview(request, trip))
     return JsonResponse({'ok': True, 'payload': _map_payload(trip, display['display_order'], plan=display['display_plan'])})

@@ -7,6 +7,7 @@
   <div class="sc-field-group">
     <label class="sc-field-label" for="adjust-location">现在的位置</label>
     <select class="form-select" id="adjust-location" name="location_code" required>
+      <option value="" {% if not form_values.location_code and not trip.reported_location_id %}selected{% endif %}>请选择当前位置</option>
       {% for place in position_choices %}
         <option value="{{ place.code }}" {% if form_values.location_code == place.code or not form_values.location_code and trip.reported_location_id == place.pk %}selected{% endif %}>
           {% if place.pk == condition.origin_id %}{{ origin_label }}（起点）{% else %}{{ place.name }}{% endif %}

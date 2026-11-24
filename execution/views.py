@@ -369,7 +369,7 @@ def adjust(request,pk):
     try:
         key=str(request.POST.get('request_key') or '')
         if not key or len(key)>80:raise InvalidInput('请刷新后重试。')
-        preview=preview_adjustment(user=request.user,trip=trip,
+        preview=preview_adjustment(trip=trip,
             expected_revision=int_field(request.POST,'expected_revision','进度版本'),key=key,
             location_code=request.POST.get('location_code'),
             current_sod=hhmm_field(request.POST,'adjust_time','当前时间',required=False),
@@ -379,4 +379,4 @@ def adjust(request,pk):
         trip.refresh_from_db();context=_context(request,trip)
         context.update(form_values=request.POST,form_error={'code':exc.code,'message':exc.message,'detail':exc.detail},adjust_error=True,skip_codes=request.POST.getlist('skip_codes'))
         return render(request,'execution/detail.html',context,status=exc.http_status)
-    return redirect('planning:guided_result',pk=pk)
+    return redirect(f"{reverse('planning:guided_result', args=[pk])}?preview_id={preview.pk}")

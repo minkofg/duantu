@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load ui static %}
 {% block title %}{{ trip.name }} · 推荐路线{% endblock %}
 {% block content %}
+{% if preview_error %}<p class="alert alert-warning">{{ preview_error }}</p>{% endif %}
 <div class="planner-heading"><div><a class="planner-back" href="{% url 'planning:trip_list' %}">← 我的行程</a><h1>{{ trip.name }}</h1><p>{{ display_day|default:trip.trip_date }} · {{ condition.depart_sod|hhmm }} 出发 · {{ condition.deadline_sod|hhmm }} {% if trip.day_destination %}前抵达 {{ trip.day_destination.name }}{% else %}前返回{% endif %}</p></div><span class="route-state">{% if is_route_preview %}待确认{% elif adopted_current %}路线已保存{% else %}路线预览{% endif %}</span></div>
 {% if omitted_places %}
 <section class="panel mb-3" aria-labelledby="omitted-title">

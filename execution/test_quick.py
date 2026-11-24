@@ -250,12 +250,16 @@ class AdjustmentTests(T2TestCase):
         return self.client.post(reverse('execution:adjust',args=[self.trip.pk]),data)
 
     def test_skip_is_only_preview_and_replay_does_not_duplicate(self):
+        original_revision = self.trip.revision
+        original_time = self.trip.reported_current_sod
         old_id=self.trip.adopted_plan_id
         response=self.adjust(skip_codes=['SYN-B'])
         self.assertEqual(response.status_code,302)
         preview=self.trip.previews.latest('pk')
         self.assertEqual(preview.order,['SYN-A']);self.assertTrue(preview.result_snapshot['formally_passed'])
         self.trip.refresh_from_db();revision=self.trip.revision
+        self.assertEqual(revision, original_revision)
+        self.assertEqual(self.trip.reported_current_sod, original_time)
         self.assertEqual(self.trip.adopted_plan_id,old_id)
         self.assertFalse(self.trip.visits.exists());self.assertFalse(self.trip.payments.exists())
         count=self.trip.previews.count()
@@ -280,7 +284,7 @@ class AdjustmentTests(T2TestCase):
         self.assertEqual(bad.status_code,400)
         ok=self.adjust(key='longer',location_code='SYN-A',adjust_leave='11:00')
         self.assertEqual(ok.status_code,302)
-        self.trip.refresh_from_db();self.assertEqual(self.trip.estimated_leave_sod,39600)
+        self.trip.refresh_from_db();self.assertIsNone(self.trip.estimated_leave_sod)
         self.assertIsNone(self.trip.visits.get(place__code='SYN-A').result)
         self.assertIsNone(self.trip.visits.get(place__code='SYN-A').leave_sod)
 
@@ -331,13 +335,18 @@ class AdjustmentTests(T2TestCase):
         self.trip.refresh_from_db();self.assertEqual(pending_order(self.trip),['SYN-B'])
 
     def test_departure_forecast_does_not_invent_actual_time_or_visit(self):
+        recorded_time = self.trip.reported_current_sod
         self.assertEqual(self.adjust(adjust_leave='11:00').status_code,302)
         self.trip.refresh_from_db()
-        self.assertEqual(self.trip.reported_current_sod,36000)
-        self.assertEqual(self.trip.estimated_leave_sod,39600)
+        self.assertEqual(self.trip.reported_current_sod, recorded_time)
+        self.assertIsNone(self.trip.estimated_leave_sod)
         self.assertFalse(self.trip.visits.exists());self.assertIsNone(self.trip.current_activity_place_id)
         preview=self.trip.previews.latest('pk')
         self.assertEqual(preview.result_snapshot['timeline_start_sod'],39600)
+        self.assertEqual(self.adopt(self.trip, preview.pk, request_key='apply-forecast').status_code, 302)
+        self.trip.refresh_from_db()
+        self.assertEqual(self.trip.reported_current_sod, 36000)
+        self.assertEqual(self.trip.estimated_leave_sod, 39600)
         response=self.client.post(reverse('execution:quick_action',args=[self.trip.pk]),{'request_key':'actual-after-forecast','expected_revision':self.trip.revision,'place_code':'SYN-A','quick_action':'complete','event_time':'10:30'})
         self.assertEqual(response.status_code,302)
         self.trip.refresh_from_db();self.assertIsNone(self.trip.estimated_leave_sod)
@@ -367,7 +376,8 @@ class AdjustmentTests(T2TestCase):
             later_res = self.adjust(key='same-day-later', adjust_time='14:00', skip_codes=['SYN-B'])
         self.assertEqual(later_res.status_code, 302)
         self.trip.refresh_from_db()
-        self.assertEqual(self.trip.reported_current_sod, 14 * 3600)
+        self.assertEqual(self.trip.reported_current_sod, self.trip.current_condition.depart_sod)
+        self.assertEqual(self.trip.previews.latest('pk').result_snapshot['timeline_start_sod'], 14 * 3600)
 
     def test_compact_report_on_non_today_allows_blank_current(self):
         self.report(self.trip, request_key='start-visit', current='10:00', place_code='SYN-A', visit_start='10:00')
@@ -404,11 +414,33 @@ class AdjustmentTests(T2TestCase):
         ok = self.adjust(key='reanchor-ok', adjust_time='10:00', adjust_leave='10:30', skip_codes=['SYN-B'])
         self.assertEqual(ok.status_code, 302)
         self.trip.refresh_from_db()
-        self.assertEqual(self.trip.reported_current_sod, 10 * 3600)
-        self.assertEqual(self.trip.estimated_leave_sod, 10 * 3600 + 1800)
+        self.assertEqual(self.trip.reported_current_sod, 15 * 3600 + 51 * 60)
+        self.assertIsNone(self.trip.estimated_leave_sod)
         preview = self.trip.previews.latest('pk')
         self.assertTrue(preview.result_snapshot['formally_passed'])
         self.assertEqual(preview.result_snapshot['timeline_start_sod'], 10 * 3600 + 1800)
+
+    def test_replay_displays_its_own_preview_even_after_a_newer_preview(self):
+        first = self.adjust(key='first', skip_codes=['SYN-B'])
+        self.assertEqual(first.status_code, 302)
+        first_preview = self.trip.previews.latest('pk')
+        second = self.adjust(key='second')
+        self.assertEqual(second.status_code, 302)
+        self.assertNotEqual(first.url, second.url)
+        replay = self.adjust(key='first', skip_codes=['SYN-B'])
+        self.assertEqual(replay.url, first.url)
+        self.assertEqual(self.client.get(replay.url).context['display_plan'].pk, first_preview.pk)
+
+    def test_actual_progress_makes_adjustment_preview_unadoptable(self):
+        self.assertEqual(self.adjust(adjust_leave='11:00').status_code, 302)
+        preview = self.trip.previews.latest('pk')
+        self.report(self.trip, current='10:30', current_location_code='SYN-A')
+        self.trip.refresh_from_db()
+        before = (self.trip.revision, self.trip.reported_location_id, self.trip.adopted_plan_id)
+        response = self.adopt(self.trip, preview.pk, request_key='stale-adjustment')
+        self.assertEqual(response.status_code, 409)
+        self.trip.refresh_from_db()
+        self.assertEqual((self.trip.revision, self.trip.reported_location_id, self.trip.adopted_plan_id), before)
 
     def test_adjustment_rejects_time_earlier_than_confirmed_visit_or_rest_with_readable_hhmm(self):
         self.report(

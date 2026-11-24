@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 from django.test import TestCase
 from django.urls import reverse
 
@@ -82,6 +84,23 @@ class MultiDayPlanningTests(V8ImportedCatalogMixin, TestCase):
         self.assertEqual(days[2].day_destination.code, ORIGIN)
 
         first = days[0]
+        assistant = reverse("planning:assistant_trip", args=[first.pk])
+        key = self.client.get(assistant).context["form_key"]
+        with self.settings(ITINERARY_ASSISTANT_PROVIDER=Mock(return_value={
+            "tool": "revise_trip", "arguments": {"trip_date": "2026-11-15"},
+        })):
+            amended = self.client.post(assistant, {
+                "action": "message", "request_key": key, "message": "把这一天改到2026-11-15",
+            })
+        self.assertContains(amended, "每日日期随跨日行程固定。")
+        from . import services
+        from .errors import InvalidInput
+        with self.assertRaisesMessage(InvalidInput, "每日日期随跨日行程固定。"):
+            services.confirm_conditions(user=self.user, trip=first, expected_revision=first.revision,
+                                        data={}, trip_date=days[1].trip_date)
+        self.assertEqual(list(plan.daily_trips.order_by("trip_date").values_list("pk", "trip_date")),
+                         [(day.pk, day.trip_date) for day in days])
+
         response = self.client.get(reverse("execution:map_data", args=[first.pk]))
         self.assertIn("CS-REAL-01", [point["code"] for point in response.json()["payload"]["points"]])
         for daily in (days[0], days[-1]):
