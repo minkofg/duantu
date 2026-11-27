@@ -1,0 +1,230 @@
+{
+  "task_binding": {
+    "task_id": "T04-initial-tight-time",
+    "stratum": "initial_normal",
+    "input_binding": {
+      "kind": "real",
+      "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+      "dataset_path": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+      "planning_allowed": true,
+      "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+    },
+    "fault_injected": false,
+    "fault_kind": "",
+    "fault_note": "",
+    "fault_point": {},
+    "title": "真实半日紧时限：09:45出发、13:00截止",
+    "mode": "initial",
+    "expectation_kind": "tight_time",
+    "spec": {
+      "task_id": "T04-initial-tight-time",
+      "title": "真实半日紧时限：09:45出发、13:00截止",
+      "mode": "initial",
+      "expectation_kind": "tight_time",
+      "expectation": "13:00 是明确半日返程截止，不按GA结果调整。CS-REAL-32 必去；可选长沙世界之窗使两点完整游览至少约5.5小时，人工参考路线只完成公园后返程。",
+      "searchable": [
+        "CS-REAL-01",
+        "CS-REAL-32"
+      ],
+      "must_visit": [
+        "CS-REAL-32"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 46800,
+      "budget_cents": 50000,
+      "interests": [],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": null
+    },
+    "input_snapshot": {
+      "schema_version": 1,
+      "mode": "initial",
+      "date": "2026-10-31",
+      "origin_id": "CS-START-PRESET-01",
+      "depart_sod": 35100,
+      "deadline_sod": 46800,
+      "budget_cents": 50000,
+      "interest_tags": [],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "CS-REAL-01",
+          "name": "长沙世界之窗",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "主题娱乐"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 20000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 81000,
+              "label": "2026万神戏精节周五至周日"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 77400,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-32",
+          "name": "湖南烈士公园",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "红色文化",
+            "自然",
+            "休闲"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 0
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 7200
+          },
+          "open_windows": [
+            {
+              "start_sod": 23400,
+              "end_sod": 79200,
+              "label": "公园园区每日06:30—22:00；独立纪念塔时段不适用于园区"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": null,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-START-PRESET-01",
+          "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 692
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 774
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 628
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 588
+        },
+        {
+          "from_node_id": "CS-REAL-32",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 442
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-32",
+          "seconds": 448
+        }
+      ],
+      "searchable_ids": [
+        "CS-REAL-01",
+        "CS-REAL-32"
+      ],
+      "candidate_ids": [
+        "CS-REAL-01",
+        "CS-REAL-32"
+      ],
+      "must_visit_ids": [
+        "CS-REAL-32"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": null,
+      "snapshot_key": "c2a8f93a5a47260ce7ab1557d6e0bcb5dae750fe7dd45e81d39ec73e5e397eff",
+      "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+      "request_id": "v9-offline-preparation:T04-initial-tight-time"
+    }
+  },
+  "reference_variable_order": [
+    "CS-REAL-32"
+  ],
+  "full_reference_order": [
+    "CS-REAL-32"
+  ],
+  "manual_expectation": {
+    "expected_formally_passed": true,
+    "expected_finish_sod": 43190,
+    "expected_drive_seconds": 890,
+    "expected_visit_seconds": 7200,
+    "expected_rest_seconds": 0,
+    "expected_paid_cents": 0,
+    "expected_future_due_cents": 0,
+    "expected_cumulative_cents": 0,
+    "expected_interest_score": 0,
+    "full_pair_routes": {
+      "32_then_01_seconds": 19768,
+      "01_then_32_seconds": 19804,
+      "deadline_sod": 46800
+    },
+    "basis": "半日截止来自可复核用户时间条件；公园单点11:59:50可行，两景点的两个顺序均超过13:00。"
+  },
+  "adapter_context": {
+    "requested_snapshot_codes": [
+      "CS-REAL-01",
+      "CS-REAL-32"
+    ],
+    "requested_rest_ids": [],
+    "confirmed_reservation_ids": [],
+    "rest_intervals": [],
+    "excluded": [],
+    "adapter_conflicts": [],
+    "node_blocks": [],
+    "adapter_notes": [],
+    "applied_rest_ids": [],
+    "applied_node_upper_bounds": {}
+  },
+  "snapshot_copy_fault": {}
+}

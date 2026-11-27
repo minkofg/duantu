@@ -1,0 +1,99 @@
+{
+  "package_label": "真实资料任务准备，非正式实验结果",
+  "package_id": "REAL-DS-CS-2026-10-31-v9.1-offline-task-preparation",
+  "preparation_revision": "v9.1",
+  "revision_note": "CS-REAL-08名称修正为长沙市靖港古镇景区；全部输入、票价、研究者时长、日期、来源、选定成员与矩阵沿用原场景。",
+  "status": "prepared_for_review_only",
+  "registered_formal_experiment": false,
+  "formal_first_step_freeze": false,
+  "formal_digest_obligation": {
+    "status": "formal_v10_snapshot_required",
+    "note": "v9.1 is still only a preparation package. Formal v10 registration creates the source/material/input copies and direct comparisons required by freeze-method revision v2; this field is not a digest claim."
+  },
+  "candidate_model_requests": 0,
+  "formal_runs_executed": 0,
+  "source_dataset": {
+    "key": "REAL-DS-CS/2026-10-31.7.1-review",
+    "title": "长沙真实景点候选资料（2026-10-31）",
+    "source_date": "2026-10-31",
+    "applicable_date": "2026-10-31",
+    "source_planning_ready": false,
+    "license_reference": "OpenStreetMap ODbL-1.0（署名：© OpenStreetMap contributors）；票务/时窗为公开页面参考值，逐条标来源与日期。"
+  },
+  "selected_member_count": 20,
+  "selected_origin": "CS-START-PRESET-01",
+  "excluded_identities": {
+    "CS-REAL-29": "self-drive access unsupported; not in the matrix or task candidates",
+    "CS-REAL-31": "duplicate of CS-REAL-04; not a distinct venue and not in the matrix or task candidates"
+  },
+  "matrix": {
+    "source_file": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+    "compiled_snapshot_leg_records": 812,
+    "source_name": "OSM / local OSRM v26.10.0",
+    "source_date": "2026-10-30 and 2026-10-31 per saved directional record",
+    "static_estimate_only": true,
+    "amap_traffic_data_used": false,
+    "recomputed": false,
+    "fallback_used": false
+  },
+  "task_plan": {
+    "task_count": 10,
+    "normal_count": 8,
+    "fault_count": 2,
+    "initial_normal_count": 6,
+    "remaining_normal_count": 2,
+    "planned_logical_runs": 200,
+    "normal_planned_runs": 160,
+    "fault_planned_runs": 40,
+    "groups": [
+      "random",
+      "fixture"
+    ],
+    "seeds": [
+      20261025,
+      20261026,
+      20261027,
+      20261028,
+      20261029,
+      20261030,
+      20261031,
+      20261101,
+      20261102,
+      20261103
+    ],
+    "search_params": {
+      "population": 80,
+      "elites": 2,
+      "tournament_size": 3,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.2,
+      "max_generations": 60,
+      "max_submissions": 4000,
+      "wall_clock_limit_seconds": 5.0
+    },
+    "status": "planned_only_not_executed"
+  },
+  "source_files": {
+    "review_candidate": "data/real/changsha/真实景点资料-20261031.7.1-review.json",
+    "compiled_snapshot": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+    "catalog_projection": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-catalog导入预览.json",
+    "source_table": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-资料来源表.csv",
+    "matrix": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-有向交通矩阵.json",
+    "availability": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-日期可用性.json",
+    "member_stats": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-字段缺项与规划统计.json"
+  },
+  "task_ids": [
+    "T01-initial-baseline",
+    "T02-initial-must-visit-c",
+    "T03-initial-tight-budget",
+    "T04-initial-tight-time",
+    "T05-initial-rest-noon",
+    "T06-initial-reservation",
+    "T07-remaining-normal",
+    "T08-remaining-return-only",
+    "T09-initial-missing-transport",
+    "T10-initial-unknown-price"
+  ],
+  "preparation_snapshot_note": "The preparation snapshot stores TaskBinding.as_dict() inputs and can be read by bindings_from_freeze; it is deliberately not named or treated as FREEZE_STEP1_NAME and contains no request-side model/prompt freeze.",
+  "binding_recovery_verified": true
+}

@@ -1,0 +1,275 @@
+{
+  "task_binding": {
+    "task_id": "T07-remaining-normal",
+    "stratum": "remaining_normal",
+    "input_binding": {
+      "kind": "real",
+      "dataset_id": "REAL-DS-CS/2026-10-31.7.1-review",
+      "dataset_path": "data/real/changsha/REAL-DS-CS-2026-10-31.7.1-review-编译快照.json",
+      "source_declaration": "v7.1 reviewed 2026-10-31 compiled snapshot; selected per source-date field_calculable_codes; source dataset planning_ready remains false; only the 20 reviewed distinct attractions and research origin are bound. Matrix is existing static OSM/local OSRM; no AMap routing data.",
+      "planning_allowed": true,
+      "note": "任务级审定子集；不是把整个源数据集 planning_ready 改为 true。"
+    },
+    "fault_injected": false,
+    "fault_kind": "",
+    "fault_note": "",
+    "fault_point": {},
+    "title": "真实剩余规划：世界之窗已完成并已付费",
+    "mode": "remaining",
+    "expectation_kind": "remaining",
+    "spec": {
+      "task_id": "T07-remaining-normal",
+      "title": "真实剩余规划：世界之窗已完成并已付费",
+      "mode": "remaining",
+      "expectation_kind": "remaining",
+      "expectation": "CS-REAL-01 已完成并确认支付20,000分；当前时刻等于离场时刻。未来必去仅CS-REAL-08，计算应累计已付20,000分和未来8,000分，且01不得进入未来顺序。执行数据为明确的任务场景假设。",
+      "searchable": [
+        "CS-REAL-08"
+      ],
+      "must_visit": [
+        "CS-REAL-08"
+      ],
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 30000,
+      "interests": [],
+      "reservations": [],
+      "rests": [],
+      "dataset_fixture": "",
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 46674,
+        "current_location_id": "CS-REAL-01",
+        "visits": [
+          {
+            "node_id": "CS-REAL-01",
+            "arrive_sod": 35874,
+            "visit_start_sod": 35874,
+            "leave_sod": 46674,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "CS-REAL-01",
+            "amount": {
+              "status": "known",
+              "cents": 20000
+            }
+          }
+        ],
+        "current_activity": null,
+        "rests_done": [],
+        "rests_missed": [],
+        "history_deviations": []
+      }
+    },
+    "input_snapshot": {
+      "schema_version": 1,
+      "mode": "remaining",
+      "date": "2026-10-31",
+      "origin_id": "CS-START-PRESET-01",
+      "depart_sod": 35100,
+      "deadline_sod": 64800,
+      "budget_cents": 30000,
+      "interest_tags": [],
+      "reservation_ids": [],
+      "rest_intervals": [],
+      "nodes": [
+        {
+          "node_id": "CS-REAL-01",
+          "name": "长沙世界之窗",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "主题娱乐"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 20000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 10800
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 81000,
+              "label": "2026万神戏精节周五至周日"
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 77400,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-REAL-08",
+          "name": "长沙市靖港古镇景区",
+          "kind": "attraction",
+          "enabled": true,
+          "tags": [
+            "历史",
+            "古镇文化"
+          ],
+          "ticket": {
+            "status": "known",
+            "cents": 8000
+          },
+          "visit_duration": {
+            "status": "known",
+            "seconds": 9000
+          },
+          "open_windows": [
+            {
+              "start_sod": 32400,
+              "end_sod": 68400,
+              "label": ""
+            }
+          ],
+          "open_windows_status": "known",
+          "requires_reservation": false,
+          "rest_allowed": false,
+          "last_entry_sod": 61200,
+          "entry_window": null
+        },
+        {
+          "node_id": "CS-START-PRESET-01",
+          "name": "研究预设市区出发点（五一广场一带·公开地名参考）",
+          "kind": "origin",
+          "enabled": true,
+          "tags": [],
+          "ticket": {
+            "status": "not_applicable",
+            "cents": null
+          },
+          "visit_duration": {
+            "status": "not_applicable",
+            "seconds": null
+          },
+          "open_windows": [],
+          "open_windows_status": "not_applicable",
+          "requires_reservation": false,
+          "rest_allowed": true,
+          "last_entry_sod": null,
+          "entry_window": null
+        }
+      ],
+      "legs": [
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 2515
+        },
+        {
+          "from_node_id": "CS-REAL-01",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 692
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 2694
+        },
+        {
+          "from_node_id": "CS-REAL-08",
+          "to_node_id": "CS-START-PRESET-01",
+          "seconds": 2570
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-01",
+          "seconds": 774
+        },
+        {
+          "from_node_id": "CS-START-PRESET-01",
+          "to_node_id": "CS-REAL-08",
+          "seconds": 2439
+        }
+      ],
+      "searchable_ids": [
+        "CS-REAL-08"
+      ],
+      "candidate_ids": [
+        "CS-REAL-08"
+      ],
+      "must_visit_ids": [
+        "CS-REAL-08"
+      ],
+      "adapter_conflicts": [],
+      "node_blocks": [],
+      "seed_routes": [],
+      "seed_sources": [],
+      "fixed_order": [],
+      "execution": {
+        "current_sod": 46674,
+        "current_location_id": "CS-REAL-01",
+        "visits": [
+          {
+            "node_id": "CS-REAL-01",
+            "arrive_sod": 35874,
+            "visit_start_sod": 35874,
+            "leave_sod": 46674,
+            "result": "completed"
+          }
+        ],
+        "payments": [
+          {
+            "node_id": "CS-REAL-01",
+            "amount": {
+              "status": "known",
+              "cents": 20000
+            }
+          }
+        ],
+        "current_activity": null,
+        "rests_done": [],
+        "rests_missed": [],
+        "history_deviations": []
+      },
+      "snapshot_key": "24f513417399eb58a880a295cbb138e98135b43f19a5231b3e8409879c292575",
+      "dataset_note": "REAL-DS-CS/2026-10-31.7.1-review",
+      "request_id": "v9-offline-preparation:T07-remaining-normal"
+    }
+  },
+  "reference_variable_order": [
+    "CS-REAL-08"
+  ],
+  "full_reference_order": [
+    "CS-REAL-08"
+  ],
+  "manual_expectation": {
+    "expected_formally_passed": true,
+    "expected_full_route": [
+      "CS-REAL-08"
+    ],
+    "expected_finish_sod": 60759,
+    "expected_drive_seconds": 5085,
+    "expected_visit_seconds": 9000,
+    "expected_rest_seconds": 0,
+    "expected_paid_cents": 20000,
+    "expected_future_due_cents": 8000,
+    "expected_cumulative_cents": 28000,
+    "expected_interest_score": 0,
+    "completed_not_in_future_order": "CS-REAL-01",
+    "basis": "已完成01离场12:57:54；01→08 2515秒，完整游览9000秒，08→起点2570秒，16:52:39结束；已付20,000+未来8,000=28,000分。"
+  },
+  "adapter_context": {
+    "requested_snapshot_codes": [
+      "CS-REAL-01",
+      "CS-REAL-08"
+    ],
+    "requested_rest_ids": [],
+    "confirmed_reservation_ids": [],
+    "rest_intervals": [],
+    "excluded": [],
+    "adapter_conflicts": [],
+    "node_blocks": [],
+    "adapter_notes": [],
+    "applied_rest_ids": [],
+    "applied_node_upper_bounds": {}
+  },
+  "snapshot_copy_fault": {}
+}

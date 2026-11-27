@@ -1,0 +1,21 @@
+from,to,distance_m,duration_s,road_pair_known,source,live_traffic,entrance_verified
+CS-REAL-01,CS-REAL-02,993.4,96.6,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-01,CS-REAL-03,13318.9,717.4,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-01,CS-REAL-04,9241,529.1,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-01,CS-REAL-05,24697.7,1246.3,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-02,CS-REAL-01,765.3,102.5,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-02,CS-REAL-03,12325.5,620.8,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-02,CS-REAL-04,8247.6,432.5,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-02,CS-REAL-05,23704.3,1149.7,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-03,CS-REAL-01,13594.7,820.3,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-03,CS-REAL-02,13449.7,736.2,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-03,CS-REAL-04,5063.4,310.9,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-03,CS-REAL-05,16121.4,932.1,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-04,CS-REAL-01,8328.8,570.3,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-04,CS-REAL-02,8183.7,486.2,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-04,CS-REAL-03,4683.4,308.6,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-04,CS-REAL-05,17079.6,986.6,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-05,CS-REAL-01,24889.4,1274.4,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-05,CS-REAL-02,24744.4,1190.3,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-05,CS-REAL-03,17073.7,994.7,True,OSM / local OSRM v26.10.0,False,False
+CS-REAL-05,CS-REAL-04,17014.1,980.9,True,OSM / local OSRM v26.10.0,False,False
